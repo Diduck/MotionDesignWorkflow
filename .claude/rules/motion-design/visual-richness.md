@@ -76,15 +76,17 @@ Chaque scène DOIT avoir ces 4 composantes camera :
 
 2. **Open spring** — entrée avec blur/scale/translate/rotation :
    ```tsx
-   const openP = sp(fl, 0, fps, { stiffness: 60, damping: 22, mass: 1.3 });
-   const openScale = interpolate(openP, [0, 1], [1.6, 1], { extrapolateRight: "clamp" });
-   const openBlur = interpolate(openP, [0, 0.3, 1], [15, 3, 0], { extrapolateRight: "clamp" });
+   // ⚠ openScale MAX 1.2, translate MAX 120px (sinon texte sort du viewport)
+   const openP = sp(fl, 0, fps, { stiffness: 50, damping: 20, mass: 1.3 });
+   const openScale = interpolate(openP, [0, 1], [1.15, 1], { extrapolateRight: "clamp" });
+   const openX = interpolate(openP, [0, 1], [-80, 0], { extrapolateRight: "clamp", easing: eOut });
+   const openBlur = interpolate(openP, [0, 0.15, 1], [12, 2, 0], { extrapolateRight: "clamp" });
    ```
 
 3. **Exit accelerate** — sortie rapide avec blur :
    ```tsx
    const eP = interpolate(frame, [END-8, END], [0, 1], { ...clamp, easing: eAccel });
-   const eX = eP * 600; const eB = eP * 25;
+   const eX = eP * 350; const eB = eP * 20;  // Max 350-400px translate exit
    ```
 
 4. **Screen shake** — sur le mot accent (decay sur 10 frames)
@@ -120,9 +122,19 @@ Jamais `left: 0`, jamais `width: 1080` sur du texte.
 
 ### Mot accent — traitement obligatoire
 - `<ChromaticAberration>` autour du mot accent
-- `textShadow: "0 0 80px ${ACCENT}60, 0 0 160px ${ACCENT}30"`
-- Scale 4→1 + blur 15→0 via spring
+- `textShadow: "0 0 60px ${ACCENT}50, 0 0 120px ${ACCENT}25"`
+- Scale 2.2→1 (MAX 2.5) + blur 12→0 via spring (NOT clamped — overshoot IS the impact)
+- `transformOrigin: "center center"` TOUJOURS (jamais "left center")
 - Flash couleur WHITE→ACCENT
+
+### ⚠ AnimatedImage — FRAME GLOBAL obligatoire
+Les composants de `visuals.tsx` (`AnimatedImage`, `IconWarning`, `IconCheck`, etc.)
+utilisent `useCurrentFrame()` qui retourne le frame GLOBAL. Pour les scènes 2+ :
+```tsx
+// Scene 2: START=76, END=156
+<AnimatedImage delay={START + 3} exitFrame={END - 10} ... />  // ✅ CORRECT
+<AnimatedImage delay={3} exitFrame={70} ... />                  // ❌ INVISIBLE
+```
 
 ### Visuels hero — le sujet visuel principal (images AI OU SVG selon le template)
 - **Minimum 3-5 visuels hero** par animation

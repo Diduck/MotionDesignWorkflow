@@ -121,22 +121,23 @@ const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
   const wZ = 1 + Math.sin(fl * 0.06) * 0.004;
 
   // Open — spring d'entrée (OBLIGATOIRE — varier stiffness/damping par scène)
-  const openP = sp(fl, 0, fps, { stiffness: 60, damping: 22, mass: 1.3 });
-  const openScale = interpolate(openP, [0, 1], [1.6, 1], { extrapolateRight: "clamp" });
-  const openX = interpolate(openP, [0, 1], [-150, 0], { extrapolateRight: "clamp", easing: eOut });
-  const openY = interpolate(openP, [0, 1], [80, 0], { extrapolateRight: "clamp", easing: eOut });
-  const openRot = interpolate(openP, [0, 1], [3, 0], { extrapolateRight: "clamp" });
-  const openBlur = interpolate(openP, [0, 0.3, 1], [15, 3, 0], { extrapolateRight: "clamp" });
+  // ⚠ TRANSLATE MAX 40-120px ! Plus = texte hors écran. Le zoom fait le gros du travail.
+  const openP = sp(fl, 0, fps, { stiffness: 50, damping: 20, mass: 1.3 });
+  const openScale = interpolate(openP, [0, 1], [1.15, 1], { extrapolateRight: "clamp" });
+  const openX = interpolate(openP, [0, 1], [-80, 0], { extrapolateRight: "clamp", easing: eOut });
+  const openY = interpolate(openP, [0, 1], [40, 0], { extrapolateRight: "clamp", easing: eOut });
+  const openRot = interpolate(openP, [0, 1], [2, 0], { extrapolateRight: "clamp" });
+  const openBlur = interpolate(openP, [0, 0.15, 1], [12, 2, 0], { extrapolateRight: "clamp" });
 
   // Exit — accélération de sortie (OBLIGATOIRE — varier la direction par scène)
   const eP = interpolate(frame, [END - 8, END], [0, 1], {
     extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: eAccel,
   });
-  const eX = eP * 600;        // TODO: direction (± pour gauche/droite)
-  const eY = eP * -400;       // TODO: direction (± pour haut/bas)
-  const eS = 1 + eP * 0.3;
-  const eRot = eP * 3;        // TODO: direction (±)
-  const eB = eP * 25;
+  const eX = eP * 350;        // TODO: direction (± pour gauche/droite). Max 350-400px.
+  const eY = eP * -200;       // TODO: direction (± pour haut/bas). Max 200-300px.
+  const eS = 1 + eP * 0.15;   // Exit scale boost (subtil)
+  const eRot = eP * 2;        // TODO: direction (±)
+  const eB = eP * 20;
 
   // Shake — sur le mot accent (optionnel mais recommandé)
   const IMPACT = 8; // TODO: frame du mot accent
@@ -205,6 +206,10 @@ const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
           transform: `translate(${camX * 0.55}px, ${camY * 0.55}px)`,
         }}>
           <Dots f={fl} n={18} c={WHITE} sp={0.3} sd="s1d" />
+          {/* ⚠ CRITIQUE: AnimatedImage utilise useCurrentFrame() = FRAME GLOBAL
+              delay et exitFrame doivent être des frames GLOBAUX, PAS locaux !
+              delay={START + 3} exitFrame={END - 10}  ← CORRECT
+              delay={3} exitFrame={70}                 ← FAUX (invisible en scene 2+) */}
           {/* TODO: AnimatedImage 3D icons, illustrations, produits */}
           {/* TODO: ProgressRing, BarChart, LineGraph, Icons */}
           {/* Les images AI doivent occuper 300-500px de large, être le HERO visuel */}
@@ -249,10 +254,10 @@ Si UN SEUL de ces éléments manque, le résultat sera médiocre :
 |---|---------|------|----------|
 | 1 | `noise2D` wander XYR | `noise2D("c1x", fl*0.015, 0) * 12` | Caméra morte/fixe |
 | 2 | `wZ` micro-breathe | `1 + Math.sin(fl*0.06) * 0.004` | Pas de respiration |
-| 3 | Open spring blur→0 | `openBlur [15, 3, 0]` | Entrée plate |
-| 4 | Open spring scale | `openScale [1.6, 1]` | Pas de zoom reveal |
-| 5 | Open spring translate | `openX [-150, 0]` | Pas de mouvement d'entrée |
-| 6 | Exit accelerate+blur | `eP * 600, eB = eP * 25` | Sortie abrupte |
+| 3 | Open spring blur→0 | `openBlur [12, 2, 0]` | Entrée plate |
+| 4 | Open spring scale | `openScale [1.15, 1]` (max 1.2) | Pas de zoom reveal |
+| 5 | Open spring translate | `openX [-80, 0]` (max 120) | Pas de mouvement d'entrée |
+| 6 | Exit accelerate+blur | `eP * 350, eB = eP * 20` | Sortie abrupte |
 | 7 | `inset: -120` | conteneur camera | Parallax coupé aux bords |
 | 8 | Z0 Ghost + glow | `<Ghost>` + radial-gradient | Fond plat |
 | 9 | Z1 grille 13×22 | lignes svg opacity 0.04 | Pas de structure |
@@ -272,7 +277,7 @@ Si UN SEUL de ces éléments manque, le résultat sera médiocre :
 | 1 | `<ChromaticAberration intensity={chroma}>` | Autour du mot accent |
 | 2 | `textShadow: "0 0 80px ${ACCENT}60, 0 0 160px ${ACCENT}30"` | Glow multi-layer |
 | 3 | Screen shake decay | `Math.sin(fl*4.2) * 8 * skD` sur camX/camY |
-| 4 | Scale-explode ou technique forte | scale 4→1, blur 15→0, rotation |
+| 4 | Scale-explode ou technique forte | scale 2.2→1 (max 2.5), blur 12→0, rotation |
 
 ### Par animation — visuels et transitions
 
@@ -289,9 +294,10 @@ Si UN SEUL de ces éléments manque, le résultat sera médiocre :
 NE PAS utiliser la même direction d'entrée/sortie partout :
 
 ```
-Scène 1: open de GAUCHE (-150, 80) → exit vers DROITE-HAUT (600, -400)
-Scène 2: open de DROITE (500, 350) → exit vers GAUCHE-HAUT (-550, -420)
-Scène 3: open du HAUT (50, -250)   → exit en FADE doux (scale 0.9, blur 8)
+// ⚠ Translate MAX 40-120px pour open, MAX 300-400px pour exit
+Scène 1: open de GAUCHE (-60, 30)  → exit vers DROITE-HAUT (350, -200)
+Scène 2: open de DROITE (80, 0)    → exit vers GAUCHE-BAS (-350, 250)
+Scène 3: open du BAS (0, 120)      → exit en FADE doux (scale 0.94, blur 6)
 ```
 
 Varier aussi les spring configs :
@@ -303,21 +309,24 @@ Varier aussi les spring configs :
 
 ```tsx
 // Le mot accent a TOUJOURS ce traitement :
-const accentP = sp(fl, DELAY, fps, { stiffness: 300, damping: 10, mass: 1.3 });
-const accentScale = interpolate(accentP, [0, 1], [4, 1], { extrapolateRight: "clamp" });
-const accentOp = interpolate(accentP, [0, 0.08], [0, 1], { extrapolateRight: "clamp" });
-const accentBlur = interpolate(accentP, [0, 0.08, 0.3, 1], [15, 8, 0, 0], { extrapolateRight: "clamp" });
-const accentChroma = interpolate(accentP, [0, 0.15, 0.5, 1], [1, 0.6, 0, 0], { extrapolateRight: "clamp" });
+// ⚠ accentScale MAX 2.5→1 (pas 4→1 !) — spring overshoot pousse à 3-4x, texte sort de l'écran
+const accentP = sp(fl, DELAY, fps, { stiffness: 220, damping: 13, mass: 1.1 });
+const accentScale = interpolate(accentP, [0, 1], [2.2, 1]); // NOT clamp — spring overshoot is the impact
+const accentOp = interpolate(accentP, [0, 0.06], [0, 1], { extrapolateRight: "clamp" });
+const accentBlur = interpolate(accentP, [0, 0.06, 0.3, 1], [12, 5, 0, 0], { extrapolateRight: "clamp" });
+const accentChroma = interpolate(accentP, [0, 0.12, 0.4, 1], [0.7, 0.3, 0, 0], { extrapolateRight: "clamp" });
 const colorFlash = interpolate(fl, [DELAY+2, DELAY+5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-const accentGlow = colorFlash >= 1 ? `0 0 80px ${ACCENT}60, 0 0 160px ${ACCENT}30, 0 0 240px ${ACCENT}15` : "none";
+const accentGlow = colorFlash >= 1 ? `0 0 60px ${ACCENT}50, 0 0 120px ${ACCENT}25` : "none";
 
 // SAFE ZONE — texte centré avec marges
+// ⚠ transformOrigin TOUJOURS "center center" — jamais "left center" sinon scale pousse hors écran
 <div style={{ position: "absolute", top: 900, left: 80, right: 80, textAlign: "center" }}>
   <ChromaticAberration intensity={accentChroma}>
     <div style={{
       transform: `scale(${accentScale})`,
       opacity: accentOp,
       filter: accentBlur > 0.1 ? `blur(${accentBlur}px)` : undefined,
+      transformOrigin: "center center",
     }}>
       <span style={{
         fontSize: FONT_XXL,

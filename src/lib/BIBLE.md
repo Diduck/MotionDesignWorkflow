@@ -79,10 +79,12 @@ Des animations subtiles qui renforcent l'action principale sans la voler.
 - **Quand** : chaque Z-layer (Z0, Z1, Z4) doit avoir du mouvement subtil
 
 ### 7. EXAGGERATION
-En motion design, la réalité est ennuyeuse. Exagère tout.
-- Un "90%" ne slide pas — il EXPLOSE (scale: 4 → 1, blur: 15 → 0)
-- Un screenShake n'est pas subtil — intensity 8-12, decay rapide
+En motion design, la réalité est ennuyeuse. Exagère — mais de manière contrôlée.
+- Un "90%" ne slide pas — il EXPLOSE (scale: 2.2 → 1, blur: 12 → 0, spring overshoot fait le reste)
+- Un screenShake n'est pas subtil — intensity 4-8, decay rapide (8-10 frames)
 - Les chiffres ne fade-in pas — ils ROULENT (CounterRoll)
+- **Mais** : scale max 2.5→1 (pas 4→1), translate open max 120px (pas 500px)
+- Le spring overshoot non-clampé MULTIPLIE l'exagération — un scale 2.2→1 overshoot à ~2.8 naturellement
 - **Quand** : mot accent, statistiques, mots-clés émotionnels
 
 ---
@@ -175,6 +177,41 @@ Tout texte : `left ≥ 80`, `right ≥ 80`, `top ≥ 120`, `bottom ≥ 120`.
 
 ---
 
+## ⚠ BUG CRITIQUE : AnimatedImage utilise le FRAME GLOBAL
+
+`AnimatedImage` (dans `visuals.tsx`) utilise `useCurrentFrame()` qui retourne le **frame global**
+de la composition, PAS le frame relatif à la scène. C'est aussi le cas pour tous les Icon
+components de `visuals.tsx` (`IconWarning`, `IconCheck`, etc.) qui utilisent `useExit()`.
+
+### Conséquence
+
+Si Scene 2 commence au frame 76, et tu passes `delay={3}` à `AnimatedImage`, l'image
+commence son animation au frame **global 3** — soit 73 frames AVANT que Scene 2 ne commence !
+Quand Scene 2 s'affiche, l'animation d'entrée est déjà terminée, et si `exitFrame={70}`,
+l'image est déjà EN EXIT (invisible).
+
+### Règle obligatoire
+
+Pour `AnimatedImage`, `IconWarning`, `IconCheck`, et tout composant de `visuals.tsx` :
+- `delay` = **START + N** (frame global de début de l'animation)
+- `exitFrame` = **END - N** (frame global de début de l'exit)
+
+```tsx
+// Scene 2: START=76, END=156
+// ❌ FAUX — l'image est invisible (delay et exit déjà passés au frame global)
+<AnimatedImage delay={3} exitFrame={70} ... />
+
+// ✅ CORRECT — l'image s'anime au bon moment
+<AnimatedImage delay={START + 3} exitFrame={END - 10} ... />
+//                    = 79              = 146
+```
+
+**ATTENTION** : les springs manuels avec `sp(fl, delay, fps, config)` utilisent `fl` (frame
+local = `frame - START`), donc leur delay est bien local. C'est uniquement les composants
+de `visuals.tsx` qui ont ce piège car ils appellent `useCurrentFrame()` en interne.
+
+---
+
 ## Cadence et rythme
 
 ### Structure d'une scène de 36 frames (1.5s @ 24fps)
@@ -216,6 +253,52 @@ noise2D("seed", frame * 0.01, 0.5) * 7  // Y: ±7px
 noise2D("seed", frame * 0.008, 0.2) * 0.35  // Rotation: ±0.35°
 1 + Math.sin(frame * 0.05) * 0.003  // Zoom: ±0.3%
 ```
+
+### ⚠ Camera open translate — LIMITES CRITIQUES
+
+Le translate d'ouverture de caméra doit être **petit** (40-120px max). Un translate
+trop grand (>150px) pousse tout le contenu hors du viewport car les Z-layers sans
+parallax (Z3 = texte) reçoivent le plein offset de la caméra.
+
+```
+❌ openX = interpolate(openP, [0, 1], [500, 0])   // Texte sort de l'écran !
+❌ openX = interpolate(openP, [0, 1], [-300, 0])   // Tout décalé
+✅ openX = interpolate(openP, [0, 1], [80, 0])     // Subtil et safe
+✅ openX = interpolate(openP, [0, 1], [-60, 0])    // Léger
+✅ openScale = interpolate(openP, [0, 1], [1.15, 1]) // Le zoom fait le gros du travail
+```
+
+**Règle** : le ZOOM (openScale 1.08-1.2) donne 80% de l'impact d'entrée, le translate
+(40-120px) donne 20%. Ne jamais compter uniquement sur un gros translate.
+
+### ⚠ Accent scale — LIMITES CRITIQUES
+
+Le scale-explode du mot accent doit être **max 2.5→1** (pas 4→1). Avec un spring non-clampé,
+un scale de 4 overshoot jusqu'à 5-6x pendant la résolution, ce qui pousse le texte
+complètement hors écran, surtout si le texte n'est pas centré.
+
+```
+❌ acScale = interpolate(acP, [0, 1], [4, 1])    // Overshoot → texte à 6x, hors écran
+✅ acScale = interpolate(acP, [0, 1], [2.2, 1])  // Impact fort + reste visible
+✅ acScale = interpolate(acP, [0, 1], [1.8, 1])  // Subtil mais efficace
+```
+
+**Le transformOrigin doit TOUJOURS être `"center center"`** — jamais `"left center"` ou
+`"right center"` sinon le scale pousse le texte encore plus loin du bord.
+
+### Centrage vertical du contenu
+
+Le contenu d'une scène (hero visuel + texte) doit être centré verticalement dans le
+cadre 1080×1920. Le centre optique est à ~45% de la hauteur (y=864).
+
+```
+❌ Image top: 200, text top: 400  // Tout en haut, 60% du bas vide
+✅ Image top: 460-560              // Juste au-dessus du centre optique
+✅ Text top:  900-1100             // Juste en-dessous du centre
+```
+
+**Règle** : le bloc hero+texte combiné doit être centré autour de y=750-1000. Le haut
+(0-400) et le bas (1400-1920) sont pour les éléments décoratifs (Ghost, Zigzag, Bokeh).
 
 ---
 

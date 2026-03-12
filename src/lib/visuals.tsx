@@ -68,7 +68,11 @@ interface IconBaseProps {
   style?: React.CSSProperties;
   /** Breathing animation after draw */
   breathe?: boolean;
-  /** Frame at which exit animation starts (omit = no exit) */
+  /**
+   * Frame at which exit animation starts (omit = no exit).
+   * ⚠️ GLOBAL frame (useCurrentFrame), NOT scene-relative!
+   * For Scene 2+ with START offset, use: exitFrame={END - N}
+   */
   exitFrame?: number;
   /** Duration of exit animation in frames (default 8) */
   exitDuration?: number;
@@ -850,6 +854,11 @@ export const AnimatedImage: React.FC<{
   src: string;
   /** If true, src is treated as an external URL, not staticFile() */
   isExternal?: boolean;
+  /**
+   * Frame delay before entrance animation starts.
+   * ⚠️ GLOBAL frame (useCurrentFrame), NOT scene-relative!
+   * For Scene 2+ with START offset, use: delay={START + N}
+   */
   delay?: number;
   width: number;
   height: number;

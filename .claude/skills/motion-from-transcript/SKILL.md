@@ -86,6 +86,12 @@ Il contient le squelette de code obligatoire que chaque scène doit suivre.
 **LIS `src/videos/CashflowErreurV6.tsx`** INTÉGRALEMENT — c'est la référence.
 Ton code doit avoir le **même niveau de complexité** (500+ lignes pour 3 scènes).
 
+**⚠ BUG CRITIQUE** : `AnimatedImage` et les Icons de `visuals.tsx` utilisent `useCurrentFrame()`
+qui retourne le frame GLOBAL, PAS le frame local de la scène. Pour les scènes 2+ :
+- `delay={START + N}` (pas `delay={N}`)
+- `exitFrame={END - N}` (pas `exitFrame={localEnd - N}`)
+Voir section dans BIBLE.md pour les détails.
+
 **Les 15 non-négociables PAR SCÈNE** (si un seul manque → vidéo médiocre) :
 
 1. `noise2D` wander X, Y, rotation (import `@remotion/noise`)
