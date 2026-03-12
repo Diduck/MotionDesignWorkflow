@@ -1,0 +1,292 @@
+{
+  "id": "cashflow-erreur-v2",
+  "title": "L'erreur des acheteurs — Calculer le cashflow",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "durationFrames": 144 },
+
+  "palette": {
+    "bg": "#e8e4e0",
+    "bgAlt": "#dedad6",
+    "accent": "#5B1A8C",
+    "text": "#1a1a1a",
+    "ghost": "rgba(0,0,0,0.07)",
+    "subtle": "#888888",
+    "grid": "#ccc8c4"
+  },
+
+  "typography": {
+    "serif": "Playfair Display italic 400 — connectifs, mots doux",
+    "sans": "Inter 900 — mots d'impact, chiffres",
+    "sansLight": "Inter 700 — mots intermédiaires"
+  },
+
+  "scenes": [
+    {
+      "id": "hook",
+      "frames": [0, 36],
+      "bg": "bg",
+
+      "storyboard": "OUVERTURE CHOC. L'écran est presque vide — juste la grille. Puis un COMPTEUR CIRCULAIRE se dessine au centre (SVG arc progressif de 0° à 324° = 90%). Le chiffre 90% apparaît AU CENTRE du cercle en scale-explode. Les mots 'L'erreur que' et 'des acheteurs' encadrent le cercle en haut et en bas. 'FONT' slam-in depuis le bas en dernier. Le cercle pulse une fois après le settle. Feeling: data-viz choc, pas juste du texte.",
+
+      "layout": "chiffre-hero-circulaire",
+      "layoutNotes": "Le cercle (r=180px) est L'ÉLÉMENT PRINCIPAL. Le texte orbite autour. Rien n'est positionné en colonne — c'est une composition radiale.",
+
+      "camera": {
+        "drift": { "x": 0.3, "y": 0.15 },
+        "exit": { "direction": "right-up", "distance": [550, -400], "scale": 1.3, "blur": 30, "rotation": -3, "frames": 8 }
+      },
+
+      "elements": [
+        {
+          "type": "svg-arc-counter",
+          "description": "Arc circulaire qui se dessine de 0° à 324° (90% du cercle). Stroke épais (6px), couleur accent. Centre à 540,780. Rayon 180px.",
+          "entrance": { "type": "draw-on", "delay": 0, "duration": 18, "spring": { "stiffness": 40, "damping": 18, "mass": 1.2 } },
+          "postSettle": "pulse scale 1.0→1.04→1.0 sur 8 frames après le draw complet"
+        },
+        {
+          "type": "text",
+          "text": "90%",
+          "font": "sans",
+          "fontSize": "xxl",
+          "color": "text→accent (flash frame 8-11)",
+          "position": "centre du cercle (540, 740)",
+          "entrance": { "type": "scale-explode", "startScale": 4, "delay": 6, "rotation": -8, "motionBlur": true },
+          "impact": { "screenShake": { "intensity": 8, "decay": 10, "triggerFrame": 7 } }
+        },
+        {
+          "type": "text",
+          "text": "L'erreur que",
+          "font": "serif",
+          "fontSize": "md",
+          "color": "subtle",
+          "position": "centré au-dessus du cercle (540, 520)",
+          "entrance": { "type": "fade-down", "distance": 40, "delay": 2, "gentle": true }
+        },
+        {
+          "type": "text",
+          "text": "des acheteurs",
+          "font": "serif",
+          "fontSize": "md",
+          "color": "text",
+          "position": "centré sous le cercle (540, 1000)",
+          "entrance": { "type": "fade-up", "distance": 40, "delay": 11, "gentle": true }
+        },
+        {
+          "type": "text",
+          "text": "FONT",
+          "font": "sans",
+          "fontSize": "xl",
+          "color": "text",
+          "position": "centré, sous 'des acheteurs' (540, 1100)",
+          "entrance": { "type": "slam-up", "distance": 300, "startScale": 1.4, "delay": 15, "motionBlur": true, "overshoot": true }
+        },
+        {
+          "type": "svg-icon",
+          "icon": "eye-warning",
+          "description": "Oeil stylisé avec un triangle warning à l'intérieur de la pupille. Draw-on progressif. Position top-left décorative.",
+          "size": 65,
+          "position": { "x": 120, "y": 420 },
+          "entrance": { "type": "draw-on-rotate", "delay": 1, "rotationFrom": -15 },
+          "opacity": 0.4
+        },
+        {
+          "type": "tick-marks",
+          "description": "Petits traits radiaux autour du cercle (comme une horloge) — 12 traits qui apparaissent séquentiellement en draw-on, delay 0.3f entre chaque",
+          "delay": 2,
+          "opacity": 0.15
+        }
+      ],
+
+      "decorations": {
+        "ghostWord": { "text": "90%", "fontSize": 500, "x": -80, "y": 100, "rotation": -5 },
+        "lines": [
+          { "from": [0, 460], "to": [380, 460], "delay": 1, "opacity": 0.12 },
+          { "from": [700, 1060], "to": [1080, 1060], "delay": 12, "opacity": 0.1 }
+        ],
+        "particles": { "count": 8, "speed": 0.2 }
+      }
+    },
+
+    {
+      "id": "problem",
+      "frames": [32, 68],
+      "bg": "bgAlt",
+
+      "storyboard": "SPLIT DIAGONAL. Une ligne diagonale SVG se trace du coin top-right au coin bottom-left (draw-on lent). Le texte est réparti DE PART ET D'AUTRE de cette diagonale : 'investir sans' en haut-gauche, 'CASHFLOW' en GROS traverse la diagonale (le mot la 'coupe'), 'c'est perdre' en bas-droite, 'CHAQUE MOIS' slam-in en bas. L'icône est un GRAPHIQUE QUI DESCEND (ligne de chart SVG qui trace une courbe descendante) positionné en haut-droite. Feeling: rupture, division, perte.",
+
+      "layout": "split-diagonal",
+      "layoutNotes": "La diagonale est l'élément structurant. Le texte ne s'empile PAS verticalement — il suit la géométrie de la diagonale. 'CASHFLOW' est positionné à cheval sur la ligne, légèrement en rotation (-4°) pour suivre l'angle.",
+
+      "camera": {
+        "drift": { "x": -0.2, "y": -0.15 },
+        "enter": { "from": "left-down", "spring": { "stiffness": 55, "damping": 20, "mass": 1.3 } },
+        "exit": { "direction": "left-up", "distance": [-550, -420], "scale": 1.25, "blur": 30, "rotation": 4, "frames": 8 }
+      },
+
+      "elements": [
+        {
+          "type": "svg-diagonal-line",
+          "description": "Ligne diagonale structurante de (1080, 300) à (0, 1300). Stroke 2px accent, opacity 0.3. Draw-on lent sur 20 frames.",
+          "entrance": { "type": "draw-on", "delay": 0, "spring": { "stiffness": 30, "damping": 18, "mass": 1.5 } }
+        },
+        {
+          "type": "text",
+          "text": "investir sans",
+          "font": "serif",
+          "fontSize": "sm",
+          "color": "subtle",
+          "position": "haut-gauche, au-dessus de la diagonale (120, 480)",
+          "entrance": { "type": "clip-reveal-right", "delay": 4 },
+          "letterSpacing": "0.05em",
+          "textTransform": "uppercase"
+        },
+        {
+          "type": "text",
+          "text": "CASHFLOW",
+          "font": "sans",
+          "fontSize": "xl+",
+          "fontSizeExact": 130,
+          "color": "text→accent",
+          "position": "à cheval sur la diagonale, centré (540, 680), rotation -4°",
+          "entrance": { "type": "slide-through-diagonal", "from": "left", "distance": 800, "delay": 9, "rotation": { "from": -12, "to": -4 }, "motionBlur": true },
+          "impact": {
+            "screenShake": { "intensity": 6, "decay": 10, "rotationType": true },
+            "particles": { "count": 12, "spread": 200 }
+          }
+        },
+        {
+          "type": "text",
+          "text": "c'est perdre",
+          "font": "serif",
+          "fontSize": "md",
+          "color": "text",
+          "position": "bas-droite, sous la diagonale (780, 920)",
+          "entrance": { "type": "clip-reveal-left", "delay": 15 }
+        },
+        {
+          "type": "text",
+          "text": "CHAQUE MOIS",
+          "font": "sans",
+          "fontSize": "lg",
+          "color": "text",
+          "position": "bas-droite aligné (700, 1020)",
+          "entrance": { "type": "slam-right", "distance": 400, "delay": 19, "rotation": { "from": 5, "to": 0 }, "motionBlur": true }
+        },
+        {
+          "type": "svg-icon",
+          "icon": "chart-descending",
+          "description": "Ligne de chart SVG qui trace une courbe DESCENDANTE (de gauche-haut à droite-bas, avec 2 rebonds). Draw-on progressif. Symbolise la perte financière.",
+          "size": 140,
+          "position": { "x": 800, "y": 380 },
+          "entrance": { "type": "draw-on", "delay": 3, "spring": { "stiffness": 35, "damping": 16, "mass": 1.3 } },
+          "opacity": 0.5,
+          "postDraw": "le dernier point de la courbe pulse en rouge"
+        },
+        {
+          "type": "svg-cross",
+          "description": "Grand X rouge qui apparaît PAR-DESSUS le chart une fois dessiné. Rotate-in rapide.",
+          "position": { "x": 860, "y": 420 },
+          "size": 50,
+          "delay": 17,
+          "color": "#c0392b"
+        }
+      ],
+
+      "decorations": {
+        "ghostWord": { "text": "PERTE", "fontSize": 350, "x": 380, "y": 80, "rotation": 6 },
+        "lines": [
+          { "from": [100, 920], "to": [600, 920], "delay": 13, "opacity": 0.15, "note": "souligne 'c'est perdre'" }
+        ],
+        "particles": { "count": 8, "speed": 0.25 }
+      }
+    },
+
+    {
+      "id": "solution",
+      "frames": [64, 144],
+      "bg": "bg",
+
+      "storyboard": "REVEAL MONUMENTAL. L'écran commence presque vide (juste grille + ghost word). Un CADRE RECTANGULAIRE se dessine lentement au centre (draw-on des 4 côtés séquentiellement). À l'INTÉRIEUR du cadre, le texte apparaît : 'calcule avant' fade-in doux, puis 'd'acheter' fade-in, puis 'LA RENTABILITÉ' qui GROSSIT depuis le fond du cadre (zoom-in 0.3→1, lent, majestueux, PAS d'explode). L'underline se trace. Puis le cadre PULSE une fois. Des RAYONS partent du mot vers les bords du cadre. Feeling: révélation, monument, conviction.",
+
+      "layout": "framed-monument",
+      "layoutNotes": "Le cadre rectangulaire (700×500px, centré, coins arrondis 8px, stroke 2px accent) est l'ÉLÉMENT STRUCTURANT. TOUT le texte vit à l'intérieur. Le cadre donne un côté 'affiche encadrée' / 'certificat'. C'est un layout TRÈS différent des 2 premières scènes.",
+
+      "camera": {
+        "drift": { "x": 0.12, "y": 0.04 },
+        "enter": { "from": "right-down", "spring": { "stiffness": 50, "damping": 19, "mass": 1.4 } },
+        "exit": { "type": "fade-scale", "scale": 0.9, "blur": 8, "fade": true, "frames": 12 }
+      },
+
+      "elements": [
+        {
+          "type": "svg-frame",
+          "description": "Cadre rectangulaire centré. Les 4 côtés se dessinent séquentiellement : haut (delay 2), droite (delay 5), bas (delay 8), gauche (delay 11). Chaque côté = draw-on indépendant. Stroke 2px accent, opacity 0.4, coins arrondis 8px.",
+          "dimensions": { "x": 190, "y": 600, "width": 700, "height": 520 },
+          "entrance": "sequential-draw-on"
+        },
+        {
+          "type": "text",
+          "text": "calcule avant",
+          "font": "serif",
+          "fontSize": "md",
+          "color": "subtle",
+          "position": "centré dans le cadre, haut (540, 700)",
+          "entrance": { "type": "fade-up", "distance": 30, "delay": 6, "gentle": true, "note": "très doux, presque une apparition" }
+        },
+        {
+          "type": "text",
+          "text": "d'acheter",
+          "font": "sansLight",
+          "fontSize": "lg-",
+          "fontSizeExact": 65,
+          "color": "text",
+          "position": "centré dans le cadre (540, 790)",
+          "entrance": { "type": "fade-up", "distance": 25, "delay": 11, "gentle": true }
+        },
+        {
+          "type": "text",
+          "text": "LA RENTABILITÉ",
+          "font": "sans",
+          "fontSize": "xl-",
+          "fontSizeExact": 105,
+          "color": "text→accent",
+          "position": "centré dans le cadre, bas (540, 920)",
+          "entrance": { "type": "zoom-in-majestic", "startScale": 0.3, "delay": 16, "spring": { "stiffness": 100, "damping": 16, "mass": 1.2 }, "note": "PAS d'explode. Le mot grandit lentement depuis le fond, comme une révélation. easeOutBack pour léger overshoot." },
+          "impact": {
+            "framePulse": { "delay": 28, "scale": 1.03, "duration": 6, "note": "le cadre rectangulaire pulse en même temps" },
+            "rays": { "count": 8, "maxLength": 200, "delay": 18, "note": "rayons courts qui restent DANS le cadre" }
+          },
+          "underline": { "width": 700, "delay": 22, "fromDirection": "center" }
+        },
+        {
+          "type": "svg-icon",
+          "icon": "calculator-minimal",
+          "description": "Calculatrice stylisée minimaliste — juste le contour + écran + 4 points (boutons). Positionnée EN DEHORS du cadre, en haut-gauche, comme un objet posé sur le bureau à côté de l'affiche.",
+          "size": 90,
+          "position": { "x": 110, "y": 480 },
+          "entrance": { "type": "draw-on-pop", "delay": 3, "rotationFrom": 8 },
+          "opacity": 0.35,
+          "breathing": { "scale": 0.01, "speed": 0.04 }
+        },
+        {
+          "type": "text",
+          "text": "INVESTISSEMENT · CASHFLOW · RENTABILITÉ",
+          "font": "sans",
+          "fontSize": "xs",
+          "color": "subtle",
+          "position": "sous le cadre (540, 1200)",
+          "entrance": { "type": "fade-in", "delay": 28 },
+          "letterSpacing": "0.18em"
+        }
+      ],
+
+      "decorations": {
+        "ghostWord": { "text": "CALCULE", "fontSize": 280, "x": -40, "y": 380, "rotation": 2 },
+        "lines": [
+          { "from": [200, 580], "to": [880, 580], "delay": 2, "opacity": 0.08, "note": "ligne horizontale au-dessus du cadre" },
+          { "from": [200, 1140], "to": [880, 1140], "delay": 20, "opacity": 0.12, "note": "ligne sous le cadre" }
+        ],
+        "particles": { "count": 10, "speed": 0.15 }
+      }
+    }
+  ]
+}

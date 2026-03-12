@@ -1,0 +1,6 @@
+.env
+node_modules/
+out/
+.DS_Store
+references/pinterest/cookies.*
+references/pinterest/*.mp4

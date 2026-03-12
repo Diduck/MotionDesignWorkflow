@@ -1,0 +1,396 @@
+{
+  "name": "Mono Blob Explainer",
+  "sourceFile": "motion_14.mp4",
+  "duration": 30,
+  "resolution": "720x1280",
+  "fps": 30,
+  "overview": "Monochrome educational explainer with organic black blob shapes floating over a near-white background. Bold sans-serif text animates word-by-word at center screen. Flat black vector illustrations of business figures punctuate key points. Dashed-border selection boxes with cursor icons mimic a UI/design-tool aesthetic. Subtle dot-grid and fine-line grid patterns add texture depth.",
+
+  "quoi": {
+    "type": "educational-explainer",
+    "elements": [
+      "Large organic black blob shapes with soft gaussian blur edges, floating and rotating slowly across screen edges",
+      "Bold center-aligned stacked text, word-by-word reveal, key terms in black (#1a1a1a), secondary words in medium gray (#888888)",
+      "Flat black vector business illustrations (presenter at podium, audience silhouettes, person at desk with clock, two businessmen shaking hands, two men sitting on curve)",
+      "Dashed-border rectangular selection boxes with small black cursor arrow at corner, mimicking design-tool selection",
+      "Dot-grid pattern (light gray dots in circular arrangement) behind text blocks",
+      "Fine-line grid pattern (very faint gray lines) as subtle background texture",
+      "Sweeping thick black curved strokes (bezier-like decorative lines) spanning full screen width",
+      "Persistent watermark 'insiderforce.io' bottom-center in light gray (#b0b0b0)",
+      "Near-white background (#f2f2f2) throughout entire video"
+    ],
+    "scenes": [
+      {
+        "id": 1,
+        "label": "White Intro",
+        "timeRange": "0:00-0:01",
+        "frames": "0001",
+        "description": "Clean near-white screen with only the insiderforce.io watermark at bottom. Blank canvas before content begins.",
+        "elements": ["watermark"],
+        "motion": "Static hold, possible very subtle fade-in"
+      },
+      {
+        "id": 2,
+        "label": "Question Hook",
+        "timeRange": "0:01-0:03",
+        "frames": "0005-0015",
+        "description": "Text 'Whats the Difference between a target Audience' appears word-by-word stacked center screen. Black blob shapes enter from corners with rotation and blur. 'Difference' and 'Audience' are bold black keywords.",
+        "elements": ["stacked-text", "blob-shapes", "watermark"],
+        "motion": "Words pop in sequentially with scale-up spring. Blobs drift in from top-right and bottom-left corners with slow rotation and gaussian blur. Each word enters with ~4-frame stagger."
+      },
+      {
+        "id": 3,
+        "label": "Selection Box Reveal",
+        "timeRange": "0:03-0:05",
+        "frames": "0015-0030",
+        "description": "Dashed-border selection rectangle appears center-screen containing 'and a Target customer'. A small black cursor arrow sits at the box corner. Large black blob dominates upper-left. 'Target' is bold black.",
+        "elements": ["dashed-selection-box", "cursor-icon", "blob-shapes", "text"],
+        "motion": "Selection box draws its dashed border progressively (clockwise stroke). Text types in inside box. Cursor arrow appears with subtle bounce. Blob shape slowly drifts and rotates."
+      },
+      {
+        "id": 4,
+        "label": "Understanding Statement",
+        "timeRange": "0:06-0:08",
+        "frames": "0030-0040",
+        "description": "Large text block: 'Understanding this helps you craft better marketing and boost conversions.' Grid pattern visible behind text. 'Understanding' and 'boost' in bold black. Blob in top-right.",
+        "elements": ["stacked-text", "fine-grid-pattern", "blob-shapes"],
+        "motion": "Words cascade in from bottom with spring easing, each line staggered by ~3 frames. Grid pattern fades in subtly behind text block."
+      },
+      {
+        "id": 5,
+        "label": "Presenter Illustration",
+        "timeRange": "0:08-0:10",
+        "frames": "0040-0050",
+        "description": "Black vector illustration of a businessman presenting to an audience of silhouetted figures seated in rows. Multiple blob shapes float across screen edges. Text 'What is a...' begins to appear below.",
+        "elements": ["vector-illustration-presenter", "audience-silhouettes", "blob-shapes", "text"],
+        "motion": "Illustration scales up from center with snappy spring. Audience figures stagger in from bottom row to top. Blobs continue slow orbital drift. Scene uses a slight upward camera pan."
+      },
+      {
+        "id": 6,
+        "label": "Engagement Boxes",
+        "timeRange": "0:12-0:14",
+        "frames": "0060-0070",
+        "description": "Two stacked dashed-border selection boxes: top says 'they Engage with your posts', bottom says 'watch your Videos'. Cursor arrows at box corners (black top, light gray bottom). 'Engage' and 'Videos' bold black.",
+        "elements": ["dashed-selection-box-stacked", "cursor-icons", "text"],
+        "motion": "First box draws in from left, second box draws in from right with ~10 frame delay. Cursor arrows pop in with elastic bounce. Text inside boxes types character-by-character."
+      },
+      {
+        "id": 7,
+        "label": "Clock Worker",
+        "timeRange": "0:14-0:16",
+        "frames": "0080",
+        "description": "Vector illustration of person sitting at desk working on computer, large clock behind them. Text 'they have' above. Dot-grid pattern visible behind illustration. Blobs in corners.",
+        "elements": ["vector-illustration-worker", "clock-icon", "dot-grid", "blob-shapes", "text"],
+        "motion": "Clock scales up first, then worker illustration fades in seated at desk. Text enters from left. Subtle dot-grid pulses outward from center."
+      },
+      {
+        "id": 8,
+        "label": "Transition Wipe",
+        "timeRange": "0:16-0:18",
+        "frames": "0090",
+        "description": "Large black asterisk/star blob shape dominates lower-left. Previous illustration exits upward. Near-empty transitional frame with dot-grid remnant.",
+        "elements": ["blob-shapes", "dot-grid-remnant"],
+        "motion": "Content exits with accelerating upward motion. Large blob sweeps across as transitional wipe element. Grid fades out."
+      },
+      {
+        "id": 9,
+        "label": "Trust Statement",
+        "timeRange": "0:18-0:22",
+        "frames": "0100-0110",
+        "description": "Thick black curved bezier stroke sweeps from bottom-left to top-right. Text: 'but not necessarily Trust Urgency or Money'. 'Trust', 'Urgency' bold black, 'Money' animating in with blur. Dot-grid behind.",
+        "elements": ["bezier-curve-stroke", "stacked-text", "dot-grid", "text"],
+        "motion": "Bezier curve draws on screen with path-follow animation. Text cascades word-by-word, key terms scale up larger. 'Money' enters with motion blur dissolve effect."
+      },
+      {
+        "id": 10,
+        "label": "Not Ready Yet",
+        "timeRange": "0:22-0:26",
+        "frames": "0120-0130",
+        "description": "Dot-grid circle pattern center screen. Text: 'but the are not Ready to buy what you sell Yet'. 'Ready' and 'Yet' are bold black and much larger scale. Blob top-right corner.",
+        "elements": ["dot-grid-circle", "stacked-text-mixed-scale", "blob-shapes"],
+        "motion": "Grid circle expands outward. Words pop in sequentially. 'Yet' enters last with dramatic scale-up (2x size) and heavy spring bounce."
+      },
+      {
+        "id": 11,
+        "label": "Handshake Illustration",
+        "timeRange": "0:26-0:28",
+        "frames": "0140",
+        "description": "Two businessmen in suits shaking hands, briefcases in hand. Thick curved black stroke behind them. Text 'target customer' above. Dot-grid circle behind figures.",
+        "elements": ["vector-illustration-handshake", "bezier-curve-stroke", "dot-grid", "text"],
+        "motion": "Figures enter from opposite sides and meet at center with spring easing. Handshake connection point triggers the curve stroke draw-on. Text fades in above."
+      },
+      {
+        "id": 12,
+        "label": "Sitting Conversation",
+        "timeRange": "0:28-0:30",
+        "frames": "0150",
+        "description": "Two businessmen sitting casually on a thick curved black line/stroke. Text 'They are' top-left. Dot-grid behind. Blob shape top-right corner.",
+        "elements": ["vector-illustration-sitting", "bezier-curve-stroke", "dot-grid", "blob-shapes", "text"],
+        "motion": "Figures settle onto the curve with gentle spring bounce. Text enters from left. Blob drifts slowly."
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "background": "#f2f2f2",
+      "textPrimary": "#1a1a1a",
+      "textSecondary": "#888888",
+      "textTertiary": "#b0b0b0",
+      "blobsFill": "#0a0a0a",
+      "gridDots": "#c8c8c8",
+      "gridLines": "#e0e0e0",
+      "dashedBorder": "#1a1a1a",
+      "cursorDark": "#1a1a1a",
+      "cursorLight": "#b0b0b0",
+      "note": "Strictly monochrome. Zero color. All contrast comes from black-white value range. Blobs use pure black with soft blur creating gray halos."
+    },
+    "typography": {
+      "primary": {
+        "family": "Inter-like geometric sans-serif (likely Outfit or similar rounded geometric)",
+        "weights": ["300 light for secondary words", "400 regular for connecting words", "800 extra-bold for keywords"],
+        "sizing": "Highly variable: keywords at ~72-96px equivalent, secondary words at ~36-48px, watermark at ~20px",
+        "case": "Sentence case throughout, keywords capitalized",
+        "color": "Keywords #1a1a1a, secondary #888888, tertiary #b0b0b0",
+        "lineHeight": "Tight 0.95-1.0 for stacked multi-line blocks"
+      },
+      "layout": "Center-aligned stacked word columns. Each word on its own line or 2-3 words per line. Centered vertically on screen.",
+      "note": "Weight contrast is the primary typographic tool. No color differentiation - only grayscale weight hierarchy."
+    },
+    "animations": {
+      "textEntry": {
+        "method": "Word-by-word sequential reveal with spring scale-up",
+        "timing": "~4-6 frame stagger between words (130-200ms at 30fps)",
+        "easing": "Spring with slight overshoot (snappy profile)",
+        "detail": "Each word starts at scale 0.3 + opacity 0, springs to scale 1.0 + opacity 1. Keywords have slightly more overshoot."
+      },
+      "blobMotion": {
+        "method": "Continuous slow drift and rotation of organic blob shapes",
+        "timing": "Full loop over ~120-180 frames (4-6s periods)",
+        "easing": "Sine-wave oscillation, no sharp changes",
+        "detail": "Blobs enter from screen edges, drift across with ~2-5px/frame velocity, gaussian blur 15-25px on edges. Slow rotation 0.5-1 degree/frame."
+      },
+      "selectionBox": {
+        "method": "Dashed border draws progressively clockwise, then text types inside",
+        "timing": "Border draw ~15 frames, text type ~20 frames after",
+        "easing": "Linear border draw, then spring for cursor pop-in",
+        "detail": "Dashed stroke: 8px dash, 6px gap, 2px stroke width. Cursor arrow appears at bottom-right corner with elastic bounce."
+      },
+      "illustrationEntry": {
+        "method": "Scale-up from center point with spring easing",
+        "timing": "~20 frames (670ms)",
+        "easing": "Snappy spring with slight overshoot",
+        "detail": "Illustrations start at scale 0 from their center, expand to full size. Multi-figure scenes stagger each figure by ~5 frames."
+      },
+      "curveStrokeDraw": {
+        "method": "SVG path draw-on animation for thick bezier curves",
+        "timing": "~25-30 frames (833-1000ms)",
+        "easing": "Ease-out deceleration",
+        "detail": "strokeDasharray/strokeDashoffset animation. Stroke width ~12-15px, pure black, smooth bezier curves spanning full screen width."
+      }
+    },
+    "transitions": {
+      "primary": "Content exits upward with accelerating velocity while blob shapes sweep across as organic wipe elements",
+      "secondary": "Fade-through-white: content opacity fades to 0, brief white hold (~5 frames), new content fades in",
+      "sceneChange": "~15-20 frames overlap. Previous text exits up, blobs shift position, new text enters from bottom/center.",
+      "note": "Blobs serve dual purpose: decorative elements AND transition masks. They grow larger during transitions to cover more screen area."
+    },
+    "effects": {
+      "gaussianBlurOnBlobs": "15-25px blur on blob edges creating soft organic feel, contrasts with sharp text",
+      "dotGrid": "Regular dot grid pattern (~12px spacing) in circular arrangement, fades in behind text blocks at ~10% opacity",
+      "fineLineGrid": "Very subtle orthogonal grid lines behind some text scenes at ~5% opacity",
+      "motionBlur": "Some text entries (like 'Money') show directional motion blur during animation",
+      "dropShadow": "Blob shapes cast very subtle drop shadows (2-4px offset, 10px blur, 10% opacity black)"
+    },
+    "rhythm": {
+      "bpm": "~90-100 equivalent. New content every 2-3 seconds.",
+      "sceneLength": "Average 2.5s per scene (75 frames). Quick statement scenes 1.5s, illustration scenes 3-4s.",
+      "textPacing": "4-6 frame stagger between words = reading-speed sync. Viewer reads each word as it appears.",
+      "breathingRoom": "Minimal. Dense information flow. Brief 0.5s holds on completed text before transition.",
+      "pattern": "Text scene > Text scene > Illustration scene > Text scene (repeating 3:1 ratio)"
+    },
+    "camera": {
+      "type": "Mostly static with subtle micro-movements",
+      "movement": "No true camera motion. Blobs create parallax illusion. Occasional very subtle 2-3px upward drift.",
+      "zoom": "None. Fixed frame throughout.",
+      "note": "Depth is created entirely through blob blur layers (foreground blurred blobs vs. sharp mid-ground text) rather than camera movement."
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Clean, professional, authoritative, educational. Corporate minimalism with organic softness from blob shapes.",
+    "principesAppliques": [
+      "Weight hierarchy: Bold keywords vs light secondary words create instant visual scanning hierarchy without color",
+      "Organic vs geometric tension: Soft blurred blobs against sharp geometric text and grid patterns creates visual interest",
+      "Progressive disclosure: Word-by-word reveal forces reading pace, maximizing comprehension and retention",
+      "Monochrome discipline: Zero color forces all design decisions through form, weight, scale, and motion",
+      "Layered depth: Blurred foreground blobs + sharp text + faint background grids = 3 depth planes without 3D"
+    ],
+    "forces": [
+      "Extremely strong typographic hierarchy through weight and scale alone",
+      "Blob shapes create memorable organic visual identity in a sea of boxy motion graphics",
+      "Selection-box motif (dashed border + cursor) adds clever design-tool meta-aesthetic",
+      "Vector illustrations punctuate key concepts without breaking monochrome palette",
+      "Grid textures add subtle depth and sophistication to otherwise minimal compositions"
+    ],
+    "faiblesses": [
+      "Strictly monochrome limits emotional range - everything feels equally weighted in mood",
+      "Word-by-word pacing can feel slow for fast readers",
+      "Blob shapes occasionally overlap with text making readability difficult",
+      "Illustrations are generic stock-style, not unique to the brand",
+      "No audio-visual sync indicators - design appears sound-agnostic"
+    ],
+    "inspiration": "Swiss International Style meets organic morphism. Think Studio Feixen editorial motion design with a corporate SaaS explainer format. The blob aesthetic references liquid branding trends (Stripe, Linear) while the grid/selection-box elements nod to Figma/design-tool UI patterns."
+  },
+
+  "daTemplate": {
+    "name": "Mono Blob Explainer",
+    "description": "Monochrome educational motion template using organic black blob shapes over near-white backgrounds. Bold weight-hierarchy typography reveals word-by-word. Flat black vector illustrations for concept punctuation. Dashed selection boxes with cursor icons add design-tool aesthetic. Dot-grid and line-grid subtle textures for depth.",
+    "palette": {
+      "background": "#f2f2f2",
+      "textPrimary": "#1a1a1a",
+      "textKeyword": "#1a1a1a",
+      "textSecondary": "#888888",
+      "textTertiary": "#b0b0b0",
+      "accent": "#0a0a0a",
+      "gridDots": "#c8c8c8",
+      "gridLines": "#e0e0e0",
+      "rule": "Strictly monochrome. All contrast from value only. Zero chromatic color."
+    },
+    "fontStyle": {
+      "primary": "Geometric sans-serif (Inter/Outfit), weights 300-800",
+      "keywords": "Extra-bold 800, 72-96px, #1a1a1a, scale 1.5-2x relative to secondary",
+      "secondary": "Light 300, 36-48px, #888888",
+      "connecting": "Regular 400, 32-40px, #888888",
+      "layout": "Center-stacked word columns, tight lineHeight 0.95, one concept per screen"
+    },
+    "elements": [
+      {
+        "name": "organicBlob",
+        "type": "decorative-layer",
+        "description": "2-4 amorphous black (#0a0a0a) blob shapes with 15-25px gaussian blur edges. Positioned at screen edges/corners. Slow continuous drift and rotation.",
+        "zIndex": "Z0 (some behind text) and Z4 (some in foreground over text)",
+        "motion": "Sine-wave drift 2-5px/frame, rotation 0.5-1deg/frame, never fully on-screen"
+      },
+      {
+        "name": "stackedText",
+        "type": "primary-content",
+        "description": "Center-aligned word stack. Keywords in extra-bold black, secondary in light gray. Variable scale creates visual rhythm.",
+        "zIndex": "Z2",
+        "motion": "Word-by-word spring scale-up (0.3 to 1.0), 4-6 frame stagger, snappy spring with overshoot"
+      },
+      {
+        "name": "dashedSelectionBox",
+        "type": "content-container",
+        "description": "Rectangular dashed border (8px dash, 6px gap, 2px stroke, black) containing text. Small cursor arrow at corner.",
+        "zIndex": "Z2",
+        "motion": "Border draws clockwise progressively over 15 frames. Text types inside. Cursor pops in with elastic bounce."
+      },
+      {
+        "name": "vectorIllustration",
+        "type": "concept-visual",
+        "description": "Flat monochrome black vector silhouettes of business figures. Stylized, slightly 3D-ish with subtle gradient shading.",
+        "zIndex": "Z2",
+        "motion": "Scale-up from center with snappy spring, ~20 frames. Multi-figure scenes stagger 5 frames per figure."
+      },
+      {
+        "name": "bezierCurveStroke",
+        "type": "decorative-structural",
+        "description": "Thick (12-15px) black curved line spanning full screen width. Smooth bezier path.",
+        "zIndex": "Z1",
+        "motion": "Path draw-on animation using strokeDashoffset, ease-out, 25-30 frames."
+      },
+      {
+        "name": "dotGridCircle",
+        "type": "background-texture",
+        "description": "Circular arrangement of small gray dots (~3px, #c8c8c8) in regular grid pattern (~12px spacing). Appears behind text.",
+        "zIndex": "Z1",
+        "motion": "Fade in to 10% opacity, optional subtle radial expansion pulse."
+      },
+      {
+        "name": "fineLineGrid",
+        "type": "background-texture",
+        "description": "Very faint orthogonal grid lines (#e0e0e0) covering text area.",
+        "zIndex": "Z0",
+        "motion": "Fade in to 5% opacity with content, fade out with exit."
+      }
+    ],
+    "camera": {
+      "type": "static",
+      "micro": "Optional 2-3px vertical drift over scene duration",
+      "depth": "Parallax illusion from blurred foreground blobs vs sharp midground text vs faint background grids",
+      "shake": "None"
+    },
+    "elementMotion": {
+      "textEntry": "spring scale 0.3->1.0, opacity 0->1, stagger 4-6f per word, snappy(200,18,0.6)",
+      "textExit": "accelerating translateY upward -200px over 12 frames with opacity fadeout",
+      "blobDrift": "continuous sine oscillation, translateX/Y +-50px, rotation +-15deg, period 120-180 frames",
+      "boxDraw": "strokeDashoffset 100%->0% linear 15 frames, then content spring-in",
+      "illustrationEntry": "scale 0->1.0 from center, snappy spring 20 frames, stagger 5f for multi-element",
+      "curveDrawOn": "strokeDashoffset path-length->0, easeOut, 25-30 frames",
+      "keywordEmphasis": "scale 1.0->1.15->1.0 subtle pulse on fully revealed keywords, 10 frames"
+    },
+    "sceneStructure": {
+      "pattern": "text > text > illustration > text (3:1 ratio)",
+      "avgDuration": "2.5s (75 frames at 30fps)",
+      "transitionDuration": "0.5-0.7s (15-20 frames)",
+      "transitionMethod": "Content exits up + blob sweep + new content enters from center/bottom",
+      "breathHold": "0.3-0.5s completed text hold before exit"
+    },
+    "signatureAnimations": [
+      {
+        "name": "WordCascadeReveal",
+        "toolkit": "CharStagger",
+        "description": "Words appear one-by-one stacked vertically, each with spring scale-up. Keywords get extra-bold weight and 1.5x scale. 4-6 frame stagger.",
+        "spring": "snappy"
+      },
+      {
+        "name": "DashedBoxTypeIn",
+        "toolkit": "MaskExpand",
+        "description": "Dashed rectangular border draws progressively clockwise, then text types character-by-character inside. Cursor arrow pops in at corner with elastic bounce.",
+        "spring": "elastic"
+      },
+      {
+        "name": "BlobOrbitDrift",
+        "toolkit": "OrbitMotion",
+        "description": "2-4 large black blurred blob shapes continuously drift and rotate at screen edges. Sine-wave motion paths. Serve as both decoration and transition masks.",
+        "spring": "gentle"
+      },
+      {
+        "name": "CurvePathDraw",
+        "toolkit": "PathFollower",
+        "description": "Thick black bezier curves draw onto screen using stroke-dashoffset animation. Used both decoratively and structurally (characters sit on curves).",
+        "spring": "heavy"
+      },
+      {
+        "name": "FigureStaggerEntry",
+        "toolkit": "StaggerGrid",
+        "description": "Vector illustration figures scale up from center with staggered timing. Multi-figure scenes offset each figure by 5 frames.",
+        "spring": "snappy"
+      }
+    ],
+    "signatureEffects": [
+      {
+        "name": "BlobGaussianBlur",
+        "effect": "Custom (CSS filter blur)",
+        "description": "15-25px gaussian blur on blob shape edges creating soft organic silhouettes against sharp geometric text. Key visual identity element.",
+        "intensity": 0.8
+      },
+      {
+        "name": "DotGridTexture",
+        "effect": "Dots",
+        "description": "Circular dot-grid pattern behind text blocks at 10% opacity. 3px dots, 12px spacing, #c8c8c8.",
+        "intensity": 0.1
+      },
+      {
+        "name": "FineGridOverlay",
+        "effect": "Custom (SVG grid)",
+        "description": "Very subtle orthogonal line grid at 5% opacity behind content areas. Adds technical/blueprint feel.",
+        "intensity": 0.05
+      }
+    ],
+    "imageStyle": "Flat monochrome black vector silhouettes with subtle gradient shading for depth. Business/corporate figures in suits. Stylized proportions (slightly elongated). No faces - faceless silhouette style. Objects (desks, clocks, briefcases) in same flat black treatment.",
+    "moodKeywords": ["monochrome", "minimal", "corporate", "clean", "organic-geometric", "educational", "authoritative", "swiss-style", "blob-morph", "weight-hierarchy"],
+    "bestFor": "Business explainers, SaaS educational content, marketing concept breakdowns, LinkedIn/professional social media, definition/comparison content, corporate training snippets"
+  }
+}

@@ -1,0 +1,317 @@
+{
+  "name": "Grid Desk Promo",
+  "sourceFile": "motion_16.mp4",
+  "duration": 30,
+  "resolution": "720x1280",
+  "fps": 30,
+  "overview": "Conspiracy-board meets stationery desk aesthetic. Torn paper notes pinned on a white grid background with desk props (fountain pen, paperclip, tape), red string lines, and 3D product renders flying in. Typewriter text reveals across scenes. Loops through multiple vignettes: pinned note with eyeball, tumbling money, GPU showcase, stone bust, and a dramatic red-wrapped figure. A creative After Effects template promo with editorial flair.",
+
+  "quoi": {
+    "type": "product-promo-reel",
+    "elements": [
+      "white grid-paper background with subtle dot intersections",
+      "torn aged paper note pinned center with red thumbtack",
+      "fountain pen (top-left corner, angled 45deg)",
+      "aged/burnt paper scrap (top-right corner)",
+      "silver paperclip (bottom-left)",
+      "masking tape strip (bottom-right corner)",
+      "red string/ribbon lines crossing like conspiracy board",
+      "3D realistic eyeball illustration on note",
+      "barcode graphic on note corner",
+      "tumbling dollar bill renders with motion blur",
+      "ASUS ROG GPU 3D render floating diagonal",
+      "fragmented Greek stone bust (sliced horizontally)",
+      "large oversized letterforms behind products (JU, X, B, O)",
+      "figure wrapped in red paper strips with Asian characters",
+      "REAZFX brand logo in blue/grey box",
+      "organic leaf shadows cast on grid background"
+    ],
+    "scenes": [
+      {
+        "id": "S1-pinned-note",
+        "label": "Pinned Note Intro",
+        "start": 0,
+        "end": 4,
+        "duration": 4,
+        "description": "White grid desk with props. Torn paper note sits center, pinned by red thumbtack. Empty at first, text types in progressively.",
+        "elements": ["grid-paper-bg", "torn-note", "red-thumbtack", "fountain-pen", "aged-paper", "paperclip", "tape-strip", "leaf-shadows"],
+        "textContent": [],
+        "camera": "static top-down, very slight drift",
+        "animation": "props are pre-placed, note has subtle settle wobble"
+      },
+      {
+        "id": "S2-text-reveal",
+        "label": "Hunting Text + Eyeball",
+        "start": 4,
+        "end": 8,
+        "duration": 4,
+        "description": "Text types onto note: 'Tired of hunting for good After Effects project files?' Red string ribbons fly in from edges. 3D eyeball appears on note lower half. Barcode stamps into corner.",
+        "elements": ["torn-note", "red-strings", "eyeball-3d", "barcode"],
+        "textContent": [
+          {"text": "Tired of", "font": "sans-serif 400", "size": "18px-equiv", "color": "#2a2a2a"},
+          {"text": "hunting", "font": "sans-serif 900", "size": "36px-equiv", "color": "#d4382c"},
+          {"text": "for good", "font": "sans-serif 300", "size": "16px-equiv", "color": "#2a2a2a"},
+          {"text": "After Effects", "font": "sans-serif 400", "size": "18px-equiv", "color": "#d4382c"},
+          {"text": "project files?", "font": "sans-serif 300 italic", "size": "14px-equiv", "color": "#666666"}
+        ],
+        "camera": "slight zoom-in toward note center",
+        "animation": "typewriter text reveal word-by-word, red strings arc in with elastic overshoot, eyeball scales up with bounce spring"
+      },
+      {
+        "id": "S3-transition-ribbons",
+        "label": "Ribbon Wipe",
+        "start": 8,
+        "end": 9,
+        "duration": 1,
+        "description": "Red ribbons sweep across full screen as wipe transition. Note exits with scale-down. Single letter 'W' appears as next text begins.",
+        "elements": ["red-strings-fullscreen"],
+        "textContent": [{"text": "W", "font": "sans-serif 400", "size": "48px-equiv", "color": "#1a1a1a"}],
+        "camera": "static",
+        "animation": "ribbons arc across screen as organic wipe, note shrinks and exits"
+      },
+      {
+        "id": "S4-money-toss",
+        "label": "Flying Money + Brand",
+        "start": 9,
+        "end": 12,
+        "duration": 3,
+        "description": "Dollar bills tumble across grid background with heavy motion blur. Text types: 'Expensive ve pl...' (truncated mid-type). REAZFX logo appears center.",
+        "elements": ["grid-paper-bg", "dollar-bills-3d", "reazfx-logo"],
+        "textContent": [
+          {"text": "Expensive", "font": "sans-serif 400", "size": "32px-equiv", "color": "#2a2a2a"},
+          {"text": "REAZFX", "font": "sans-serif 700", "size": "28px-equiv", "color": "#6a8cad"}
+        ],
+        "camera": "subtle parallax shift right",
+        "animation": "bills tumble with 3D rotation and motion blur, typewriter text, logo fades in with box outline"
+      },
+      {
+        "id": "S5-gpu-showcase",
+        "label": "GPU Product Float",
+        "start": 12,
+        "end": 16,
+        "duration": 4,
+        "description": "ASUS ROG GPU render floats diagonally across grid. Large dark letterforms 'JU' and 'X' sit behind as typographic backdrop. Grid visible through shadows.",
+        "elements": ["grid-paper-bg", "gpu-3d-render", "oversized-letters-JU-X", "leaf-shadows"],
+        "textContent": [
+          {"text": "JU", "font": "display-serif 900", "size": "280px-equiv", "color": "#3a3a3a", "opacity": 0.7},
+          {"text": "X", "font": "display-serif 900", "size": "280px-equiv", "color": "#3a3a3a", "opacity": 0.7}
+        ],
+        "camera": "slow drift left, slight scale",
+        "animation": "GPU floats in from right with rotation easing, letters are static backdrop, drop shadow parallax"
+      },
+      {
+        "id": "S6-bust-knowledge",
+        "label": "Stone Bust Wisdom",
+        "start": 16,
+        "end": 20,
+        "duration": 4,
+        "description": "Fragmented Greek stone bust (sliced into horizontal strips) sits center on grid. Text types: 'Knowing the rig' then 'the small detail that makes it stand out'. Dark 'B' block logo bottom-left.",
+        "elements": ["grid-paper-bg", "stone-bust-fragmented", "B-logo-block", "leaf-shadows"],
+        "textContent": [
+          {"text": "Knowing the", "font": "sans-serif 700", "size": "36px-equiv", "color": "#1a1a1a"},
+          {"text": "rig", "font": "script-italic 400", "size": "32px-equiv", "color": "#1a1a1a"},
+          {"text": "the small detail that makes it", "font": "sans-serif 700", "size": "32px-equiv", "color": "#1a1a1a"},
+          {"text": "stand out", "font": "script-italic 400", "size": "28px-equiv", "color": "#555555"}
+        ],
+        "camera": "slow zoom in, bust slightly blurs as camera racks focus to text",
+        "animation": "bust fades in with fragments slightly offset then aligning, typewriter text, B logo slides up with mask reveal"
+      },
+      {
+        "id": "S7-red-figure",
+        "label": "Red Wrapped Figure",
+        "start": 20,
+        "end": 24,
+        "duration": 4,
+        "description": "Dramatic mood shift. Deep crimson background. Human figure wrapped in red paper/tape strips with Asian calligraphy characters. Large white rounded 'O' letterform overlaid left. Cinematic, editorial.",
+        "elements": ["crimson-gradient-bg", "wrapped-figure-3d", "white-O-letterform", "red-paper-strips"],
+        "textContent": [
+          {"text": "O", "font": "rounded-sans 800", "size": "400px-equiv", "color": "#f4f0ea", "opacity": 0.9}
+        ],
+        "camera": "very slow dolly right, subtle parallax between figure and letter",
+        "animation": "figure fades in from dark, O scales from 120% to 100% with gentle easing, paper strips have micro-flutter"
+      },
+      {
+        "id": "S8-loop-replay",
+        "label": "Loop Cycle",
+        "start": 24,
+        "end": 30,
+        "duration": 6,
+        "description": "Video loops back through pinned note, ribbon wipe, money toss, GPU showcase, and bust scenes in compressed replay, demonstrating the template's versatility.",
+        "elements": ["all-previous"],
+        "textContent": [],
+        "camera": "matches original scenes",
+        "animation": "compressed replay of S1-S6 transitions"
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "background": "#f0ede8",
+      "gridLines": "#d8d5d0",
+      "gridDots": "#b0ada8",
+      "primary": "#1a1a1a",
+      "accent": "#d4382c",
+      "secondary": "#6a8cad",
+      "paper": "#e8e4dc",
+      "paperEdge": "#d4cfc4",
+      "crimson": "#8b1a1a",
+      "crimsonDeep": "#4a0808",
+      "white": "#f4f0ea",
+      "shadow": "rgba(0,0,0,0.12)",
+      "redString": "#c43a2e"
+    },
+    "typography": {
+      "primary": {"family": "Inter or similar geometric sans", "weights": [300, 400, 700, 900], "usage": "body text, headlines"},
+      "script": {"family": "cursive/script italic", "weights": [400], "usage": "accent words like 'rig', 'stand out'"},
+      "display": {"family": "heavy serif/display", "weights": [800, 900], "usage": "oversized background letterforms (JU, X, B, O)"},
+      "sizing": "extreme contrast: body 16-36px vs background letters 280-400px",
+      "keyTechnique": "mixed-weight typewriter reveal with script italics for emphasis words"
+    },
+    "animations": [
+      {"name": "typewriter-word-reveal", "description": "text appears word-by-word left-to-right with character-level stagger, like a typewriter stamping", "duration": "0.8-1.5s per phrase", "easing": "linear appear with slight spring settle"},
+      {"name": "elastic-string-arc", "description": "red string ribbons arc in from screen edges with elastic overshoot, like snapping rubber bands", "duration": "0.6s", "easing": "elastic(300,8,0.4)"},
+      {"name": "3d-product-float", "description": "3D renders (GPU, eyeball, bills) float in with diagonal trajectory and subtle rotation", "duration": "1.2s", "easing": "heavy(60,14,1.5)"},
+      {"name": "scale-bounce-in", "description": "elements scale from 0 to 100% with overshoot bounce", "duration": "0.5s", "easing": "snappy(200,18,0.6)"},
+      {"name": "fragment-assemble", "description": "stone bust slices offset horizontally then slide into alignment", "duration": "0.8s", "easing": "gentle(40,20,2)"},
+      {"name": "mask-slide-reveal", "description": "logo/block elements revealed by sliding mask from bottom", "duration": "0.4s", "easing": "eOut"},
+      {"name": "tumble-with-blur", "description": "dollar bills tumble across screen with 3D rotation and heavy motion blur", "duration": "1.0s", "easing": "linear + rotation"}
+    ],
+    "transitions": [
+      {"name": "ribbon-wipe", "description": "red string ribbons sweep across screen as organic wipe, covering then revealing next scene", "duration": "0.8s"},
+      {"name": "scale-exit", "description": "current scene scales down to 0 while next scene scales up from center", "duration": "0.5s"},
+      {"name": "color-shift-cut", "description": "hard cut with dramatic palette shift (white grid to deep crimson)", "duration": "instant"},
+      {"name": "drift-crossfade", "description": "slow lateral drift with opacity crossfade between scenes", "duration": "0.6s"}
+    ],
+    "effects": [
+      {"name": "leaf-shadows", "description": "organic leaf/branch shadows cast on grid background, slowly drifting", "intensity": "subtle, opacity 0.12"},
+      {"name": "paper-texture", "description": "torn paper edges with canvas texture on notes, aged patina on props", "intensity": "medium"},
+      {"name": "drop-shadow", "description": "realistic contact shadows under all floating elements", "intensity": "soft, 15px blur, offset-y 8px"},
+      {"name": "motion-blur", "description": "heavy directional motion blur on fast-moving elements (bills, transitions)", "intensity": "strong on movement"},
+      {"name": "depth-of-field", "description": "background grid subtly blurs when foreground text appears (bust scene)", "intensity": "gentle rack focus"},
+      {"name": "vignette", "description": "subtle darkening at edges, stronger on crimson scene", "intensity": "light on grid, heavy on crimson"}
+    ],
+    "rhythm": {
+      "bpm": "fast-paced, ~2-4s per scene",
+      "pattern": "establish-bg → type-text → reveal-visual → wipe-transition → repeat",
+      "pacing": "rapid but readable. Each scene gets just enough time to register before wiping. Typewriter text creates reading rhythm. Loop structure means no dead time.",
+      "beats": "text-start, accent-word-land, 3d-element-arrive, transition-sweep"
+    },
+    "camera": {
+      "base": "top-down desk view, orthographic feel",
+      "movements": [
+        {"type": "subtle-drift", "description": "slow 2-5px lateral drift per scene", "speed": "very slow"},
+        {"type": "zoom-pulse", "description": "slight zoom toward text on reveal, 100%→103%", "speed": "slow"},
+        {"type": "parallax-layers", "description": "props and shadows move at different rates suggesting depth layers", "speed": "subtle"},
+        {"type": "rack-focus", "description": "bust scene shifts focus from background to foreground text", "speed": "medium"}
+      ]
+    }
+  },
+
+  "pourquoi": {
+    "mood": "creative-editorial, conspiracy-board tactile, premium craft showcase",
+    "principesAppliques": [
+      "tactile realism: torn paper, metal clips, ink pen create physical believability on a digital canvas",
+      "typographic scale contrast: tiny body text vs massive background letterforms creates visual hierarchy and depth",
+      "conspiracy-board metaphor: red strings, pinned notes, eyeball = searching/hunting theme reinforced visually",
+      "mixed media: 2D grid + 3D renders + photography + typography = rich layered visual language",
+      "typewriter pacing: word-by-word reveal forces reading rhythm and maintains attention",
+      "mood whiplash: sudden shift to crimson wrapped figure breaks pattern, creates memorable peak moment"
+    ],
+    "forces": [
+      "exceptional prop styling: every desk element is carefully placed and lit",
+      "strong brand identity through consistent grid-paper motif",
+      "text animation timing is precise and readable despite fast pace",
+      "3D renders are high quality with realistic lighting and shadows",
+      "the red string conspiracy board metaphor is clever and on-theme",
+      "dramatic scene 7 crimson break creates visual peak and prevents monotony"
+    ],
+    "faiblesses": [
+      "loop replay in second half feels like padding rather than new content",
+      "some text gets cut off mid-word during transitions (intentional but can feel glitchy)",
+      "the crimson scene feels disconnected stylistically from the grid desk world"
+    ],
+    "inspiration": "crime-board documentary aesthetics, editorial magazine layouts, Behance project presentations, vintage stationery flat-lay photography"
+  },
+
+  "daTemplate": {
+    "name": "Grid Desk Promo",
+    "description": "Top-down stationery desk on white grid paper. Torn notes pinned with thumbtacks, red conspiracy strings, desk props (pen, clips, tape). 3D product renders float in. Typewriter text reveals word-by-word with script italic accents. Oversized background letterforms add depth. Rapid scene cycling with ribbon-wipe transitions.",
+    "palette": {
+      "bg": "#f0ede8",
+      "surface": "#e8e4dc",
+      "primary": "#1a1a1a",
+      "accent": "#d4382c",
+      "secondary": "#6a8cad",
+      "dramatic": "#8b1a1a",
+      "muted": "#666666"
+    },
+    "fontStyle": {
+      "heading": {"family": "Inter", "weight": 900, "transform": "none"},
+      "body": {"family": "Inter", "weight": 400, "transform": "none"},
+      "light": {"family": "Inter", "weight": 300, "style": "italic"},
+      "script": {"family": "Playfair Display", "weight": 400, "style": "italic"},
+      "display": {"family": "Inter", "weight": 900, "size": "280-400px", "opacity": 0.7}
+    },
+    "elements": [
+      {"id": "grid-bg", "type": "background", "description": "white/cream grid paper with subtle dot intersections at grid crossings, ~40px grid spacing"},
+      {"id": "torn-note", "type": "card", "description": "torn-edge paper card ~60% width, pinned center with red 3D thumbtack, slight rotation 2-5deg, canvas texture fill, drop shadow"},
+      {"id": "fountain-pen", "type": "prop", "description": "black fountain pen top-left corner, angled 45deg pointing toward center, slight shadow"},
+      {"id": "aged-paper", "type": "prop", "description": "burnt/aged paper scrap top-right, partially offscreen"},
+      {"id": "paperclip", "type": "prop", "description": "silver paperclip bottom-left, rotated 15deg"},
+      {"id": "tape-strip", "type": "prop", "description": "masking tape strip bottom-right corner, slightly curled"},
+      {"id": "red-strings", "type": "decoration", "description": "2-3 red ribbon/string lines arcing across frame like conspiracy board connections, ~4px width, slight curve"},
+      {"id": "leaf-shadows", "type": "overlay", "description": "organic leaf/branch shadow overlay, opacity 0.12, slow drift animation"},
+      {"id": "oversized-letter", "type": "typography", "description": "single massive letterform (280-400px) behind content, dark grey at 70% opacity"},
+      {"id": "product-render", "type": "hero-image", "description": "3D product render floating diagonal, realistic lighting, contact shadow"},
+      {"id": "barcode", "type": "detail", "description": "small barcode stamp on note corner, adds editorial authenticity"}
+    ],
+    "camera": {
+      "base": "top-down orthographic desk view",
+      "drift": "2-5px slow lateral wander per scene",
+      "zoom": "subtle 100%→103% pulse toward text on reveal",
+      "parallax": "3 depth layers: bg-grid < props/shadows < note/text, 2px offset ratio",
+      "shake": "none"
+    },
+    "elementMotion": [
+      {"element": "text", "toolkit": "Typewriter", "spring": "snappy", "detail": "word-by-word reveal, left-aligned, 0.8-1.5s per phrase"},
+      {"element": "accent-text", "toolkit": "CharStagger", "spring": "elastic", "detail": "bold red keywords pop in with per-character stagger and scale overshoot"},
+      {"element": "script-text", "toolkit": "SplitReveal", "spring": "gentle", "detail": "italic script words slide-reveal from left with mask"},
+      {"element": "red-strings", "toolkit": "PathFollower", "spring": "elastic", "detail": "strings draw along curved path with elastic overshoot at endpoints"},
+      {"element": "product-render", "toolkit": "ArcEntrance", "spring": "heavy", "detail": "3D renders arc in from offscreen corner with rotation and slow settle"},
+      {"element": "torn-note", "toolkit": "PerspectiveTilt", "spring": "wobbly", "detail": "note has subtle wobble on pin axis when elements land on it"},
+      {"element": "bust-fragments", "toolkit": "StaggerGrid", "spring": "gentle", "detail": "horizontal slices offset then align with staggered timing"},
+      {"element": "oversized-letter", "toolkit": "MaskExpand", "spring": "heavy", "detail": "large letterforms revealed by expanding circular mask from center"},
+      {"element": "dollar-bills", "toolkit": "OrbitMotion", "spring": "snappy", "detail": "bills tumble with 3D rotation along diagonal orbit path"},
+      {"element": "logo-block", "toolkit": "SplitReveal", "spring": "snappy", "detail": "brand logo revealed by bottom-to-top mask slide"}
+    ],
+    "sceneStructure": {
+      "pattern": "vignette-carousel",
+      "sceneDuration": "2-4s per vignette",
+      "structure": "establish-grid-desk → pin-note → type-text → reveal-hero-visual → ribbon-wipe → next-vignette → dramatic-break → loop",
+      "transitionDefault": "ribbon-wipe (red strings sweep as organic wipe, 0.8s)",
+      "transitionAlt": "scale-exit (scene shrinks to 0, next grows from center, 0.5s)"
+    },
+    "signatureAnimations": [
+      {"name": "conspiracy-string-snap", "description": "red strings arc in from screen edges and snap taut with elastic bounce, like rubber bands connecting clues on a board", "toolkit": "PathFollower + elastic"},
+      {"name": "typewriter-stamp", "description": "words appear one at a time with a slight downward stamp motion, like a typewriter key hitting paper. Bold/red words have extra scale-bounce emphasis", "toolkit": "Typewriter + CharStagger + snappy"},
+      {"name": "product-tumble-in", "description": "3D product renders enter from corner along diagonal arc with slow rotation and heavy settle, casting dynamic shadow on grid", "toolkit": "ArcEntrance + heavy"},
+      {"name": "fragment-assemble", "description": "image sliced into horizontal strips, each offset laterally, then they slide into alignment with staggered timing", "toolkit": "StaggerGrid + gentle"}
+    ],
+    "signatureEffects": [
+      {"name": "Vignette", "params": {"intensity": 0.15, "radius": 0.85}, "description": "subtle edge darkening on grid scenes, heavier on crimson scene"},
+      {"name": "Grain", "params": {"intensity": 0.04, "size": 1.5}, "description": "fine paper grain texture across all scenes"},
+      {"name": "Ghost", "params": {"opacity": 0.08, "offset": 3}, "description": "very subtle ghost offset on typewriter text for printing imperfection feel"},
+      {"name": "LightLeak", "params": {"intensity": 0.06, "position": "top-right"}, "description": "warm light leak from top-right matching leaf shadow direction"}
+    ],
+    "imageStyle": {
+      "treatment": "mixed-media collage: 3D renders on 2D paper surface",
+      "filter": "warm desaturated base, red accents pop through selective saturation",
+      "shadows": "realistic contact shadows (soft 15px blur, 8px offset-y, opacity 0.12)",
+      "texture": "canvas paper grain on notes, smooth grid on background",
+      "depth": "flat top-down perspective with parallax depth illusion through shadow offset layers"
+    },
+    "moodKeywords": ["conspiracy-board", "stationery-tactile", "editorial-craft", "typewriter-rhythm", "mixed-media-collage", "premium-desk", "red-accent-pop"],
+    "bestFor": ["creative tool promos", "after effects template showcases", "portfolio reels", "design agency brand videos", "product showcases on editorial backdrop", "tutorial/course intro sequences"]
+  }
+}

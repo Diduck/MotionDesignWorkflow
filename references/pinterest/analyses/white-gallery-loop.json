@@ -1,0 +1,1068 @@
+{
+  "name": "White Gallery Loop",
+  "sourceFile": "motion_04.mp4",
+  "duration": 49.6,
+  "resolution": { "width": 720, "height": 1280 },
+  "fps": 25,
+  "overview": "A looping motivational carousel on a pristine white background. The video cycles through 4 distinct scenes, each pairing a large 3D-rendered object (After Effects icon, chess king, theatrical mask, lightbulb) with bold serif typography and a recurring cross-hatch grid texture. Scenes transition via smooth lateral slides. A butterfly and foliage serve as recurring organic accents. The entire piece loops seamlessly ~4 times across 49.6s, with each loop lasting ~12.4s.",
+
+  "quoi": {
+    "type": "looping-carousel-motivational",
+    "elements": [
+      "bold-serif-typography",
+      "3d-rendered-objects",
+      "cross-hatch-grid-texture",
+      "organic-foliage-branch",
+      "blue-butterfly-accent",
+      "incandescent-lightbulb",
+      "chess-king-piece",
+      "white-theatrical-mask",
+      "after-effects-app-icon"
+    ],
+    "scenes": [
+      {
+        "id": "S1",
+        "label": "Anyone Can Learn It",
+        "timeRange": { "startSec": 0.0, "endSec": 3.0 },
+        "startFrame": 0,
+        "endFrame": 75,
+        "durationFrames": 75,
+        "background": {
+          "type": "solid",
+          "color": "#f5f5f5",
+          "note": "Very light warm gray, almost white"
+        },
+        "elements": [
+          {
+            "id": "S1-text-anyone",
+            "type": "text",
+            "content": "Anyone",
+            "position": { "x": 20, "y": 370, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 900,
+              "style": "normal",
+              "size": 72,
+              "color": "#0a0a0a",
+              "letterSpacing": -1
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0% 0 0)" },
+                "delay": 0,
+                "duration": 15,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S1-text-canlearnit",
+            "type": "text",
+            "content": "can learn it",
+            "position": { "x": 50, "y": 430, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 400,
+              "style": "italic",
+              "size": 36,
+              "color": "#0a0a0a",
+              "letterSpacing": 0
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0% 0 0)" },
+                "delay": 5,
+                "duration": 15,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S1-grid",
+            "type": "decorative",
+            "description": "Cross-hatch grid of small plus signs (+) arranged in ~20x20 matrix, light gray strokes on white. Positioned center-left, acts as texture behind text.",
+            "position": { "x": 140, "y": 350, "width": 380, "height": 350 },
+            "color": "#c8c8c8",
+            "opacity": 0.4,
+            "animation": {
+              "enter": {
+                "technique": "StaggerGrid",
+                "from": { "opacity": 0, "scale": 0 },
+                "to": { "opacity": 0.4, "scale": 1 },
+                "delay": 0,
+                "duration": 20,
+                "staggerDelay": 0.5,
+                "easing": "gentle"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S1-ae-icon",
+            "type": "3d-object",
+            "description": "Adobe After Effects app icon, 3D-rendered with deep navy-blue rounded-square shape (#1a1a5e), glowing white 'Ae' text with light bloom. Partially cropped on right edge. Approximately 280x280px visible.",
+            "position": { "x": 480, "y": 280, "anchor": "center" },
+            "size": { "width": 320, "height": 320 },
+            "colors": ["#1a1a5e", "#2b2b8a", "#ffffff"],
+            "animation": {
+              "enter": {
+                "technique": "slide-from-right",
+                "from": { "translateX": 400 },
+                "to": { "translateX": 0 },
+                "delay": 0,
+                "duration": 18,
+                "spring": "heavy"
+              },
+              "during": {
+                "technique": "subtle-float",
+                "translateY": { "amplitude": 3, "period": 50 }
+              },
+              "exit": {
+                "technique": "slide-right",
+                "from": { "translateX": 0 },
+                "to": { "translateX": 400 },
+                "duration": 10,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S1-foliage",
+            "type": "decorative",
+            "description": "Eucalyptus or dried plant branch, desaturated grayscale, positioned top-right corner. Casting soft drop shadow on white bg. Organic shape creates visual depth.",
+            "position": { "x": 360, "y": 0, "anchor": "top-center" },
+            "size": { "width": 400, "height": 220 },
+            "colors": ["#4a4a4a", "#6b6b6b"],
+            "opacity": 0.85,
+            "animation": {
+              "enter": {
+                "technique": "slide-down",
+                "from": { "translateY": -150 },
+                "to": { "translateY": 0 },
+                "duration": 20,
+                "easing": "gentle"
+              },
+              "during": {
+                "technique": "subtle-sway",
+                "rotation": { "amplitude": 1.5, "period": 80 }
+              },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "S2",
+        "label": "But Not Everyone Can Master It",
+        "timeRange": { "startSec": 3.0, "endSec": 6.2 },
+        "startFrame": 75,
+        "endFrame": 155,
+        "durationFrames": 80,
+        "background": {
+          "type": "solid",
+          "color": "#f5f5f5"
+        },
+        "elements": [
+          {
+            "id": "S2-text-butnot",
+            "type": "text",
+            "content": "But not",
+            "position": { "x": 140, "y": 230, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 700,
+              "style": "italic",
+              "size": 36,
+              "color": "#0a0a0a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)", "opacity": 0 },
+                "to": { "clipPath": "inset(0 0% 0 0)", "opacity": 1 },
+                "delay": 0,
+                "duration": 15,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S2-text-everyone",
+            "type": "text",
+            "content": "Everyone",
+            "position": { "x": 140, "y": 280, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 900,
+              "style": "normal",
+              "size": 72,
+              "color": "#0a0a0a",
+              "letterSpacing": -1
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0% 0 0)" },
+                "delay": 4,
+                "duration": 15,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S2-text-canmasterit",
+            "type": "text",
+            "content": "can master it",
+            "position": { "x": 200, "y": 350, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 400,
+              "style": "italic",
+              "size": 36,
+              "color": "#0a0a0a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0% 0 0)" },
+                "delay": 8,
+                "duration": 15,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S2-grid",
+            "type": "decorative",
+            "description": "Same cross-hatch plus-sign grid as S1, centered in frame behind chess piece.",
+            "position": { "x": 180, "y": 360, "width": 350, "height": 340 },
+            "color": "#c8c8c8",
+            "opacity": 0.4,
+            "animation": {
+              "enter": {
+                "technique": "StaggerGrid",
+                "from": { "opacity": 0, "scale": 0 },
+                "to": { "opacity": 0.4, "scale": 1 },
+                "delay": 0,
+                "duration": 20,
+                "staggerDelay": 0.5,
+                "easing": "gentle"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S2-chess-king",
+            "type": "3d-object",
+            "description": "Photorealistic 3D chess king piece, gold/brass metallic finish with high specular highlights. Positioned bottom-left, partially cropped. Has subtle shadow on white surface. Approximately 200x400px.",
+            "position": { "x": 160, "y": 680, "anchor": "bottom-center" },
+            "size": { "width": 200, "height": 420 },
+            "colors": ["#c9a84c", "#8a7230", "#e8d38a", "#1a5e3a"],
+            "animation": {
+              "enter": {
+                "technique": "slide-from-bottom",
+                "from": { "translateY": 500 },
+                "to": { "translateY": 0 },
+                "delay": 5,
+                "duration": 20,
+                "spring": "heavy"
+              },
+              "during": {
+                "technique": "subtle-float",
+                "translateY": { "amplitude": 4, "period": 60 }
+              },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "S3",
+        "label": "Style Makes It Standout",
+        "timeRange": { "startSec": 6.2, "endSec": 9.2 },
+        "startFrame": 155,
+        "endFrame": 230,
+        "durationFrames": 75,
+        "background": {
+          "type": "solid",
+          "color": "#f5f5f5"
+        },
+        "elements": [
+          {
+            "id": "S3-text-style",
+            "type": "text",
+            "content": "Style",
+            "position": { "x": 20, "y": 440, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 700,
+              "style": "italic",
+              "size": 52,
+              "color": "#0a0a0a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0% 0 0)" },
+                "delay": 0,
+                "duration": 15,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S3-text-makes",
+            "type": "text",
+            "content": "makes",
+            "position": { "x": 20, "y": 500, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 400,
+              "style": "italic",
+              "size": 42,
+              "color": "#0a0a0a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0% 0 0)" },
+                "delay": 4,
+                "duration": 15,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S3-text-it",
+            "type": "text",
+            "content": "it",
+            "position": { "x": 70, "y": 555, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 400,
+              "style": "italic",
+              "size": 36,
+              "color": "#0a0a0a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0% 0 0)" },
+                "delay": 7,
+                "duration": 12,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S3-text-standout",
+            "type": "text",
+            "content": "Standout",
+            "position": { "x": 20, "y": 610, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 900,
+              "style": "normal",
+              "size": 72,
+              "color": "#0a0a0a",
+              "letterSpacing": -1
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0% 0 0)" },
+                "delay": 10,
+                "duration": 18,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S3-grid",
+            "type": "decorative",
+            "description": "Same cross-hatch grid, positioned center behind text and mask overlap area.",
+            "position": { "x": 130, "y": 340, "width": 340, "height": 320 },
+            "color": "#c8c8c8",
+            "opacity": 0.4,
+            "animation": {
+              "enter": {
+                "technique": "StaggerGrid",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 0.4 },
+                "delay": 0,
+                "duration": 20,
+                "easing": "gentle"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S3-mask",
+            "type": "3d-object",
+            "description": "White porcelain theatrical mask, 3D-rendered, right half of face visible (three-quarter view facing left). Smooth matte white with subtle shadowing on eye hollows and under nose. Very large, occupying ~60% of frame right side. Has soft drop shadow.",
+            "position": { "x": 500, "y": 380, "anchor": "center" },
+            "size": { "width": 440, "height": 520 },
+            "colors": ["#f0f0f0", "#e0e0e0", "#d5d5d5", "#4a4a4a"],
+            "animation": {
+              "enter": {
+                "technique": "slide-from-right",
+                "from": { "translateX": 500 },
+                "to": { "translateX": 0 },
+                "delay": 0,
+                "duration": 20,
+                "spring": "heavy"
+              },
+              "during": {
+                "technique": "subtle-float",
+                "translateY": { "amplitude": 3, "period": 50 }
+              },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S3-foliage",
+            "type": "decorative",
+            "description": "Same dried eucalyptus branch as S1 but in warm amber/brown tones. Positioned top-left corner with drop shadow. Partially overlaps the mask.",
+            "position": { "x": 80, "y": 30, "anchor": "top-left" },
+            "size": { "width": 300, "height": 260 },
+            "colors": ["#8a6b3e", "#5c4a28", "#a08050"],
+            "opacity": 0.9,
+            "animation": {
+              "enter": {
+                "technique": "slide-from-left",
+                "from": { "translateX": -300 },
+                "to": { "translateX": 0 },
+                "duration": 18,
+                "easing": "gentle"
+              },
+              "during": {
+                "technique": "subtle-sway",
+                "rotation": { "amplitude": 1, "period": 70 }
+              },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "S4",
+        "label": "Creativity Makes It Unforgettable",
+        "timeRange": { "startSec": 9.2, "endSec": 12.4 },
+        "startFrame": 230,
+        "endFrame": 310,
+        "durationFrames": 80,
+        "background": {
+          "type": "solid",
+          "color": "#f5f5f5"
+        },
+        "elements": [
+          {
+            "id": "S4-text-creativity",
+            "type": "text",
+            "content": "Creativity",
+            "position": { "x": 340, "y": 200, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 900,
+              "style": "normal",
+              "size": 56,
+              "color": "#0a0a0a",
+              "letterSpacing": -1
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0% 0 0)" },
+                "delay": 0,
+                "duration": 15,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S4-text-makes",
+            "type": "text",
+            "content": "makes",
+            "position": { "x": 340, "y": 260, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 900,
+              "style": "normal",
+              "size": 64,
+              "color": "#0a0a0a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0% 0 0)" },
+                "delay": 5,
+                "duration": 15,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S4-text-it",
+            "type": "text",
+            "content": "it",
+            "position": { "x": 170, "y": 780, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 400,
+              "style": "italic",
+              "size": 36,
+              "color": "#0a0a0a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0% 0 0)" },
+                "delay": 10,
+                "duration": 12,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S4-text-unforgettable",
+            "type": "text",
+            "content": "Unforgettable",
+            "position": { "x": 220, "y": 830, "anchor": "left" },
+            "font": {
+              "family": "Playfair Display",
+              "weight": 900,
+              "style": "normal",
+              "size": 56,
+              "color": "#0a0a0a",
+              "letterSpacing": -1
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0% 0 0)" },
+                "delay": 12,
+                "duration": 18,
+                "easing": "eOut"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S4-grid",
+            "type": "decorative",
+            "description": "Same cross-hatch grid, positioned center-right behind mask and text.",
+            "position": { "x": 240, "y": 340, "width": 340, "height": 360 },
+            "color": "#c8c8c8",
+            "opacity": 0.4,
+            "animation": {
+              "enter": {
+                "technique": "StaggerGrid",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 0.4 },
+                "delay": 0,
+                "duration": 20,
+                "easing": "gentle"
+              },
+              "during": { "technique": "static" },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S4-mask",
+            "type": "3d-object",
+            "description": "Same white theatrical mask from S3 but repositioned to left side, now showing more of the left profile. Very large, occupying ~50% of frame left side.",
+            "position": { "x": 140, "y": 420, "anchor": "center" },
+            "size": { "width": 400, "height": 480 },
+            "colors": ["#f0f0f0", "#e0e0e0", "#d5d5d5"],
+            "animation": {
+              "enter": {
+                "technique": "slide-from-left",
+                "from": { "translateX": -400 },
+                "to": { "translateX": 0 },
+                "delay": 0,
+                "duration": 20,
+                "spring": "heavy"
+              },
+              "during": {
+                "technique": "subtle-float",
+                "translateY": { "amplitude": 3, "period": 50 }
+              },
+              "exit": {
+                "technique": "slide-left",
+                "from": { "translateX": 0 },
+                "to": { "translateX": -720 },
+                "duration": 12,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S4-lightbulb",
+            "type": "3d-object",
+            "description": "Classic Edison-style incandescent lightbulb, 3D-rendered with warm glowing filament visible inside clear glass. Positioned top-right above text. Approximately 100x140px.",
+            "position": { "x": 440, "y": 120, "anchor": "center" },
+            "size": { "width": 100, "height": 140 },
+            "colors": ["#f5e0a0", "#e8c850", "#ffffff", "#c8a030"],
+            "animation": {
+              "enter": {
+                "technique": "ArcEntrance",
+                "from": { "translateY": -200, "opacity": 0 },
+                "to": { "translateY": 0, "opacity": 1 },
+                "delay": 8,
+                "duration": 18,
+                "spring": "elastic"
+              },
+              "during": {
+                "technique": "glow-pulse",
+                "opacity": { "min": 0.85, "max": 1.0, "period": 40 }
+              },
+              "exit": {
+                "technique": "fade-up",
+                "from": { "translateY": 0, "opacity": 1 },
+                "to": { "translateY": -150, "opacity": 0 },
+                "duration": 10,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "S4-butterfly",
+            "type": "decorative",
+            "description": "Small blue morpho butterfly, 3D-rendered. Vivid electric blue wings (#3b8fd4 to #1a5ea8). Flutters with wing-beat animation. Positioned bottom-right near 'Unforgettable' text. Approximately 50x40px.",
+            "position": { "x": 430, "y": 800, "anchor": "center" },
+            "size": { "width": 50, "height": 40 },
+            "colors": ["#3b8fd4", "#1a5ea8", "#6ab4e8"],
+            "animation": {
+              "enter": {
+                "technique": "OrbitMotion",
+                "from": { "opacity": 0, "scale": 0.3 },
+                "to": { "opacity": 1, "scale": 1 },
+                "delay": 15,
+                "duration": 15,
+                "easing": "gentle"
+              },
+              "during": {
+                "technique": "wing-flutter-and-drift",
+                "scaleX": { "min": 0.2, "max": 1.0, "period": 4 },
+                "translateY": { "amplitude": 15, "period": 30 },
+                "translateX": { "amplitude": 8, "period": 25 },
+                "note": "Wings fold and open rapidly (scaleX oscillation) while butterfly drifts in gentle figure-8 pattern"
+              },
+              "exit": {
+                "technique": "fly-away",
+                "from": { "translateX": 0, "translateY": 0, "opacity": 1 },
+                "to": { "translateX": 200, "translateY": -300, "opacity": 0 },
+                "duration": 15,
+                "easing": "eOut"
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "primary": "#f5f5f5",
+      "secondary": "#0a0a0a",
+      "accent1": "#1a1a5e",
+      "accent2": "#3b8fd4",
+      "accent3": "#c9a84c",
+      "accent4": "#8a6b3e",
+      "grid": "#c8c8c8",
+      "note": "Extremely minimal palette. White background dominates (95%+ screen area). Black text provides stark contrast. Color used only on accent objects: deep navy on AE icon, gold on chess piece, blue on butterfly. Overall near-monochrome with precious metallic and blue pops."
+    },
+    "typography": {
+      "primaryFont": "Playfair Display",
+      "weights": [400, 700, 900],
+      "styles": ["normal", "italic"],
+      "hierarchy": "3-level: hero words at 900 weight ~72px, secondary phrases at 700 italic ~42-52px, supporting text at 400 italic ~36px. All left-aligned. Mixed sizes within same text block create editorial magazine feel. Line spacing is generous (~1.4x).",
+      "color": "#0a0a0a",
+      "note": "Exclusively serif typography. No sans-serif at all. The mix of bold/black weight for keywords and italic for connecting words creates elegant contrast."
+    },
+    "animations": {
+      "textEntrance": "SplitReveal with left-to-right clip-path wipe. Each line enters sequentially with 4-8 frame stagger between lines. Duration ~15 frames per line. Uses eOut easing.",
+      "objectEntrance": "3D objects slide in from edges (right, bottom, left depending on scene) with heavy spring physics. Duration ~20 frames. Objects have slight overshoot from spring.",
+      "sceneExit": "All elements slide left simultaneously as a group, like a carousel card being swiped. Duration ~12 frames with eAccel easing (accelerating out).",
+      "microMotion": "Butterfly has continuous wing-flutter (scaleX oscillation at ~4 frame period) plus gentle drift pattern. Objects have subtle floating (translateY sinusoidal, 3-4px amplitude). Lightbulb has glow pulse.",
+      "loopBehavior": "Video loops seamlessly ~4 times across 49.6s. Each complete cycle is ~12.4s (310 frames at 25fps). S4 exits left and S1 enters from right in continuous carousel motion."
+    },
+    "transitions": {
+      "type": "lateral-slide-carousel",
+      "description": "All transitions are horizontal slide-left exits with the next scene sliding in from right. Entire scene content moves as one unit. No cuts, fades, or dissolves. Pure lateral motion creates a swiping carousel feel.",
+      "duration": 12,
+      "durationUnit": "frames",
+      "easing": "eAccel",
+      "note": "The transition is baked into each scene's exit - all elements slide left simultaneously. The incoming scene's elements begin their entrance animations as they slide into view from the right."
+    },
+    "effects": {
+      "dropShadows": "Soft drop shadows on all 3D objects and foliage branches. Shadow color ~rgba(0,0,0,0.15), blur ~20px, offset ~(5,10)px. Creates floating-above-surface illusion on the white background.",
+      "depthOfField": "None - everything is sharp.",
+      "grain": "None visible.",
+      "vignette": "None.",
+      "bloom": "Subtle white bloom/glow on AE icon text ('Ae') and on lightbulb filament.",
+      "note": "Very clean, minimal effects. The restraint is deliberate - the white space and shadows do the heavy lifting for depth."
+    },
+    "rhythm": {
+      "tempo": "Moderate, meditative. Each scene holds for ~3s before transitioning.",
+      "textCadence": "Staggered line reveals create reading rhythm. 4-8 frame delays between lines force sequential reading top-to-bottom.",
+      "pacing": "Even pacing across all 4 scenes. No acceleration or deceleration in the loop cycle. Consistent ~3s per scene with ~0.5s transitions.",
+      "bpm": "Approximately 48-50 BPM equivalent (one scene beat every ~3.1s)."
+    },
+    "camera": {
+      "type": "static",
+      "description": "No camera movement at all. The frame is fixed. All motion comes from element animation within the static frame. This is a deliberate choice that emphasizes the carousel slide transitions.",
+      "note": "The lateral slide transitions give the illusion of a camera pan, but technically each scene is self-contained with elements entering/exiting."
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Refined, aspirational, gallery-like. The white space and serif typography evoke luxury brand aesthetics and high-end editorial design. The motivational text speaks to creative professionals.",
+    "principesAppliques": [
+      "Extreme negative space: 60-70% white at any given moment, letting objects and text breathe",
+      "Typographic hierarchy through weight contrast (900 vs 400 italic)",
+      "Material contrast: matte white bg vs metallic gold chess piece vs porcelain mask vs glowing lightbulb",
+      "Carousel pattern: consistent lateral movement creates predictable, comfortable rhythm",
+      "Object symbolism: AE icon (tool), chess king (strategy), mask (style), lightbulb (creativity) - each maps to the text message",
+      "Staggered text reveals force reading order and create micro-anticipation"
+    ],
+    "forces": [
+      "Exceptional use of white space creates premium feel",
+      "Strong typographic hierarchy with single font family",
+      "3D objects are high quality and add depth to otherwise flat design",
+      "Cross-hatch grid texture adds subtle visual interest without competing",
+      "Butterfly micro-animation provides organic life to otherwise static compositions",
+      "Seamless loop makes it infinitely watchable"
+    ],
+    "faiblesses": [
+      "Text can be partially obscured by overlapping 3D objects (mask over grid)",
+      "Very uniform pacing - no crescendo or climactic moment",
+      "The 4x loop repetition over 49.6s may feel repetitive for attentive viewers",
+      "Butterfly animation is the only continuously animated element - more micro-motion could add richness",
+      "Some text is very close to frame edges (left-aligned text nearly touches left edge)"
+    ],
+    "inspiration": "High-end portfolio showcase, Apple product launch aesthetics, Kinfolk magazine editorial, luxury fashion brand social media. The combination of serif typography, white space, and symbolic objects is reminiscent of Aesop or Byredo branding."
+  },
+
+  "daTemplate": {
+    "name": "White Gallery Loop",
+    "description": "A minimalist carousel template cycling through message cards on a pristine white background. Each card pairs bold serif typography with a single 3D hero object and subtle texture. Cards transition via lateral slides. Perfect for motivational content, brand manifestos, or portfolio showcases.",
+    "palette": {
+      "background": "#f5f5f5",
+      "text": "#0a0a0a",
+      "accentNavy": "#1a1a5e",
+      "accentBlue": "#3b8fd4",
+      "accentGold": "#c9a84c",
+      "grid": "#c8c8c8",
+      "note": "Near-monochrome. White dominates. Accent colors only on featured objects. Maximum 1 accent color per scene."
+    },
+    "fontStyle": {
+      "family": "Playfair Display",
+      "heroWeight": 900,
+      "heroSize": "72px",
+      "secondaryWeight": 700,
+      "secondaryStyle": "italic",
+      "secondarySize": "42-52px",
+      "supportWeight": 400,
+      "supportStyle": "italic",
+      "supportSize": "36px",
+      "alignment": "left",
+      "color": "#0a0a0a"
+    },
+    "elements": [
+      {
+        "name": "hero-text-block",
+        "description": "Multi-line text block with mixed weights. Keywords in 900 weight, connectors in 400 italic. Left-aligned, positioned in lower-left or upper-right quadrant.",
+        "required": true
+      },
+      {
+        "name": "hero-3d-object",
+        "description": "Single large 3D-rendered object per scene. Occupies 30-50% of frame. High-quality materials (metallic, porcelain, glass). Enters from edge with heavy spring.",
+        "required": true
+      },
+      {
+        "name": "cross-hatch-grid",
+        "description": "Matrix of small plus signs forming a ~350x350px grid texture. Light gray (#c8c8c8) at 40% opacity. Positioned behind main content as subtle texture layer.",
+        "required": true
+      },
+      {
+        "name": "organic-accent",
+        "description": "Foliage branch or butterfly for organic contrast against geometric elements. Positioned in corners or near text.",
+        "required": false
+      }
+    ],
+    "camera": {
+      "type": "static",
+      "movement": "none",
+      "note": "All motion is element-level. Frame is completely static."
+    },
+    "elementMotion": {
+      "textEnter": {
+        "component": "SplitReveal",
+        "config": {
+          "direction": "left-to-right",
+          "clipPath": "inset(0 100% 0 0) -> inset(0 0% 0 0)",
+          "duration": 15,
+          "staggerBetweenLines": "4-8 frames",
+          "easing": "eOut"
+        }
+      },
+      "objectEnter": {
+        "component": "slide-from-edge",
+        "config": {
+          "spring": "heavy",
+          "duration": 20,
+          "direction": "varies per scene (right, bottom, left)"
+        }
+      },
+      "sceneExit": {
+        "component": "lateral-slide",
+        "config": {
+          "direction": "left",
+          "distance": 720,
+          "duration": 12,
+          "easing": "eAccel",
+          "allElementsSimultaneous": true
+        }
+      },
+      "microMotion": {
+        "objectFloat": { "translateY": "sinusoidal, 3-4px amplitude, 50-60 frame period" },
+        "butterflyFlutter": { "scaleX": "0.2-1.0 at 4 frame period", "drift": "figure-8 gentle" },
+        "lightbulbGlow": { "opacity": "0.85-1.0 at 40 frame period" }
+      }
+    },
+    "sceneStructure": {
+      "scenesPerLoop": 4,
+      "avgSceneDuration": "~75-80 frames (3.0-3.2s at 25fps)",
+      "transitionDuration": "12 frames (0.48s)",
+      "transitionType": "lateral-slide-left carousel",
+      "loopSeamless": true,
+      "totalLoopDuration": "~310 frames (12.4s)"
+    },
+    "signatureAnimations": [
+      {
+        "name": "staggered-serif-reveal",
+        "description": "Multi-line text block where each line reveals left-to-right via clipPath wipe, with 4-8 frame stagger between lines. Hero words (900 weight) get longer reveal duration than connector words (400 italic).",
+        "component": "SplitReveal"
+      },
+      {
+        "name": "heavy-spring-object-entrance",
+        "description": "Large 3D object slides in from nearest edge with heavy spring physics (mass:60, stiffness:14, damping:1.5). Creates weighty, premium entrance feel with subtle overshoot.",
+        "component": "custom-spring",
+        "spring": "heavy"
+      },
+      {
+        "name": "carousel-swipe-exit",
+        "description": "All scene elements slide left simultaneously by full frame width (720px) with accelerating easing. Creates unified card-swipe feel. Next scene enters from right simultaneously.",
+        "component": "custom-translateX"
+      },
+      {
+        "name": "butterfly-flutter",
+        "description": "Continuous wing animation via rapid scaleX oscillation (0.2 to 1.0 at ~4 frame period) combined with gentle drift path (15px vertical, 8px horizontal sinusoidal).",
+        "component": "OrbitMotion + custom"
+      }
+    ],
+    "signatureEffects": [
+      {
+        "name": "floating-drop-shadow",
+        "description": "Soft shadow (rgba(0,0,0,0.15), blur 20px, offset 5,10px) on 3D objects creates hovering-above-surface illusion on white background."
+      },
+      {
+        "name": "cross-hatch-texture-grid",
+        "description": "Repeating small plus-sign pattern in a ~20x20 matrix. Light gray at 40% opacity. Appears via StaggerGrid animation. Provides visual structure without competing with content.",
+        "component": "StaggerGrid"
+      },
+      {
+        "name": "edison-glow",
+        "description": "Warm bloom effect on lightbulb filament with gentle opacity pulsing. Creates inviting warmth in otherwise cool white palette."
+      }
+    ],
+    "imageStyle": "3D-rendered photorealistic objects on pure white background. Materials include polished gold metal, matte white porcelain, clear glass with warm glow, deep navy matte. All objects cast soft contact shadows. No backgrounds or environments - objects float in white void.",
+    "moodKeywords": [
+      "gallery-white",
+      "serif-editorial",
+      "aspirational",
+      "minimalist-luxury",
+      "meditative-carousel",
+      "premium-clean",
+      "symbolic-objects"
+    ],
+    "bestFor": [
+      "Creative professional brand manifesto",
+      "Portfolio showcase reels",
+      "Motivational quote carousels",
+      "Luxury brand social media loops",
+      "Design tool promotional content",
+      "Agency/studio identity pieces"
+    ]
+  }
+}

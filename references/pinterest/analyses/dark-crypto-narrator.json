@@ -1,0 +1,392 @@
+{
+  "name": "Dark Crypto Narrator",
+  "sourceFile": "motion_13.mp4",
+  "duration": 30,
+  "resolution": "720x1280",
+  "fps": 30,
+  "overview": "Moody dark-blue narrative explainer about Satoshi Nakamoto's anonymous wealth. Uses a shadowy silhouette figure behind a glowing globe, a cute mascot character, 3D gold Bitcoin coins, news article cards, price charts, and avatar comparison bars. Text reveals word-by-word with bold emphasis. Cinematic dark atmosphere with blue glow accents.",
+
+  "quoi": {
+    "type": "narrative-explainer",
+    "elements": [
+      "Dark silhouette figure with glowing white slit-eyes",
+      "3D glowing blue globe (Europe-centered, continent outlines)",
+      "Cute blue sphere mascot (dot eyes, tiny smile curve)",
+      "3D gold Bitcoin coins with metallic ring borders",
+      "Gold cylindrical coin stacks (horizontal bands)",
+      "Rounded-rect news article card with photo + bold headline",
+      "Mirror reflection of card below (flipped, faded)",
+      "Rounded-rect price chart card (exponential curve, blue gradient fill)",
+      "Bitcoin icon (orange circle) next to price counter",
+      "Circular avatar portraits with ring borders (dashed vs gold)",
+      "Vertical bar columns (gradient gold-to-dark) as wealth comparison",
+      "Vertical light streak lines (translucent white)",
+      "APVULIA watermark bottom-center throughout",
+      "Word-by-word subtitle text top-third"
+    ],
+    "scenes": [
+      {
+        "id": "S1-globe-silhouette",
+        "label": "Mystery Opener",
+        "start": 0,
+        "end": 4,
+        "duration": 4,
+        "description": "Dark silhouette with glowing eyes looms behind a luminous blue 3D globe. Text reveals word-by-word: 'Imagine a world where the richest person is completely anonymous'.",
+        "elements": ["silhouette-figure", "blue-globe", "word-reveal-text"],
+        "camera": "Slow push-in toward silhouette, globe drifts slightly",
+        "animation": "Globe has subtle rotation. Text words appear one by one with fade-in + slight scale-up. Key words ('where', 'anonymous') get bold white emphasis, secondary words appear in muted gray first."
+      },
+      {
+        "id": "S2-transition-coins",
+        "label": "Coin Stack Transition",
+        "start": 4,
+        "end": 6,
+        "duration": 2,
+        "description": "Scene wipes to reveal gold coin stacks and blue surface. Cute blue sphere mascot character enters from right.",
+        "elements": ["gold-coin-stacks", "blue-surface", "blue-mascot"],
+        "camera": "Quick vertical wipe transition, elements scale in",
+        "animation": "Coin stacks grow upward with spring bounce. Mascot sphere bounces in with elastic overshoot. Blue rectangular surface slides up from bottom."
+      },
+      {
+        "id": "S3-news-card",
+        "label": "News Article Card",
+        "start": 6,
+        "end": 10,
+        "duration": 4,
+        "description": "A news article card showing the Satoshi Bitcoin statue with headline 'BITCOIN FOUNDER IS NOW WORLD'S 12TH RICHEST MAN & NOBODY KNOWS WHO IS HE!!' Key words highlighted in gold/yellow.",
+        "elements": ["news-card", "card-reflection", "article-photo"],
+        "camera": "Card enters with 3D perspective tilt, settles centered",
+        "animation": "Card scales in from 0.6 to 1.0 with snappy spring. Card has subtle hover float. Mirror reflection below with 0.3 opacity and vertical flip. Slight parallax shift between card and reflection on settle."
+      },
+      {
+        "id": "S4-mascot-bitcoins",
+        "label": "Mascot With Bitcoins",
+        "start": 10,
+        "end": 16,
+        "duration": 6,
+        "description": "Blue mascot character centered with three 3D Bitcoin coins arranged in arc below. Text: 'and the most impressive thing is he still hasn't touched a single one of his bitcoins'.",
+        "elements": ["blue-mascot", "bitcoin-coins-x3", "word-reveal-text"],
+        "camera": "Static centered, slight breathing scale on mascot",
+        "animation": "Three coins enter staggered (center first, then left+right) with ArcEntrance from below. Coins have 3D rotation on Y-axis (continuous slow spin). Center coin is larger (1.2x). Text reveals word-by-word top, bold emphasis on 'thing is he still hasn't' and 'one of his bitcoins'."
+      },
+      {
+        "id": "S5-text-statement",
+        "label": "Bold Text Statement",
+        "start": 16,
+        "end": 18,
+        "duration": 2,
+        "description": "Full-screen text-only scene: 'Despite the unbelievable success of his asset'. Large bold white on dark background, left-aligned center-vertical.",
+        "elements": ["large-statement-text"],
+        "camera": "Static, very subtle zoom in",
+        "animation": "Text lines appear with SplitReveal (line 1 then line 2, 200ms stagger). Bold words ('success of his asset') are heavier weight. Slight upward drift during display."
+      },
+      {
+        "id": "S6-price-chart",
+        "label": "Bitcoin Price Chart",
+        "start": 18,
+        "end": 22,
+        "duration": 4,
+        "description": "Rounded-rectangle card with blue gradient background showing an exponential price curve. Bitcoin orange icon with counter rolling from $213,220 to $340,000. Text: 'Once bitcoin hits $340,000'.",
+        "elements": ["chart-card", "exponential-curve", "bitcoin-icon", "price-counter", "word-reveal-text"],
+        "camera": "Card centered, static with subtle float",
+        "animation": "Card scales in with snappy spring. Curve draws itself left-to-right with PathFollower. Price counter uses CounterRoll animating upward. Orange Bitcoin icon is static. Text reveals word-by-word above card."
+      },
+      {
+        "id": "S7-comparison-bars",
+        "label": "Wealth Comparison",
+        "start": 22,
+        "end": 26,
+        "duration": 4,
+        "description": "Two circular avatar portraits (Elon Musk with dashed border, Satoshi statue with gold border) above vertical bar columns. Satoshi's bar rises above Musk's. Vertical translucent light streaks in background.",
+        "elements": ["avatar-musk", "avatar-satoshi", "bar-columns", "light-streaks", "word-reveal-text"],
+        "camera": "Slight upward pan as Satoshi bar overtakes",
+        "animation": "Avatars enter with ArcEntrance from sides. Bar columns grow upward with heavy spring (Satoshi bar continues growing past Musk). Vertical light streaks animate downward continuously (particle rain effect). Text: 'Satoshi will overtake Elon Musk' with bold emphasis on 'overtake Elon Musk'."
+      },
+      {
+        "id": "S8-black-transition",
+        "label": "Black Breath",
+        "start": 26,
+        "end": 27,
+        "duration": 1,
+        "description": "Full black frame as dramatic pause before loop/next section.",
+        "elements": [],
+        "camera": "Static black",
+        "animation": "Fade to black over 0.5s, hold 0.5s"
+      },
+      {
+        "id": "S9-loop-recap",
+        "label": "Globe Recap Loop",
+        "start": 27,
+        "end": 30,
+        "duration": 3,
+        "description": "Returns to the opening globe+silhouette scene with same text reveal, creating a narrative loop feel.",
+        "elements": ["silhouette-figure", "blue-globe", "word-reveal-text"],
+        "camera": "Same as S1",
+        "animation": "Same as S1 - suggests the video loops its storytelling structure"
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "background": "#0a0e1a",
+      "backgroundGradient": "radial-gradient(ellipse at top-center, #1a2340 0%, #0a0e1a 70%)",
+      "primary": "#3a8fd4",
+      "globe": "#2196F3",
+      "globeGlow": "#40b0ff",
+      "silhouette": "#1a2a45",
+      "eyeGlow": "#c8d8e8",
+      "gold": "#c8a832",
+      "goldRing": "#a08520",
+      "bitcoinOrange": "#f7931a",
+      "textPrimary": "#ffffff",
+      "textSecondary": "#8899aa",
+      "textEmphasis": "#ffffff",
+      "cardBg": "linear-gradient(135deg, #1a2a50 0%, #2060b0 100%)",
+      "barGradient": "linear-gradient(to top, #1a1a2a 0%, #c8a832 100%)",
+      "surface": "#142040"
+    },
+    "typography": {
+      "primary": {
+        "family": "Sans-serif (geometric, similar to Inter/Poppins)",
+        "weights": ["300 for secondary words", "700 for emphasis words", "900 for statement scenes"],
+        "sizes": {
+          "subtitle": "28-36px equivalent at 720w",
+          "statement": "48-56px equivalent at 720w",
+          "headline": "24-28px bold condensed on news card",
+          "price": "32px bold tabular"
+        }
+      },
+      "style": "Word-by-word reveal. Normal weight for articles/prepositions, bold for key nouns/verbs. Occasional gray-to-white fade on transition words."
+    },
+    "animations": {
+      "textReveal": "Words appear one at a time with 150-200ms stagger. Each word fades in (opacity 0->1) with slight scale (0.9->1.0) and upward drift (5px). Key words use bold weight. Some words start gray then shift to white.",
+      "elementEntrance": "Scale from 0.6->1.0 with spring overshoot. Cards use 3D perspective tilt on entry (rotateX 15deg -> 0). Coins use arc paths.",
+      "coinSpin": "Continuous slow Y-axis rotation on Bitcoin coins (~4s per revolution), gold metallic ring catches light.",
+      "barGrowth": "Vertical bars grow from 0 height with heavy spring easing, Satoshi bar overshoots then settles above Musk bar.",
+      "curveTrace": "Exponential curve draws itself L-to-R over 2s with white stroke, no fill.",
+      "counterRoll": "Price numbers roll upward digit-by-digit like a mechanical counter.",
+      "globeRotation": "Subtle continuous rotation on Y-axis, ~0.5deg/frame. Blue glow pulses gently.",
+      "mascotBreathing": "Subtle scale oscillation 1.0-1.03 on 2s cycle."
+    },
+    "transitions": {
+      "primary": "Fast vertical wipe (0.3s) with slight blur during transition",
+      "secondary": "Fade to black (0.5s) for dramatic pauses",
+      "elementLevel": "Elements exit by scaling down to 0.8 + fade out before scene wipe"
+    },
+    "effects": {
+      "radialVignette": "Heavy dark vignette on all scenes, darker at corners, lighter at center-top where text appears",
+      "glowAura": "Blue glow aura behind globe and silhouette figure (gaussian blur ~40px, blue #3080d0 at 0.3 opacity)",
+      "cardReflection": "News card has a vertically flipped copy below at 0.25 opacity with gradient mask fading to transparent",
+      "lightStreaks": "Vertical semi-transparent white lines (1-2px wide) scrolling downward at varying speeds in comparison scene",
+      "subtleGrain": "Very fine film grain across all scenes (barely visible, adds texture to dark areas)"
+    },
+    "rhythm": {
+      "bpm": "Medium pacing, ~3-5s per scene",
+      "textTiming": "150-200ms per word, bold words hold slightly longer (~250ms)",
+      "sceneHold": "Each scene holds 1-2s after all elements are visible before transitioning",
+      "dramaticPause": "Full black frame used as breath between sections"
+    },
+    "camera": {
+      "movement": "Minimal. Slow push-ins (2-3% scale over scene duration). Slight upward pan in comparison scene. No shake.",
+      "depth": "Layered parallax: background gradient < silhouette < globe < text. Elements at different Z create subtle depth on push-in.",
+      "perspective": "Mild 3D perspective on card entrances (rotateX), otherwise flat 2D composition."
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Dark, mysterious, authoritative. Feels like a premium crypto documentary intro. The glowing-eye silhouette and deep blue palette create intrigue and power.",
+    "principesAppliques": [
+      "Mystery through darkness: silhouette + glowing eyes = anonymous power",
+      "Word-by-word text builds anticipation, controls reading pace",
+      "3D elements (globe, coins) add premium production value against flat dark background",
+      "Cute mascot character softens the heavy crypto topic, adds approachability",
+      "News article card provides social proof / real-world grounding",
+      "Price chart with counter creates excitement about numbers going up",
+      "Comparison bars make abstract wealth tangible and competitive",
+      "Black breath between sections creates dramatic pacing",
+      "Loop structure reinforces the central narrative hook"
+    ],
+    "forces": [
+      "Extremely strong visual hierarchy - always clear where to look",
+      "Dark palette makes blue/gold accents pop powerfully",
+      "Word-by-word reveal perfectly paced for short-form video",
+      "Mixed media (illustration, photo, charts, 3D) keeps visual interest high",
+      "Consistent bottom watermark branding without being intrusive"
+    ],
+    "faiblesses": [
+      "Globe scene repeats at end - could feel redundant in short format",
+      "Transition at frame 0020 feels slightly abrupt/unpolished",
+      "Mascot character style differs from the serious silhouette - slight tonal mismatch",
+      "News card reflection is a nice touch but slightly busy"
+    ],
+    "inspiration": "Crypto/finance short-form video content on TikTok/Reels. Similar to 'Apvulia' branded content. Influences from Apple keynote dark aesthetics, Bloomberg terminal data visualization, and manga/anime mysterious character archetypes."
+  },
+
+  "daTemplate": {
+    "name": "Dark Crypto Narrator",
+    "description": "Deep navy-black background with luminous blue globe, shadowy silhouette narrator, 3D gold coins, data cards, and word-by-word text reveals. Premium crypto-documentary atmosphere.",
+    "palette": {
+      "bg": "#0a0e1a",
+      "bgGradient": "radial-gradient(ellipse at 50% 20%, #1a2340, #0a0e1a)",
+      "primary": "#2196F3",
+      "accent": "#c8a832",
+      "accentAlt": "#f7931a",
+      "text": "#ffffff",
+      "textMuted": "#8899aa",
+      "glow": "#40b0ff",
+      "surface": "#142040",
+      "silhouette": "#1a2a45"
+    },
+    "fontStyle": {
+      "family": "Inter or Poppins, sans-serif",
+      "subtitle": { "size": "40px @1080w", "weight": 300, "emphasisWeight": 700, "lineHeight": 1.3 },
+      "statement": { "size": "64px @1080w", "weight": 900, "lineHeight": 1.15 },
+      "data": { "size": "44px @1080w", "weight": 700, "variant": "tabular-nums" },
+      "headline": { "size": "32px @1080w", "weight": 800, "textTransform": "uppercase" }
+    },
+    "elements": [
+      {
+        "id": "silhouette-figure",
+        "type": "illustration",
+        "description": "Dark human silhouette (head+shoulders+torso), V-neck suit collar. Glowing white slit-eyes. Blue edge-glow aura. Positioned center, upper-half.",
+        "implementation": "SVG path for silhouette shape. Eyes are two small horizontal ellipses with white fill + blur glow. Body has subtle radialGradient from #1a2a45 center to transparent edge."
+      },
+      {
+        "id": "blue-globe",
+        "type": "3d-element",
+        "description": "Luminous blue sphere with white continent outlines (Europe/Africa centered). Positioned lower-center, partially cropped at bottom. Blue glow aura.",
+        "implementation": "CSS sphere with radial-gradient (#40b0ff center, #1060a0 edge). Continent outlines as SVG overlay with rotateY animation. Box-shadow: 0 0 80px rgba(64,176,255,0.4)."
+      },
+      {
+        "id": "blue-mascot",
+        "type": "character",
+        "description": "Simple blue sphere with two white dot eyes and a tiny curved smile line. Darker center, blue edge glow. Sits atop a larger half-sphere body.",
+        "implementation": "Two nested circles. Head: radial-gradient(#050a15 40%, #2060a0 100%). Eyes: 6px white circles. Smile: 12px wide arc stroke, white, 1px."
+      },
+      {
+        "id": "bitcoin-coin",
+        "type": "3d-element",
+        "description": "Bitcoin coin with gold metallic ring border, white center with black B-with-strokes symbol. 3D depth ring visible on edge.",
+        "implementation": "Circle with gold ring border (4px, linear-gradient gold). Inner white circle. SVG Bitcoin B symbol centered. RotateY for 3D spin. Three coins in arc: center large, sides smaller."
+      },
+      {
+        "id": "news-card",
+        "type": "card",
+        "description": "Rounded-rect card (radius 16px) containing a photo and bold uppercase headline text. Yellow/gold highlighted key words. Has mirror reflection below.",
+        "implementation": "Rounded div, overflow:hidden. Photo fills top 60%. Text overlay bottom with semi-transparent black gradient. Reflection: scaleY(-1), opacity 0.25, mask linear-gradient to transparent."
+      },
+      {
+        "id": "chart-card",
+        "type": "data-viz",
+        "description": "Rounded-rect card with blue gradient fill. Contains an exponential curve (white stroke, no fill) and price counter with Bitcoin icon.",
+        "implementation": "Rounded div with linear-gradient(135deg, #1a2a50, #2080c0). SVG path for curve, animated with strokeDashoffset. CounterRoll for price. Orange circle Bitcoin icon 24px."
+      },
+      {
+        "id": "comparison-bars",
+        "type": "data-viz",
+        "description": "Two vertical bars with gradient fill (dark base to gold top). Circular avatar photos above each bar with ring borders (dashed for one, solid gold for other).",
+        "implementation": "Divs with height animated from 0 via spring. Avatar circles: border-radius 50%, 3px border. Background light streaks: absolute positioned 1px white divs, translateY animated."
+      }
+    ],
+    "camera": {
+      "default": "Slow push-in (scale 1.0 -> 1.03 over scene duration), centered focus",
+      "comparison": "Slight upward pan as competing bar grows",
+      "transition": "Fast vertical wipe (0.3s) or fade-to-black (0.5s)"
+    },
+    "elementMotion": {
+      "entrance": "Scale 0.6->1.0 with snappy spring (200,18,0.6). Optional rotateX(15deg)->0 for cards.",
+      "exit": "Scale 1.0->0.85 + opacity 1->0 over 0.3s before scene wipe.",
+      "idle": "Subtle breathing scale (1.0-1.03, 2s sine cycle). Globe slow rotateY. Coins continuous rotateY.",
+      "textWords": "Per-word: opacity 0->1 + translateY(8px)->0 + scale(0.92)->1 with 150ms stagger. Bold words use 250ms settle.",
+      "staggerDelay": "150ms between words, 300ms between lines"
+    },
+    "sceneStructure": {
+      "pattern": "hook-illustration -> evidence-card -> character-scene -> statement-text -> data-chart -> comparison -> black-breath -> loop",
+      "avgSceneDuration": "3-4s",
+      "transitionDuration": "0.3-0.5s",
+      "dramaticPause": "1s black frame between major sections"
+    },
+    "signatureAnimations": [
+      {
+        "name": "WordByWordReveal",
+        "toolkit": "CharStagger",
+        "config": "Per-word mode (not per-char). stagger=150ms, fade+translateY+scale. Bold words get weight:700 + slightly longer duration. Secondary words start at #8899aa then shift to #ffffff."
+      },
+      {
+        "name": "CoinArcEntrance",
+        "toolkit": "ArcEntrance",
+        "config": "Three coins enter from below in arc paths. Center first (larger, 1.2x scale), then left+right simultaneously with 200ms delay. Spring: elastic(300,8,0.4)."
+      },
+      {
+        "name": "CurveTrace",
+        "toolkit": "PathFollower",
+        "config": "SVG exponential curve path drawn L-to-R via strokeDashoffset over 2s. White stroke 2px, no fill."
+      },
+      {
+        "name": "PriceCounterRoll",
+        "toolkit": "CounterRoll",
+        "config": "Numerical counter rolling from start value to target. Digit-by-digit mechanical roll. Duration 2s, easeOut. Tabular-nums font variant."
+      },
+      {
+        "name": "BarGrowthRace",
+        "toolkit": "MaskExpand",
+        "config": "Vertical bars grow from bottom with heavy spring (60,14,1.5). Second bar continues past first for overtake effect. Height animated as percentage."
+      },
+      {
+        "name": "CardPerspectiveEntry",
+        "toolkit": "PerspectiveTilt",
+        "config": "Card enters with rotateX(15deg) + scale(0.6) -> rotateX(0) + scale(1.0). Spring: snappy(200,18,0.6). Perspective origin: center bottom."
+      }
+    ],
+    "signatureEffects": [
+      {
+        "name": "DeepVignette",
+        "effect": "Vignette",
+        "config": "Heavy radial vignette. Inner radius 40%, outer 100%. Color #000000, opacity 0.7 at edges. Lighter at top-center for text readability."
+      },
+      {
+        "name": "BlueGlowAura",
+        "effect": "Ghost",
+        "config": "Applied to globe and silhouette. Color #40b0ff, blur 60px, opacity 0.3. Pulses gently (0.25-0.35 opacity, 3s cycle)."
+      },
+      {
+        "name": "CardReflection",
+        "effect": "custom",
+        "config": "Duplicate element, scaleY(-1), opacity 0.25, mask: linear-gradient(to bottom, rgba(255,255,255,0.3) 0%, transparent 60%). Position directly below original with 4px gap."
+      },
+      {
+        "name": "LightRain",
+        "effect": "custom",
+        "config": "8-12 vertical white lines (1px wide, 100-400px tall, opacity 0.08-0.15) translating downward at 100-300px/s. Random X positions. Used in comparison scene only."
+      },
+      {
+        "name": "SubtleGrain",
+        "effect": "Grain",
+        "config": "Very fine grain, opacity 0.04, size 1px. Adds analog texture to deep dark areas."
+      }
+    ],
+    "imageStyle": {
+      "treatment": "Photos used inside cards only (news article, avatars). Always contained within rounded shapes with borders. Never full-bleed. Photos have slight desaturation and blue tint to match palette.",
+      "illustrations": "Flat vector silhouettes and simple geometric characters. Minimal detail, maximum mood through lighting/glow.",
+      "3dElements": "Coins and globe have faux-3D via gradients, shadows, and Y-rotation. Gold metallic look via linear-gradient on rings."
+    },
+    "moodKeywords": [
+      "dark-mystery",
+      "crypto-premium",
+      "deep-blue",
+      "glowing-authority",
+      "documentary-narrative",
+      "data-driven",
+      "anonymous-power"
+    ],
+    "bestFor": [
+      "Crypto/Bitcoin educational content",
+      "Anonymous figure storytelling",
+      "Wealth comparison narratives",
+      "Financial data visualization",
+      "Short-form documentary teasers",
+      "Mystery/intrigue hooks"
+    ]
+  }
+}

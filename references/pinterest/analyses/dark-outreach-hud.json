@@ -1,0 +1,517 @@
+{
+  "name": "Dark Outreach HUD",
+  "sourceFile": "motion_09.mp4",
+  "duration": 30,
+  "resolution": "720x1280",
+  "fps": 30,
+  "overview": "Hybrid motion piece mixing dark HUD/surveillance-style typography sequences with iMessage mockups and talking-head segments. Opens on a screen-recorded editor timeline zooming out into cinematic typographic scenes with VHS overlays, transitions through a dramatic palette inversion (dark to cream), shows chat bubble mockups inside a circular mask, then cuts to a talking head with bold subtitle captions. Topic: why cold outreach is dead for video editors in 2025.",
+
+  "quoi": {
+    "type": "hybrid-talking-head-motion-graphics",
+    "elements": [
+      "HUD corner brackets and scan markers",
+      "Bold sans-serif typography (multi-size hierarchy)",
+      "Screen recording of video editor timeline (blurred)",
+      "Cursor icons scattered as graphic elements",
+      "Red/orange organic swoosh curves",
+      "Black circle mask with iMessage chat bubbles",
+      "Talking head with bold white subtitle captions",
+      "Alphanumeric code overlays (456 JK / 789 0)",
+      "Diagonal hatching marks in corners",
+      "Thin vertical/horizontal grid lines"
+    ],
+    "scenes": [
+      {
+        "id": 1,
+        "label": "Dark Fade-In",
+        "timeRange": "0:00-0:01",
+        "frames": "1-5",
+        "duration_s": 1,
+        "description": "Pure black with barely visible circular shape fading in at center. Slow reveal from darkness.",
+        "elements": ["dark circular vignette shape"],
+        "motion": "Slow opacity fade-in from 0 to ~0.1",
+        "camera": "Static, centered"
+      },
+      {
+        "id": 2,
+        "label": "Editor Screen Zoom",
+        "timeRange": "0:01-0:03",
+        "frames": "5-15",
+        "duration_s": 2,
+        "description": "Screen recording of a video editing timeline/outreach tool. Shows 'outreach' in large cream serif, 'if you're still doing' as subtitle, blue icon badges, 'editor. as a video' text below. Camera zooms out revealing grid overlay and multiple text layers at different depths.",
+        "elements": [
+          "Screen recording panel (dark UI with blue accent icons)",
+          "Large cream text 'outreach'",
+          "Subtitle text 'if you're still doing'",
+          "Bold white text 'editor.'",
+          "Light gray subtitle 'as a video'",
+          "Blue circular icon badges",
+          "Thin grid/guide lines"
+        ],
+        "motion": "Scale down from ~200% to ~80% with slight rotation. Text layers parallax at different z-depths. Blue dots float independently.",
+        "camera": "Smooth zoom-out with subtle 2-3deg tilt, reveals more canvas"
+      },
+      {
+        "id": 3,
+        "label": "Falling Behind Reveal",
+        "timeRange": "0:03-0:06",
+        "frames": "15-30",
+        "duration_s": 3,
+        "description": "Text 'you're falling' appears small right-of-center, then massive 'behind' slams in below. Golden curved lines sweep across frame. Background shifts from dark to desaturated blue-gray with light leak flares (pink top-left, white edge streaks). Previous editor text ghosts underneath as residual layer.",
+        "elements": [
+          "Small cream text 'you're falling'",
+          "Massive cream/white bold text 'behind'",
+          "Golden/amber curved swoosh paths",
+          "Pink-magenta light leak (top-left corner)",
+          "White edge light streaks",
+          "Ghost residual text from previous scene",
+          "Faded 'editor' text underneath"
+        ],
+        "motion": "'behind' scales from 0 to 100% with slam spring. Light leaks sweep diagonally. Curved gold lines animate along path (PathFollower style). Old text fades with motion blur.",
+        "camera": "Slight push-in with chromatic aberration distortion at edges"
+      },
+      {
+        "id": 4,
+        "label": "Cold Outreach Statement",
+        "timeRange": "0:06-0:08",
+        "frames": "30-40",
+        "duration_s": 2,
+        "description": "Dark surveillance/VHS aesthetic. 'in 2025' top-left in faded cream, 'cold outreach' bottom-right in bold cream. Two warm amber bokeh dots center. HUD elements: corner brackets top-left, diagonal hatching top-right, alphanumeric code '456 JK / 789 0' right edge vertical, small white dot markers, thin white progress bar left edge.",
+        "elements": [
+          "Faded text 'in 2025' (top-left)",
+          "Bold cream text 'cold outreach' (bottom-center)",
+          "Amber/warm bokeh dots (2, center)",
+          "HUD corner bracket (top-left)",
+          "Diagonal hatching marks (top-right)",
+          "Vertical alphanumeric code '456 JK / 789 0'",
+          "Horizontal progress bar (left edge)",
+          "Small white dot markers"
+        ],
+        "motion": "Text types in or fades with slight y-drift. Bokeh dots pulse slowly. HUD elements are static overlays. Subtle grain/noise texture across entire frame.",
+        "camera": "Static with persistent VHS scan artifact"
+      },
+      {
+        "id": 5,
+        "label": "Cursor Rain",
+        "timeRange": "0:08-0:10",
+        "frames": "40-50",
+        "duration_s": 2,
+        "description": "Dark blue-black background with 4 white cursor arrow icons scattered at different sizes and angles. Blue dot center. Red-orange warm glow top-right. Faint geometric shape (triangle/pyramid) visible in background haze. Same HUD overlay persists.",
+        "elements": [
+          "4 white cursor arrow icons (various sizes 40-80px)",
+          "Blue dot (center)",
+          "Red-orange lens flare/glow (top-right)",
+          "Faint triangular haze shape",
+          "HUD overlay (brackets, code, hatching)"
+        ],
+        "motion": "Cursors fall/drift downward at staggered timing (StaggerGrid pattern). Each cursor has slight rotation. Blue dot pulses. Orange glow breathes slowly.",
+        "camera": "Static with subtle horizontal drift"
+      },
+      {
+        "id": 6,
+        "label": "Red Swoosh + Text",
+        "timeRange": "0:10-0:12",
+        "frames": "50-60",
+        "duration_s": 2,
+        "description": "Dramatic red/orange organic curved line sweeps across frame from bottom-left to top-right, creating an S-curve. Inside the curve, a translucent rectangular panel with thin grid lines contains text 'are sending'. Small superscript numbers. Dark background with warm amber glow top-right persists. HUD overlay continues.",
+        "elements": [
+          "Thick red-orange organic S-curve (stroke ~15px)",
+          "Translucent grid panel (center)",
+          "White text 'are sending'",
+          "Small superscript '8' and label text",
+          "Warm amber lens flare (top-right)",
+          "HUD overlay"
+        ],
+        "motion": "Red curve draws on with PathFollower from bottom to top (~1s). Text fades in after curve passes. Grid panel scales from center with MaskExpand.",
+        "camera": "Static"
+      },
+      {
+        "id": 7,
+        "label": "Palette Inversion + Chat Bubbles",
+        "timeRange": "0:12-0:16",
+        "frames": "60-80",
+        "duration_s": 4,
+        "description": "Dramatic full palette inversion: background shifts from dark to warm cream/off-white (#f4f0ea). Large black circle (mask/portal) centered, containing iMessage-style chat interface on dark background. Blue chat bubbles appear sequentially: 'I'm a professional' (bright cyan), 'Video editor...' (medium blue), 'With three years of experience!' (bright cyan, largest). Red-orange organic swoosh curves frame the edges. HUD elements now in dark on light background. Thin rectangular border frame visible.",
+        "elements": [
+          "Cream/off-white background (#f4f0ea)",
+          "Large black circle mask (~55% frame width)",
+          "Blue chat bubble 'I'm a professional' (#00c8ff cyan)",
+          "Medium blue chat bubble 'Video editor...' (#4488cc)",
+          "Large cyan chat bubble 'With three years of experience!'",
+          "Red-orange organic curves (left and right edges)",
+          "Dark HUD overlays on light background",
+          "Thin dark rectangular border frame",
+          "Vertical text/code along right edge"
+        ],
+        "motion": "Background color transition (dark to cream) over ~0.5s. Black circle scales from 0% with elastic spring. Chat bubbles pop in sequentially bottom-to-top with snappy spring, each delayed ~8 frames. Red curves are persistent decorative elements with slow drift. MaskExpand on circle reveal.",
+        "camera": "Static centered, slight zoom settling"
+      },
+      {
+        "id": 8,
+        "label": "Talking Head + Subtitles",
+        "timeRange": "0:16-0:30",
+        "frames": "80-150",
+        "duration_s": 14,
+        "description": "Cut to talking head: young man center-frame, dark room, wearing black half-zip over collared shirt. Bold white sans-serif subtitle captions appear at lower-third, synced to speech. Captions: 'doing the same', 'ONE MORE' (with blue accent), 'is posting', 'it builds social proof', 'a real reason', 'now, i get it', 'can be frustrating', 'hell to post.' One intercut back to cream/motion graphics with 'you're just ONE MORE' (blue bold) at frame 90.",
+        "elements": [
+          "Talking head (center-frame, medium close-up)",
+          "Bold white sans-serif captions (lower-third)",
+          "Occasional blue accent text for emphasis ('ONE MORE')",
+          "Intercut motion graphic panel (cream bg, red swooshes, silhouette shadows)"
+        ],
+        "motion": "Captions pop in with scale spring (0->100%) or CharStagger letter-by-letter. Each caption holds ~1-2s then cuts. Motion graphic intercut uses same swoosh/HUD language. Light leak flash on transitions between talking head and motion graphics.",
+        "camera": "Talking head is handheld-stable with micro-shake. Light source left (soft key), door frame right. Natural room lighting."
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "dark_phase": {
+        "background": "#0a0a0f",
+        "text_primary": "#f4f0ea",
+        "text_secondary": "#a0a0a0",
+        "accent_blue": "#3366ff",
+        "accent_cyan": "#00c8ff",
+        "accent_red": "#e04428",
+        "accent_amber": "#cc8833",
+        "glow_pink": "#cc4488"
+      },
+      "light_phase": {
+        "background": "#f4f0ea",
+        "circle_mask": "#0a0a0a",
+        "swoosh_red": "#e04428",
+        "chat_cyan": "#00c8ff",
+        "chat_blue": "#4488cc",
+        "text_dark": "#1a1a1a",
+        "hud_dark": "#333333"
+      },
+      "talking_head": {
+        "background": "#3a3a3a",
+        "captions_white": "#ffffff",
+        "accent_blue": "#4466dd"
+      }
+    },
+    "typography": {
+      "headline_bold": {
+        "family": "Inter or similar geometric sans-serif",
+        "weight": 900,
+        "size": "80-120px equivalent at 720w",
+        "case": "lowercase",
+        "color": "#f4f0ea on dark, #1a1a1a on light",
+        "tracking": "-0.02em tight"
+      },
+      "subtitle": {
+        "family": "Inter or similar sans-serif",
+        "weight": 400,
+        "size": "28-36px equivalent",
+        "case": "lowercase",
+        "color": "#a0a0a0 or #f4f0ea",
+        "tracking": "0em"
+      },
+      "caption_bold": {
+        "family": "Inter or similar geometric sans-serif",
+        "weight": 800,
+        "size": "48-64px equivalent",
+        "case": "lowercase",
+        "color": "#ffffff",
+        "tracking": "-0.01em"
+      },
+      "hud_code": {
+        "family": "Monospace (Courier-style)",
+        "weight": 400,
+        "size": "12-16px equivalent",
+        "color": "#666666",
+        "rotation": "90deg (vertical along edges)"
+      },
+      "chat_bubble": {
+        "family": "SF Pro / system sans-serif",
+        "weight": 600,
+        "size": "20-28px equivalent",
+        "color": "#ffffff on blue/cyan background",
+        "borderRadius": "18px"
+      }
+    },
+    "animations": [
+      "Slam scale-in for hero words ('behind'): scale 0->1.05->1 with slam spring over 10 frames",
+      "Sequential chat bubble pop-in: each bubble scales Y from 0 with snappy spring, 8-frame stagger",
+      "Caption pop-in: scale 0.8->1 with opacity 0->1, snappy spring per word group",
+      "Cursor drift/fall: translateY 0->+200 with stagger, slight rotation wobble",
+      "PathFollower on red swoosh curves: stroke-dashoffset animation over 20 frames",
+      "Circle MaskExpand: clipPath circle 0%->55% with elastic spring",
+      "Light leak sweep: diagonal translateX with opacity pulse, 15 frames",
+      "Text ghost/residual: previous text lingers at 20% opacity with 5px blur for 10 frames",
+      "Zoom-out reveal: scale 2.0->0.8 with gentle spring over 30 frames"
+    ],
+    "transitions": [
+      "Zoom-out pull: scene 2 zooms out to reveal new composition, ~1s ease-out",
+      "Slam + light leak: hero word slams in triggering edge light flares, ~0.5s",
+      "Palette inversion: background color morphs dark->cream over ~15 frames with MaskExpand circle",
+      "Hard cut: talking head segments use direct cuts, no transition",
+      "Intercut flash: white flash frame (2-3 frames) between talking head and motion graphic"
+    ],
+    "effects": [
+      "Grain: persistent film grain across all motion graphic scenes, intensity ~0.15, static noise texture",
+      "Vignette: heavy vignette in dark scenes, radius 60%, softness 40%",
+      "LightLeak: pink-magenta diagonal flare (scene 3), amber glow (scenes 4-6), triggered on transitions",
+      "ChromaticAberration: subtle RGB split ~2px on scene transitions and edge distortion",
+      "ScanLineFlash: faint horizontal scan lines in VHS/surveillance scenes (4-6), opacity 0.08",
+      "Ghost: previous scene text lingers as 20% opacity afterimage for 10 frames",
+      "Bokeh: 2 warm amber bokeh dots in surveillance scene, soft glow radius ~30px"
+    ],
+    "rhythm": {
+      "bpm_feel": "~130bpm, punchy and editorial",
+      "scene_pacing": "Motion graphics: 1-3s per scene, fast cuts. Talking head: 2-3s per caption.",
+      "pattern": "Hook (dark mystery 1s) -> Problem statement (fast cuts 5s) -> Dramatic reveal (slam 2s) -> Context (surveillance 4s) -> Palette flip (shock 2s) -> Chat mockup (relatable 4s) -> Talking head (authority 14s)",
+      "acceleration": "Front-loaded density: first 16s are rapid motion graphics, last 14s slow to talking head delivery"
+    },
+    "camera": {
+      "motion_graphics": "Mostly static with occasional zoom-out pulls. No continuous camera movement. Each scene is a new locked composition.",
+      "talking_head": "Handheld-stable, center-framed medium close-up. Micro-shake from natural hand movement. No deliberate camera motion.",
+      "depth": "2-3 z-layers in motion scenes: background (blurred glow/shapes), midground (text/panels), foreground (HUD overlays, bokeh)"
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Urgent, edgy, slightly confrontational. Mix of tech-surveillance aesthetic with approachable talking-head authenticity. Creates tension with dark cinematic motion graphics then resolves with relatable human delivery.",
+    "principesAppliques": [
+      "Contrast through palette inversion: dark->light shift creates memorable visual punctuation",
+      "Information hierarchy via size: hero words 3-4x larger than context words",
+      "Surveillance/HUD aesthetic signals 'insider knowledge' and technical credibility",
+      "Chat bubble mockup creates instant relatability (everyone knows iMessage)",
+      "Rapid-fire motion graphics hook attention in first 3s before any talking head appears",
+      "Bold lower-third captions ensure message lands even on mute"
+    ],
+    "forces": [
+      "Strong visual identity: HUD + organic swooshes + palette inversion is distinctive",
+      "Excellent pacing: front-loaded visual density hooks, then talking head delivers substance",
+      "Effective use of typography scale contrast (tiny subtitle vs massive hero word)",
+      "Palette inversion is a high-impact transition that resets attention",
+      "Chat bubble mockup is instantly recognizable and relatable",
+      "HUD/surveillance overlay adds production value without complexity"
+    ],
+    "faiblesses": [
+      "Screen recording source is blurry/low-res in opening frames",
+      "Some text layers overlap making readability difficult in zoom-out (frame 10-15)",
+      "Transition from motion graphics to talking head is a hard cut with no visual bridge",
+      "Talking head section has no motion graphics integration (subtitles only)",
+      "Red swoosh curves feel slightly disconnected from HUD/surveillance language"
+    ],
+    "inspiration": "Hybrid content creator style mixing After Effects motion graphics (HUD overlays, typography animations, organic curves) with TikTok talking-head format. Surveillance/VHS aesthetic influenced by tech-bro content, Lex Fridman thumbnails, and sci-fi UI design. Chat bubble mockup is a social media marketing staple."
+  },
+
+  "daTemplate": {
+    "name": "Dark Outreach HUD",
+    "description": "Surveillance-HUD typographic opener with dramatic palette inversion. Dark phase uses bold cream typography on black with VHS corner markers, scan lines, amber bokeh, and red organic swooshes. Mid-piece palette inverts to cream with circle-masked chat bubbles. Designed for punchy hook sequences before talking head or CTA.",
+    "palette": {
+      "background_dark": "#0a0a0f",
+      "background_light": "#f4f0ea",
+      "text_primary": "#f4f0ea",
+      "text_on_light": "#1a1a1a",
+      "accent_red": "#e04428",
+      "accent_cyan": "#00c8ff",
+      "accent_blue": "#3366ff",
+      "accent_amber": "#cc8833",
+      "glow_pink": "#cc4488",
+      "hud_gray": "#555555"
+    },
+    "fontStyle": {
+      "headline": { "family": "Inter", "weight": 900, "tracking": "-0.02em", "case": "lowercase" },
+      "subtitle": { "family": "Inter", "weight": 400, "tracking": "0em", "case": "lowercase" },
+      "caption": { "family": "Inter", "weight": 800, "tracking": "-0.01em", "case": "lowercase" },
+      "hud": { "family": "monospace", "weight": 400, "size_ratio": 0.3 }
+    },
+    "elements": [
+      {
+        "name": "HUD Overlay Layer",
+        "type": "persistent-decoration",
+        "description": "Corner brackets (top-left), diagonal hatching (top-right), vertical alphanumeric code (right edge '456 JK / 789 0'), horizontal progress bar (left edge), small white dot markers. All at ~10% opacity, thin 1px strokes.",
+        "zIndex": 4
+      },
+      {
+        "name": "Organic Swoosh Curve",
+        "type": "decorative-path",
+        "description": "Thick (~12-15px) red-orange organic S-curve that sweeps across frame. Bezier path with 2-3 control points. Animated with stroke-dashoffset PathFollower.",
+        "color": "#e04428",
+        "zIndex": 2
+      },
+      {
+        "name": "Circle Mask Portal",
+        "type": "mask-container",
+        "description": "Large black circle (~55% frame width) centered, used as clip-path to reveal content inside (chat bubbles, alternate scenes). Scales in with elastic spring.",
+        "zIndex": 1
+      },
+      {
+        "name": "Chat Bubble Stack",
+        "type": "sequential-elements",
+        "description": "iMessage-style rounded rect bubbles (borderRadius 18px) with white text on cyan/blue backgrounds. 3 bubbles stacked vertically, appearing bottom-to-top with snappy spring stagger.",
+        "colors": ["#00c8ff", "#4488cc"],
+        "zIndex": 2
+      },
+      {
+        "name": "Bokeh Dots",
+        "type": "ambient-decoration",
+        "description": "2-4 warm amber bokeh dots with gaussian blur radius ~30px, opacity 0.4-0.6, slow pulse animation.",
+        "color": "#cc8833",
+        "zIndex": 0
+      },
+      {
+        "name": "Cursor Icons",
+        "type": "scattered-graphic",
+        "description": "White arrow cursor icons (4-6) at various sizes (40-80px) and rotations, scattered across frame with drift/fall motion.",
+        "color": "#ffffff",
+        "zIndex": 2
+      }
+    ],
+    "camera": {
+      "default": "static",
+      "openingPull": "scale 2.0->0.8 zoom-out reveal with gentle spring, 30 frames",
+      "shake": "none in motion graphics, micro-shake in talking head",
+      "depth_layers": 3,
+      "parallax": "text layers at different z-depths during zoom-out (Z0: glow/bokeh, Z1: main text, Z2: HUD overlay)"
+    },
+    "elementMotion": {
+      "heroText": {
+        "enter": "scale(0)->scale(1.05)->scale(1) with slam spring, 10 frames",
+        "hold": "static",
+        "exit": "opacity 1->0.2 with blur 0->5px, 10 frames (ghost residual)"
+      },
+      "subtitleText": {
+        "enter": "opacity 0->1 with translateY(20)->translateY(0), snappy spring, 12 frames",
+        "hold": "static",
+        "exit": "opacity fade out, 8 frames"
+      },
+      "chatBubbles": {
+        "enter": "scaleY(0)->scaleY(1) from bottom with snappy spring, 8-frame stagger per bubble",
+        "hold": "static with subtle bounce settle"
+      },
+      "swooshCurve": {
+        "enter": "PathFollower stroke-dashoffset 100%->0%, 20 frames, eOut easing",
+        "hold": "subtle slow drift translateX +-10px"
+      },
+      "circleMask": {
+        "enter": "MaskExpand clipPath circle(0%)->circle(55%), elastic spring, 18 frames",
+        "hold": "static"
+      },
+      "cursors": {
+        "enter": "StaggerGrid pattern, each cursor translateY(0)->translateY(+200) with slight rotation, 6-frame stagger",
+        "hold": "continuous slow fall"
+      },
+      "hudOverlay": {
+        "enter": "opacity 0->0.15, 5 frames at scene start",
+        "hold": "persistent static",
+        "exit": "opacity 0.15->0, 5 frames"
+      }
+    },
+    "sceneStructure": [
+      {
+        "phase": "hook",
+        "duration_pct": 5,
+        "description": "Dark fade-in from black. Mystery beat. 1 second."
+      },
+      {
+        "phase": "problem-setup",
+        "duration_pct": 15,
+        "description": "Zoom-out reveal of editor interface/text layers. Establishes topic with 'outreach' / 'editor' text at multiple z-depths. 2-3 seconds."
+      },
+      {
+        "phase": "dramatic-statement",
+        "duration_pct": 15,
+        "description": "Hero word slam ('behind') with light leaks and chromatic aberration. Emotional peak. 2-3 seconds."
+      },
+      {
+        "phase": "context-surveillance",
+        "duration_pct": 15,
+        "description": "VHS/HUD aesthetic with 'in 2025 cold outreach' statement. Cursor icons, bokeh dots. Builds atmosphere. 3-4 seconds."
+      },
+      {
+        "phase": "palette-inversion",
+        "duration_pct": 20,
+        "description": "Background flips dark->cream. Circle mask reveals chat bubble mockup. Red swoosh decorative curves. Visual shock moment. 4 seconds."
+      },
+      {
+        "phase": "authority-delivery",
+        "duration_pct": 30,
+        "description": "Talking head with bold white captions. Delivers substance after visual hook. Occasional intercut to motion graphic panel for emphasis."
+      }
+    ],
+    "signatureAnimations": [
+      {
+        "name": "Slam Hero Word",
+        "toolkit": "KineticLine",
+        "spring": "slam",
+        "description": "Single massive word scales from 0 with overshoot, triggering light leak flash on impact"
+      },
+      {
+        "name": "Palette Inversion",
+        "toolkit": "MaskExpand",
+        "spring": "elastic",
+        "description": "Background color transition via expanding circle clip-path, dark-to-light with elastic overshoot"
+      },
+      {
+        "name": "Chat Bubble Cascade",
+        "toolkit": "StaggerGrid",
+        "spring": "snappy",
+        "description": "iMessage bubbles pop in bottom-to-top with scaleY animation, 8-frame stagger"
+      },
+      {
+        "name": "Swoosh PathDraw",
+        "toolkit": "PathFollower",
+        "spring": "heavy",
+        "description": "Organic red-orange curve draws on via stroke-dashoffset from source to destination"
+      },
+      {
+        "name": "Cursor Rain",
+        "toolkit": "StaggerGrid",
+        "spring": "gentle",
+        "description": "Multiple cursor icons drift downward at staggered intervals with slight rotation"
+      },
+      {
+        "name": "Zoom-Out Reveal",
+        "toolkit": "PerspectiveTilt",
+        "spring": "gentle",
+        "description": "Scene zooms from 200% to 80% revealing full composition with parallax layers"
+      }
+    ],
+    "signatureEffects": [
+      {
+        "name": "Grain",
+        "intensity": 0.15,
+        "when": "All motion graphic scenes, persistent"
+      },
+      {
+        "name": "Vignette",
+        "intensity": 0.6,
+        "when": "Dark phase scenes only"
+      },
+      {
+        "name": "LightLeak",
+        "color": "#cc4488",
+        "when": "On slam transitions and palette inversion moment"
+      },
+      {
+        "name": "ChromaticAberration",
+        "intensity": 0.3,
+        "when": "Scene transitions, 3-5 frames"
+      },
+      {
+        "name": "ScanLineFlash",
+        "intensity": 0.08,
+        "when": "Surveillance/VHS scenes (phases 3-4)"
+      },
+      {
+        "name": "Ghost",
+        "intensity": 0.2,
+        "when": "Text exits, previous text lingers as afterimage"
+      },
+      {
+        "name": "Bokeh",
+        "intensity": 0.5,
+        "when": "Ambient in surveillance scenes, 2-4 warm dots"
+      }
+    ],
+    "imageStyle": "No photos. Screen recordings (blurred), chat bubble mockups, cursor icons as vector graphics, silhouette shadows in light phase intercut. All graphics are flat/vector with glow effects.",
+    "moodKeywords": ["surveillance", "urgent", "confrontational", "tech-noir", "editorial", "palette-inversion", "HUD-overlay", "punchy"],
+    "bestFor": "Hook sequences for freelancer/creator content, 'stop doing X' callout videos, cold outreach critiques, agency recruitment content, before-after transformation pieces where dark=old way, light=new way"
+  }
+}

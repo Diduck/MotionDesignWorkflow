@@ -1,0 +1,525 @@
+{
+  "name": "Clinical Brain Scan",
+  "sourceFile": "motion_06.mp4",
+  "duration": 44.6,
+  "resolution": "704x1254",
+  "fps": 24,
+
+  "overview": "Educational motion-graphic explaining dual-process theory (System-1 vs System-2 thinking) using a monochrome 3D brain model as the central hero element. The video loops through a recurring pattern: title card with brain -> zoom into brain region with dashed-circle highlight and mint-green colorization -> bullet-point attributes typed out. Clean, clinical, almost textbook-illustration aesthetic with a mint/sage background and sparse UI chrome (barcode, 'EM' logo, 'editmastery' watermark). The entire piece is a looping explainer that revisits the same brain from two opposing sides.",
+
+  "quoi": {
+    "type": "Educational explainer / Infographic loop",
+    "elements": [
+      "3D monochrome brain model (grey, high-detail sculpt, side-profile view)",
+      "Mint-green tinted circle overlay (dashed navy border, ~200px diameter) highlighting brain region",
+      "Grid background (light grey thin lines, ~40px spacing, subtle opacity ~0.08)",
+      "Flowing curved neon-mint lines (2-3 sinusoidal strokes, strokeWidth ~2px, crossing full viewport)",
+      "Barcode element (horizontal, standard UPC style, positioned top-left or bottom-right, alternates position)",
+      "'EM' script logo (mint green, cursive, top-right area, fontSize ~40px)",
+      "'editmastery' watermark (mint green, cursive italic, bottom-center, fontSize ~24px)",
+      "Bold italic headline text ('our Brain', 'system-1', 'system-2')",
+      "Bullet-point descriptor text ('> fast', '> automatic', '> unconscious', '> slow', '> effortful', '> conscious')",
+      "Subtitle text ('operat two distinct modes,' in italic)"
+    ],
+    "scenes": [
+      {
+        "id": "S1-intro",
+        "label": "Opening / Brain reveal",
+        "startFrame": 0,
+        "endFrame": 48,
+        "startSec": 0,
+        "endSec": 2.0,
+        "description": "Mint-sage background visible. 3D brain model sits at right edge, partially cropped. 'EM' logo top-right, barcode bottom-right. Minimal, clean opening hold.",
+        "elements": ["brain-model-right", "em-logo", "barcode-bottom-right", "mint-background"],
+        "camera": "Static, slight drift right",
+        "textContent": [],
+        "motion": "Brain is stationary, slight ambient float/hover"
+      },
+      {
+        "id": "S2-title-card",
+        "label": "Title: Our Brain",
+        "startFrame": 48,
+        "endFrame": 144,
+        "startSec": 2.0,
+        "endSec": 6.0,
+        "description": "Brain slides to center. Bold green text 'our' appears left of brain (italic, ~36px), then massive 'Brain' text (~120px bold italic) slides in from left, partially occluded behind brain. Flowing mint curves animate across background. Grid overlay fades in behind brain. Subtitle 'operat two distinct modes,' appears below in italic.",
+        "elements": ["brain-model-center", "title-our", "title-brain", "subtitle-modes", "flowing-curves", "grid-overlay", "em-logo", "barcode-bottom-center"],
+        "camera": "Slow push-in toward brain center, ~5% scale over 4s",
+        "textContent": ["our", "Brain", "operat two distinct modes,"],
+        "motion": "Text slides in from left with stagger (0.1s apart). Brain drifts from right-edge to center. Curves animate along path continuously."
+      },
+      {
+        "id": "S3-transition-to-sys1",
+        "label": "Transition to System 1",
+        "startFrame": 144,
+        "endFrame": 192,
+        "startSec": 6.0,
+        "endSec": 8.0,
+        "description": "Title text exits left. Brain slides to right edge. Barcode jumps to top-left. 'system-1' label appears center-left in bold italic mint. Small dark navy dashes begin drawing a circle on the brain's frontal lobe area.",
+        "elements": ["brain-model-right", "system1-label", "barcode-top-left", "grid-overlay"],
+        "camera": "Quick pan right following brain, slight zoom out",
+        "textContent": ["system-1"],
+        "motion": "Brain slides right ~200px over 1.5s with easeOut. Dashed circle begins drawing clockwise (strokeDasharray animation)."
+      },
+      {
+        "id": "S4-system1-detail",
+        "label": "System 1 attributes",
+        "startFrame": 192,
+        "endFrame": 408,
+        "startSec": 8.0,
+        "endSec": 17.0,
+        "description": "Brain positioned right, dashed navy circle (~200px) overlaps frontal lobe with mint-green filled circle inside (radial gradient, bright mint center fading to transparent). 'system-1' bold italic label left-center. Bullet points appear one by one: '> fast', '> automatic', '> unconscious.' each on its own line, dark text, italic. 'editmastery' watermark at bottom.",
+        "elements": ["brain-model-right", "dashed-circle-highlight", "mint-glow-circle", "system1-label", "bullet-fast", "bullet-automatic", "bullet-unconscious", "editmastery-watermark", "barcode-top-left", "grid-overlay"],
+        "camera": "Slow subtle drift, almost static. Slight parallax between grid and brain (~2px offset).",
+        "textContent": ["system-1", "> fast", "> automatic", "> unconscious."],
+        "motion": "Dashed circle fully drawn. Mint glow circle pulses subtly (scale 1.0->1.03->1.0 over 2s). Bullet points appear with typewriter/slide-in from left, staggered ~0.8s apart. Text has slight italic skew entrance."
+      },
+      {
+        "id": "S5-transition-to-sys2",
+        "label": "Transition to System 2",
+        "startFrame": 408,
+        "endFrame": 480,
+        "startSec": 17.0,
+        "endSec": 20.0,
+        "description": "System 1 content exits. Brain flips/mirrors to show from left side. Brain now positioned left-edge, facing right. 'system-2' label appears right-center. Dashed circle repositions to right hemisphere area. Number '2' in the label transitions color from dark to mint.",
+        "elements": ["brain-model-left", "system2-label", "dashed-circle-highlight", "mint-glow-circle", "barcode-top-left", "grid-overlay"],
+        "camera": "Pan left following brain mirror, smooth easeInOut",
+        "textContent": ["system-2"],
+        "motion": "Brain slides from right to left (~400px) over 2s. Text exits right, new text enters from right. Dashed circle redraws on new position."
+      },
+      {
+        "id": "S6-system2-detail",
+        "label": "System 2 attributes",
+        "startFrame": 480,
+        "endFrame": 672,
+        "startSec": 20.0,
+        "endSec": 28.0,
+        "description": "Brain left side, dashed circle with mint glow on right hemisphere. 'system-2' bold italic right of circle. Bullets appear: '> slow', '> effortful', '> conscious.' Same layout pattern as System 1 but mirrored. 'editmastery' watermark bottom.",
+        "elements": ["brain-model-left", "dashed-circle-highlight", "mint-glow-circle", "system2-label", "bullet-slow", "bullet-effortful", "bullet-conscious", "editmastery-watermark", "barcode-top-left", "grid-overlay"],
+        "camera": "Slow subtle drift, near-static. Same parallax treatment as S4.",
+        "textContent": ["system-2", "> slow", "> effortful", "> conscious."],
+        "motion": "Same typewriter stagger as System 1 bullets. Mint glow circle has same subtle pulse. Mirror-image composition."
+      },
+      {
+        "id": "S7-loop-reset",
+        "label": "Loop / Return to title",
+        "startFrame": 672,
+        "endFrame": 816,
+        "startSec": 28.0,
+        "endSec": 34.0,
+        "description": "System 2 content exits. Returns to title card composition with brain centered, 'our Brain' text, flowing curves. The video loops this pattern again through remaining duration with same scenes repeating.",
+        "elements": ["brain-model-center", "title-our", "title-brain", "flowing-curves", "em-logo", "barcode", "grid-overlay"],
+        "camera": "Reset to opening composition",
+        "textContent": ["our", "Brain"],
+        "motion": "All elements animate back to title-card positions. Seamless loop transition."
+      },
+      {
+        "id": "S8-second-pass",
+        "label": "Second loop (abbreviated)",
+        "startFrame": 816,
+        "endFrame": 1070,
+        "startSec": 34.0,
+        "endSec": 44.6,
+        "description": "The entire sequence repeats: title -> system-1 -> system-2 -> end. Same compositions, same animations. Final frame shows system-2 detail with glitch/blur effect as video ends.",
+        "elements": ["all-previous"],
+        "camera": "Same as first pass",
+        "textContent": ["system-1", "system-2", "> fast", "> automatic", "> unconscious.", "> slow", "> effortful", "> conscious."],
+        "motion": "Identical loop. Final frames show slight motion blur / glitch distortion on exit."
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "background": "#d8ece6",
+      "backgroundAlt": "#e4f0ec",
+      "accent": "#2ee8a5",
+      "accentBright": "#00f5a0",
+      "textPrimary": "#1a2a2a",
+      "textSecondary": "#2c4c4c",
+      "dashedCircle": "#1a1a4e",
+      "brainGrey": "#8a8a8a",
+      "brainHighlight": "#5ce0b0",
+      "gridLine": "rgba(150,180,170,0.08)",
+      "barcode": "#2a2a2a",
+      "notes": "Very restrained 2-color palette: mint-sage background + monochrome brain. Only color pops are the mint-green accent on text, glow circle, and logo. Navy blue used sparingly for dashed circle border. Overall feel is clinical, sterile, educational."
+    },
+    "typography": {
+      "headlineFont": "Bold italic sans-serif (likely Poppins or Montserrat Bold Italic)",
+      "headlineWeight": "700-900",
+      "headlineStyle": "italic",
+      "headlineSizes": {
+        "hero": "120px ('Brain')",
+        "label": "48px ('system-1', 'system-2')",
+        "prefix": "36px ('our')"
+      },
+      "bodyFont": "Italic sans-serif, same family, weight 400-500",
+      "bodySizes": {
+        "bullet": "28px ('> fast', '> slow')",
+        "subtitle": "22px ('operat two distinct modes,')"
+      },
+      "logoFont": "Script/cursive handwritten ('EM', 'editmastery')",
+      "logoSize": "40px / 24px",
+      "textColor": "Dark teal-black (#1a2a2a) for body, mint-green (#2ee8a5) for labels and logo",
+      "specialEffects": "Headline numbers ('1','2') sometimes flash/transition between dark and mint color",
+      "notes": "All text is italic. Strong hierarchy: massive hero word -> medium labels -> small bullets. The '>' prefix on bullets gives a command-line / terminal aesthetic."
+    },
+    "animations": {
+      "textEntrance": {
+        "method": "Slide-in from left + fade, italic skew entrance",
+        "duration": "0.4-0.6s per element",
+        "easing": "easeOut (cubic-bezier ~0.2,0.8,0.3,1)",
+        "stagger": "0.6-0.8s between bullet points"
+      },
+      "brainMovement": {
+        "method": "Horizontal slide with easeInOut, ~200-400px travel",
+        "duration": "1.5-2.0s",
+        "easing": "easeInOut",
+        "notes": "Brain slides right for System-1, left for System-2, center for title card"
+      },
+      "dashedCircleDraw": {
+        "method": "strokeDashoffset animation, circle draws clockwise from top",
+        "duration": "1.0s",
+        "easing": "easeOut",
+        "strokeWidth": "3px",
+        "strokeDasharray": "12,8",
+        "radius": "~100px"
+      },
+      "mintGlowPulse": {
+        "method": "Scale pulse 1.0->1.03->1.0 + opacity 0.7->0.85->0.7",
+        "duration": "2.0s loop",
+        "easing": "sinusoidal"
+      },
+      "flowingCurves": {
+        "method": "SVG path with animated strokeDashoffset, continuous flow",
+        "duration": "4-6s loop",
+        "count": "2-3 curves",
+        "color": "#2ee8a5",
+        "opacity": 0.4,
+        "strokeWidth": "2px"
+      },
+      "barcodePosition": {
+        "method": "Instant reposition between scenes (top-left <-> bottom-right)",
+        "notes": "Acts as a persistent UI decoration, changes corner per scene"
+      }
+    },
+    "transitions": {
+      "primary": "Cross-dissolve with directional slide (elements slide in direction of brain movement)",
+      "duration": "1.5-2.0s",
+      "style": "Smooth, no hard cuts. Elements from previous scene slide out while new ones slide in simultaneously.",
+      "loopTransition": "Seamless - end state matches beginning state composition"
+    },
+    "effects": {
+      "gridOverlay": "Thin grey grid lines behind brain, ~40px spacing, opacity 0.05-0.08, covers ~70% of frame center",
+      "mintGlowCircle": "Radial gradient circle, bright mint center (#00f5a0) to transparent edge, placed over brain hemisphere, inside dashed circle, acts as 'highlight zone'",
+      "flowingCurves": "2-3 sinusoidal SVG curves spanning full viewport height, mint green, low opacity, slow continuous animation like ambient energy waves",
+      "motionBlur": "Subtle directional motion blur on brain during slides (~2px)",
+      "endGlitch": "Final frames show slight horizontal glitch/blur distortion on all elements",
+      "notes": "Very minimal effects. The clinical feel comes from restraint. No grain, no heavy post-processing. The grid + glow circle give a 'scientific diagram' feeling."
+    },
+    "rhythm": {
+      "tempo": "Slow, methodical, educational pace",
+      "beatPattern": "Hold (2s) -> Animate title (4s) -> Transition (2s) -> Detail hold with staggered bullets (8s) -> Transition (2s) -> Detail hold (8s) -> Loop reset (4s)",
+      "sceneDuration": "Average 6-8s per content section",
+      "textTiming": "Bullets appear every ~0.8s, giving reading time",
+      "loopCount": "2 full cycles in 44.6s (~22s per cycle)",
+      "notes": "The pacing is deliberately slow and academic. Long holds let the viewer read. Transitions are smooth and unhurried."
+    },
+    "camera": {
+      "movement": "Minimal. Slow horizontal drifts following the brain model. Slight zoom on title card.",
+      "parallax": "Subtle 2-layer parallax: grid background moves ~50% speed of brain foreground",
+      "shake": "None",
+      "zoom": "~3-5% slow push on title card scenes only",
+      "notes": "Camera work is intentionally calm and clinical. No dynamic moves, no energy. Pure information delivery."
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Clinical, educational, calm, scientific, authoritative",
+    "principesAppliques": [
+      "Dual-focus composition: brain always anchors one side, text fills the other, creating clear visual hierarchy",
+      "Mirror symmetry: System-1 (brain-right, text-left) vs System-2 (brain-left, text-right) reinforces conceptual opposition",
+      "Monochrome hero with single accent color creates instant focus hierarchy",
+      "Grid background evokes scientific/analytical context without competing for attention",
+      "Dashed circle + glow creates a 'scanning' or 'analyzing' metaphor over the brain",
+      "Repetition/looping reinforces memory retention of the two systems",
+      "Terminal-style bullet prefix ('>') adds subtle tech/analytical credibility"
+    ],
+    "forces": [
+      "Exceptional clarity - impossible to misunderstand the content",
+      "The mint-glow-on-grey-brain is a striking, memorable visual contrast",
+      "Mirror layout for opposing concepts is pedagogically brilliant",
+      "Restraint in animation keeps focus on content, never on motion for motion's sake",
+      "Seamless loop makes it perfect for social media autoplay",
+      "Consistent visual language throughout - every element serves the educational purpose"
+    ],
+    "faiblesses": [
+      "Very low visual energy - may not stop a fast-scrolling viewer",
+      "The looping structure means 50% of content is repeated, which may feel redundant",
+      "No audio cues or visual beats to emphasize key moments",
+      "Barcode element feels decorative without clear purpose",
+      "Typo in subtitle ('operat' instead of 'operates') suggests template/AI generation",
+      "Could benefit from a stronger opening hook before settling into educational mode"
+    ],
+    "inspiration": "Medical/scientific presentation graphics, Kahneman's 'Thinking Fast and Slow' diagrams, clinical imaging UI, educational YouTube motion graphics (Kurzgesagt-adjacent but more minimal)"
+  },
+
+  "daTemplate": {
+    "name": "Clinical Brain Scan",
+    "description": "Minimal clinical explainer template featuring a monochrome 3D object as hero element with mint-green diagnostic overlays. Two-sided mirror composition alternates the object left/right while text fills the opposing side. Dashed-circle highlight with colored glow scans specific regions. Grid background, flowing ambient curves, and sparse UI chrome (barcode, logo) create a sterile scientific atmosphere. Ideal for educational content explaining dual concepts, comparisons, or anatomical breakdowns.",
+
+    "palette": {
+      "bg": "#d8ece6",
+      "bgAlt": "#e4f0ec",
+      "accent": "#2ee8a5",
+      "accentBright": "#00f5a0",
+      "text": "#1a2a2a",
+      "textSecondary": "#2c4c4c",
+      "highlight": "#1a1a4e",
+      "grid": "rgba(150,180,170,0.08)"
+    },
+
+    "fontStyle": {
+      "headline": { "family": "Inter", "weight": 900, "style": "italic", "size": "120px" },
+      "label": { "family": "Inter", "weight": 700, "style": "italic", "size": "48px" },
+      "body": { "family": "Inter", "weight": 400, "style": "italic", "size": "28px" },
+      "prefix": { "family": "Inter", "weight": 600, "style": "italic", "size": "36px" },
+      "logo": { "family": "Playfair Display", "weight": 400, "style": "italic", "size": "40px" }
+    },
+
+    "elements": [
+      {
+        "id": "hero-object",
+        "type": "image",
+        "description": "Monochrome 3D rendered object (brain, organ, product). Side-profile view. Desaturated grey. ~60% viewport height. Positioned left or right edge, partially cropped.",
+        "position": "alternates: right-center (55%,50%) for concept-A, left-center (-5%,50%) for concept-B, center (50%,45%) for title",
+        "size": "width:65%, height:auto",
+        "zIndex": 3
+      },
+      {
+        "id": "dashed-highlight-circle",
+        "type": "shape",
+        "description": "Circle with dashed navy border (#1a1a4e), strokeWidth 3px, dashArray '12,8', radius ~100px. Overlaps hero object at point of interest. Contains mint-glow fill.",
+        "position": "overlapping hero object's feature zone, center offset ~30% from brain center",
+        "size": "200px diameter",
+        "zIndex": 4
+      },
+      {
+        "id": "mint-glow",
+        "type": "shape",
+        "description": "Radial gradient circle: center #00f5a0 at 100% opacity, edge transparent. Fills inside dashed circle. Pulses subtly (scale 1.0-1.03).",
+        "position": "same center as dashed-highlight-circle",
+        "size": "190px diameter",
+        "zIndex": 2
+      },
+      {
+        "id": "grid-background",
+        "type": "decoration",
+        "description": "Thin horizontal + vertical grid lines, ~40px spacing, color rgba(150,180,170,0.08). Covers central 70% of viewport.",
+        "position": "center",
+        "size": "100% x 80%",
+        "zIndex": 0
+      },
+      {
+        "id": "flowing-curves",
+        "type": "svg-path",
+        "description": "2-3 sinusoidal curves spanning full height. Stroke: #2ee8a5, opacity 0.35, strokeWidth 2px. Animated strokeDashoffset for flow effect.",
+        "position": "spanning full viewport",
+        "size": "100%",
+        "zIndex": 1
+      },
+      {
+        "id": "concept-label",
+        "type": "text",
+        "description": "Bold italic label like 'system-1' or 'system-2'. Color: #2ee8a5 with dark portions. Positioned opposite the hero object.",
+        "position": "left-center when hero is right, right-center when hero is left",
+        "zIndex": 5
+      },
+      {
+        "id": "bullet-list",
+        "type": "text",
+        "description": "Staggered bullet points with '>' prefix. Dark italic text, 28px. Each appears with slide-in + typewriter timing.",
+        "position": "below concept-label, left-aligned, ~20px line-height gap",
+        "zIndex": 5
+      },
+      {
+        "id": "barcode-chrome",
+        "type": "decoration",
+        "description": "Standard UPC barcode graphic, black, ~120x40px. Alternates between top-left and bottom-right corners per scene.",
+        "position": "corner, alternating",
+        "size": "120x40px",
+        "zIndex": 6
+      },
+      {
+        "id": "logo-mark",
+        "type": "text",
+        "description": "Script 'EM' text in mint green, Playfair Display italic, top-right quadrant.",
+        "position": "top-right (70%,8%)",
+        "size": "40px",
+        "zIndex": 6
+      },
+      {
+        "id": "watermark",
+        "type": "text",
+        "description": "'editmastery' in mint green cursive italic, bottom-center.",
+        "position": "bottom-center (50%,92%)",
+        "size": "24px",
+        "zIndex": 6
+      }
+    ],
+
+    "camera": {
+      "default": { "x": 0, "y": 0, "zoom": 1.0 },
+      "titlePush": { "x": 0, "y": 0, "zoom": 1.05, "duration": "4s", "easing": "easeInOut" },
+      "panRight": { "x": 30, "y": 0, "zoom": 1.0, "duration": "1.5s", "easing": "easeInOut" },
+      "panLeft": { "x": -30, "y": 0, "zoom": 1.0, "duration": "1.5s", "easing": "easeInOut" },
+      "parallax": { "layers": 2, "bgSpeed": 0.5, "fgSpeed": 1.0 },
+      "notes": "Extremely calm camera. Only horizontal pans following the hero object. No shake, no dramatic zooms."
+    },
+
+    "elementMotion": {
+      "heroSlide": {
+        "type": "translateX",
+        "from": "55%",
+        "to": "-5%",
+        "duration": "2.0s",
+        "easing": "easeInOut",
+        "description": "Hero object slides horizontally between left and right positions"
+      },
+      "textSlideIn": {
+        "type": "translateX + opacity",
+        "from": { "x": "-40px", "opacity": 0 },
+        "to": { "x": "0px", "opacity": 1 },
+        "duration": "0.5s",
+        "easing": "easeOut",
+        "stagger": "0.7s",
+        "description": "Text elements slide in from the side with fade, staggered timing"
+      },
+      "dashedCircleDraw": {
+        "type": "strokeDashoffset",
+        "from": "628",
+        "to": "0",
+        "duration": "1.0s",
+        "easing": "easeOut",
+        "description": "Dashed circle draws itself clockwise"
+      },
+      "glowPulse": {
+        "type": "scale + opacity",
+        "keyframes": [
+          { "t": 0, "scale": 1.0, "opacity": 0.7 },
+          { "t": 0.5, "scale": 1.03, "opacity": 0.85 },
+          { "t": 1.0, "scale": 1.0, "opacity": 0.7 }
+        ],
+        "duration": "2.0s",
+        "loop": true,
+        "description": "Mint glow circle pulses gently to simulate 'scanning' effect"
+      },
+      "curveFlow": {
+        "type": "strokeDashoffset",
+        "speed": "continuous, ~50px/s",
+        "loop": true,
+        "description": "Flowing curves animate continuously like energy waves"
+      }
+    },
+
+    "sceneStructure": [
+      {
+        "id": "title",
+        "duration": "4-6s",
+        "layout": "hero-center, title-text-left-overlapping, flowing-curves",
+        "camera": "slow push-in 5%"
+      },
+      {
+        "id": "concept-a",
+        "duration": "8-10s",
+        "layout": "hero-right, label+bullets-left, dashed-circle on hero, grid-bg",
+        "camera": "static with subtle drift right"
+      },
+      {
+        "id": "concept-b",
+        "duration": "8-10s",
+        "layout": "hero-left (mirrored), label+bullets-right, dashed-circle on hero, grid-bg",
+        "camera": "static with subtle drift left"
+      },
+      {
+        "id": "loop-reset",
+        "duration": "2s",
+        "layout": "transition back to title",
+        "camera": "reset to center"
+      }
+    ],
+
+    "signatureAnimations": [
+      {
+        "name": "MirrorSwap",
+        "toolkitComponent": "none (custom)",
+        "description": "Hero object slides from one side to the opposite while text mirror-swaps. The entire composition flips left-right between concept-A and concept-B scenes.",
+        "implementation": "Animate hero translateX from 55% to -5% with easeInOut over 2s. Simultaneously slide text from left to right. This creates a visual 'debate' between two concepts."
+      },
+      {
+        "name": "DashedCircleScan",
+        "toolkitComponent": "MaskExpand (adapted)",
+        "description": "Dashed circle draws itself around a region of interest on the hero object, then fills with colored glow. Evokes medical scanning / diagnostic imaging.",
+        "implementation": "SVG circle, stroke:#1a1a4e, strokeDasharray:'12,8', animate strokeDashoffset from circumference to 0 over 1s. Simultaneously scale-in the mint radial gradient fill from 0 to 1."
+      },
+      {
+        "name": "StaggeredBullets",
+        "toolkitComponent": "Typewriter or CharStagger",
+        "description": "Bullet points appear one by one with slide-in from left and typewriter reveal of text. Each prefixed with '>' terminal-style marker.",
+        "implementation": "Each bullet: translateX(-40px)->0 + opacity(0)->1 over 0.5s easeOut. Stagger delay 0.7s between bullets. Text may additionally use CharStagger for character-by-character reveal."
+      }
+    ],
+
+    "signatureEffects": [
+      {
+        "name": "GridOverlay",
+        "toolkitEffect": "Dots (adapted to lines)",
+        "description": "Subtle grid of thin lines behind the hero object creating a scientific/analytical backdrop",
+        "params": { "spacing": 40, "color": "rgba(150,180,170,0.08)", "lineWidth": 1 }
+      },
+      {
+        "name": "FlowingEnergyCurves",
+        "toolkitEffect": "PathFollower (adapted)",
+        "description": "Animated sinusoidal SVG curves flowing continuously across the background, suggesting ambient energy or neural pathways",
+        "params": { "count": 3, "color": "#2ee8a5", "opacity": 0.35, "strokeWidth": 2, "speed": "4s loop" }
+      },
+      {
+        "name": "MintGlowHighlight",
+        "toolkitEffect": "none (custom radial gradient)",
+        "description": "Radial gradient circle used as a colored highlight overlay on the monochrome hero object. Creates the illusion of selective colorization.",
+        "params": { "centerColor": "#00f5a0", "edgeColor": "transparent", "radius": 95, "pulseScale": 1.03, "pulseDuration": "2s" }
+      }
+    ],
+
+    "imageStyle": {
+      "treatment": "Monochrome / desaturated grey",
+      "rendering": "3D rendered, high-detail sculpt, soft studio lighting, slight ambient occlusion shadow",
+      "cropping": "Partial crop at edges - object extends beyond frame by ~20% on positioning side",
+      "overlay": "Selective colorization via mint-glow radial gradient over specific region",
+      "notes": "The monochrome treatment is critical. The hero object must be grey/desaturated so the mint accent color overlay creates maximum contrast."
+    },
+
+    "moodKeywords": [
+      "clinical",
+      "scientific",
+      "educational",
+      "minimal",
+      "sterile",
+      "diagnostic",
+      "calm",
+      "authoritative",
+      "mint-sage",
+      "monochrome-with-accent"
+    ],
+
+    "bestFor": [
+      "Educational explainers (dual-concept comparisons)",
+      "Psychology / neuroscience content",
+      "Medical / health infographics",
+      "Product feature comparisons (A vs B)",
+      "Scientific concept breakdowns",
+      "LinkedIn / professional social media content",
+      "Looping social media autoplay videos"
+    ]
+  }
+}

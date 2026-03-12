@@ -1,0 +1,584 @@
+{
+  "name": "Velvet Throne",
+  "sourceFile": "motion_02.mp4",
+  "duration": 27.5,
+  "resolution": { "width": 720, "height": 1280 },
+  "fps": 24,
+  "totalFrames": 660,
+
+  "overview": "A premium business-oriented motion piece using deep purple/violet monochromatic palette with flat-vector illustration style. Features a looping 3-scene narrative: a businessman on a throne (power), a thinker on a lightbulb (chaos/struggle), and a worker at a desk with clock (grind/urgency). Scenes cycle with aggressive zoom-pan transitions. Typography is bold sans-serif captions that fade in/out. The entire piece loops approximately 3 times over its 27.5s duration.",
+
+  "quoi": {
+    "type": "illustrated-narrative-loop",
+    "elements": [
+      "flat-vector businessman illustration (dark silhouette with purple highlights)",
+      "throne/armchair on stepped pedestal",
+      "broken lightbulb with thinker figure",
+      "upward arrow chart element",
+      "desk/workstation with paper stack",
+      "large analog clock (background element)",
+      "coffee mug on desk",
+      "bold sans-serif caption text"
+    ],
+    "scenes": [
+      {
+        "id": "S1-throne",
+        "label": "Throne - Power/Authority",
+        "startFrame": 0,
+        "endFrame": 72,
+        "durationFrames": 72,
+        "durationSec": 3.0,
+        "background": {
+          "type": "gradient",
+          "direction": "radial-from-center",
+          "colors": ["#4a1a6b", "#2a0845", "#1a0530"],
+          "description": "Deep purple radial gradient, lighter in center behind figure, darker at edges and top corners"
+        },
+        "elements": [
+          {
+            "id": "throne-figure",
+            "type": "illustration",
+            "description": "Flat-vector businessman sitting confidently in oversized armchair/throne, legs crossed, arms resting on armrests. Figure is mostly dark silhouette (#0d0d1a) with purple highlights (#6b3fa0) on suit lapels, tie, and chair edges. White thin lines for shirt collar detail.",
+            "position": { "x": "50%", "y": "58%", "anchor": "center" },
+            "size": { "width": "65%", "height": "50%" },
+            "animation": {
+              "enter": {
+                "technique": "scale-up-with-fade",
+                "from": { "scale": 0.85, "opacity": 0 },
+                "to": { "scale": 1.0, "opacity": 1 },
+                "duration": 12,
+                "easing": "easeOut"
+              },
+              "during": {
+                "technique": "subtle-float",
+                "description": "Very slight Y oscillation ~2px, barely perceptible",
+                "amplitude": 2,
+                "period": 48
+              },
+              "exit": {
+                "technique": "zoom-pan-out",
+                "description": "Camera zooms into figure rapidly while panning right, illustration exits left",
+                "from": { "scale": 1.0, "x": 0 },
+                "to": { "scale": 2.5, "x": -400 },
+                "duration": 10,
+                "easing": "easeInCubic"
+              }
+            }
+          },
+          {
+            "id": "throne-pedestal",
+            "type": "illustration",
+            "description": "Stepped pedestal/staircase leading up to throne. 4 visible steps. Steps alternate between white (#e8e0f0) treads and purple (#5c2d91) risers. Platform at top is purple (#6b3fa0).",
+            "position": { "x": "50%", "y": "82%", "anchor": "center" },
+            "size": { "width": "80%", "height": "25%" },
+            "animation": {
+              "enter": {
+                "technique": "slide-up",
+                "from": { "y": 100, "opacity": 0 },
+                "to": { "y": 0, "opacity": 1 },
+                "duration": 14,
+                "delay": 2,
+                "easing": "easeOut"
+              }
+            }
+          },
+          {
+            "id": "S1-text",
+            "type": "text",
+            "content": "Running a business in Dubai?",
+            "position": { "x": "8%", "y": "25%", "anchor": "top-left" },
+            "style": {
+              "fontFamily": "sans-serif (likely Inter or Poppins)",
+              "fontWeight": 700,
+              "fontSize": 38,
+              "color": "#ffffff",
+              "letterSpacing": -0.5,
+              "lineHeight": 1.15
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-in",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 1 },
+                "duration": 8,
+                "delay": 4,
+                "easing": "linear",
+                "toolkitMap": "CharStagger"
+              },
+              "during": {
+                "technique": "hold",
+                "duration": 48
+              },
+              "exit": {
+                "technique": "fade-out-with-zoom",
+                "from": { "opacity": 1, "scale": 1 },
+                "to": { "opacity": 0, "scale": 1.3 },
+                "duration": 8,
+                "easing": "easeIn"
+              }
+            }
+          }
+        ],
+        "transition": {
+          "type": "zoom-pan-wipe",
+          "direction": "zoom-in-pan-right",
+          "duration": 10,
+          "description": "Aggressive zoom into the scene center while panning right. The illustration scales up past the viewport creating a natural wipe to the next scene. Scale goes from 1.0 to ~2.5x."
+        }
+      },
+      {
+        "id": "S2-chaos",
+        "label": "Chaos - Struggle/Overwhelm",
+        "startFrame": 72,
+        "endFrame": 168,
+        "durationFrames": 96,
+        "durationSec": 4.0,
+        "background": {
+          "type": "gradient",
+          "direction": "radial-from-center",
+          "colors": ["#3d1566", "#1a0a3d", "#0d0520"],
+          "description": "Darker purple gradient than S1, more navy-leaning, moody atmosphere"
+        },
+        "elements": [
+          {
+            "id": "lightbulb-thinker",
+            "type": "illustration",
+            "description": "Businessman sitting in 'The Thinker' pose on a large broken/fallen lightbulb. Lightbulb lies on its side, screw base pointing left. Figure is dark silhouette (#0d0d1a) with thin white edge lines for suit details. Lightbulb has purple glass (#4a2080) with lighter purple highlights.",
+            "position": { "x": "45%", "y": "62%", "anchor": "center" },
+            "size": { "width": "60%", "height": "40%" },
+            "animation": {
+              "enter": {
+                "technique": "scale-up-from-center",
+                "from": { "scale": 0.7, "opacity": 0 },
+                "to": { "scale": 1.0, "opacity": 1 },
+                "duration": 12,
+                "easing": "easeOut",
+                "springConfig": "heavy"
+              },
+              "during": {
+                "technique": "none-static"
+              },
+              "exit": {
+                "technique": "zoom-pan-out",
+                "from": { "scale": 1.0 },
+                "to": { "scale": 2.2, "x": -300 },
+                "duration": 10,
+                "easing": "easeInCubic"
+              }
+            }
+          },
+          {
+            "id": "arrow-chart",
+            "type": "illustration",
+            "description": "Upward-pointing zigzag arrow chart behind and to the right of the thinker. Purple (#6b3fa0) with sharp angular segments going up-right. Arrow head points upward.",
+            "position": { "x": "72%", "y": "55%", "anchor": "center" },
+            "size": { "width": "35%", "height": "45%" },
+            "animation": {
+              "enter": {
+                "technique": "draw-in-from-bottom",
+                "from": { "clipPath": "inset(100% 0 0 0)", "opacity": 0 },
+                "to": { "clipPath": "inset(0 0 0 0)", "opacity": 1 },
+                "duration": 18,
+                "delay": 6,
+                "easing": "easeOut",
+                "toolkitMap": "PathFollower"
+              }
+            }
+          },
+          {
+            "id": "S2-text",
+            "type": "text",
+            "content": "It's chaos",
+            "position": { "x": "28%", "y": "25%", "anchor": "top-left" },
+            "style": {
+              "fontFamily": "sans-serif (likely Inter or Poppins)",
+              "fontWeight": 700,
+              "fontSize": 36,
+              "color": "#ffffff",
+              "letterSpacing": -0.3
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-in",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 1 },
+                "duration": 8,
+                "delay": 4,
+                "easing": "linear",
+                "toolkitMap": "CharStagger"
+              },
+              "during": {
+                "technique": "hold",
+                "duration": 72
+              },
+              "exit": {
+                "technique": "fade-out",
+                "duration": 8,
+                "easing": "easeIn"
+              }
+            }
+          }
+        ],
+        "transition": {
+          "type": "zoom-pan-wipe",
+          "direction": "zoom-in-pan-right",
+          "duration": 10,
+          "description": "Same aggressive zoom-in as S1 exit. Scale ramps from 1.0 to ~2.5x while panning, creating continuous motion feel."
+        }
+      },
+      {
+        "id": "S3-grind",
+        "label": "Grind - Time Pressure",
+        "startFrame": 168,
+        "endFrame": 264,
+        "durationFrames": 96,
+        "durationSec": 4.0,
+        "background": {
+          "type": "gradient",
+          "direction": "radial-from-center",
+          "colors": ["#4a1a6b", "#2a0845", "#1a0530"],
+          "description": "Purple gradient similar to S1, slightly warmer. Floor area has subtle blue-purple (#1a1040) shadow."
+        },
+        "elements": [
+          {
+            "id": "clock-bg",
+            "type": "illustration",
+            "description": "Large analog clock face as background element, semi-transparent (~40% opacity). Light purple/lavender (#b8a0d4) ring and tick marks. Clock hands at roughly 10:10 position. Diameter ~65% of viewport width. Centered behind the desk worker.",
+            "position": { "x": "55%", "y": "48%", "anchor": "center" },
+            "size": { "width": "65%", "height": "auto-aspect" },
+            "animation": {
+              "enter": {
+                "technique": "scale-fade-in",
+                "from": { "scale": 0.8, "opacity": 0 },
+                "to": { "scale": 1.0, "opacity": 0.4 },
+                "duration": 14,
+                "easing": "easeOut"
+              },
+              "during": {
+                "technique": "slow-rotate",
+                "description": "Clock hands rotate very slowly clockwise, subtle motion indicating time passing",
+                "rotationPerSecond": 2,
+                "direction": "clockwise"
+              }
+            }
+          },
+          {
+            "id": "desk-worker",
+            "type": "illustration",
+            "description": "Silhouette of businessman at desk working on computer. Figure sits in office chair, hunched forward typing. Monitor on left, tall stack of papers/documents between monitor and figure (~8-10 sheets, white/light purple #d0c8e0). Coffee mug on far left of desk. Desk is simple T-shape, all in dark silhouette (#0d0d1a). Chair has visible wheels.",
+            "position": { "x": "50%", "y": "60%", "anchor": "center" },
+            "size": { "width": "75%", "height": "50%" },
+            "animation": {
+              "enter": {
+                "technique": "slide-up-fade",
+                "from": { "y": 60, "opacity": 0 },
+                "to": { "y": 0, "opacity": 1 },
+                "duration": 14,
+                "delay": 4,
+                "easing": "easeOut"
+              },
+              "during": {
+                "technique": "subtle-typing-motion",
+                "description": "Very slight bobbing of figure suggesting typing activity"
+              },
+              "exit": {
+                "technique": "zoom-pan-out",
+                "from": { "scale": 1.0 },
+                "to": { "scale": 2.0, "x": -200 },
+                "duration": 10,
+                "easing": "easeInCubic"
+              }
+            }
+          },
+          {
+            "id": "floor-shadow",
+            "type": "shape",
+            "description": "Dark elliptical shadow beneath desk and chair on the floor. Dark purple-blue (#12082a).",
+            "position": { "x": "50%", "y": "88%", "anchor": "center" },
+            "size": { "width": "50%", "height": "6%" }
+          },
+          {
+            "id": "S3-text",
+            "type": "text",
+            "content": "vendors, delays, and never-ending follow-ups!",
+            "position": { "x": "8%", "y": "22%", "anchor": "top-left" },
+            "style": {
+              "fontFamily": "sans-serif (likely Inter or Poppins)",
+              "fontWeight": 700,
+              "fontSize": 30,
+              "color": "#ffffff",
+              "letterSpacing": -0.3,
+              "lineHeight": 1.2
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-in",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 1 },
+                "duration": 8,
+                "delay": 6,
+                "easing": "linear",
+                "toolkitMap": "CharStagger"
+              },
+              "during": {
+                "technique": "hold",
+                "duration": 72
+              },
+              "exit": {
+                "technique": "fade-out",
+                "duration": 8,
+                "easing": "easeIn"
+              }
+            }
+          }
+        ],
+        "transition": {
+          "type": "zoom-pan-wipe",
+          "direction": "zoom-in-pan-right",
+          "duration": 10,
+          "description": "Same zoom-pan transition back to S1 throne scene, creating the loop."
+        }
+      }
+    ],
+    "loopStructure": {
+      "description": "The 3 scenes loop approximately 2.5 times over the 27.5s duration. Each full cycle is ~11s (3s+4s+4s). The transitions are seamless zoom-pan wipes that maintain visual momentum.",
+      "cycleCount": 2.5,
+      "cycleDuration": 11.0
+    }
+  },
+
+  "comment": {
+    "palette": {
+      "primary": "#4a1a6b",
+      "secondary": "#6b3fa0",
+      "dark": "#0d0520",
+      "accent": "#b8a0d4",
+      "text": "#ffffff",
+      "silhouette": "#0d0d1a",
+      "highlights": "#5c2d91",
+      "stepsWhite": "#e8e0f0",
+      "paperStack": "#d0c8e0",
+      "description": "Strictly monochromatic purple palette ranging from near-black (#0d0520) to lavender (#b8a0d4). No warm colors at all. White used only for text and step treads. Creates a premium, nocturnal, corporate mood."
+    },
+    "typography": {
+      "primary": {
+        "family": "Sans-serif, geometric (Inter/Poppins style)",
+        "weight": 700,
+        "sizes": [30, 36, 38],
+        "color": "#ffffff",
+        "case": "sentence-case",
+        "letterSpacing": "-0.3 to -0.5px",
+        "position": "top-quarter of viewport, left-aligned with ~8% left margin"
+      },
+      "notes": "Text appears as simple captions. No decorative typography. One line of text per scene. Clean and readable against dark backgrounds. Text fades in after scene illustration settles."
+    },
+    "animations": {
+      "sceneEnter": "Scale-up from ~0.7-0.85 with fade, 12-14 frames, easeOut",
+      "sceneExit": "Aggressive zoom to 2.0-2.5x with horizontal pan (-200 to -400px), 10 frames, easeInCubic",
+      "textEnter": "Simple fade-in, 8 frames, with 4-6 frame delay after scene enter",
+      "textExit": "Fade-out (sometimes with slight scale-up to 1.3x), 8 frames",
+      "backgroundElements": "Slow subtle motion (clock rotation, gentle float)",
+      "overallTempo": "Moderate-fast. Scenes hold for 3-4s then aggressively zoom-transition. Loop creates relentless energy."
+    },
+    "transitions": {
+      "type": "zoom-pan-wipe",
+      "description": "All transitions use the same technique: the current scene rapidly zooms in (scale 2.0-2.5x) while panning horizontally, causing the illustration to fly past the viewport edges. The next scene then scales up from slightly smaller. This creates a continuous camera-dolly feel.",
+      "duration": 10,
+      "easing": "easeInCubic for exit, easeOut for enter",
+      "toolkitMap": "MaskExpand or custom scale/translate spring"
+    },
+    "effects": {
+      "applied": [
+        {
+          "name": "Vignette",
+          "intensity": 0.6,
+          "description": "Strong vignette on all scenes, darkening edges significantly, especially top corners"
+        },
+        {
+          "name": "Grain",
+          "intensity": 0.15,
+          "description": "Subtle film grain visible on solid purple backgrounds, adds texture"
+        }
+      ],
+      "notUsed": "No chromatic aberration, no glitch, no bokeh, no light leaks. Very clean and controlled."
+    },
+    "rhythm": {
+      "bpm": "Not music-synced; visual rhythm from loop cadence",
+      "pattern": "3s hold - 0.4s transition - 4s hold - 0.4s transition - 4s hold - 0.4s transition (repeat)",
+      "pacing": "Medium-fast. The aggressive zoom transitions create urgency between calm holds."
+    },
+    "camera": {
+      "type": "virtual-dolly-zoom",
+      "behavior": "Static during scene holds with very subtle float. During transitions, aggressive zoom-in + horizontal pan simulating a fast dolly move.",
+      "shake": "none",
+      "drift": "minimal Y-axis float during holds (~2px amplitude)"
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Urgent, corporate-premium, slightly oppressive. The deep purple palette combined with silhouette figures creates a serious, almost film-noir business atmosphere. The relentless looping reinforces the 'chaos' message.",
+    "principesAppliques": [
+      "Monochromatic color discipline - entire piece uses only purple spectrum + white",
+      "Flat-vector illustration style with silhouette figures for universal appeal",
+      "Aggressive zoom transitions maintain momentum and energy",
+      "Looping narrative structure reinforces the cyclical nature of business chaos",
+      "Minimal typography - one short caption per scene, high readability",
+      "Background elements (clock, arrow) add narrative depth without clutter"
+    ],
+    "forces": [
+      "Very strong visual identity through strict monochromatic palette",
+      "Zoom-pan transitions are smooth and create continuous motion feel",
+      "Illustration style is polished and professional",
+      "Text is perfectly timed - appears after scene settles, disappears before transition",
+      "Loop is nearly seamless - maintains viewer engagement"
+    ],
+    "faiblesses": [
+      "Only 3 scenes in the loop - becomes repetitive after 2 cycles",
+      "No audio cues or music-sync visible in motion",
+      "Transition technique is always identical - no variation",
+      "Text animation is basic (only fade) - could benefit from more dynamic entry",
+      "The zoom-in during transition at frame 20 (visible in sampled frame) shows the illustration at extreme close-up which breaks the illusion briefly"
+    ],
+    "inspiration": "Corporate explainer / SaaS product ad motion graphics. Reminiscent of Notion, Linear, or Ramp brand videos. The illustration style echoes editorial illustrations from financial publications adapted for social media vertical format."
+  },
+
+  "daTemplate": {
+    "name": "Velvet Throne",
+    "description": "A monochromatic purple looping narrative with flat-vector silhouette illustrations, bold sans-serif captions, and aggressive zoom-pan transitions between scenes. Premium corporate aesthetic with film-noir undertones.",
+    "palette": {
+      "bg": "#0d0520",
+      "bgGradientMid": "#4a1a6b",
+      "bgGradientLight": "#6b3fa0",
+      "fg": "#ffffff",
+      "silhouette": "#0d0d1a",
+      "highlight": "#b8a0d4",
+      "accent": "#5c2d91",
+      "secondary": "#e8e0f0"
+    },
+    "fontStyle": {
+      "primary": {
+        "family": "Inter or Poppins (geometric sans-serif)",
+        "weight": 700,
+        "sizeRange": "30-38px at 720w (scale to 45-57px at 1080w)",
+        "color": "#ffffff",
+        "letterSpacing": "-0.5px",
+        "position": "top-quarter, left-aligned, 8% left margin"
+      },
+      "notes": "Single-line or short captions only. No multi-paragraph text. Sentence case."
+    },
+    "elements": [
+      "Flat-vector silhouette illustration (main subject per scene)",
+      "Background symbolic element (clock, chart arrow, pedestal steps)",
+      "Single bold caption text per scene",
+      "Radial gradient background",
+      "Floor shadow ellipse"
+    ],
+    "camera": {
+      "hold": {
+        "type": "near-static",
+        "drift": "subtle Y-float, 2px amplitude, 48-frame period"
+      },
+      "transition": {
+        "type": "zoom-pan-dolly",
+        "scaleFrom": 1.0,
+        "scaleTo": 2.5,
+        "panX": -400,
+        "duration": 10,
+        "easing": "easeInCubic"
+      }
+    },
+    "elementMotion": {
+      "illustrationEnter": {
+        "technique": "scale-up-fade",
+        "scaleFrom": 0.8,
+        "scaleTo": 1.0,
+        "opacityFrom": 0,
+        "opacityTo": 1,
+        "duration": 12,
+        "easing": "easeOut",
+        "spring": "heavy"
+      },
+      "textEnter": {
+        "technique": "fade-in",
+        "duration": 8,
+        "delay": 4,
+        "toolkitMap": "CharStagger with subtle opacity per character"
+      },
+      "textExit": {
+        "technique": "fade-out",
+        "duration": 8,
+        "easing": "easeIn"
+      },
+      "backgroundElement": {
+        "technique": "slow-ambient-motion",
+        "examples": ["clock hands rotate 2deg/s", "arrow draws in via PathFollower"]
+      }
+    },
+    "sceneStructure": {
+      "pattern": "3-scene loop with identical transition style",
+      "sceneDurations": [72, 96, 96],
+      "transitionDuration": 10,
+      "totalCycleFrames": 264,
+      "loopSeamless": true,
+      "sceneTemplate": {
+        "layers": [
+          "Z0: radial gradient background",
+          "Z1: background symbolic element (clock, arrow) at 30-40% opacity",
+          "Z2: main silhouette illustration",
+          "Z3: caption text",
+          "Z4: vignette overlay"
+        ]
+      }
+    },
+    "signatureAnimations": [
+      {
+        "name": "zoom-pan-dolly-transition",
+        "description": "Scene exits by rapidly scaling up to 2.5x while panning horizontally, creating a cinematic dolly-zoom effect. Next scene enters from slightly scaled down. All transitions use this same technique for consistency.",
+        "implementation": {
+          "exit": "interpolate(frame, [startExit, endExit], [1, 2.5], {easing: Easing.in(Easing.cubic)}) for scale; interpolate same range [0, -400] for translateX",
+          "enter": "interpolate(frame, [startEnter, endEnter], [0.8, 1.0], {easing: Easing.out(Easing.cubic)}) for scale; fade opacity 0 to 1"
+        },
+        "toolkitMap": "MaskExpand (for clip-based variant) or raw interpolate"
+      },
+      {
+        "name": "caption-fade-hold-fade",
+        "description": "Text fades in 8 frames after 4-6 frame delay, holds for scene duration, fades out 8 frames before transition. Simple but effective.",
+        "toolkitMap": "CharStagger with stagger=0 for simple fade, or raw opacity interpolate"
+      }
+    ],
+    "signatureEffects": [
+      {
+        "name": "Vignette",
+        "settings": { "intensity": 0.6, "color": "#000000", "radius": 0.7 }
+      },
+      {
+        "name": "Grain",
+        "settings": { "intensity": 0.15, "size": 1.5 }
+      }
+    ],
+    "imageStyle": {
+      "type": "flat-vector-silhouette",
+      "description": "Geometric flat-vector illustrations with strong silhouette shapes. Figures are nearly black with thin white or light purple edge lines for detail (suit lapels, tie, collar). No faces - figures are anonymous/universal. Purple lighting highlights on 3D-ish surfaces (chair, lightbulb). Minimal detail, maximum shape impact.",
+      "colorTreatment": "Monochromatic purple. Shadows are near-black, highlights are lavender. No other hue family.",
+      "edgeStyle": "Clean vector edges, no hand-drawn quality",
+      "lightingDirection": "Center-front ambient with subtle top-down for shadow casting"
+    },
+    "moodKeywords": [
+      "corporate-premium",
+      "nocturnal",
+      "urgent",
+      "monochromatic",
+      "silhouette",
+      "editorial",
+      "looping",
+      "film-noir"
+    ],
+    "bestFor": [
+      "SaaS product teasers",
+      "Business service ads (consulting, fintech, operations)",
+      "LinkedIn/Instagram vertical video ads",
+      "Problem-agitation content (before solution reveal)",
+      "Corporate brand storytelling with minimal text"
+    ]
+  }
+}

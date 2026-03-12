@@ -1,0 +1,239 @@
+{
+  "name": "Olive Agency Promo",
+  "sourceFile": "motion_10.mp4",
+  "duration": 30,
+  "resolution": "720x1280",
+  "fps": 30,
+  "overview": "Digital marketing agency promotional reel on olive-green radial gradient background. Looping structure: hook question, brand reveal with logo, service showcase via icon network diagram, then repeats. Corporate explainer style with flat icons, line-art illustrations, and bold two-tone typography.",
+
+  "quoi": {
+    "type": "agency-promo-reel",
+    "elements": [
+      "radial gradient background (dark olive center fading to black edges)",
+      "bold two-color text blocks (orange headlines + white body)",
+      "horizontal white underline rule as text separator",
+      "animated bar chart with cyan bars and white axes",
+      "Syfrows brand logo (green 3D cube icon + white wordmark)",
+      "line-art lightbulb illustration with thin cyan stroke",
+      "red pencil-rocket illustration (flat design)",
+      "concentric circles (white stroke ring + inner blue fill ring)",
+      "blue central hub circle with logo",
+      "icon network diagram: ~16 service icons in white circles connected by thin green/white orthogonal connector lines",
+      "service label pills (white background, dark text, thin border)",
+      "dashed vertical line as axis/separator"
+    ],
+    "scenes": [
+      {
+        "id": "S1-hook",
+        "label": "Hook Question",
+        "frames": "0001-0025",
+        "time": "0.0s-5.0s",
+        "description": "Opens on pure olive gradient. Text builds line-by-line: 'Looking for' (orange, bold) with white underline rule sliding in above, then 'a way to' (white, bold) below with underline repositioning beneath it. Then quick cut to single word 'brand?' (orange) centered lower-third. Then bar chart animates in from left with text 'grow your brand?' sliding in beside it. Cyan bar grows upward to 9%, second shorter bar appears.",
+        "layout": "center-middle text, then left-anchored chart + right text",
+        "motion": "line-by-line text reveal with horizontal rule wipe, scale-pop on individual words, bar chart grows upward with spring"
+      },
+      {
+        "id": "S2-brand-reveal",
+        "label": "Brand Reveal",
+        "frames": "0030-0050",
+        "time": "6.0s-10.0s",
+        "description": "Syfrows logo slides in from left with green 3D cube. Text builds: 'Let our' (white, lighter weight) then 'Syfrows' (orange, bold) beside logo, then 'Help You Grow' (white, bold) below. Vertical white line appears as left-edge accent. Then quick transition to 'We Can Start Right Now!' with 'We Can Start' in orange and 'Right Now!' in white bold larger size.",
+        "layout": "center-middle, logo left-aligned to text block, vertical accent line",
+        "motion": "slide-in from left for logo, typewriter-style text reveal line by line, vertical line draws downward"
+      },
+      {
+        "id": "S3-experience",
+        "label": "Experience Badge",
+        "frames": "0060",
+        "time": "12.0s",
+        "description": "Red pencil-rocket icon drops from top. Concentric circle badge appears center: outer thin white ring, inner ring, text '3+ Years of Experience' rotated ~-45deg inside circle. Dashed vertical line through center as axis.",
+        "layout": "center-center, icon above badge, dashed vertical axis",
+        "motion": "rocket drops from top with bounce, circle scales from 0 with elastic spring, text rotates into position, dashed line draws downward"
+      },
+      {
+        "id": "S4-team-services",
+        "label": "Team & Services",
+        "frames": "0070-0080",
+        "time": "14.0s-16.0s",
+        "description": "Line-art lightbulb illustration (thin cyan/white stroke) appears left with text 'We're the team,' (orange bold) and 'bring ideas to life' (orange bold) right of bulb. Then camera zooms in on upper portion while service label pills stagger in below: 'Digital Marketing', 'Branding', 'Web Development', 'and many more...' in white pill badges with thin dark border, staggered left-right positions.",
+        "layout": "left illustration + right text, then staggered pills below",
+        "motion": "lightbulb line-draws stroke by stroke, text slides in from right, pills pop in with stagger delay ~150ms each, slight bounce"
+      },
+      {
+        "id": "S5-network-hub",
+        "label": "Service Network Hub",
+        "frames": "0090-0110",
+        "time": "18.0s-22.0s",
+        "description": "Blue concentric circle hub scales up center with Syfrows logo inside. Then ~16 small white service icon circles (Branding, UI/UX, SMM, SEO, code, mobile, analytics, target, barcode, megaphone, gear, dollar, chart, clipboard, pie chart, video) fly out to orbital positions. Thin orthogonal connector lines (green/white) draw from hub to each icon creating a network/mind-map diagram.",
+        "layout": "radial network diagram, central hub with icons distributed in roughly 3 concentric rings",
+        "motion": "hub scales from 0 with elastic spring, icons fly outward from center to final positions with stagger, connector lines draw along orthogonal paths (right-angle bends) sequentially"
+      },
+      {
+        "id": "S6-black-reset",
+        "label": "Black Reset",
+        "frames": "0120",
+        "time": "24.0s",
+        "description": "Full black frame. Brief pause/reset before the loop restarts.",
+        "layout": "full black",
+        "motion": "hard cut to black, no transition"
+      },
+      {
+        "id": "S7-loop-restart",
+        "label": "Loop Restart",
+        "frames": "0130-0150",
+        "time": "26.0s-30.0s",
+        "description": "Exact repeat of S1-S2 sequence. 'Looking for a way to' text rebuild, bar chart, then 'Let our Syfrows' brand reveal. Confirms this is a looping reel.",
+        "layout": "same as S1-S2",
+        "motion": "same as S1-S2"
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "background": "radial gradient from #4a6b0f (olive green center) to #1a2600 (near-black edges)",
+      "primary": "#e8a012 (warm amber/orange for headlines)",
+      "secondary": "#ffffff (white for body text and line elements)",
+      "accent1": "#4a9edb (medium blue for hub circles)",
+      "accent2": "#3dd8d8 (cyan for chart bars and lightbulb stroke)",
+      "accent3": "#c0392b (red for pencil-rocket icon)",
+      "accent4": "#5cb338 (green for Syfrows logo cube and connector lines)",
+      "note": "Very limited palette. Olive gradient is the entire world. Orange-on-green is the dominant contrast pair."
+    },
+    "typography": {
+      "headline": "Bold sans-serif (~700-900 weight), likely Montserrat or Poppins, tracked tight, orange #e8a012, ~48-64px equivalent",
+      "body": "Same sans-serif family, bold white, ~36-48px equivalent",
+      "labels": "Medium weight sans-serif, dark text on white pill backgrounds, ~18-24px",
+      "stats": "Same sans-serif, white, ~24px for axis labels and percentages",
+      "hierarchy": "Two-level only: orange headline words vs white supporting words within same text block, no size difference just color difference",
+      "underlineRule": "Thin white horizontal line (~2px) used as text separator/accent, slides in with text"
+    },
+    "animations": {
+      "textReveal": "Line-by-line build, each line slides in from right or pops in with slight scale, ~400ms per line with ~200ms gap",
+      "underlineWipe": "Horizontal white rule wipes left-to-right, then repositions under next line",
+      "barChartGrow": "Bars grow upward from x-axis with spring easing, percentage labels appear after bar reaches height",
+      "logoSlideIn": "Logo + text block slides in from left with deceleration, ~600ms",
+      "verticalLineDraw": "Thin white vertical line draws top-to-bottom, ~400ms",
+      "circleScale": "Concentric circles scale from 0 to 100% with elastic overshoot, ~500ms",
+      "iconFlyOut": "Service icons burst outward from central hub to final radial positions, staggered ~80ms each, ~16 icons total",
+      "connectorDraw": "Orthogonal connector lines draw along path from hub to icon, right-angle bends, sequential ~50ms stagger",
+      "pillPopIn": "Service label pills scale from 0 with slight bounce, staggered left-right positions"
+    },
+    "transitions": {
+      "primary": "Hard cut with brief empty frame between scenes",
+      "secondary": "Content builds within scene (additive, elements appear but previous stay)",
+      "blackReset": "Hard cut to full black for ~1s as loop separator",
+      "note": "No fancy wipes or morphs. Very straightforward hard cuts."
+    },
+    "effects": {
+      "radialGradient": "Persistent olive radial gradient, center brighter (~#5a7b1f), edges near-black. Slight subtle noise texture.",
+      "dropShadow": "Text has subtle dark drop shadow for depth against gradient",
+      "3dExtrusion": "Syfrows logo cube has faux-3D look with shading",
+      "note": "Minimal effects. No grain, no vignette, no bokeh. Very clean corporate look."
+    },
+    "rhythm": {
+      "bpm": "~120 implied by text hit timing",
+      "sceneDuration": "4-6s per scene, ~5 scenes in 24s before loop",
+      "textPacing": "~2 words per beat, line-by-line builds every ~0.5s",
+      "holdTime": "~1-1.5s hold on completed text before next scene",
+      "overall": "Medium pace, methodical, not frenetic. Each scene gets breathing room."
+    },
+    "camera": {
+      "type": "static with occasional zoom",
+      "zoom": "Slight push-in zoom during S4 (team/services) to focus on lower half, ~1.15x over 2s",
+      "movement": "Otherwise fully static. No pan, no parallax, no shake.",
+      "note": "Extremely simple camera work. Background is static gradient."
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Corporate-friendly, approachable, growth-oriented. The olive green evokes organic growth, the orange adds warmth and energy without aggression.",
+    "principesAppliques": [
+      "Progressive disclosure: text builds word-by-word to control reading pace",
+      "Color-coded hierarchy: orange = key words, white = supporting words",
+      "Central hub metaphor: radial network diagram shows company as center of services ecosystem",
+      "Repetition/looping: reel loops seamlessly for continuous social media playback"
+    ],
+    "forces": [
+      "Clear information hierarchy through color-coding",
+      "Network hub diagram is an effective way to show breadth of services",
+      "Consistent olive-green identity creates strong brand association",
+      "Simple animations are reliable and readable on mobile"
+    ],
+    "faiblesses": [
+      "Very template-feeling, generic corporate style",
+      "No photography or real imagery, purely graphic",
+      "Bar chart appears incomplete/arbitrary (9%, 2 values with no context)",
+      "Animations are basic with no signature motion design craft",
+      "Loop reset via hard black cut is abrupt",
+      "Text drop shadows are heavy-handed"
+    ],
+    "inspiration": "Useful as a reference for corporate agency-style service showcase structure: hook question > brand reveal > credentials > service list > network diagram. The hub-and-spoke icon network is a reusable pattern."
+  },
+
+  "daTemplate": {
+    "name": "Olive Agency Promo",
+    "description": "Corporate digital agency promo reel on olive radial gradient. Hook question builds line-by-line, brand logo reveals with slide-in, service icons burst from central hub in network diagram. Looping structure for social media autoplay.",
+    "palette": {
+      "bg": "radial-gradient(circle at 50% 45%, #4a6b0f 0%, #2a3d08 50%, #0d1400 100%)",
+      "primary": "#e8a012",
+      "secondary": "#ffffff",
+      "accent1": "#4a9edb",
+      "accent2": "#3dd8d8",
+      "accent3": "#5cb338"
+    },
+    "fontStyle": {
+      "headline": { "family": "Montserrat, Poppins, sans-serif", "weight": 800, "color": "#e8a012", "textShadow": "2px 3px 6px rgba(0,0,0,0.5)" },
+      "body": { "family": "Montserrat, Poppins, sans-serif", "weight": 700, "color": "#ffffff", "textShadow": "2px 3px 6px rgba(0,0,0,0.5)" },
+      "label": { "family": "Montserrat, sans-serif", "weight": 500, "color": "#1a2600", "background": "#ffffff", "borderRadius": 4, "padding": "4px 12px" }
+    },
+    "elements": [
+      { "type": "radialGradientBg", "desc": "Full-screen olive radial gradient, bright center fading to near-black", "layer": "Z0" },
+      { "type": "horizontalRule", "desc": "Thin white line (~2px) used as text underline accent, wipes horizontally", "layer": "Z2" },
+      { "type": "textBlock", "desc": "Multi-line text with orange keywords + white supporting words, center-aligned", "layer": "Z2" },
+      { "type": "barChart", "desc": "Simple bar chart with white axes, cyan bars growing upward, percentage labels", "layer": "Z2" },
+      { "type": "brandLogo", "desc": "3D green cube + 'Syfrows' wordmark, slides in from left", "layer": "Z2" },
+      { "type": "verticalAccentLine", "desc": "Thin white vertical line as left-edge accent for text blocks", "layer": "Z1" },
+      { "type": "circlesBadge", "desc": "Concentric circles (white stroke outer, blue fill inner) for stats display", "layer": "Z2" },
+      { "type": "lineArtIllustration", "desc": "Thin-stroke line art (lightbulb, pencil-rocket) as decorative icons", "layer": "Z2" },
+      { "type": "networkHub", "desc": "Central blue circle with logo, orthogonal connector lines to orbital icon circles", "layer": "Z3" },
+      { "type": "serviceIconCircles", "desc": "~16 small white circles with service icons (SEO, branding, code, etc.) in radial layout", "layer": "Z3" },
+      { "type": "pillLabels", "desc": "White rounded-rect pill badges with dark text for service names", "layer": "Z2" }
+    ],
+    "camera": {
+      "style": "mostly-static",
+      "zoom": { "enabled": true, "range": [1.0, 1.15], "duration": "2s", "easing": "eOut", "trigger": "mid-scene" },
+      "movement": "none",
+      "shake": "none"
+    },
+    "elementMotion": {
+      "textReveal": { "toolkit": "SplitReveal", "spring": "snappy", "desc": "Lines reveal one-by-one from right, ~400ms per line, ~200ms stagger" },
+      "underlineWipe": { "toolkit": "MaskExpand", "spring": "snappy", "desc": "Horizontal white rule wipes left-to-right, repositions between lines" },
+      "barGrowth": { "toolkit": "CounterRoll", "spring": "elastic", "desc": "Bars scale Y from 0 to target height, percentage counter rolls to final value" },
+      "logoEntry": { "toolkit": "ArcEntrance", "spring": "heavy", "desc": "Logo slides in from left with deceleration" },
+      "lineDrawVertical": { "toolkit": "PathFollower", "spring": "gentle", "desc": "Vertical accent line draws top-to-bottom" },
+      "circleExpand": { "toolkit": "MaskExpand", "spring": "elastic", "desc": "Concentric circles scale from 0 with elastic overshoot" },
+      "iconBurst": { "toolkit": "StaggerGrid", "spring": "wobbly", "desc": "Icons fly from center to radial positions, ~80ms stagger per icon" },
+      "connectorDraw": { "toolkit": "PathFollower", "spring": "gentle", "desc": "Orthogonal lines draw hub-to-icon with right-angle bends" },
+      "pillPop": { "toolkit": "CharStagger", "spring": "snappy", "desc": "Service pills scale-pop in with staggered timing" }
+    },
+    "sceneStructure": [
+      { "id": "S1", "name": "Hook Question", "duration": "5s", "elements": ["textBlock", "horizontalRule", "barChart"], "transition": "hard-cut" },
+      { "id": "S2", "name": "Brand Reveal", "duration": "4s", "elements": ["brandLogo", "textBlock", "verticalAccentLine"], "transition": "hard-cut" },
+      { "id": "S3", "name": "Experience Badge", "duration": "3s", "elements": ["lineArtIllustration", "circlesBadge"], "transition": "hard-cut" },
+      { "id": "S4", "name": "Team & Services", "duration": "4s", "elements": ["lineArtIllustration", "textBlock", "pillLabels"], "transition": "zoom-push" },
+      { "id": "S5", "name": "Service Network", "duration": "6s", "elements": ["networkHub", "serviceIconCircles", "connectorLines"], "transition": "hard-cut" },
+      { "id": "S6", "name": "Black Reset", "duration": "1s", "elements": [], "transition": "hard-cut-to-black" }
+    ],
+    "signatureAnimations": [
+      "line-by-line text build with color-coded orange/white word hierarchy",
+      "icon burst from central hub to orbital positions with orthogonal connector line draws",
+      "horizontal underline rule that wipes and repositions between text lines",
+      "concentric circle badge scale-up with elastic overshoot"
+    ],
+    "signatureEffects": [],
+    "imageStyle": "no-photography, flat-icon, line-art-illustration, clean-corporate",
+    "moodKeywords": ["corporate", "growth", "organic", "approachable", "clean", "olive", "agency", "services"],
+    "bestFor": "Agency/startup service showcase, digital marketing promo, company intro reel, LinkedIn/social media corporate video"
+  }
+}

@@ -1,0 +1,508 @@
+{
+  "name": "Editorial Grid Burst",
+  "sourceFile": "motion_08.mp4",
+  "duration": 30,
+  "resolution": { "width": 720, "height": 1280 },
+  "fps": 30,
+
+  "overview": "Business editorial explainer using alternating clean white grid backgrounds and cinematic stock photo scenes. Text reveals word-by-word in a staggered serif/sans hierarchy. Spiky star-burst decorative shapes animate in corners as punctuation marks. A subtle diagonal light-ray overlay and faint grid pattern unify all scenes. The style mixes magazine editorial typography with social-media kinetic text pacing.",
+
+  "quoi": {
+    "type": "editorial-explainer",
+    "elements": [
+      "Faint square grid background (approx 60px cells, #e8e4e0 lines on #f5f2ee)",
+      "Diagonal light-ray shadow overlay (top-right to bottom-left, soft white bands ~15% opacity)",
+      "Spiky star-burst shapes (6-8 pointed, irregular, ~200-350px) in corners — red on white scenes, cream on red scenes",
+      "Curved S-line (thin gray stroke ~1.5px) weaving vertically across certain scenes",
+      "Large serif italic headline text (brand names, key phrases)",
+      "Smaller sans-serif or light-italic body text (supporting phrases)",
+      "Stock photography with shallow DoF (money/business, laptop/workspace)",
+      "Flat vector illustrations (creative professionals, colorful)",
+      "Product renders (Adobe keyboard peripheral, $100 bill)",
+      "Adobe logo / brand icon (red rounded square with A)"
+    ],
+    "scenes": [
+      {
+        "id": "S1-hook",
+        "label": "Hook — Adobe + SEMrush intro",
+        "startFrame": 0,
+        "endFrame": 50,
+        "startSec": 0,
+        "endSec": 2,
+        "description": "White grid background fades in from full white. 'Adobe' in large dark-red serif italic appears top-left, then 'didn't buy SEMrush' in smaller gray serif, then 'to help' in lighter italic, finally 'SEO' in very large dark text. Adobe mechanical keyboard product render sits bottom-center with subtle slow zoom. Red star-burst peeks from top-right corner. Curved gray line arcs from top-left.",
+        "textContent": ["Adobe", "didn't buy SEMrush", "to help", "SEO"],
+        "textPositions": "top-left cascading, each line indented ~40px right from previous",
+        "elements": ["grid-bg", "diagonal-light", "star-burst-top-right", "keyboard-product", "curved-line"],
+        "motion": "Text reveals line-by-line with 8-frame stagger. Each line fades in (opacity 0->1 over 6fr) while translating up ~20px. Keyboard has subtle scale 0.92->1.0 over 30fr."
+      },
+      {
+        "id": "S2-thesis",
+        "label": "Thesis — new market",
+        "startFrame": 50,
+        "endFrame": 100,
+        "startSec": 2,
+        "endSec": 4,
+        "description": "Clean white grid. 'Adobe' large red serif italic, 'Bought SEMrush' with 'SEMrush' bold dark, 'to make a new' in lighter italic, 'Market.' large dark bold italic. Red star-burst shape animates into bottom-right corner from off-screen. No photos — pure typography scene.",
+        "textContent": ["Adobe", "Bought SEMrush", "to make a new", "Market."],
+        "textPositions": "top-left cascade, 'Market.' is largest (~80px) and slightly indented center",
+        "elements": ["grid-bg", "diagonal-light", "star-burst-bottom-right"],
+        "motion": "Star-burst scales from 0 to 1 with elastic spring (overshoot). Text lines stagger in with same fade+translate pattern. Between S1 and S2: quick white flash transition (5 frames full opacity white overlay)."
+      },
+      {
+        "id": "S3-context",
+        "label": "Context — Analytics dominates",
+        "startFrame": 100,
+        "endFrame": 150,
+        "startSec": 4,
+        "endSec": 6,
+        "description": "White grid continues. 'Adobe' red italic top-left, 'Analytics already' in dark sans-serif, 'dominates' large red italic below. Star-burst in bottom-left, slightly faded/pink. Scene establishes Adobe's existing market position.",
+        "textContent": ["Adobe", "Analytics already", "dominates"],
+        "textPositions": "top-left cascade, 'dominates' is oversized (~72px) extending past center",
+        "elements": ["grid-bg", "diagonal-light", "star-burst-bottom-left-faded"],
+        "motion": "Same line-by-line text reveal. 'dominates' has a slight scale punch (1.0->1.05->1.0 over 10fr) for emphasis."
+      },
+      {
+        "id": "S4-photo-revenue",
+        "label": "Photo scene — SMB money",
+        "startFrame": 150,
+        "endFrame": 250,
+        "startSec": 6,
+        "endSec": 10,
+        "description": "Full-bleed stock photo: dark moody desk scene with hands writing, Euro banknotes scattered, calculator, teal/warm lighting. Text overlaid in white: 'SEMrush bring' (SEMrush in serif italic, 'bring' in bold sans), then 'small and medium-business money.' in white sans-serif, then 'this isn't innovation—' in red italic, 'it's a revenue' continues. Cinematic shallow DoF with warm bokeh.",
+        "textContent": ["SEMrush bring", "small and medium-business money.", "this isn't innovation—", "it's a reve(nue)"],
+        "textPositions": "upper-third, left-aligned with ~60px left margin, lines stacked with ~10px gaps",
+        "elements": ["photo-bg-desk-money", "text-overlay-white", "text-overlay-red"],
+        "motion": "Photo has slow Ken Burns zoom (scale 1.0->1.08 over 100fr) and slight leftward pan (~30px). Text lines reveal word-by-word with 6-frame stagger. Transition IN: crossfade from white grid (15 frames)."
+      },
+      {
+        "id": "S5-danger",
+        "label": "Inverted — danger warning",
+        "startFrame": 250,
+        "endFrame": 300,
+        "startSec": 10,
+        "endSec": 12,
+        "description": "Color-inverted scene: deep maroon/crimson background (#8b1a2b) with cream/off-white text and star-bursts. 'but here's the danger.' in cream serif italic, centered vertically. Star-bursts in cream peek from top-left and bottom-right corners. Grid pattern still visible as subtle darker lines on the red.",
+        "textContent": ["but here's the", "danger."],
+        "textPositions": "vertically centered, horizontally centered-left, 'danger.' slightly larger",
+        "elements": ["red-bg", "grid-overlay-subtle", "diagonal-light-inverted", "star-burst-cream-TL", "star-burst-cream-BR"],
+        "motion": "Hard cut transition (no fade). Text fades in as single block over 10fr. Star-bursts are already present, slowly rotating ~2deg over scene duration. This is an EMPHASIS scene — rhythm break."
+      },
+      {
+        "id": "S6-cutoff",
+        "label": "Adobe cuts features",
+        "startFrame": 300,
+        "endFrame": 400,
+        "startSec": 12,
+        "endSec": 16,
+        "description": "Back to white grid. 'Adobe' large red italic, 'might cutt off' dark italic, 'anything' dark italic, 'inside' smaller dark, then 'SEMrush that' with SEMrush bold, 'doesn't make' smaller, 'big money.' large bold dark. A $100 bill image appears bottom-right, slightly tilted (~-5deg). Red star-burst top-left corner.",
+        "textContent": ["Adobe", "might cutt off", "anything", "inside", "SEMrush that", "doesn't make", "big money."],
+        "textPositions": "top-left cascade, 7 lines stacked tightly, progressive indent, 'big money.' is largest (~64px bold)",
+        "elements": ["grid-bg", "diagonal-light", "star-burst-top-left", "dollar-bill-image"],
+        "motion": "Text reveals line by line, 6fr stagger. Dollar bill enters from bottom-right with translate(100px,100px)->translate(0,0) and rotation -8deg->-5deg over 20fr, spring easing. Star-burst pulses scale subtly."
+      },
+      {
+        "id": "S7-includes",
+        "label": "What gets cut — Search Engine Land",
+        "startFrame": 400,
+        "endFrame": 500,
+        "startSec": 16,
+        "endSec": 20,
+        "description": "White grid. 'And yes—' large red italic, 'that include' dark sans, 'things like' dark sans, then 'Search Engine Land,' in large bold red italic. Below that, smaller fading text about 'one of the few publications this industry has left...'. Curved S-line runs top-right to bottom-left. Star-bursts in top-right and bottom-left (red, partially off-screen).",
+        "textContent": ["And yes—", "that include", "things like", "Search Engine Land,", "one of the few publications this industry has left..."],
+        "textPositions": "top-left cascade for main text, smaller text below with slight opacity fade on last lines (0.4-0.6 alpha)",
+        "elements": ["grid-bg", "diagonal-light", "curved-S-line", "star-burst-TR", "star-burst-BL"],
+        "motion": "Main text line-by-line reveal. Smaller text has a staggered character-by-character fade that trails off (some characters never reach full opacity — creates a 'fading thought' effect). S-line draws on with PathFollower-like stroke animation."
+      },
+      {
+        "id": "S8-photo-laptop",
+        "label": "Photo scene — Adobe platform",
+        "startFrame": 500,
+        "endFrame": 560,
+        "startSec": 20,
+        "endSec": 22.4,
+        "description": "Full-bleed stock photo: bright airy workspace with MacBook showing Adobe website, glasses on keyboard, marble desk, warm natural lighting. 'Adobe' in large red (#e8192c) serif italic overlaid upper-left. Clean, aspirational product shot.",
+        "textContent": ["Adobe"],
+        "textPositions": "upper-left, ~80px from left edge, ~35% from top",
+        "elements": ["photo-bg-laptop-workspace", "text-overlay-red"],
+        "motion": "Slow Ken Burns zoom in (scale 1.0->1.06 over 60fr). Text fades in over 10fr. Transition: crossfade from grid scene (12 frames)."
+      },
+      {
+        "id": "S9-transition",
+        "label": "White flash transition",
+        "startFrame": 560,
+        "endFrame": 580,
+        "startSec": 22.4,
+        "endSec": 23.2,
+        "description": "Near-full white screen with very faint 'Adobe is' text barely visible top-left in pink. Grid background showing through. This is a transition beat — a breath moment.",
+        "textContent": ["Adobe is"],
+        "textPositions": "top-left, very low opacity ~0.15",
+        "elements": ["grid-bg", "white-overlay-high"],
+        "motion": "White overlay opacity pulses 0.85->0.95->0.7 over 20 frames, revealing content underneath gradually."
+      },
+      {
+        "id": "S10-ai-struggle",
+        "label": "Adobe AI struggle + illustrations",
+        "startFrame": 580,
+        "endFrame": 750,
+        "startSec": 23.2,
+        "endSec": 30,
+        "description": "White grid. 'Adobe is' in red italic, 'struggling in' dark italic offset right, 'Ai.' large dark serif with period. Below: 'its core creative user' in lighter italic, 'professional,' bold dark, 'Designers,' in red italic. Bottom half fills with flat vector illustrations of creative professionals (designer at laptop, illustrator with brush, person with phone) in warm red/yellow/brown palette. Dark star-burst top-right. Adobe red logo icon bottom-right.",
+        "textContent": ["Adobe is", "struggling in", "Ai.", "its core creative user", "professional,", "Designers,"],
+        "textPositions": "top-left cascade for first 3 lines, then gap, then 'its core creative user' left-aligned ~40% down, 'professional,' and 'Designers,' below with slight indent",
+        "elements": ["grid-bg", "diagonal-light", "star-burst-dark-TR", "star-burst-gray-BL", "vector-illustrations", "adobe-logo-icon"],
+        "motion": "Text reveals line-by-line (6fr stagger). Illustrations enter from bottom with staggered spring animations — each character slides up 80px with 10fr delay between them. 'Ai.' text has a subtle shake (translateX oscillation +/-2px for 8 frames) for emphasis. Adobe logo scales in from 0 with elastic spring."
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "primary": "#a8192e",
+      "primaryNote": "Deep Adobe crimson — used for brand name, emphasis words, star-bursts, inverted BG",
+      "secondary": "#2d2d2d",
+      "secondaryNote": "Near-black charcoal for body text and supporting words",
+      "background": "#f5f2ee",
+      "backgroundNote": "Warm off-white with very subtle yellow tint — paper-like",
+      "backgroundAlt": "#8b1a2b",
+      "backgroundAltNote": "Deep maroon for inverted emphasis scenes",
+      "accent": "#e8192c",
+      "accentNote": "Brighter red used on photo overlays where visibility needs to be higher",
+      "grid": "#e8e4e0",
+      "gridNote": "Subtle warm gray for the square grid lines",
+      "cream": "#f4f0ea",
+      "creamNote": "Text color on dark/inverted scenes",
+      "textLight": "#6b6560",
+      "textLightNote": "Used for de-emphasized supporting text lines"
+    },
+    "typography": {
+      "headline": {
+        "family": "Serif italic, similar to Playfair Display or Didot",
+        "weight": "700-900",
+        "style": "italic",
+        "size": "64-96px equivalent at 720w (scale ~9-13% of width)",
+        "color": "#a8192e for brand/emphasis, #2d2d2d for other key words",
+        "usage": "Brand names (Adobe, SEMrush), key phrases (Market, dominates, Ai.)"
+      },
+      "body": {
+        "family": "Serif italic, lighter weight, same family or transitional serif",
+        "weight": "400-600",
+        "style": "italic or normal",
+        "size": "32-48px equivalent at 720w",
+        "color": "#2d2d2d or #6b6560",
+        "usage": "Connecting phrases, explanatory text"
+      },
+      "overlay": {
+        "family": "Same serif family, bold",
+        "weight": "700-800",
+        "style": "italic",
+        "size": "36-56px",
+        "color": "#ffffff on dark photos, #e8192c for emphasis on photos",
+        "usage": "Text overlaid on stock photography scenes"
+      },
+      "hierarchy": "3-level: large red italic headline > medium dark italic subhead > small gray supporting text. Size ratio approximately 2:1.4:1. Each line slightly indented from the one above (staircase pattern, ~30-50px per step)."
+    },
+    "animations": {
+      "textReveal": {
+        "type": "line-by-line fade + slide up",
+        "details": "Each text line fades from opacity 0 to 1 AND translates from Y+20px to Y+0 over 6 frames. Lines stagger with 6-8 frame delay between them. Easing: easeOut cubic.",
+        "remotionApproach": "Use interpolate(frame - lineDelay, [0,6], [0,1]) for opacity and [20,0] for translateY with {extrapolateRight:'clamp'}. Stagger via lineIndex * 7 frame offset."
+      },
+      "starBurstEntry": {
+        "type": "scale + rotate spring",
+        "details": "Star shapes scale from 0 to 1 with elastic overshoot. Some have subtle continuous rotation (~1-2deg oscillation). Enter from off-screen corners.",
+        "remotionApproach": "spring({fps:30, mass:0.6, damping:8, stiffness:200}) for scale. Continuous rotation via Math.sin(frame*0.05)*2 degrees."
+      },
+      "kenBurns": {
+        "type": "slow zoom + pan on photos",
+        "details": "Photo scenes scale from 1.0 to 1.06-1.08 over their full duration. Slight directional pan (20-30px). Creates cinematic life.",
+        "remotionApproach": "interpolate(frame, [startFrame, endFrame], [1, 1.07]) for scale on the image container. translateX interpolation for subtle pan."
+      },
+      "emphasisShake": {
+        "type": "micro horizontal shake on key words",
+        "details": "2-3px translateX oscillation for 8-10 frames on impactful words like 'Ai.'",
+        "remotionApproach": "Math.sin(frame * 1.5) * 2.5 for translateX, active only within a specific frame window."
+      },
+      "illustrationEntry": {
+        "type": "staggered slide-up with spring",
+        "details": "Vector illustrations enter from below viewport, each with spring physics and 10-frame stagger delay between characters.",
+        "remotionApproach": "spring() for translateY from 200 to 0, with per-element delay: spring({frame: frame - elementIndex*10, ...})."
+      }
+    },
+    "transitions": {
+      "whiteFlash": {
+        "description": "White overlay goes from 0 to 1 to 0 opacity over ~10-15 frames. Used between major topic shifts.",
+        "frequency": "Between every 2-3 scenes"
+      },
+      "crossfade": {
+        "description": "12-15 frame crossfade used when transitioning to/from photo scenes.",
+        "frequency": "Photo scene entries and exits"
+      },
+      "hardCut": {
+        "description": "Instant cut with no transition — used for the dramatic inverted (red BG) emphasis scene.",
+        "frequency": "Once, for maximum impact at the 'danger' beat"
+      }
+    },
+    "effects": {
+      "gridBackground": "Persistent square grid pattern across all non-photo scenes. ~60px cell size, warm gray #e8e4e0 lines, 1px stroke. Slightly visible even on inverted red scenes (as darker red lines).",
+      "diagonalLight": "Soft diagonal light-ray overlay running from upper-right to lower-left. White bands at ~15% opacity, ~80-120px wide, with soft feathered edges. Slowly shifts position by ~10px over scene duration. Creates a window-light / paper feel.",
+      "curvedLine": "Thin gray (#c0bbb5) S-curve line, ~1.5px stroke, runs vertically on certain scenes. Acts as a subtle compositional guide. May animate with stroke-dashoffset (draw-on effect).",
+      "depthOfField": "Stock photos have pronounced shallow DoF — foreground elements sharp, background 10-20px Gaussian blur. Creates cinematic quality."
+    },
+    "rhythm": {
+      "pacing": "Medium-fast. Each text line holds for ~1-1.5 seconds. Full topic scenes last 2-4 seconds. Photo scenes are slightly longer (3-4s) for breathing room.",
+      "beats": "Line reveals create a reading rhythm — the viewer reads each line as it appears. Star-burst entries punctuate transitions. The inverted red 'danger' scene is a deliberate tempo break.",
+      "pattern": "Text-grid scene (2-4s) -> white flash (0.3s) -> text-grid scene (2-4s) -> crossfade -> photo scene (3-4s) -> white flash -> repeat. Inverted scene breaks the pattern once for emphasis."
+    },
+    "camera": {
+      "movement": "No camera movement on grid/text scenes — purely static with elements animating in. Photo scenes have gentle Ken Burns (zoom 1.0->1.07 + 20-30px pan). No parallax layers on text scenes.",
+      "framing": "Consistent upper-left text anchor across all scenes. Text block occupies upper 40-50% of frame. Visual elements (photos, illustrations, product renders) occupy lower 50-60%. Star-bursts always in corners, partially clipped."
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Authoritative editorial meets social-media urgency. The serif italic typography evokes premium magazine journalism. The word-by-word reveals create TikTok/Reels pacing. The red palette signals alert/warning. Overall: 'important industry news delivered with typographic elegance.'",
+    "principesAppliques": [
+      "Typographic hierarchy as primary visual language — no UI chrome, just words and decorative geometry",
+      "Color inversion for emotional punctuation (white->red->white creates tension peak)",
+      "Consistent grid system unifies disparate content (text, photos, illustrations)",
+      "Staircase text layout creates natural reading flow (eye moves diagonally down-right)",
+      "Star-burst shapes as brand-consistent punctuation marks (replace bullet points with geometry)",
+      "Breathing room — white flash transitions prevent cognitive overload between dense text scenes"
+    ],
+    "forces": [
+      "Extremely readable — serif italic hierarchy makes key words unmissable",
+      "Strong visual identity — grid + star-bursts + red palette is instantly recognizable",
+      "Good rhythm variation — alternating text/photo/inverted scenes prevent monotony",
+      "The inverted red 'danger' scene is a masterful tempo break that resets attention",
+      "Staircase indent pattern is both aesthetically pleasing and functionally guides the eye"
+    ],
+    "faiblesses": [
+      "Very text-heavy — engagement depends entirely on content quality, no data visualization",
+      "Star-burst motif is used frequently — could feel repetitive in longer video",
+      "Photo scenes feel disconnected from the grid aesthetic — jarring style shift",
+      "No speaker/face on screen — purely text-driven, which limits emotional connection",
+      "Character-fade effect on some text (frame 130) makes certain words hard to read"
+    ],
+    "inspiration": "Magazine editorial page layout (Vogue, Bloomberg Businessweek) adapted for vertical video. The grid background and diagonal light recall a physical paper/notebook. Star-bursts reference comic book/pop art emphasis marks. Typography-forward approach similar to Wes Anderson title cards or high-end brand manifesto videos."
+  },
+
+  "daTemplate": {
+    "name": "Editorial Grid Burst",
+    "description": "Typography-driven editorial template on a warm white grid background. Text reveals line-by-line in a cascading staircase pattern using serif italic hierarchy (large red headlines, medium dark subheads, small gray supporting). Decorative star-burst shapes punctuate corners. Alternates between clean text-grid scenes and cinematic stock photo scenes. One inverted color (red BG) scene provides dramatic emphasis break. Diagonal light-ray overlay and persistent grid pattern unify all scenes.",
+
+    "palette": {
+      "bg": "#f5f2ee",
+      "bgAlt": "#8b1a2b",
+      "primary": "#a8192e",
+      "secondary": "#2d2d2d",
+      "text": "#2d2d2d",
+      "textLight": "#6b6560",
+      "textOnDark": "#f4f0ea",
+      "textOnPhoto": "#ffffff",
+      "grid": "#e8e4e0",
+      "accent": "#e8192c"
+    },
+
+    "fontStyle": {
+      "headline": {
+        "family": "Playfair Display",
+        "weight": 800,
+        "style": "italic",
+        "sizeRange": "64-96px at 720w",
+        "lineHeight": 1.05,
+        "letterSpacing": "-0.02em"
+      },
+      "subhead": {
+        "family": "Playfair Display",
+        "weight": 500,
+        "style": "italic",
+        "sizeRange": "36-52px at 720w",
+        "lineHeight": 1.15,
+        "letterSpacing": "-0.01em"
+      },
+      "body": {
+        "family": "Playfair Display",
+        "weight": 400,
+        "style": "italic",
+        "sizeRange": "28-36px at 720w",
+        "lineHeight": 1.2,
+        "letterSpacing": "0em"
+      }
+    },
+
+    "elements": [
+      {
+        "name": "gridBackground",
+        "type": "background-pattern",
+        "description": "Full-screen square grid, 60px cells at 720w. Thin lines (#e8e4e0, 1px). Present on all non-photo scenes. On inverted scenes, lines become slightly darker than BG (#7a1525 on #8b1a2b).",
+        "zIndex": 0
+      },
+      {
+        "name": "diagonalLightOverlay",
+        "type": "decorative-overlay",
+        "description": "Two soft white diagonal bands (~100px wide, 15% opacity) running 45deg from upper-right to lower-left. Feathered edges (40px blur). Slowly drifts ~10px per scene. Creates window-light illusion on paper.",
+        "zIndex": 1,
+        "remotionImpl": "Div with linear-gradient(135deg, transparent 20%, rgba(255,255,255,0.15) 25%, rgba(255,255,255,0.15) 35%, transparent 40%, transparent 55%, rgba(255,255,255,0.12) 60%, rgba(255,255,255,0.12) 68%, transparent 73%). Apply filter:blur(8px). Animate translateX with interpolate for slow drift."
+      },
+      {
+        "name": "starBurst",
+        "type": "decorative-shape",
+        "description": "6-8 pointed irregular star shape, ~200-350px. Placed in corners, partially clipped by viewport. Color matches palette context (red #a8192e on white scenes, cream #f4f0ea on red scenes, dark #2d2d2d on some white scenes).",
+        "zIndex": 2,
+        "remotionImpl": "SVG polygon or CSS clip-path: polygon() defining an irregular 8-pointed star. Use scale spring for entry. Apply Math.sin(frame*0.03)*2 for subtle continuous rotation. Position with negative margins so ~40% is off-screen."
+      },
+      {
+        "name": "curvedSLine",
+        "type": "decorative-line",
+        "description": "Thin S-curve SVG path, ~1.5px gray stroke (#c0bbb5), running vertically across frame. Used on ~30% of scenes as compositional guide.",
+        "zIndex": 2,
+        "remotionImpl": "SVG path with stroke-dasharray equal to total length. Animate stroke-dashoffset from totalLength to 0 for draw-on effect over 30 frames."
+      },
+      {
+        "name": "textBlock",
+        "type": "text-hierarchy",
+        "description": "3-7 lines of text in staircase layout. Each subsequent line indented ~30-50px right from previous. Top line starts at ~8% from left, ~15% from top. Mixed sizes: headline words at 64-96px, supporting at 32-48px. Key words in red, others in dark.",
+        "zIndex": 3,
+        "remotionImpl": "Map over lines array. Each line has: delay = lineIndex * 7 frames, opacity = interpolate(frame-delay, [0,6], [0,1], clamp), translateY = interpolate(frame-delay, [0,6], [20,0], clamp). Left margin = baseLeft + lineIndex * 40px."
+      },
+      {
+        "name": "photoBackground",
+        "type": "fullbleed-image",
+        "description": "Stock photography filling entire frame. Cinematic shallow DoF. Used for ~30% of scenes. Always has text overlay.",
+        "zIndex": 0,
+        "remotionImpl": "Img with objectFit:'cover', width/height 110% for Ken Burns room. Animate transform: scale(interpolate(frame,[0,duration],[1,1.07])) translateX(interpolate(frame,[0,duration],[0,-25]))px."
+      },
+      {
+        "name": "illustrationGroup",
+        "type": "illustration",
+        "description": "Flat vector character illustrations in warm red/yellow/brown palette. 2-3 characters grouped in bottom half. Used sparingly (~1 scene).",
+        "zIndex": 3,
+        "remotionImpl": "Staggered spring entry: each illustration translateY from 200->0 with spring({frame: frame-index*10, fps:30, mass:0.8, damping:12, stiffness:180})."
+      },
+      {
+        "name": "productImage",
+        "type": "product-render",
+        "description": "Isolated product images (keyboard, dollar bill, logo icon) placed in lower portion of frame. Slight tilt rotation. Semi-transparent or with soft shadow.",
+        "zIndex": 3,
+        "remotionImpl": "Image with spring scale entry (0->1). Slight rotation interpolated. Drop shadow via filter: drop-shadow(0 8px 24px rgba(0,0,0,0.15))."
+      }
+    ],
+
+    "camera": {
+      "default": "Static — no camera movement on text/grid scenes",
+      "photoScenes": "Ken Burns: scale 1.0->1.07, translateX 0->-25px over scene duration",
+      "shake": "None used in this style — clean and controlled"
+    },
+
+    "elementMotion": {
+      "textEntry": {
+        "type": "fade-slide-up",
+        "params": { "opacityDuration": 6, "translateYFrom": 20, "translateYTo": 0, "staggerDelay": 7, "easing": "eOut" },
+        "toolkitComponent": "SplitReveal or custom interpolate",
+        "description": "Each line fades in while sliding up 20px. Lines stagger by 7 frames. Applied consistently across all text scenes."
+      },
+      "starBurstEntry": {
+        "type": "spring-scale-in",
+        "params": { "from": 0, "to": 1, "spring": "elastic" },
+        "toolkitComponent": "Custom spring",
+        "description": "Star shapes scale from 0 with elastic overshoot. Some have continuous subtle rotation oscillation."
+      },
+      "productEntry": {
+        "type": "spring-translate-rotate",
+        "params": { "translateFrom": [100, 100], "translateTo": [0, 0], "rotateFrom": -8, "rotateTo": -5, "spring": "snappy" },
+        "toolkitComponent": "Custom spring",
+        "description": "Product images slide in from off-screen corner with rotation correction."
+      },
+      "illustrationEntry": {
+        "type": "spring-slide-up-stagger",
+        "params": { "translateYFrom": 200, "translateYTo": 0, "staggerDelay": 10, "spring": "wobbly" },
+        "toolkitComponent": "StaggerGrid or custom",
+        "description": "Vector illustrations rise from bottom with staggered spring timing."
+      },
+      "lineDrawOn": {
+        "type": "stroke-dashoffset",
+        "params": { "duration": 30, "easing": "eOut" },
+        "toolkitComponent": "PathFollower",
+        "description": "SVG curved line draws on by animating stroke-dashoffset."
+      }
+    },
+
+    "sceneStructure": {
+      "pattern": "text-grid | text-grid | photo | text-grid-inverted | text-grid | text-grid | photo | text-grid",
+      "sceneDuration": { "textGrid": "2-4s (48-96 frames at 24fps)", "photo": "3-4s (72-96 frames)", "inverted": "2s (48 frames)", "transition": "0.3-0.5s (8-12 frames)" },
+      "transitionPattern": "white-flash between text scenes, crossfade into photos, hard-cut into inverted",
+      "totalScenesIn30s": 10,
+      "recommended24fps": {
+        "textGridScene": "60-90 frames",
+        "photoScene": "72-96 frames",
+        "invertedScene": "48-60 frames",
+        "whiteFlashTransition": "8-10 frames",
+        "crossfadeTransition": "10-12 frames"
+      }
+    },
+
+    "signatureAnimations": [
+      {
+        "name": "Staircase Text Reveal",
+        "description": "Text lines appear one by one, each indented further right than the previous, creating a diagonal cascade from top-left to center. Each line fades + slides up simultaneously.",
+        "uniqueness": "The progressive indent is the key signature — it turns simple text reveals into a dynamic visual staircase that guides the eye diagonally.",
+        "toolkitMapping": "SplitReveal with custom layout wrapper adding left margin per line index"
+      },
+      {
+        "name": "Star Burst Punctuation",
+        "description": "Irregular pointed star shapes scale in at corners with elastic spring overshoot, then oscillate subtly. Used as visual exclamation marks to punctuate topic shifts.",
+        "uniqueness": "Stars are placed diagonally opposite in pairs (top-left + bottom-right) creating balanced tension. They're always partially off-screen, giving a peek/crop feeling.",
+        "toolkitMapping": "Custom SVG shape with spring scale + Math.sin rotation"
+      },
+      {
+        "name": "Color Inversion Shock",
+        "description": "One scene swaps the entire palette (white BG -> deep red BG, dark text -> cream text, red stars -> cream stars). Used exactly once for maximum dramatic impact.",
+        "uniqueness": "Hard cut transition (no fade) makes it feel abrupt and attention-grabbing. The grid pattern persists but in inverted colors, maintaining visual continuity.",
+        "toolkitMapping": "Conditional palette swap based on scene index, with AbsoluteFill background color change"
+      }
+    ],
+
+    "signatureEffects": [
+      {
+        "name": "Window Light Grid",
+        "description": "Combination of square grid pattern + diagonal light-ray overlay creates the impression of a notebook page near a window. Warm, tactile, editorial.",
+        "implementation": "Grid: CSS background with repeating-linear-gradient for horizontal and vertical lines. Light: overlaid div with angled linear-gradient at 15% white opacity + blur(8px).",
+        "toolkitMapping": "Custom CSS background + LightLeak at very low opacity with rotation"
+      },
+      {
+        "name": "Reading Rhythm Pulse",
+        "description": "The white flash transitions create a 'page turn' feeling — a brief white pulse between content blocks that resets the viewer's attention and creates breathing room.",
+        "implementation": "AbsoluteFill white div with opacity interpolated: 0 -> 1 -> 0 over 8-10 frames at scene boundaries.",
+        "toolkitMapping": "Custom transition component between Sequence blocks"
+      }
+    ],
+
+    "imageStyle": {
+      "photos": "Cinematic stock photography: shallow DoF (f/1.8-2.8 look), warm color grading, desaturated slightly. Business/workspace themes. Always full-bleed with text overlay.",
+      "illustrations": "Flat vector style, warm red/yellow/brown/cream palette matching the overall design. Rounded friendly shapes. Modern corporate illustration style (similar to Notion/Slack illustrations).",
+      "products": "Clean isolated product renders or cutout photos on white. Slight tilt/rotation. Subtle drop shadow for depth."
+    },
+
+    "moodKeywords": [
+      "editorial",
+      "authoritative",
+      "magazine",
+      "typography-first",
+      "warm-minimal",
+      "journalistic",
+      "urgent",
+      "premium",
+      "grid-based",
+      "serif-elegance"
+    ],
+
+    "bestFor": [
+      "Business/tech news explainers",
+      "Industry analysis and opinion pieces",
+      "Brand acquisition or merger breakdowns",
+      "Market trend commentary",
+      "Thought leadership content",
+      "Any text-heavy narrative that needs typographic elegance"
+    ]
+  }
+}

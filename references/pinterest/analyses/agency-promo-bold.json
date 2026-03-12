@@ -1,0 +1,355 @@
+{
+  "name": "Agency Promo Bold",
+  "sourceFile": "motion_11.mp4",
+  "duration": 30,
+  "resolution": "720x1280",
+  "fps": 30,
+  "overview": "Digital marketing agency promotional reel alternating between bold typographic motion graphics scenes and talking-head presenter segments. Each graphics scene showcases a service or value prop with 3D icons, heavy italic typography, and gradient backgrounds. Fast-paced carousel format with aggressive zoom transitions between scenes.",
+
+  "quoi": {
+    "type": "agency-promo-reel",
+    "elements": [
+      "Bold italic uppercase headlines (yellow + white)",
+      "3D rendered icons (target, magnifier, chart, people silhouettes, social media logos)",
+      "Flat illustration cards (business people, planning notepad)",
+      "Talking-head presenter at desk with laptop",
+      "Persistent top-right watermark logo (DM monogram in gold square)",
+      "Line-drawn chart/graph overlays on dark grid backgrounds",
+      "White label banners on colored backgrounds for service listing",
+      "Diagonal black stripe transition element"
+    ],
+    "scenes": [
+      {
+        "id": 1,
+        "label": "Dark Intro",
+        "time": "0:00-0:01",
+        "frames": "0001",
+        "description": "Near-black screen with subtle dot-matrix texture. Gold DM logo watermark top-right. Slow fade-in establishing dark mood.",
+        "bg": "dark dot-matrix #0d1117",
+        "textContent": "none",
+        "elements": ["DM logo watermark"],
+        "motion": "fade-in from black"
+      },
+      {
+        "id": 2,
+        "label": "Brand Objective",
+        "time": "0:01-0:03",
+        "frames": "0005-0010",
+        "description": "Three-line stacked text 'Your brand's objective' with 'objective' in bold yellow. 3D target/bullseye icon with arrow below. Camera zooms into target icon as transition to next scene.",
+        "bg": "dark dot-matrix #0d1117 with subtle radial vignette",
+        "textContent": "Your brand's objective",
+        "elements": ["3D target icon with arrow", "stacked left-aligned text"],
+        "motion": "text CharStagger line-by-line, icon scale-up with elastic spring, aggressive camera zoom into icon as exit"
+      },
+      {
+        "id": 3,
+        "label": "Customized Planning",
+        "time": "0:03-0:04",
+        "frames": "0015",
+        "description": "Blue gradient background. 'Customized planning' in large white sans-serif. 3D notepad with paperclip showing Plans A-F in handwritten script. Long cast shadow on notepad.",
+        "bg": "blue gradient #3a7bd5 to #6cb4ee with subtle light diffusion",
+        "textContent": "Customized planning",
+        "elements": ["3D notepad with paperclip", "handwritten plan list", "long drop shadow"],
+        "motion": "text slides in from left, notepad ArcEntrance from bottom with shadow growing"
+      },
+      {
+        "id": 4,
+        "label": "Expert Team",
+        "time": "0:04-0:06",
+        "frames": "0020",
+        "description": "Dark green-tinted background with grid overlay. 'EXPERT TEAM' in massive bold yellow italic caps. Three white human silhouettes below, backlit glow effect.",
+        "bg": "dark teal-green #0a2820 with grid lines",
+        "textContent": "EXPERT TEAM",
+        "elements": ["3 white silhouette figures", "grid background overlay", "backlit glow on figures"],
+        "motion": "text SplitReveal from left, silhouettes fade-in staggered left-to-right"
+      },
+      {
+        "id": 5,
+        "label": "Reach Right Audience",
+        "time": "0:06-0:08",
+        "frames": "0030",
+        "description": "Blue gradient background. 'REACH RIGHT AUDIENCE' in massive white bold italic stacked caps with 3D extrusion shadow. Three blue people icons with magnifying glass overlay.",
+        "bg": "blue gradient #3a7bd5 to #8ec5fc",
+        "textContent": "REACH RIGHT AUDIENCE",
+        "elements": ["3 blue people icons (flat)", "magnifying glass icon overlay", "3D extruded text shadow"],
+        "motion": "text KineticLine per-line slam entrance, icons StaggerGrid pop-in, magnifier ArcEntrance"
+      },
+      {
+        "id": 6,
+        "label": "Growth Chart",
+        "time": "0:08-0:10",
+        "frames": "0040",
+        "description": "Blue-purple gradient background. 'GROWTH' in white bold caps with letterpress/3D extrusion. White line chart (axes + ascending zigzag line) drawn below.",
+        "bg": "blue-purple gradient #4a5f8a to #7b8fba with soft light leak",
+        "textContent": "GROWTH",
+        "elements": ["line chart with axes", "ascending data line"],
+        "motion": "text fade-in with slight scale, chart PathFollower line-draw animation left-to-right"
+      },
+      {
+        "id": 7,
+        "label": "Talking Head A",
+        "time": "0:10-0:14",
+        "frames": "0050-0060",
+        "description": "Presenter (young man in striped shirt) at desk with laptop, white wall background. Standard talking-head framing, chest-up. DM logo watermark persists top-right.",
+        "bg": "real footage, white wall #f0ede8",
+        "textContent": "none (speech)",
+        "elements": ["presenter", "laptop", "office desk"],
+        "motion": "static camera, natural head/hand movement"
+      },
+      {
+        "id": 8,
+        "label": "Digital Experience",
+        "time": "0:14-0:16",
+        "frames": "0070",
+        "description": "Blue gradient background. 'YEARS OF DIGITAL EXPERIENCE' in white bold italic caps with 3D shadow. Below: Facebook, Instagram, YouTube app icons stacked vertically, each with slight 3D rotation.",
+        "bg": "blue gradient #3a7bd5 to #8ec5fc",
+        "textContent": "YEARS OF DIGITAL EXPERIENCE",
+        "elements": ["Facebook icon", "Instagram icon", "YouTube icon"],
+        "motion": "text CharStagger, icons StaggerGrid vertical pop-in with elastic spring, slight 3D tilt on each icon"
+      },
+      {
+        "id": 9,
+        "label": "40+ Member Team",
+        "time": "0:16-0:18",
+        "frames": "0080",
+        "description": "Solid blue background #1a3a8a with blueprint grid. Flat illustration of 3 businessmen in suits with arms crossed standing on colored circles (red, green, blue). Yellow bottom banner: '40+ MEMBER EXPERT TEAM' in dark navy bold caps.",
+        "bg": "solid navy blue #1a3a8a with blueprint grid",
+        "textContent": "40+ MEMBER EXPERT TEAM",
+        "elements": ["3 businessman illustrations", "colored circle platforms", "yellow bottom banner bar"],
+        "motion": "figures ArcEntrance staggered, banner MaskExpand from left, CounterRoll on '40+'"
+      },
+      {
+        "id": 10,
+        "label": "Agency Title Reveal",
+        "time": "0:18-0:20",
+        "frames": "0090-0100",
+        "description": "Pastel gradient background (teal to pink-beige). Diagonal black stripe sweeps across screen as wipe transition. 3D chrome/metallic text 'KOLLAM'S FIRST DIGITAL MARKETING AGENCY' in bold yellow italic with black long shadow cast diagonally.",
+        "bg": "pastel gradient #b5d6c8 to #e8c9b8",
+        "textContent": "KOLLAM'S FIRST DIGITAL MARKETING AGENCY",
+        "elements": ["diagonal black stripe wipe", "3D metallic text", "long diagonal cast shadow"],
+        "motion": "diagonal stripe wipe transition, text SplitReveal per-line with 3D perspective tilt, shadow grows with text"
+      },
+      {
+        "id": 11,
+        "label": "Services List",
+        "time": "0:20-0:22",
+        "frames": "0110-0120",
+        "description": "Warm orange textured background #d4804a. White rectangular label banners with blue text listing services: 'Brand building', 'Lead generation', etc. Labels cascade and scroll with motion blur, zooming/panning effect.",
+        "bg": "warm orange #d4804a with paper texture",
+        "textContent": "Brand building, Lead generation, Brand awareness",
+        "elements": ["white label banners", "blue text on white", "stacked service list"],
+        "motion": "labels MaskExpand staggered from right, then rapid zoom-pan creating motion blur as transition"
+      },
+      {
+        "id": 12,
+        "label": "Talking Head B",
+        "time": "0:22-0:26",
+        "frames": "0130-0140",
+        "description": "Return to presenter talking head. Same framing as scene 7. Natural footage.",
+        "bg": "real footage, white wall",
+        "textContent": "none (speech)",
+        "elements": ["presenter", "laptop"],
+        "motion": "static camera"
+      },
+      {
+        "id": 13,
+        "label": "Top Bar Chart",
+        "time": "0:26-0:28",
+        "frames": "0140",
+        "description": "Dark charcoal background #1a1a1a with subtle grid. 'Top' in white with glow. 5 ascending bar chart outlines (white stroke, no fill) growing from bottom. Minimalist data visualization.",
+        "bg": "dark charcoal #1a1a1a with grid lines",
+        "textContent": "Top",
+        "elements": ["5 ascending bar outlines", "grid background", "text glow effect"],
+        "motion": "bars StaggerGrid grow-up sequentially, text fade-in with Ghost glow"
+      },
+      {
+        "id": 14,
+        "label": "Talking Head C",
+        "time": "0:28-0:30",
+        "frames": "0150",
+        "description": "Final talking head segment. Same presenter, same setup.",
+        "bg": "real footage, white wall",
+        "textContent": "none (speech)",
+        "elements": ["presenter", "laptop"],
+        "motion": "static camera"
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "primary": "#1a3a8a",
+      "secondary": "#3a7bd5",
+      "accent": "#f5d616",
+      "dark": "#0d1117",
+      "light": "#f0ede8",
+      "orange": "#d4804a",
+      "teal": "#0a2820",
+      "pink": "#e8345a",
+      "gradientBlue": "linear-gradient(180deg, #3a7bd5, #8ec5fc)",
+      "gradientPastel": "linear-gradient(135deg, #b5d6c8, #e8c9b8)",
+      "usage": "Dark scenes use #0d1117 with dot-matrix texture. Informational scenes use blue gradients. Service listing uses warm orange. Accent yellow for emphasis keywords. White for primary headlines."
+    },
+    "typography": {
+      "headline": "Bold italic condensed sans-serif (Impact/Oswald family), uppercase, ~80-120px equivalent, often with 3D extrusion or long shadow",
+      "subhead": "Bold sans-serif (Montserrat/Inter family), white, ~48-64px, clean without effects",
+      "accent": "Same as headline but in yellow #f5d616 for emphasis words",
+      "body": "Script/handwritten for notepad props, clean sans-serif for service labels in blue on white",
+      "hierarchy": "2-3 word phrases per scene, max 4 lines stacked. Keywords highlighted in yellow. Text dominates upper 40% of frame.",
+      "effects": "3D extrusion shadows, long diagonal cast shadows, subtle text glow on dark backgrounds"
+    },
+    "animations": {
+      "textEntry": "Line-by-line stagger from left, each line slightly delayed. Bold slam-in with overshoot. Some scenes use scale-up from 0.",
+      "iconEntry": "Scale-up with elastic bounce from center. 3D icons often enter with slight rotation settle.",
+      "chartDraw": "Line charts draw left-to-right with PathFollower style. Bar charts grow upward sequentially.",
+      "cameraZoom": "Aggressive zoom-into-icon used as scene transition (target zoom, notepad zoom). Creates motion blur during transition.",
+      "labelCascade": "Service labels slide in from right with stagger, then rapid zoom-pan blurs them out as exit.",
+      "timing": "Each graphics scene ~2-3s. Fast pace. Text appears within first 0.5s of scene. Icons follow 0.3s after."
+    },
+    "transitions": {
+      "primary": "Aggressive camera zoom into scene element (zoom-to-icon) creating natural wipe",
+      "secondary": "Diagonal black stripe wipe across screen",
+      "tertiary": "Hard cut between talking-head and graphics scenes",
+      "motionBlur": "Zoom transitions create heavy radial motion blur during the cross-fade moment"
+    },
+    "effects": {
+      "dotMatrix": "Subtle perforated dot-grid texture on dark backgrounds, like carbon fiber",
+      "gridOverlay": "Thin grid lines on dark and blue backgrounds, blueprint-style",
+      "longShadow": "Diagonal cast shadows on text and 3D objects, ~45deg, extending to edge of frame",
+      "glow": "Soft white glow behind text on dark backgrounds",
+      "3dExtrusion": "Text and icons have visible 3D depth/extrusion, ~5-10px offset",
+      "paperTexture": "Warm orange scenes have subtle paper/canvas texture"
+    },
+    "rhythm": {
+      "bpm": "fast, ~120-140bpm equivalent pacing",
+      "sceneLength": "2-3s per graphics scene, 3-5s per talking-head scene",
+      "pattern": "graphics-graphics-graphics-talkingHead-graphics-graphics-talkingHead-graphics-talkingHead repeating",
+      "density": "High - new visual every 2s, minimal breathing room"
+    },
+    "camera": {
+      "graphicsScenes": "Static with aggressive zoom-in exits. No drift or wander during scene hold.",
+      "talkingHead": "Static tripod, chest-up framing, centered subject",
+      "transitions": "Zoom-to-element creates camera-move illusion between scenes"
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Energetic, corporate-confident, sales-driven. Bold and loud rather than subtle. Agency self-promotion with urgency and scale emphasis.",
+    "principesAppliques": [
+      "Repetition of brand colors (blue/yellow) creates identity cohesion across diverse scene types",
+      "3D icons and long shadows add perceived production value to simple compositions",
+      "Alternating talking-head and graphics creates trust + information rhythm",
+      "Aggressive zoom transitions maintain energy and momentum",
+      "Large uppercase text ensures readability at mobile scale"
+    ],
+    "forces": [
+      "Strong visual variety keeps attention across 14 scenes in 30s",
+      "Consistent watermark and color palette maintain brand identity",
+      "3D icons elevate basic concept slides",
+      "Fast pacing matches social media consumption patterns"
+    ],
+    "faiblesses": [
+      "Too many different background styles (dark, blue, green, orange, pastel) dilutes visual cohesion",
+      "Talking-head segments are plain with no lower-thirds or text overlays",
+      "Motion blur zoom transitions feel stock/template-like",
+      "No consistent text animation style - mixes slam, fade, stagger randomly",
+      "Typography style varies between scenes (sometimes italic, sometimes not)"
+    ],
+    "inspiration": "The zoom-into-icon transition technique and bold italic uppercase style can be abstracted. The service-label cascade on colored backgrounds is a strong pattern for listing features. The line-draw chart animation is clean and reusable."
+  },
+
+  "daTemplate": {
+    "name": "Agency Promo Bold",
+    "description": "Fast-paced corporate promo reel with bold italic uppercase typography, 3D icons, and aggressive zoom transitions. Alternates between dark/blue gradient scenes with data visualizations and warm accent scenes. Each scene is a 2-3s punchy value proposition card.",
+    "palette": {
+      "bg": ["#0d1117", "#1a3a8a", "#3a7bd5"],
+      "text": ["#ffffff", "#f5d616"],
+      "accent": ["#e8345a", "#d4804a"],
+      "gradient": "linear-gradient(180deg, #3a7bd5, #8ec5fc)"
+    },
+    "fontStyle": {
+      "headline": "Bold italic condensed uppercase sans-serif (Oswald/Impact), 80-120px, white or yellow, with 3D extrusion shadow",
+      "body": "Clean bold sans-serif (Inter 700), 40-56px, white",
+      "accent": "Same headline font in #f5d616 yellow for emphasis keywords"
+    },
+    "elements": [
+      "3D rendered icons (target, people, charts) as scene anchors below headline",
+      "Dot-matrix/carbon-fiber texture on dark backgrounds",
+      "Blueprint grid overlays on blue/dark scenes",
+      "Long diagonal cast shadows on text and objects",
+      "White label banners with blue text for service listings",
+      "Persistent brand watermark top-right corner",
+      "Line-drawn chart/graph data visualizations"
+    ],
+    "camera": {
+      "hold": "Static center-frame during scene display (1.5-2s)",
+      "exit": "Aggressive zoom-to-element (scale 1 to 8x over 0.4s) as scene transition",
+      "easing": "eAccel for zoom exits (starts slow, accelerates out)"
+    },
+    "elementMotion": {
+      "headline": "SplitReveal per-line, 0.1s stagger, snappy spring. Or KineticLine slam-in with overshoot.",
+      "icon": "ArcEntrance from bottom with elastic spring, scale 0 to 1 over 0.5s, 0.3s delay after text",
+      "chart": "PathFollower line-draw left-to-right, 0.8s duration",
+      "bars": "StaggerGrid grow-up sequential, 0.1s stagger per bar, snappy spring",
+      "labels": "MaskExpand from right, 0.15s stagger, then rapid zoom-out exit"
+    },
+    "sceneStructure": {
+      "pattern": "value-prop-card, value-prop-card, value-prop-card, talking-head (repeat)",
+      "sceneDuration": "2-3s per graphics card, 3-5s per talking-head",
+      "composition": "Headline upper-third, icon/visual center-lower, watermark top-right. Text left-aligned or centered.",
+      "layers": [
+        "Z0: background gradient or texture",
+        "Z1: grid/dot-matrix overlay at 10-15% opacity",
+        "Z2: main icon/illustration centered",
+        "Z3: headline text with 3D shadow",
+        "Z4: watermark logo fixed position"
+      ]
+    },
+    "signatureAnimations": [
+      {
+        "name": "zoom-to-icon-wipe",
+        "toolkit": "custom (scale + opacity)",
+        "description": "Camera zooms aggressively into the scene's central icon (scale 1 to 8x, 0.4s, eAccel) creating radial motion blur, seamlessly transitioning to next scene. Signature transition.",
+        "params": "scale: 1->8, duration: 0.4s, easing: eAccel, blur: radial 20px at peak"
+      },
+      {
+        "name": "diagonal-stripe-wipe",
+        "toolkit": "MaskExpand",
+        "description": "Black diagonal stripe sweeps 45deg across frame as hard wipe transition between scenes.",
+        "params": "angle: 45deg, duration: 0.3s, color: #000000, easing: snappy"
+      },
+      {
+        "name": "slam-headline",
+        "toolkit": "KineticLine",
+        "description": "Bold uppercase text slams in from left per-line with slight overshoot and 3D extrusion shadow growing simultaneously.",
+        "params": "direction: left, stagger: 0.1s, spring: slam, shadowOffset: {x:4, y:4}"
+      },
+      {
+        "name": "chart-line-draw",
+        "toolkit": "PathFollower",
+        "description": "White line chart axes appear first, then data line draws left-to-right with slight glow trail.",
+        "params": "duration: 0.8s, strokeWidth: 3, color: #ffffff, glow: 8px"
+      }
+    ],
+    "signatureEffects": [
+      {
+        "name": "Dots",
+        "params": "size: 1, spacing: 4, opacity: 0.12, color: #ffffff",
+        "usage": "Dark background scenes - creates carbon-fiber/dot-matrix texture"
+      },
+      {
+        "name": "Ghost",
+        "params": "radius: 20, opacity: 0.3, color: #ffffff",
+        "usage": "Behind headline text on dark backgrounds for soft glow readability"
+      },
+      {
+        "name": "Vignette",
+        "params": "intensity: 0.4, radius: 0.8",
+        "usage": "All gradient background scenes - darkens edges to focus center content"
+      }
+    ],
+    "imageStyle": "3D rendered icons (glossy, colorful, slightly cartoon-ish like emoji-style), flat vector business illustrations, simple line-drawn data charts. No photography in graphics scenes. Clean, stock-asset aesthetic.",
+    "moodKeywords": ["corporate-bold", "agency-promo", "fast-paced", "3d-icons", "zoom-transitions", "uppercase-italic", "sales-pitch", "data-visualization"],
+    "bestFor": "Agency self-promotion reels, service showcase videos, company intro decks, B2B marketing content with rapid-fire value propositions"
+  }
+}

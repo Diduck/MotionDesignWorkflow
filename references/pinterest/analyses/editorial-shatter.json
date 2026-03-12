@@ -1,0 +1,923 @@
+{
+  "name": "Editorial Shatter",
+  "sourceFile": "motion_03.mp4",
+  "duration": 24.2,
+  "resolution": { "width": 720, "height": 1280 },
+  "fps": 30,
+  "overview": "A motivational typographic piece built around the quote 'The way people look at you... says more than just attention... but in the end the looks won't matter... only your results will.' The design cycles through 4 distinct visual scenes on a looping structure (the video repeats its A-B-C-D cycle roughly 3 times). The aesthetic is editorial/magazine: mostly desaturated grayscale imagery with bold green (#1B8C4E) accent shapes and pink (#F2A0B7) highlight text on a light gray radial-gradient background. Key visual metaphors include businessmen (judging looks), a megaphone (attention/voice), magnifying glasses (scrutiny), and a green circle badge that shatters (looks don't matter). The piece ends on a clean typographic card with the conclusion.",
+
+  "quoi": {
+    "type": "typographic-motivational-reel",
+    "elements": [
+      "radial-gradient-background",
+      "green-horizontal-band",
+      "grayscale-businessman-photos",
+      "bold-sans-serif-headlines",
+      "small-serif-body-text",
+      "green-triangle-speech-shape",
+      "halftone-megaphone-illustration",
+      "green-circle-badge",
+      "magnifying-glass-props",
+      "glass-shatter-effect",
+      "scattered-fragments",
+      "underline-accent",
+      "script-attribution"
+    ],
+    "scenes": [
+      {
+        "id": "S1-intro-looks",
+        "label": "The way people Look at you",
+        "startFrame": 0,
+        "endFrame": 35,
+        "durationFrames": 35,
+        "durationSec": 1.17,
+        "background": {
+          "type": "radial-gradient",
+          "center": "#f0ede8",
+          "edge": "#c8c4be",
+          "vignette": true
+        },
+        "elements": [
+          {
+            "id": "headline-the-way",
+            "type": "text",
+            "content": "The way",
+            "position": { "x": "18%", "y": "5%" },
+            "font": { "family": "Inter", "weight": 900, "size": 72, "color": "#2a2a2a", "letterSpacing": "-2px" },
+            "animation": {
+              "enter": {
+                "technique": "CharStagger",
+                "from": { "opacity": 0, "y": -40 },
+                "to": { "opacity": 1, "y": 0 },
+                "staggerDelay": 2,
+                "duration": 8,
+                "easing": "eOut",
+                "spring": "snappy"
+              }
+            }
+          },
+          {
+            "id": "headline-people",
+            "type": "text",
+            "content": "people",
+            "position": { "x": "18%", "y": "15%" },
+            "font": { "family": "Inter", "weight": 900, "size": 72, "color": "#a8a8a8", "letterSpacing": "-2px" },
+            "note": "Lighter gray color, fades in slightly after 'The way'",
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "opacity": 0, "scale": 0.8 },
+                "to": { "opacity": 1, "scale": 1 },
+                "delay": 4,
+                "duration": 10,
+                "easing": "eOut"
+              }
+            }
+          },
+          {
+            "id": "green-band",
+            "type": "shape",
+            "shape": "rectangle",
+            "position": { "x": "0%", "y": "40%" },
+            "size": { "width": "100%", "height": "8%" },
+            "color": "#1B8C4E",
+            "animation": {
+              "enter": {
+                "technique": "MaskExpand",
+                "direction": "horizontal-left-to-right",
+                "from": { "scaleX": 0 },
+                "to": { "scaleX": 1 },
+                "duration": 6,
+                "easing": "eOut"
+              }
+            }
+          },
+          {
+            "id": "look-labels",
+            "type": "text-group",
+            "content": ["Look", "Look", "Look"],
+            "positions": [
+              { "x": "20%", "y": "35%" },
+              { "x": "38%", "y": "30%" },
+              { "x": "65%", "y": "35%" }
+            ],
+            "font": { "family": "Inter", "weight": 900, "size": 28, "color": "#1a1a1a" },
+            "animation": {
+              "enter": {
+                "technique": "CharStagger",
+                "from": { "opacity": 0, "scale": 0.3 },
+                "to": { "opacity": 1, "scale": 1 },
+                "staggerDelay": 3,
+                "duration": 6,
+                "spring": "elastic"
+              }
+            }
+          },
+          {
+            "id": "businessmen-group",
+            "type": "image-group",
+            "description": "Three grayscale businessmen in suits standing side by side. Center man is laughing/smiling, flanking men are serious with glasses. All black suits, white shirts, dark ties. Desaturated to full grayscale.",
+            "position": { "x": "center", "y": "35%-80%" },
+            "filter": "grayscale(100%)",
+            "animation": {
+              "enter": {
+                "technique": "StaggerGrid",
+                "from": { "opacity": 0, "y": 80, "scale": 0.9 },
+                "to": { "opacity": 1, "y": 0, "scale": 1 },
+                "staggerDelay": 4,
+                "duration": 12,
+                "spring": "heavy"
+              },
+              "during": {
+                "technique": "subtle-drift",
+                "description": "Very slight parallax drift between the three figures, ~2px horizontal oscillation"
+              }
+            }
+          },
+          {
+            "id": "body-text-blocks",
+            "type": "text",
+            "content": "A businessman is an individual engaged in commercial industrial, or professional activities with the aim of generating profit...",
+            "position": { "x": "10%", "y": "45%" },
+            "font": { "family": "serif", "weight": 400, "size": 10, "color": "#ffffff", "lineHeight": 1.3 },
+            "note": "Small white body text overlaid on the green band area, appears as editorial caption blocks"
+          },
+          {
+            "id": "pendulum-lines",
+            "type": "decorative",
+            "description": "Two thin vertical lines hanging from top edge with small circles at bottom, like pendulum decorations, positioned at ~15% and ~85% from left",
+            "color": "#333333",
+            "animation": {
+              "enter": {
+                "technique": "PathFollower",
+                "from": { "y": -100 },
+                "to": { "y": 0 },
+                "duration": 15,
+                "easing": "eOutBack"
+              }
+            }
+          }
+        ],
+        "transition": {
+          "exit": {
+            "technique": "fast-cut",
+            "duration": 2,
+            "description": "Quick opacity fade to next scene"
+          }
+        }
+      },
+      {
+        "id": "S2-says-more",
+        "label": "Says more than just",
+        "startFrame": 36,
+        "endFrame": 65,
+        "durationFrames": 30,
+        "durationSec": 1.0,
+        "background": {
+          "type": "radial-gradient",
+          "center": "#f0ede8",
+          "edge": "#c8c4be",
+          "vignette": true
+        },
+        "elements": [
+          {
+            "id": "man-profile",
+            "type": "image",
+            "description": "Grayscale bust shot of businessman in profile facing right, dark suit, white shirt, tie. Cutout silhouette with no background. Positioned left side.",
+            "position": { "x": "5%", "y": "20%" },
+            "size": { "width": "40%", "height": "50%" },
+            "filter": "grayscale(100%)",
+            "animation": {
+              "enter": {
+                "technique": "slide-in",
+                "from": { "x": -200, "opacity": 0 },
+                "to": { "x": 0, "opacity": 1 },
+                "duration": 8,
+                "spring": "snappy"
+              }
+            }
+          },
+          {
+            "id": "green-triangle-speech",
+            "type": "shape",
+            "shape": "triangle",
+            "description": "Green (#1B8C4E) triangle/pennant shape emanating from the man's mouth area, expanding rightward like a speech bubble/megaphone cone. Narrow at left (mouth), wide at right edge.",
+            "position": { "x": "30%", "y": "25%" },
+            "size": { "width": "55%", "height": "30%" },
+            "color": "#1B8C4E",
+            "rotation": "-5deg",
+            "animation": {
+              "enter": {
+                "technique": "MaskExpand",
+                "direction": "left-to-right",
+                "from": { "scaleX": 0, "transformOrigin": "left center" },
+                "to": { "scaleX": 1 },
+                "duration": 10,
+                "easing": "eOut"
+              }
+            }
+          },
+          {
+            "id": "text-says",
+            "type": "text",
+            "content": "Says",
+            "position": { "x": "30%", "y": "42%" },
+            "font": { "family": "Inter", "weight": 900, "size": 64, "color": "#F2A0B7", "letterSpacing": "-1px" },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "opacity": 0, "x": -30 },
+                "to": { "opacity": 1, "x": 0 },
+                "delay": 6,
+                "duration": 8,
+                "spring": "snappy"
+              }
+            }
+          },
+          {
+            "id": "text-more-than",
+            "type": "text",
+            "content": "more\nthan",
+            "position": { "x": "55%", "y": "28%" },
+            "font": { "family": "Inter", "weight": 700, "size": 36, "color": "#F2A0B7" },
+            "note": "Stacked 'more' on top of 'than', positioned inside the green triangle",
+            "animation": {
+              "enter": {
+                "technique": "CharStagger",
+                "from": { "opacity": 0, "y": 20 },
+                "to": { "opacity": 1, "y": 0 },
+                "staggerDelay": 2,
+                "delay": 8,
+                "duration": 6,
+                "easing": "eOut"
+              }
+            }
+          },
+          {
+            "id": "text-just",
+            "type": "text",
+            "content": "just",
+            "position": { "x": "58%", "y": "45%" },
+            "font": { "family": "Inter", "weight": 700, "size": 36, "color": "#ffffff" },
+            "animation": {
+              "enter": {
+                "technique": "CharStagger",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 1 },
+                "delay": 10,
+                "duration": 6,
+                "easing": "eOut"
+              }
+            }
+          }
+        ],
+        "transition": {
+          "exit": {
+            "technique": "fast-cut",
+            "duration": 2
+          }
+        }
+      },
+      {
+        "id": "S3-attention",
+        "label": "ATTENTION megaphone",
+        "startFrame": 66,
+        "endFrame": 80,
+        "durationFrames": 15,
+        "durationSec": 0.5,
+        "background": {
+          "type": "radial-gradient",
+          "center": "#f0ede8",
+          "edge": "#c8c4be"
+        },
+        "elements": [
+          {
+            "id": "green-diagonal-beam",
+            "type": "shape",
+            "shape": "parallelogram",
+            "description": "Large green (#1B8C4E) diagonal stripe/beam running from top-center-right down to center-left, like a spotlight beam from the megaphone. Approximately 40% of screen width, tilted ~30 degrees.",
+            "position": { "x": "25%", "y": "5%" },
+            "size": { "width": "45%", "height": "65%" },
+            "color": "#1B8C4E",
+            "rotation": "15deg",
+            "animation": {
+              "enter": {
+                "technique": "MaskExpand",
+                "direction": "diagonal",
+                "from": { "scale": 0, "transformOrigin": "bottom right" },
+                "to": { "scale": 1 },
+                "duration": 8,
+                "easing": "eOut"
+              }
+            }
+          },
+          {
+            "id": "megaphone",
+            "type": "image",
+            "description": "Large halftone/dot-print style megaphone illustration, grayscale with visible dot pattern texture. Pointing left. Has yellow (#D4C94A) accent lines near the bell opening suggesting sound waves. Positioned bottom-right.",
+            "position": { "x": "45%", "y": "45%" },
+            "size": { "width": "55%", "height": "45%" },
+            "filter": "grayscale(80%) contrast(1.2)",
+            "style": "halftone-dots",
+            "animation": {
+              "enter": {
+                "technique": "ArcEntrance",
+                "from": { "x": 200, "y": 200, "rotation": 30, "scale": 0.5 },
+                "to": { "x": 0, "y": 0, "rotation": 0, "scale": 1 },
+                "duration": 10,
+                "spring": "elastic"
+              }
+            }
+          },
+          {
+            "id": "text-attention",
+            "type": "text",
+            "content": "ATTENTION",
+            "position": { "x": "5%", "y": "52%" },
+            "font": { "family": "Inter", "weight": 900, "size": 68, "color": "#1a1a1a", "letterSpacing": "4px", "textTransform": "uppercase" },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "clipPath": "inset(0 100% 0 0)" },
+                "to": { "clipPath": "inset(0 0 0 0)" },
+                "duration": 8,
+                "easing": "eOut"
+              }
+            }
+          },
+          {
+            "id": "editorial-body-text-top",
+            "type": "text",
+            "content": "At its deepest level, attention is your mind's ability to direct energy toward something specific...",
+            "position": { "x": "50%", "y": "3%" },
+            "font": { "family": "serif", "weight": 400, "size": 9, "color": "#555555", "lineHeight": 1.4 },
+            "note": "Small editorial body text block, top-right corner"
+          },
+          {
+            "id": "editorial-body-text-bottom",
+            "type": "text",
+            "content": "At its deepest level, attention is your mind's ability to direct energy toward something specific...",
+            "position": { "x": "5%", "y": "75%" },
+            "font": { "family": "serif", "weight": 400, "size": 9, "color": "#555555", "lineHeight": 1.4 },
+            "note": "Small editorial body text block, bottom-left corner. Appears with typewriter-like progressive reveal."
+          },
+          {
+            "id": "corner-dots",
+            "type": "decorative",
+            "description": "Small dark circles (~6px) positioned at top-left and top-right corners with thin vertical lines, like layout registration marks",
+            "color": "#333333"
+          }
+        ],
+        "transition": {
+          "exit": {
+            "technique": "fast-cut",
+            "duration": 2
+          }
+        }
+      },
+      {
+        "id": "S4-but-in-the-end",
+        "label": "But in the end... The looks won't Matter",
+        "startFrame": 81,
+        "endFrame": 140,
+        "durationFrames": 60,
+        "durationSec": 2.0,
+        "background": {
+          "type": "radial-gradient",
+          "center": "#eae7e2",
+          "edge": "#b8b5b0"
+        },
+        "elements": [
+          {
+            "id": "green-circle",
+            "type": "shape",
+            "shape": "circle",
+            "position": { "x": "center", "y": "center" },
+            "size": { "diameter": "55%" },
+            "color": "#1B8C4E",
+            "shadow": "0 8px 30px rgba(0,0,0,0.3)",
+            "animation": {
+              "enter": {
+                "technique": "scale-spring",
+                "from": { "scale": 0 },
+                "to": { "scale": 1 },
+                "duration": 10,
+                "spring": "elastic"
+              },
+              "exit": {
+                "technique": "GlitchSlice",
+                "description": "The green circle develops crack lines radiating from center (like shattered glass), then explodes into ~40-60 irregular fragments that scatter outward with physics-based trajectories. Green shards, pink text fragments, and small debris all fly apart.",
+                "from": { "integrity": 1 },
+                "to": { "fragments": "scattered", "opacity": 0 },
+                "triggerDelay": 40,
+                "duration": 8,
+                "easing": "eAccel"
+              }
+            }
+          },
+          {
+            "id": "text-but",
+            "type": "text",
+            "content": "But",
+            "position": { "x": "22%", "y": "38%", "relativeTo": "circle" },
+            "font": { "family": "Inter", "weight": 900, "size": 52, "color": "#F2A0B7" },
+            "note": "First letter 'B' is black (#1a1a1a), rest 'ut' is pink",
+            "firstLetterColor": "#1a1a1a",
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "opacity": 0, "x": -20 },
+                "to": { "opacity": 1, "x": 0 },
+                "delay": 4,
+                "duration": 6,
+                "spring": "snappy"
+              }
+            }
+          },
+          {
+            "id": "text-in-the",
+            "type": "text",
+            "content": "in the",
+            "position": { "x": "30%", "y": "48%", "relativeTo": "circle" },
+            "font": { "family": "Inter", "weight": 700, "size": 36, "color": "#F2A0B7" },
+            "animation": {
+              "enter": {
+                "technique": "CharStagger",
+                "from": { "opacity": 0, "y": 15 },
+                "to": { "opacity": 1, "y": 0 },
+                "delay": 8,
+                "duration": 6,
+                "easing": "eOut"
+              }
+            }
+          },
+          {
+            "id": "text-end",
+            "type": "text",
+            "content": "end",
+            "position": { "x": "45%", "y": "58%", "relativeTo": "circle" },
+            "font": { "family": "Inter", "weight": 900, "size": 52, "color": "#ffffff" },
+            "note": "White text, partially overflows circle boundary at bottom-right",
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "opacity": 0, "y": 20 },
+                "to": { "opacity": 1, "y": 0 },
+                "delay": 12,
+                "duration": 6,
+                "spring": "snappy"
+              }
+            }
+          },
+          {
+            "id": "magnifying-glasses",
+            "type": "image-group",
+            "description": "2-3 magnifying glasses with metallic frames and transparent glass lenses, positioned around the green circle at corners. Rendered in grayscale with subtle reflections. They orbit slowly around the circle.",
+            "positions": [
+              { "x": "65%", "y": "10%", "size": "25%" },
+              { "x": "5%", "y": "70%", "size": "30%" },
+              { "x": "60%", "y": "75%", "size": "22%" }
+            ],
+            "animation": {
+              "enter": {
+                "technique": "OrbitMotion",
+                "from": { "opacity": 0, "scale": 0.6 },
+                "to": { "opacity": 1, "scale": 1 },
+                "duration": 12,
+                "spring": "gentle"
+              },
+              "during": {
+                "technique": "slow-orbit",
+                "description": "Each magnifying glass slowly drifts in a circular orbit path (~10px radius), creating a floating/inspecting feel",
+                "speed": "0.5deg/frame"
+              }
+            }
+          },
+          {
+            "id": "text-the-looks-wont-matter",
+            "type": "text-sequence",
+            "description": "After 'But in the end' builds, the text transitions to 'The looks won't Matter' with cascading word reveals",
+            "words": [
+              {
+                "content": "The",
+                "position": { "x": "18%", "y": "35%" },
+                "font": { "family": "Inter", "weight": 900, "size": 48 },
+                "color": { "T": "#1a1a1a", "he": "#F2A0B7" },
+                "note": "First letter T is black, 'he' is pink"
+              },
+              {
+                "content": "looks",
+                "position": { "x": "25%", "y": "45%" },
+                "font": { "family": "Inter", "weight": 700, "size": 44, "color": "#F2A0B7" }
+              },
+              {
+                "content": "won't",
+                "position": { "x": "35%", "y": "55%" },
+                "font": { "family": "Inter", "weight": 700, "size": 44, "color": "#F2A0B7" }
+              },
+              {
+                "content": "Matter",
+                "position": { "x": "22%", "y": "65%" },
+                "font": { "family": "Inter", "weight": 900, "size": 60, "color": "#ffffff" },
+                "note": "Largest word, partially overflows circle. 'r' gets clipped by circle edge."
+              }
+            ],
+            "animation": {
+              "enter": {
+                "technique": "CharStagger",
+                "staggerPerWord": 5,
+                "from": { "opacity": 0, "y": 20 },
+                "to": { "opacity": 1, "y": 0 },
+                "duration": 6,
+                "easing": "eOut"
+              }
+            }
+          },
+          {
+            "id": "shatter-transition",
+            "type": "effect",
+            "description": "The green circle develops visible crack lines from center outward (like impact glass fracture pattern), then the entire circle + text explodes into 40-60 irregular polygon shards that scatter in all directions with slight gravity effect (fall downward while spreading). Green shards, pink/white text fragments all separate. Magnifying glasses remain briefly then fade.",
+            "triggerFrame": 130,
+            "animation": {
+              "technique": "GlitchSlice",
+              "phases": [
+                {
+                  "phase": "crack",
+                  "duration": 3,
+                  "description": "White crack lines appear radiating from center of circle, like shattered glass"
+                },
+                {
+                  "phase": "explode",
+                  "duration": 5,
+                  "description": "Fragments separate and fly outward with varied velocities and rotations. Each shard rotates independently. Slight downward gravity bias.",
+                  "fragmentCount": 50,
+                  "maxVelocity": 800,
+                  "rotation": "random(-360, 360)",
+                  "gravity": 200
+                },
+                {
+                  "phase": "clear",
+                  "duration": 3,
+                  "description": "Fragments continue flying out of frame, opacity fades to 0. Clean white background emerges."
+                }
+              ]
+            }
+          }
+        ],
+        "transition": {
+          "exit": {
+            "technique": "shatter-to-clear",
+            "duration": 8,
+            "description": "The shatter effect serves as the transition itself. Fragments clear to reveal white background."
+          }
+        }
+      },
+      {
+        "id": "S5-only-results",
+        "label": "Only your results will - By M.S",
+        "startFrame": 141,
+        "endFrame": 180,
+        "durationFrames": 40,
+        "durationSec": 1.33,
+        "background": {
+          "type": "radial-gradient",
+          "center": "#f5f2ed",
+          "edge": "#b0ada8",
+          "note": "Slightly more contrasty vignette than previous scenes"
+        },
+        "elements": [
+          {
+            "id": "text-only",
+            "type": "text",
+            "content": "Only",
+            "position": { "x": "10%", "y": "48%" },
+            "font": { "family": "Inter", "weight": 400, "size": 42, "color": "#555555" },
+            "note": "Light weight, grayish, fades in first and alone on screen briefly",
+            "animation": {
+              "enter": {
+                "technique": "Typewriter",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 1 },
+                "duration": 6,
+                "easing": "eOut"
+              }
+            }
+          },
+          {
+            "id": "text-your",
+            "type": "text",
+            "content": "your",
+            "position": { "x": "28%", "y": "48%" },
+            "font": { "family": "Inter", "weight": 400, "size": 42, "color": "#555555" },
+            "animation": {
+              "enter": {
+                "technique": "Typewriter",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 1 },
+                "delay": 4,
+                "duration": 6,
+                "easing": "eOut"
+              }
+            }
+          },
+          {
+            "id": "text-results",
+            "type": "text",
+            "content": "results",
+            "position": { "x": "48%", "y": "48%" },
+            "font": { "family": "Inter", "weight": 900, "size": 42, "color": "#1a1a1a" },
+            "note": "Bold/black weight to emphasize the key word. Has a decorative underline swoosh beneath it.",
+            "decoration": {
+              "type": "underline-swoosh",
+              "color": "#1a1a1a",
+              "thickness": 2,
+              "style": "calligraphic-swash",
+              "animation": {
+                "technique": "PathFollower",
+                "from": { "pathLength": 0 },
+                "to": { "pathLength": 1 },
+                "delay": 10,
+                "duration": 8,
+                "easing": "eOut"
+              }
+            },
+            "animation": {
+              "enter": {
+                "technique": "SplitReveal",
+                "from": { "opacity": 0, "scale": 0.9 },
+                "to": { "opacity": 1, "scale": 1 },
+                "delay": 8,
+                "duration": 8,
+                "spring": "snappy"
+              }
+            }
+          },
+          {
+            "id": "text-will",
+            "type": "text",
+            "content": "will",
+            "position": { "x": "72%", "y": "48%" },
+            "font": { "family": "Inter", "weight": 400, "size": 42, "color": "#888888" },
+            "note": "Lighter gray than 'Only your', appearing last",
+            "animation": {
+              "enter": {
+                "technique": "Typewriter",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 1 },
+                "delay": 12,
+                "duration": 6,
+                "easing": "eOut"
+              }
+            }
+          },
+          {
+            "id": "attribution",
+            "type": "text",
+            "content": "-By M.S",
+            "position": { "x": "55%", "y": "55%" },
+            "font": { "family": "script/cursive", "weight": 400, "size": 24, "color": "#555555", "style": "italic" },
+            "note": "Handwritten/script style font, appears last as signature",
+            "animation": {
+              "enter": {
+                "technique": "PathFollower",
+                "from": { "opacity": 0, "pathLength": 0 },
+                "to": { "opacity": 1, "pathLength": 1 },
+                "delay": 16,
+                "duration": 10,
+                "easing": "eOut"
+              }
+            }
+          }
+        ],
+        "transition": {
+          "exit": {
+            "technique": "hold-then-loop",
+            "holdDuration": 15,
+            "description": "Scene holds for ~0.5s then the entire video loops back to S1"
+          }
+        }
+      }
+    ],
+    "loopStructure": {
+      "description": "The video loops through scenes S1->S2->S3->S4->S5 approximately 3 full times in 24.2s. Each full cycle is approximately 4.8s at 30fps (144 frames per cycle). The transitions between cycles are seamless - S5 fades/cuts back to S1.",
+      "cycleCount": 3,
+      "cycleDuration": 4.8,
+      "cycleDurationFrames": 144
+    }
+  },
+
+  "comment": {
+    "palette": {
+      "background": "#eae7e2",
+      "backgroundEdge": "#b0ada8",
+      "primary": "#1a1a1a",
+      "accent": "#1B8C4E",
+      "highlight": "#F2A0B7",
+      "white": "#ffffff",
+      "subtle": "#888888",
+      "bodyText": "#555555",
+      "yellow": "#D4C94A",
+      "note": "Predominantly desaturated/grayscale palette with two strong accents: deep green and soft pink. The green serves as the primary accent for shapes (band, triangle, circle, beam), while pink is used exclusively for highlighted text on green surfaces. Black for headlines, gray for secondary text."
+    },
+    "typography": {
+      "headline": {
+        "family": "Inter or similar geometric sans-serif",
+        "weights": [700, 900],
+        "sizes": "42-72px (scaled to 720px width)",
+        "letterSpacing": "-1px to -2px (tight tracking)",
+        "color": "#1a1a1a or #F2A0B7 on green"
+      },
+      "body": {
+        "family": "Serif (Georgia or similar)",
+        "weight": 400,
+        "size": "9-10px",
+        "color": "#555555 or #ffffff on green",
+        "note": "Used as editorial filler/caption blocks, not meant to be fully read"
+      },
+      "attribution": {
+        "family": "Script/cursive handwriting font",
+        "weight": 400,
+        "size": "24px",
+        "color": "#555555",
+        "style": "italic"
+      },
+      "specialTreatment": "First letter of key words (But, The) uses black while remaining letters use pink - creates a drop-cap editorial feel"
+    },
+    "animations": {
+      "textEntrance": "Words appear sequentially with CharStagger/SplitReveal, building phrases word-by-word. Delay between words is 4-6 frames. Each word takes 6-8 frames to fully appear.",
+      "shapeEntrance": "Green shapes use MaskExpand (clip-path reveal) from their origin point. The circle uses scale-spring from 0.",
+      "imageEntrance": "Grayscale photos slide in or scale up with heavy spring physics. The megaphone uses ArcEntrance with rotation.",
+      "shatterEffect": "The signature animation: green circle develops radial crack lines (3 frames), then explodes into ~50 polygon fragments scattering outward with individual rotation and slight gravity (8 frames), then fragments fade as they exit frame (3 frames).",
+      "loopTransition": "Clean cut between end of S5 and restart of S1, no complex transition needed.",
+      "microAnimations": "Magnifying glasses have slow orbital drift. Businessmen have subtle parallax. Pendulum decorations swing slightly."
+    },
+    "transitions": {
+      "S1toS2": "Fast cut (~2 frames), no dissolve",
+      "S2toS3": "Fast cut (~2 frames)",
+      "S3toS4": "Fast cut (~2 frames)",
+      "S4toS5": "Shatter effect clears to white, then S5 text fades in on clean background",
+      "S5toS1": "Hold then loop restart",
+      "style": "All transitions are hard cuts or motivated (shatter). No soft dissolves. This creates a punchy editorial rhythm."
+    },
+    "effects": {
+      "vignette": "Persistent radial gradient vignette on all scenes - center bright, edges darkened by ~20%",
+      "grayscale": "All photographic elements are fully desaturated (grayscale filter 100%)",
+      "halftone": "The megaphone illustration uses a visible dot/halftone print texture, giving it a newspaper/editorial quality",
+      "dropShadow": "The green circle has a soft drop shadow (~8px blur, 30% opacity black) giving it a floating/badge appearance",
+      "glassRefraction": "Magnifying glasses have subtle transparency and edge reflections, appearing as real glass objects",
+      "crackPattern": "Before shatter, white fracture lines appear on the green circle surface in a radial impact pattern"
+    },
+    "rhythm": {
+      "tempo": "Fast-paced, each scene is 0.5-2.0 seconds. Full message delivered in ~4.8s per cycle.",
+      "beatPattern": "staccato - each phrase hits like a beat: 'The way people / Look at you / Says more than just / ATTENTION / But in the end / The looks won't Matter / Only your results will'",
+      "textTiming": "Words build within scenes at ~4-6 frame intervals, creating a reading-pace sync with assumed voiceover",
+      "holdTime": "Final scene (S5) holds longest to let the punchline land"
+    },
+    "camera": {
+      "type": "static-with-depth",
+      "description": "No camera movement per se, but depth is created through: parallax layers (background gradient vs mid-ground shapes vs foreground elements), drop shadows on the circle, and the magnifying glass orbital motion creating a pseudo-3D space. Subtle zoom drift on some scenes."
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Assertive, editorial, motivational. The piece challenges superficial judgment ('the way people look at you') and redirects to achievement ('only your results will'). The green+pink on gray creates a sophisticated yet bold energy - not aggressive, but confident.",
+    "principesAppliques": [
+      "Typographic hierarchy: Bold headlines vs small editorial body text creates magazine layout feel",
+      "Color restraint: Only 2 accent colors (green, pink) on a monochrome base maximizes impact",
+      "Shape-as-metaphor: Triangle = voice/speech, Circle = badge/judgment, Magnifying glass = scrutiny, Shatter = breaking free",
+      "Rhythm through repetition: The looping structure reinforces the message through repetition",
+      "Contrast of permanence: The solid green circle (judgment) is the thing that shatters, while the simple text (results) remains stable",
+      "Editorial grid: Small body text blocks, registration marks, and serif fonts create a print-magazine authenticity"
+    ],
+    "forces": [
+      "The shatter effect is the clear climax and most memorable moment - excellent payoff",
+      "Green+pink color pairing is distinctive and trendy without being cliche",
+      "The grayscale-photo-with-color-overlay technique is visually sophisticated",
+      "Word-by-word text building syncs well with reading pace",
+      "The magnifying glass metaphor for 'looks/scrutiny' is clever and well-executed",
+      "Fast pacing keeps attention through multiple loops"
+    ],
+    "faiblesses": [
+      "The small serif body text is completely illegible at this resolution - purely decorative",
+      "The loop structure means the punchline has no true resolution; it restarts immediately",
+      "The 'ATTENTION' megaphone scene feels slightly disconnected from the narrative flow",
+      "Some text overlaps with imagery (businessmen scene) reducing readability",
+      "The halftone megaphone style differs from the clean photo style of other images"
+    ],
+    "inspiration": "Magazine editorial layouts (Vogue, GQ), vintage print advertising, Swiss International Typographic Style with modern motion graphics. The shatter effect echoes breaking glass ceiling/barriers metaphors common in motivational content. The green circle resembles a corporate badge or stamp being invalidated."
+  },
+
+  "daTemplate": {
+    "name": "Editorial Shatter",
+    "description": "Motivational typographic reel using editorial magazine aesthetics: grayscale photos with bold green accent shapes and pink highlighted text on a vignetted light background. Features word-by-word text reveals, shape-as-metaphor design (speech triangles, scrutiny circles, magnifying glasses), and a signature glass-shatter explosion effect as the narrative climax. Built for looping short-form content.",
+    "palette": {
+      "bg": "#eae7e2",
+      "bgEdge": "#b0ada8",
+      "primary": "#1a1a1a",
+      "accent": "#1B8C4E",
+      "highlight": "#F2A0B7",
+      "white": "#ffffff",
+      "subtle": "#888888",
+      "yellow": "#D4C94A"
+    },
+    "fontStyle": {
+      "headline": { "family": "Inter", "weights": [700, 900], "tracking": "tight", "sizes": [42, 52, 64, 72] },
+      "body": { "family": "Georgia", "weight": 400, "size": 10, "purpose": "decorative-editorial-filler" },
+      "signature": { "family": "cursive/script", "weight": 400, "size": 24, "purpose": "attribution" },
+      "specialEffect": "first-letter-black-rest-pink on key words (But, The) for drop-cap editorial feel"
+    },
+    "elements": [
+      "grayscale-cutout-photos",
+      "green-geometric-shapes (band, triangle, circle, diagonal-beam)",
+      "magnifying-glass-props",
+      "halftone-megaphone-illustration",
+      "editorial-body-text-blocks",
+      "pendulum-decorations",
+      "registration-mark-dots",
+      "underline-swoosh-accent"
+    ],
+    "camera": {
+      "type": "static",
+      "depth": "parallax-layers with drop shadows",
+      "zoom": "none or very subtle drift"
+    },
+    "elementMotion": {
+      "text": {
+        "primary": "CharStagger word-by-word build, 4-6 frame delay between words",
+        "secondary": "SplitReveal for impact words",
+        "tertiary": "Typewriter for final scene sequential reveal"
+      },
+      "shapes": {
+        "greenShapes": "MaskExpand clip-path reveal from origin point",
+        "circle": "scale-spring from 0 with elastic spring",
+        "shatter": "crack-lines (3f) -> fragment-explosion (8f) -> fade-clear (3f)"
+      },
+      "images": {
+        "photos": "slide-in or StaggerGrid with heavy spring",
+        "props": "OrbitMotion slow drift, ArcEntrance for initial appearance"
+      }
+    },
+    "sceneStructure": {
+      "pattern": "5-scene loop: Hook(S1) -> Elaboration(S2) -> Emphasis(S3) -> Reversal+Shatter(S4) -> Punchline(S5)",
+      "pacing": "0.5s-2.0s per scene, ~4.8s full cycle",
+      "transitions": "Hard cuts between all scenes except S4->S5 which uses the shatter-to-clear effect"
+    },
+    "signatureAnimations": [
+      {
+        "name": "glass-shatter-explosion",
+        "description": "A circular element develops radial crack lines from center, then explodes into 40-60 polygon fragments that scatter outward with physics-based trajectories (rotation + gravity). The signature climax effect.",
+        "toolkitMapping": "GlitchSlice (extended with fragment physics)",
+        "timing": "3f crack + 8f explode + 3f clear = 14 frames total"
+      },
+      {
+        "name": "speech-triangle-expand",
+        "description": "Green triangle shape expands from a mouth/origin point rightward, like a speech cone or megaphone beam. MaskExpand with left-to-right reveal.",
+        "toolkitMapping": "MaskExpand",
+        "timing": "10 frames, eOut"
+      },
+      {
+        "name": "word-cascade-on-circle",
+        "description": "Words appear one by one on the green circle surface, cascading downward with staggered timing. Each word slightly larger and offset right from the previous.",
+        "toolkitMapping": "CharStagger + SplitReveal",
+        "timing": "5 frame stagger per word"
+      },
+      {
+        "name": "magnifying-glass-orbit",
+        "description": "2-3 magnifying glass props slowly orbit around the central circle with gentle floating motion.",
+        "toolkitMapping": "OrbitMotion",
+        "timing": "Continuous, 0.5deg/frame"
+      }
+    ],
+    "signatureEffects": [
+      "Vignette (persistent radial gradient darkening at edges)",
+      "Grain (subtle film grain on background)",
+      "grayscale filter on all photographic elements"
+    ],
+    "imageStyle": {
+      "photos": "Fully desaturated grayscale, high contrast, cutout/silhouette with removed backgrounds",
+      "illustrations": "Halftone dot-print texture (newspaper style), grayscale",
+      "props": "Metallic/glass objects (magnifying glasses) with subtle reflections, mostly grayscale",
+      "treatment": "All imagery is monochrome; color comes exclusively from graphic shapes and highlighted text"
+    },
+    "moodKeywords": [
+      "editorial",
+      "magazine-layout",
+      "assertive",
+      "motivational",
+      "sophisticated",
+      "grayscale-with-accent",
+      "typographic",
+      "punchy",
+      "looping",
+      "green-pink-contrast"
+    ],
+    "bestFor": [
+      "Motivational quote reels",
+      "Business/entrepreneurship content",
+      "Personal branding messages",
+      "Self-improvement short-form video",
+      "LinkedIn/Instagram reels with editorial aesthetic",
+      "Any content contrasting perception vs. achievement"
+    ]
+  }
+}

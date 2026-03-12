@@ -1,0 +1,537 @@
+{
+  "name": "Golden Hustle Cards",
+  "sourceFile": "motion_07.mp4",
+  "duration": 30,
+  "resolution": { "width": 576, "height": 1024 },
+  "fps": 30,
+
+  "overview": "Motivational business advice video using flat-vector illustrated silhouette characters on a bold gold-to-dark gradient. The format is a numbered listicle ('5 Mistakes') with each mistake introduced by a morphing liquid transition. Illustrations are stylized black silhouettes of men in suits with bright yellow neon edge-lighting. Text appears as punchy 2-3 word subtitle bursts synced to voiceover. Scenes alternate between character vignettes and object metaphors (hourglass, drill, water glass). Heavy use of dramatic camera zooms into character details.",
+
+  "quoi": {
+    "type": "motivational-listicle",
+    "elements": [
+      "Flat-vector silhouette businessman illustrations (black bodies, yellow/gold neon edge highlights)",
+      "Bold yellow gradient background (bright gold top to dark olive/black bottom)",
+      "Numbered square cards with yellow neon border glow (1-5 staggered zigzag layout)",
+      "Red jagged stock-chart line (downward trend, animated path draw)",
+      "Hourglass illustration (semi-transparent, sand flowing)",
+      "Power drill illustration (flat-vector, yellow/grey)",
+      "Wood log cross-section (circular, warm browns with radial grain texture)",
+      "Trapezoid glass with blue water stream (filling animation, overflowing arcs)",
+      "2-3 word subtitle text blocks in bold sans-serif, centered lower-third",
+      "Morphing liquid blob transition between scenes (dark olive organic shape)"
+    ],
+    "scenes": [
+      {
+        "id": 1,
+        "label": "Hook - Thinker",
+        "startFrame": 0,
+        "endFrame": 50,
+        "startSec": 0,
+        "endSec": 1.7,
+        "description": "A Rodin-Thinker-pose businessman sits on a yellow pedestal, center frame. Text 'ARE YOU' appears at waist level. Camera is static, figure occupies ~70% vertical space. Red glow hint at left edge.",
+        "elements": ["silhouette-thinker", "yellow-pedestal", "subtitle-text"],
+        "textContent": "ARE YOU",
+        "camera": "static, centered"
+      },
+      {
+        "id": 2,
+        "label": "Hook - Growth Question",
+        "startFrame": 50,
+        "endFrame": 100,
+        "startSec": 1.7,
+        "endSec": 3.3,
+        "description": "Same thinker composition. A red jagged stock-chart line animates in from upper-left, drawing downward across the frame behind the figure. Text changes to 'TO GROW YOUR'. The line adds visual tension.",
+        "elements": ["silhouette-thinker", "red-chart-line", "subtitle-text"],
+        "textContent": "TO GROW YOUR",
+        "camera": "static"
+      },
+      {
+        "id": 3,
+        "label": "Transition Word",
+        "startFrame": 100,
+        "endFrame": 150,
+        "startSec": 3.3,
+        "endSec": 5.0,
+        "description": "Camera zooms in on thinker (now cropped to upper body). Red chart line now dominates lower half, curving down. Text 'THESE' appears center. The figure has shifted down-right, creating asymmetric composition.",
+        "elements": ["silhouette-thinker-zoomed", "red-chart-line", "subtitle-text"],
+        "textContent": "THESE",
+        "camera": "slow zoom-in, figure drifts down-right"
+      },
+      {
+        "id": 4,
+        "label": "Numbered Cards - Mistakes",
+        "startFrame": 150,
+        "endFrame": 200,
+        "startSec": 5.0,
+        "endSec": 6.7,
+        "description": "Full scene change. Five numbered square cards (1-5) arranged in staggered zigzag pattern across the frame. Each card has a yellow neon-glow border, white bold number inside. Center text reads 'MISTAKES' in white 3D-extruded bold. Background is gold-to-dark gradient.",
+        "elements": ["numbered-cards-1-to-5", "center-title-text"],
+        "textContent": "MISTAKES",
+        "camera": "static, full frame"
+      },
+      {
+        "id": 5,
+        "label": "Cards + Hourglass",
+        "startFrame": 200,
+        "endFrame": 300,
+        "startSec": 6.7,
+        "endSec": 10.0,
+        "description": "Same 5-card layout persists. A semi-transparent hourglass illustration fades in behind the cards, centered. Text changes to 'THE PROBLEM'. The hourglass adds depth and metaphor. Cards have yellow glow intensified.",
+        "elements": ["numbered-cards-1-to-5", "hourglass-illustration", "subtitle-text"],
+        "textContent": "THE PROBLEM",
+        "camera": "static"
+      },
+      {
+        "id": 6,
+        "label": "Liquid Blob Transition 1",
+        "startFrame": 300,
+        "endFrame": 350,
+        "startSec": 10.0,
+        "endSec": 11.7,
+        "description": "Organic dark-olive blob morphs across the screen as a full-frame wipe transition. The blob has soft edges with light yellow bleeding at borders. Frame is almost entirely covered by the blob mid-transition. This is the signature transition effect between numbered sections.",
+        "elements": ["liquid-blob-transition"],
+        "textContent": "",
+        "camera": "none (transition)"
+      },
+      {
+        "id": 7,
+        "label": "Businessman with Glass",
+        "startFrame": 350,
+        "endFrame": 450,
+        "startSec": 11.7,
+        "endSec": 15.0,
+        "description": "New scene: standing businessman in black suit holding a whiskey glass. A yellow neon spiral/halo orbits near his raised hand. Full-body shot, figure centered. Text 'IT'S LIKE' at waist height. Strong yellow edge-lighting on suit contours (lapels, shoulders, legs).",
+        "elements": ["silhouette-standing-man", "whiskey-glass", "neon-spiral", "subtitle-text"],
+        "textContent": "IT'S LIKE",
+        "camera": "static, full body centered"
+      },
+      {
+        "id": 8,
+        "label": "Close-up Torso",
+        "startFrame": 450,
+        "endFrame": 500,
+        "startSec": 15.0,
+        "endSec": 16.7,
+        "description": "Dramatic zoom into the businessman's torso area. Only white shirt collar, black tie, and suit jacket visible. Yellow neon edge highlights on suit edges. Text 'AT STRANGERS' lower center. Creates intimacy and visual variety.",
+        "elements": ["silhouette-torso-closeup", "subtitle-text"],
+        "textContent": "AT STRANGERS",
+        "camera": "aggressive zoom-in to chest/torso"
+      },
+      {
+        "id": 9,
+        "label": "Group of Businessmen",
+        "startFrame": 500,
+        "endFrame": 550,
+        "startSec": 16.7,
+        "endSec": 18.3,
+        "description": "Three suited silhouette figures in conversation. Left figure smokes (visible smoke wisps), center figure is shorter (depth effect), right figure has arms crossed. All have yellow neon edge-lighting. Text 'INSTEAD' center-bottom. Composition suggests exclusive networking.",
+        "elements": ["silhouette-group-3-men", "smoke-wisps", "subtitle-text"],
+        "textContent": "INSTEAD",
+        "camera": "medium shot, slight low angle"
+      },
+      {
+        "id": 10,
+        "label": "Two Men - Depth",
+        "startFrame": 550,
+        "endFrame": 600,
+        "startSec": 18.3,
+        "endSec": 20.0,
+        "description": "Two businessmen at different depths: small figure in background (smoking, full body) and large figure in extreme foreground (only right torso/shoulder visible, out of focus). Text 'BE SPECIFIC'. Strong depth-of-field parallax effect.",
+        "elements": ["silhouette-fg-bg-parallax", "smoke-wisps", "subtitle-text"],
+        "textContent": "BE SPECIFIC",
+        "camera": "dramatic depth parallax, shallow DOF feel"
+      },
+      {
+        "id": 11,
+        "label": "Liquid Blob Transition 2",
+        "startFrame": 600,
+        "endFrame": 650,
+        "startSec": 20.0,
+        "endSec": 21.7,
+        "description": "Second morphing liquid blob transition. Dark olive/amber organic shape wipes across the frame. Faint text '2nd Mistake' appears mid-transition in white, slightly visible through the blob.",
+        "elements": ["liquid-blob-transition", "faint-section-label"],
+        "textContent": "2nd Mistake",
+        "camera": "none (transition)"
+      },
+      {
+        "id": 12,
+        "label": "Drill + Nobody Cares",
+        "startFrame": 650,
+        "endFrame": 700,
+        "startSec": 21.7,
+        "endSec": 23.3,
+        "description": "New metaphor scene. A flat-vector power drill illustration in yellow/grey at top-center. Text 'NOBODY CARES' large and bold at lower-third. Background is gold gradient to dark bottom. The drill is a metaphor for effort/skill.",
+        "elements": ["drill-illustration", "subtitle-text-large"],
+        "textContent": "NOBODY CARES",
+        "camera": "static"
+      },
+      {
+        "id": 13,
+        "label": "Drill + Wood Log",
+        "startFrame": 700,
+        "endFrame": 800,
+        "startSec": 23.3,
+        "endSec": 26.7,
+        "description": "Same drill at top. A circular wood log cross-section appears at bottom (warm brown tones, visible grain rings, center dot). Text cycles through 'ABOUT THE' then 'YOU'RE NOT' then 'PERFECTLY'. The drill-to-wood metaphor develops: precision vs imperfection.",
+        "elements": ["drill-illustration", "wood-log-cross-section", "subtitle-text"],
+        "textContent": "ABOUT THE / YOU'RE NOT / PERFECTLY",
+        "camera": "static, elements vertically stacked"
+      },
+      {
+        "id": 14,
+        "label": "Liquid Blob Transition 3",
+        "startFrame": 800,
+        "endFrame": 850,
+        "startSec": 26.7,
+        "endSec": 28.3,
+        "description": "Third liquid blob transition. Text '3rd Mistake / Ignoring follow-ups' visible through the morphing blob in white and yellow. The yellow text 'Ignoring' is bolder than the white 'follow-ups'.",
+        "elements": ["liquid-blob-transition", "section-label-two-color"],
+        "textContent": "3rd Mistake / Ignoring follow-ups",
+        "camera": "none (transition)"
+      },
+      {
+        "id": 15,
+        "label": "Overflowing Glass",
+        "startFrame": 850,
+        "endFrame": 900,
+        "startSec": 28.3,
+        "endSec": 30.0,
+        "description": "Trapezoid-shaped glass outline (yellow neon border) in center frame. Blue water stream pours from top into the glass. Water overflows creating arcing blue streams left and right. Text 'EVER POUR' then 'THAT'S YOUR'. Background is gold gradient with dark center vignette.",
+        "elements": ["glass-outline-neon", "blue-water-stream", "overflow-arcs", "subtitle-text"],
+        "textContent": "EVER POUR / THAT'S YOUR",
+        "camera": "static, centered"
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "primary": "#D4A017",
+      "primaryLight": "#F5D442",
+      "background_top": "#E8C832",
+      "background_bottom": "#2A2000",
+      "silhouette": "#0A0A0A",
+      "neonEdge": "#FFE44D",
+      "accent_red": "#D43030",
+      "accent_blue": "#5CAAEF",
+      "text_subtitle": "#F5D442",
+      "text_white": "#FFFFFF",
+      "transition_blob": "#4A3D10",
+      "notes": "Dominant gold/yellow monochrome palette with black silhouettes. Red used sparingly for danger (stock chart). Blue introduced only in final glass scene for contrast. The yellow neon edge-lighting on black figures is the signature look."
+    },
+    "typography": {
+      "subtitle": {
+        "family": "Heavy condensed sans-serif (Impact/Bebas Neue style)",
+        "weight": 900,
+        "size": "~60-80px equivalent at 576px width (roughly 10-14% of frame width)",
+        "color": "#F5D442 (golden yellow)",
+        "transform": "uppercase",
+        "position": "center frame, vertically at 55-70% from top",
+        "shadow": "subtle dark drop shadow for readability",
+        "animation": "snap-in per word group, 2-3 words at a time, synced to speech cadence ~0.5-1s per group"
+      },
+      "sectionLabel": {
+        "family": "Clean sans-serif (lighter weight for ordinal 'rd/nd', heavier for 'Mistake')",
+        "weight": "300-700 mixed",
+        "size": "~40-50px equivalent",
+        "color": "#FFFFFF for ordinal, #F5D442 for keyword",
+        "position": "centered during blob transition"
+      },
+      "cardNumbers": {
+        "family": "Bold rounded sans-serif",
+        "weight": 800,
+        "size": "~100px equivalent",
+        "color": "#FFFFFF",
+        "container": "120x120px square with 4px yellow neon-glow border, slight rounded corners"
+      }
+    },
+    "animations": {
+      "textEntrance": "Words snap-in with slight scale overshoot (from 0.8 to 1.05 to 1.0), ~6-8 frames duration. Each word group replaces the previous one. No fade - hard cut replacement.",
+      "silhouettePose": "Characters are static illustrations that hold pose. Motion comes from camera (zoom, pan) not character animation.",
+      "redChartLine": "SVG path draw animation, jagged zigzag from upper-left to lower-right over ~2 seconds. Line appears to 'crash' downward.",
+      "cardStagger": "Five numbered cards stagger in from different positions (alternating left/right) with spring overshoot, ~3 frames apart. Cards have persistent neon-glow pulse (subtle brightness oscillation).",
+      "hourglassReveal": "Fade in with slight scale-up (0.9 to 1.0) over ~1 second, semi-transparent overlay behind cards.",
+      "neonSpiral": "Continuous rotation of a loose spiral path around the businessman's hand, ~2s loop period. Drawn with neon yellow stroke.",
+      "drillVibration": "Subtle horizontal oscillation (~2px amplitude) on the drill illustration suggesting mechanical vibration.",
+      "waterPour": "Blue stream flows top to bottom with slight width variation. Glass fills up. Overflow arcs animate outward from glass rim with parabolic curves.",
+      "smokeWisps": "Thin white/grey strands rising from cigarette with sinusoidal drift, opacity fading to 0 at top."
+    },
+    "transitions": {
+      "primary": "Morphing liquid blob wipe: An organic dark-olive/amber blob expands from one edge, morphs with smooth organic curves (like metaball/lava-lamp), covers entire frame, then recedes to reveal next scene. Duration ~1.0-1.5 seconds. This is used between every numbered section.",
+      "secondary": "Hard cut with camera zoom for within-scene shot changes (e.g., full body to close-up torso).",
+      "textTransition": "Direct replacement - old text disappears, new text snaps in at same position."
+    },
+    "effects": {
+      "neonEdgeLight": "Thin (~2px) bright yellow/gold stroke on silhouette contours (suit edges, lapels, legs, shoulders). Creates the illusion of rim-lighting from a golden light source. This is the primary visual signature.",
+      "gradientBackground": "Consistent vertical gradient: bright gold top (#E8C832) to dark olive/black bottom (#2A2000). Dark vignette at bottom corners.",
+      "glowOnCards": "Yellow outer glow (box-shadow-like, ~8-12px spread) on numbered card borders. Subtle pulse animation.",
+      "depthOfField": "Simulated DOF in scene 10 where foreground figure is huge/blurred and background figure is sharp/small."
+    },
+    "rhythm": {
+      "bpm": "~120-140 BPM equivalent pacing",
+      "textPacing": "New word group every 0.5-1.0 seconds, 2-3 words per beat",
+      "sceneDuration": "Character scenes: 3-5 seconds. Transitions: 1-1.5 seconds. Metaphor scenes (drill, glass): 4-6 seconds.",
+      "pattern": "Hook (character) -> Listicle intro (cards) -> [Transition -> Character scene -> Transition -> Metaphor scene] repeating per numbered mistake"
+    },
+    "camera": {
+      "movements": [
+        "Static centered (most common, ~60% of shots)",
+        "Slow zoom-in to character detail (2-3 seconds, 1x to 1.5x scale)",
+        "Aggressive zoom-in for dramatic emphasis (jump from full-body to torso close-up)",
+        "Depth parallax (foreground/background figure size difference suggesting camera proximity shift)"
+      ],
+      "framing": "Characters always centered or slightly offset. Vertical composition maximizes figure height. Lower-third reserved for text. Upper portion for gradient glow."
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Confident, exclusive, high-value masculine energy. The gold/black palette suggests luxury and hustle culture. The silhouette style depersonalizes the figures making them aspirational archetypes rather than specific people.",
+    "principesAppliques": [
+      "Contrast hierarchy: black silhouettes pop against gold background, yellow text pops against dark areas",
+      "Repetitive structure: numbered listicle creates anticipation and completion drive",
+      "Visual metaphors: hourglass (time wasting), drill+wood (imperfect execution), overflowing glass (wasted effort)",
+      "Camera intimacy: zoom-ins create emotional proximity to the 'lesson'",
+      "Text pacing synced to speech: ensures reading and listening reinforce each other",
+      "Signature transition: the liquid blob creates memorable brand consistency between sections"
+    ],
+    "forces": [
+      "Extremely strong visual identity - the gold/black/neon-edge look is instantly recognizable",
+      "Efficient information delivery: 2-3 word bursts are scannable even on mute",
+      "Liquid blob transitions are unique and premium-feeling",
+      "Good use of metaphorical illustrations to reinforce verbal points",
+      "Camera variety (static/zoom/parallax) within a consistent aesthetic prevents monotony"
+    ],
+    "faiblesses": [
+      "Very 'hustle culture' aesthetic may feel dated or polarizing",
+      "Silhouette characters lack emotional expressiveness",
+      "Color palette is monotonous (almost entirely monochrome gold) - could benefit from one more accent",
+      "Text animation is simple snap-in - could be more dynamic",
+      "Some transitions (blob) fully obscure content for 1+ seconds, disrupting flow"
+    ],
+    "inspiration": "Suitable for: business advice, finance tips, productivity hacks, entrepreneurship content, listicle format motivational videos. The numbered-card + metaphor-illustration + silhouette-character trifecta is highly replicable."
+  },
+
+  "daTemplate": {
+    "name": "Golden Hustle Cards",
+    "description": "Gold-and-black motivational listicle template with flat-vector silhouette businessmen, numbered neon-bordered cards, metaphorical object illustrations, and organic liquid blob transitions. Text appears as bold 2-3 word subtitle bursts synced to narration.",
+
+    "palette": {
+      "bg_gradient_top": "#E8C832",
+      "bg_gradient_bottom": "#1A1500",
+      "figure": "#0A0A0A",
+      "neonEdge": "#FFE44D",
+      "textPrimary": "#F5D442",
+      "textSecondary": "#FFFFFF",
+      "accent1": "#D43030",
+      "accent2": "#5CAAEF",
+      "transitionBlob": "#4A3D10",
+      "cardGlow": "#FFE44D"
+    },
+
+    "fontStyle": {
+      "subtitle": {
+        "family": "Inter or Bebas Neue",
+        "weight": 900,
+        "sizeRange": [48, 72],
+        "transform": "uppercase",
+        "color": "#F5D442",
+        "shadow": "0 2px 8px rgba(0,0,0,0.6)"
+      },
+      "sectionLabel": {
+        "family": "Inter",
+        "weight": 300,
+        "sizeRange": [36, 48],
+        "color": "#FFFFFF"
+      },
+      "sectionKeyword": {
+        "family": "Inter",
+        "weight": 700,
+        "sizeRange": [36, 48],
+        "color": "#F5D442"
+      },
+      "cardNumber": {
+        "family": "Inter",
+        "weight": 800,
+        "sizeRange": [72, 96],
+        "color": "#FFFFFF"
+      }
+    },
+
+    "elements": [
+      {
+        "name": "silhouette-character",
+        "type": "illustration",
+        "description": "Flat-vector black silhouette of businessman in suit. Key detail: thin yellow neon edge-highlight stroke (~2px) tracing suit contours (lapels, shoulders, trouser seams, shoe outlines). White shirt collar and tie visible as negative space. Faceless (head is solid black with flat-top haircut silhouette).",
+        "position": "center, 60-80% vertical fill",
+        "zIndex": 2
+      },
+      {
+        "name": "numbered-card",
+        "type": "ui-element",
+        "description": "120x120px square with 3px yellow border and 10px outer glow (#FFE44D at 40% opacity). Rounded corners ~8px. Contains single white bold number. Cards arranged in zigzag: odd numbers left-aligned (~15% from left), even numbers right-aligned (~15% from right), vertical spacing ~160px apart.",
+        "position": "staggered zigzag grid, 5 cards",
+        "zIndex": 3
+      },
+      {
+        "name": "subtitle-text",
+        "type": "text",
+        "description": "2-3 word text block, bold uppercase, golden yellow with dark drop shadow. Positioned at vertical center or slightly below (55-70% from top). Horizontally centered. Snaps in and out with slight scale overshoot.",
+        "position": "center, lower-middle",
+        "zIndex": 4
+      },
+      {
+        "name": "metaphor-illustration",
+        "type": "illustration",
+        "description": "Flat-vector object illustration relevant to the lesson (hourglass, drill, wood log, glass with water). Same gold/dark color treatment. Positioned to share frame with subtitle text.",
+        "position": "varies per scene (top or bottom half)",
+        "zIndex": 2
+      },
+      {
+        "name": "liquid-blob-transition",
+        "type": "transition-overlay",
+        "description": "Full-screen morphing organic blob in dark olive (#4A3D10). Edges are smooth curves that undulate (metaball/lava-lamp aesthetic). Expands from one side, covers frame completely, then recedes. Light yellow bleeds at blob edges.",
+        "position": "full-screen overlay",
+        "zIndex": 10
+      }
+    ],
+
+    "camera": {
+      "default": "static centered",
+      "movements": [
+        {
+          "name": "slow-zoom-in",
+          "description": "Scale from 1.0 to 1.3-1.5 over 2-3 seconds with easeOut. Used to create intimacy within a character scene. Origin point: character's chest/face area.",
+          "trigger": "mid-scene emphasis",
+          "toolkit": "PerspectiveTilt with scale-only (no tilt)"
+        },
+        {
+          "name": "jump-zoom",
+          "description": "Instant scale jump from 1.0 to 2.0+ between shots (hard cut, no interpolation). Used to go from full-body to close-up torso.",
+          "trigger": "shot change within same scene",
+          "toolkit": "direct transform scale change"
+        },
+        {
+          "name": "depth-parallax",
+          "description": "Foreground element at 200-300% scale (blurred/cropped) while background element at 100% scale. Simulates camera being very close to foreground subject.",
+          "trigger": "two-character scenes",
+          "toolkit": "two layers with different scales and opacity"
+        }
+      ]
+    },
+
+    "elementMotion": [
+      {
+        "element": "subtitle-text",
+        "entrance": "Scale from 0.8 to 1.05 then settle to 1.0 (spring overshoot). Duration: 6-8 frames. Opacity: instant 0 to 1.",
+        "exit": "Instant disappear (opacity 1 to 0 in 1 frame)",
+        "toolkit": "SplitReveal or CharStagger with snappy spring",
+        "spring": "snappy"
+      },
+      {
+        "element": "numbered-card",
+        "entrance": "Stagger in from alternating sides (odd from left, even from right) with translateX + spring overshoot. 3-frame stagger delay between cards. Scale 0.8 to 1.0.",
+        "idle": "Subtle glow pulse: box-shadow opacity oscillates 30%-50% over 2-second loop",
+        "toolkit": "StaggerGrid with snappy spring",
+        "spring": "snappy"
+      },
+      {
+        "element": "red-chart-line",
+        "entrance": "SVG path draw from start to end over 2 seconds. Jagged zigzag pattern. strokeDashoffset animation.",
+        "toolkit": "PathFollower",
+        "spring": "heavy"
+      },
+      {
+        "element": "liquid-blob-transition",
+        "entrance": "Organic blob morphs across screen using clipPath or mask with animated bezier curves. Expand from edge to full coverage in ~0.5s, hold ~0.3s, recede in ~0.5s.",
+        "toolkit": "MaskExpand with custom organic path",
+        "spring": "gentle"
+      },
+      {
+        "element": "neon-spiral",
+        "idle": "Continuous rotation around a point. 360 degrees over 2 seconds. Yellow stroke with glow filter.",
+        "toolkit": "OrbitMotion",
+        "spring": "gentle"
+      },
+      {
+        "element": "water-pour",
+        "entrance": "Blue rectangle (stream) extends from top of frame downward. Glass fill level rises. At overflow, two parabolic arc paths animate outward.",
+        "toolkit": "PathFollower for arcs, MaskExpand for fill level",
+        "spring": "heavy"
+      }
+    ],
+
+    "sceneStructure": {
+      "pattern": "hook -> listicle-intro -> [blob-transition -> character-scene -> blob-transition -> metaphor-scene] x N",
+      "hookDuration": "5-6 seconds (character pose + question text)",
+      "listicleIntroDuration": "4-5 seconds (numbered cards appear with title)",
+      "characterSceneDuration": "4-6 seconds (1-3 shots with zoom variety)",
+      "metaphorSceneDuration": "4-6 seconds (object illustration + subtitle text)",
+      "transitionDuration": "1.0-1.5 seconds (liquid blob)",
+      "totalPerSection": "~10-12 seconds per numbered mistake"
+    },
+
+    "signatureAnimations": [
+      {
+        "name": "Neon Edge Silhouette",
+        "description": "Black flat-vector character with thin bright yellow stroke tracing body contours. The stroke should be ~2px, color #FFE44D, with a soft outer glow (filter: drop-shadow 0 0 6px #FFE44D). This creates the characteristic 'backlit in gold' look.",
+        "implementation": "SVG path with stroke + CSS filter glow, or layered PNG with outer glow"
+      },
+      {
+        "name": "Liquid Blob Wipe",
+        "description": "Full-screen transition using a morphing organic shape (SVG path with animated control points or clipPath). The blob should have smooth undulating edges like a lava lamp. Color: dark olive/amber matching the dark end of the background gradient. Light yellow fringe at edges (feathered edge or secondary lighter blob offset).",
+        "implementation": "Animated clipPath with interpolated bezier curves, or mask with feathered edge gradient"
+      },
+      {
+        "name": "Zigzag Card Stagger",
+        "description": "Five numbered cards enter in zigzag pattern: card 1 from top-left, card 2 from top-right, card 3 from mid-left, card 4 from mid-right, card 5 from bottom-left. Each delayed by 3 frames. Spring overshoot on position.",
+        "implementation": "StaggerGrid with custom positions array and snappy spring"
+      }
+    ],
+
+    "signatureEffects": [
+      {
+        "name": "Golden Gradient BG",
+        "description": "Vertical linear gradient from bright gold (#E8C832) at top to near-black (#1A1500) at bottom. Consistent across all scenes. Slight radial vignette darkening at corners.",
+        "toolkit": "CSS linearGradient + Vignette effect"
+      },
+      {
+        "name": "Neon Card Glow",
+        "description": "Yellow outer glow on card borders. boxShadow: 0 0 12px 4px rgba(255,228,77,0.4). Subtle brightness pulse (0.3 to 0.5 opacity) over 2-second sine wave loop.",
+        "toolkit": "CSS boxShadow with interpolated opacity"
+      },
+      {
+        "name": "Depth Blur Parallax",
+        "description": "Foreground element scaled 200%+ with 4-8px Gaussian blur. Background element at normal scale, sharp. Creates cinematic depth without 3D.",
+        "toolkit": "CSS filter blur + scale transform on foreground layer"
+      }
+    ],
+
+    "imageStyle": {
+      "type": "flat-vector illustration",
+      "colorTreatment": "Black silhouettes with gold neon edge-highlights on monochrome gold gradient",
+      "characters": "Faceless businessman silhouettes in suits, geometric/angular style, minimal detail, maximum contrast",
+      "objects": "Flat-vector metaphor objects (hourglass, drill, glass) in matching gold/dark palette",
+      "aiPromptHint": "flat vector illustration, black silhouette businessman in suit, golden neon edge lighting, dark gold gradient background, minimalist, geometric, faceless, luxury feel"
+    },
+
+    "moodKeywords": [
+      "luxury-hustle",
+      "gold-monochrome",
+      "neon-edge-silhouette",
+      "motivational-listicle",
+      "flat-vector-metaphor",
+      "liquid-blob-transition",
+      "masculine-authority",
+      "bold-subtitle-bursts"
+    ],
+
+    "bestFor": [
+      "Business advice listicles (5 mistakes, 7 habits, etc.)",
+      "Finance and entrepreneurship content",
+      "Productivity and self-improvement tips",
+      "Any numbered-list format motivational content",
+      "Professional networking and career advice"
+    ]
+  }
+}

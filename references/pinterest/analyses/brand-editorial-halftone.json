@@ -1,0 +1,533 @@
+{
+  "name": "Brand Editorial Halftone",
+  "sourceFile": "motion_15.mp4",
+  "duration": 30,
+  "resolution": "720x1280",
+  "fps": 30,
+  "overview": "Starbucks brand storytelling reel with editorial magazine aesthetic. Cream paper background, bold condensed typography with chromatic aberration, script accents, halftone dot pattern product hero, floating coffee beans, photo inserts with desaturated B&W treatment, and a looping structure that repeats the narrative hook. Transitions via white flash/blur wipes and massive type zoom-ins.",
+
+  "quoi": {
+    "type": "brand-storytelling-reel",
+    "elements": [
+      "Starbucks cup hero with halftone radial dot pattern backdrop",
+      "Floating 3D coffee beans at corners (parallax rotation)",
+      "Bold condensed display headlines with RGB chromatic shift",
+      "Italic script accent typography (dark green)",
+      "Photo inserts in bordered frames (B&W + desaturated)",
+      "Teal/green highlight banner bars behind key phrases",
+      "Barcode + micro-text footer UI decoration",
+      "Halftone pixel grid steps at bottom-left corner",
+      "Header bar with brand name + counter badge",
+      "Leaf/plant shadow overlays drifting across cream background",
+      "Starbucks siren logos floating at various scales"
+    ],
+    "scenes": [
+      {
+        "id": 1,
+        "label": "White Flash Intro",
+        "timeRange": "0:00-0:01",
+        "frames": "0001",
+        "description": "Full white blowout flash opening. All elements overexposed to white, faint ghosted shapes of the incoming scene barely visible. Sets up a dramatic reveal.",
+        "layout": "fullscreen white",
+        "elements": ["white flash", "ghosted cup silhouette", "faint color blobs at edges"],
+        "motion": "Rapid opacity fade from 100% white to scene reveal"
+      },
+      {
+        "id": 2,
+        "label": "Hook Question + Product Hero",
+        "timeRange": "0:01-0:04",
+        "frames": "0005-0015",
+        "description": "Cream paper background. Top-left: STARBUCKS header with brand info block and '00005' counter. Center: Starbucks cup with radial halftone dot pattern behind it. 4 coffee beans float at corners with slow rotation. 'You think Starbucks' appears as headline in mixed type (sans + script). Then 'sells coffee?' types in. Then teal banner slides in with 'THEY DON'T' in white caps.",
+        "layout": "center-hero with peripheral decorations",
+        "elements": [
+          "Starbucks cup centered at 50% vertical, slight 3D tilt rotation",
+          "Radial halftone dot grid behind cup ~60% width circle",
+          "4 coffee beans at corners, cropped, slow orbit/rotation",
+          "Header: 'STARBUCKS' top-left, '00005' top-right in condensed type",
+          "Small text blocks below header (brand origin story micro-copy)",
+          "Script 'Starbucks' in dark green italic overlapping 'You think' sans-serif",
+          "'sells coffee?' appears right-aligned, lighter weight",
+          "Teal banner bar slides in horizontally with 'THEY DON'T' white bold",
+          "Bottom: 'MOTIVATIONAL REEL' + 'INSPIRATIONAL REEL' labels",
+          "Barcode element bottom-right",
+          "Halftone stepped squares bottom-left (cyan/orange)"
+        ],
+        "motion": "Cup scales in with spring. Text staggers word-by-word. Banner slides from left with snappy ease. Beans have continuous slow rotation parallax."
+      },
+      {
+        "id": 3,
+        "label": "Third Place Statement",
+        "timeRange": "0:04-0:06",
+        "frames": "0020",
+        "description": "Scene wipe to cream background. Massive bold condensed black type: 'THEY SELL A THIRD PLACE.' left-aligned, taking 70% of screen height. 3 stacked photo inserts right-side showing cafe interior scenes in B&W with thin blue border + chromatic RGB fringe. Organic leaf shadows drift across background. Top: 'MOTIVATION REEL | SHAROZ DESIGN | INSPIRATIONAL REEL' in small caps. Bottom: copyright line + 'STARBUCKS' anchors.",
+        "layout": "left-heavy type + right photo stack",
+        "elements": [
+          "Giant condensed bold black type 'THEY SELL A THIRD PLACE.' ~120px equivalent",
+          "Chromatic aberration on type (red/blue offset ~2px)",
+          "3 stacked rectangular photo frames right-side, B&W cafe scenes",
+          "Blue thin border on photos with RGB chromatic offset",
+          "Drifting organic leaf/plant shadows across cream bg",
+          "Small header labels top edge",
+          "Script 'a spot' in dark green italic, top-right area",
+          "Copyright footer bar"
+        ],
+        "motion": "Type slams in from bottom with heavy spring. Photos stack in one-by-one with stagger delay. Shadows drift continuously left-to-right."
+      },
+      {
+        "id": 4,
+        "label": "Keyword Carousel (Relax/Work/Connect)",
+        "timeRange": "0:06-0:12",
+        "frames": "0030-0060",
+        "description": "Background type 'THEY SELL A THIRD PLACE.' fades to ~15% opacity as ghost text. A large photo frame expands center-screen showing cafe lifestyle imagery in color. Bold green keyword overlays photo: cycles through 'RELAX', 'WORK', 'CONNECT'. Script text 'a spot where you can' frames each keyword. Photo content swaps with each keyword. Previous scene photos shrink/fade to ghosts.",
+        "layout": "center expanding photo with overlaid keyword",
+        "elements": [
+          "Ghost remnant of 'THEY SELL A THIRD PLACE.' at ~15% opacity",
+          "Large photo frame ~60% width centered, cafe/lifestyle imagery",
+          "Green bold condensed keyword inside photo: RELAX -> WORK -> CONNECT",
+          "Script italic 'a spot where you can' above photo",
+          "Smaller ghost photo thumbnails from previous positions",
+          "Continuous leaf shadow drift",
+          "Same header/footer UI persists"
+        ],
+        "motion": "Photo frame scales up with elastic spring. Keywords swap with vertical slide + slight 3D perspective tilt. Photos crossfade. Ghost text pulses subtly."
+      },
+      {
+        "id": 5,
+        "label": "Emotional Closing + Scroll",
+        "timeRange": "0:12-0:14",
+        "frames": "0060-0070",
+        "description": "Scene scrolls down. Large ghost type 'THIRD PLACE.' visible. New line: 'A place that feels like' in script italic, followed by bold script 'yours' with underline flourish. B&W photo persists right side. Parallax vertical scroll motion. Then dissolves to clean scene.",
+        "layout": "vertical scroll continuation",
+        "elements": [
+          "Ghost 'THIRD PLACE.' large condensed, ~20% opacity",
+          "Script text 'A place that feels like yours'",
+          "B&W photo frame right side",
+          "Shadow overlays continue",
+          "Same UI framework"
+        ],
+        "motion": "Vertical parallax scroll. Text reveals on scroll with stagger. Script 'yours' has special emphasis entrance with scale bounce."
+      },
+      {
+        "id": 6,
+        "label": "Loyalty Grows - Siren Float",
+        "timeRange": "0:14-0:16",
+        "frames": "0070",
+        "description": "Clean cream/light grey background. Multiple Starbucks siren logos at different scales float across screen with orbit motion. Script italic text 'Loyalty grows' center-left. Minimal, airy composition. Logos have slight chromatic aberration edge.",
+        "layout": "scattered floating elements on clean field",
+        "elements": [
+          "4+ Starbucks siren logos at varied scales (small to large)",
+          "Script italic 'Loyalty grows' center-left",
+          "Clean cream background with subtle grain texture",
+          "Chromatic green aberration on logos"
+        ],
+        "motion": "Logos orbit/float with gentle spring. Different speeds create parallax depth. Text fades in with typewriter feel."
+      },
+      {
+        "id": 7,
+        "label": "Dark Product Scene - Branding Is Emotion",
+        "timeRange": "0:16-0:20",
+        "frames": "0080 (transition), 0150",
+        "description": "Dramatic shift to dark/black background. Holiday Starbucks cups with bokeh Christmas lights behind. Teal banner with white bracket frame contains 'Branding isn't product.' text. Then shifts to green pine tree background with hanging Starbucks cup ornament, text changes to 'Branding is emotion.' with italic emphasis on 'emotion'. Bottom UI: quotes, barcode, micro-text persist.",
+        "layout": "centered text banner over dark atmospheric photo",
+        "elements": [
+          "Dark/black photographic background (holiday bokeh lights or pine tree)",
+          "Starbucks holiday cups as hero product",
+          "White bracket frame [ ] around text banner",
+          "Teal/dark green banner bar with white text",
+          "'Branding isn't product.' / 'Branding is emotion.'",
+          "Italic emphasis on 'emotion'",
+          "Header: 'STARBUCKS // 2025 // SHAROZ MEDIA'",
+          "Bottom: motivational labels, barcode",
+          "Chromatic aberration on text edges"
+        ],
+        "motion": "Scene fades in from white. Bracket frame draws in from corners. Text types/reveals inside banner. Product has subtle float. Bokeh particles drift."
+      },
+      {
+        "id": 8,
+        "label": "Follow CTA - Glitch Zoom",
+        "timeRange": "0:20-0:22",
+        "frames": "0080-0090",
+        "description": "White/cream background. Giant condensed 'FOLLOW' text with quotation marks, starts faded/blurred then rapidly scales and glitches with vertical slice distortion. Multiple offset copies of the text create echo/ghost effect. Text rotates slightly. Extreme kinetic energy. 3D cup appears bottom area.",
+        "layout": "fullscreen typography explosion",
+        "elements": [
+          "Giant condensed 'FOLLOW' in quotes ~200px+",
+          "Multiple ghost/echo copies at different scales and rotations",
+          "Vertical glitch slice distortion",
+          "Header UI elements persist",
+          "White cup peeking from bottom",
+          "Micro-text bar bottom"
+        ],
+        "motion": "Rapid scale from 0 to overflow with slam spring. Glitch slices offset randomly. Rotation wobble. Multiple echoes scale at staggered timing. Very fast 0.3s sequence."
+      },
+      {
+        "id": 9,
+        "label": "Loop Restart",
+        "timeRange": "0:22-0:30",
+        "frames": "0100-0150",
+        "description": "Content loops back to scenes 2-5 with the same hook question, third place statement, keyword carousel, and emotional closing. Identical visual structure, confirming this is a designed loop point for social media autoplay.",
+        "layout": "repeat of scenes 2-5",
+        "elements": ["Same as scenes 2-5"],
+        "motion": "Same animation sequence, seamless loop from scene 8 back to scene 2 via white flash transition"
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "background": "#f0ece4",
+      "backgroundAlt": "#0a0a0a",
+      "text": "#1a1a1a",
+      "accent": "#006B4F",
+      "accentDark": "#1B4D3E",
+      "banner": "#1B6B5A",
+      "script": "#2D5A47",
+      "chromaRed": "#D44030",
+      "chromaBlue": "#3040D4",
+      "photoBorder": "#2850A0",
+      "white": "#FFFFFF",
+      "ghostText": "rgba(26,26,26,0.15)",
+      "grain": "rgba(0,0,0,0.04)"
+    },
+    "typography": {
+      "headline": {
+        "family": "Ultra-condensed grotesque (like Impact/Tungsten/Druk Condensed)",
+        "weight": 900,
+        "size": "100-200px equivalent",
+        "transform": "uppercase",
+        "tracking": "-0.02em",
+        "color": "#1a1a1a",
+        "effects": "Chromatic aberration RGB split ~2px offset, slight 3D shadow"
+      },
+      "script": {
+        "family": "Italic script/calligraphic (like Playfair Display Italic or similar)",
+        "weight": 400,
+        "size": "40-60px equivalent",
+        "color": "#2D5A47",
+        "style": "italic",
+        "effects": "Slight chromatic fringe"
+      },
+      "keyword": {
+        "family": "Same condensed grotesque as headline",
+        "weight": 900,
+        "size": "80-100px equivalent",
+        "color": "#1B4D3E",
+        "transform": "uppercase",
+        "effects": "Overlaid on photo, slight shadow for readability"
+      },
+      "ui": {
+        "family": "Monospace/condensed sans (like Roboto Mono or similar)",
+        "weight": 400,
+        "size": "8-12px equivalent",
+        "color": "#888888",
+        "transform": "uppercase",
+        "tracking": "0.1em"
+      },
+      "banner": {
+        "family": "Same condensed grotesque",
+        "weight": 700,
+        "size": "28-36px",
+        "color": "#FFFFFF",
+        "background": "#1B6B5A"
+      }
+    },
+    "animations": {
+      "textEntrance": "Word-by-word stagger with spring (snappy), 0.1s delay between words",
+      "bannerSlide": "Horizontal slide-in from left, teal bar with white text, snappy 0.4s",
+      "productHero": "Scale from 0.3 to 1.0 with elastic spring, slight continuous 3D rotation",
+      "photoStack": "Photos enter one-by-one from right, stagger 0.15s, with border draw",
+      "keywordSwap": "Vertical slide transition between keywords, 0.3s with perspective tilt",
+      "ghostFade": "Previous scene text fades to 15% opacity over 0.5s",
+      "scrollParallax": "Vertical scroll with different speeds per layer (bg 0.5x, text 1x, photos 1.2x)",
+      "glitchZoom": "Scale from 0 to 300% overflow with vertical slice distortion, 0.3s slam",
+      "logoFloat": "Orbit motion with gentle spring, different speeds per logo size",
+      "shadowDrift": "Organic leaf shadows translate left-to-right at ~20px/s continuously",
+      "whiteFlash": "Transition via full white opacity flash, 0.2s in + 0.3s out",
+      "beanRotation": "Continuous slow rotation ~2deg/s with slight parallax on camera move"
+    },
+    "transitions": {
+      "primary": "White flash blowout (opacity 0->1->0 on white overlay, 0.5s total)",
+      "secondary": "Vertical scroll wipe with parallax",
+      "tertiary": "Crossfade with ghost remnant (previous scene lingers at low opacity)"
+    },
+    "effects": {
+      "chromaticAberration": "RGB channel offset ~2px on all bold typography and photo borders, red left + blue right",
+      "halftone": "Radial dot pattern behind hero product, dots ~4px, spacing ~8px, teal/grey color, circular gradient fade",
+      "grain": "Subtle film grain overlay on cream background, ~4% opacity",
+      "leafShadows": "Organic leaf/branch shadow shapes drifting across background, ~10% opacity, slow continuous motion",
+      "bracketFrame": "White thin bracket [ ] corners around text banners in dark scenes",
+      "bokeh": "Colorful out-of-focus light circles in dark scenes (holiday lighting)"
+    },
+    "rhythm": {
+      "bpm": "~100-120 equivalent, moderate editorial pace",
+      "sceneLength": "2-4 seconds per scene",
+      "textTiming": "Words appear every 0.5-0.8s, building narrative tension",
+      "peakMoment": "THEY DON'T banner slam + FOLLOW glitch zoom",
+      "loopPoint": "Seamless at ~22s back to hook question"
+    },
+    "camera": {
+      "style": "Subtle float + parallax layers",
+      "movement": "Gentle 2D drift (~5px amplitude), vertical scroll between sections",
+      "parallax": "3 depth layers: background grain/shadows (slow), main content (normal), foreground beans/bokeh (fast)",
+      "shake": "None - very controlled editorial feel"
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Editorial sophistication meets brand confidence. Premium magazine layout energy with a modern motion design twist. Authoritative but warm.",
+    "principesAppliques": [
+      "Contrast of scale: massive condensed type vs tiny UI micro-text creates dramatic hierarchy",
+      "Mixed typography: sans-serif power + script elegance = brand duality (strong + refined)",
+      "Ghost layering: previous scene text lingers as architectural backdrop, creating depth and continuity",
+      "Chromatic aberration as signature: RGB split gives editorial/risograph print feel",
+      "Halftone pattern: newspaper/print heritage nod, bridges physical and digital",
+      "Narrative hook structure: question -> denial -> reframe -> proof -> emotion -> CTA",
+      "White space dominance: cream background lets bold type breathe, premium feel",
+      "Looping design: built for social autoplay, seamless restart"
+    ],
+    "forces": [
+      "Extremely strong typographic hierarchy and contrast",
+      "Sophisticated print-meets-motion aesthetic",
+      "Chromatic aberration gives unique signature without being distracting",
+      "Narrative structure is compelling (question -> revelation pattern)",
+      "Ghost text layering creates beautiful depth",
+      "Clean loop point for social media replay",
+      "Dark scene (branding is emotion) provides excellent contrast break"
+    ],
+    "faiblesses": [
+      "Heavy reliance on one brand - would need asset swap for generic use",
+      "Glitch zoom CTA (FOLLOW) feels slightly jarring vs refined editorial tone",
+      "Loop repetition visible if watched beyond 30s"
+    ],
+    "inspiration": "Swiss editorial design + risograph printing + luxury fashion brand reels (Gucci/Celine social) + newspaper broadsheet layouts"
+  },
+
+  "daTemplate": {
+    "name": "Brand Editorial Halftone",
+    "description": "Editorial magazine-style brand storytelling with cream paper backgrounds, massive condensed typography with chromatic aberration, script accents, halftone product heroes, floating decorative elements, B&W photo inserts, ghost text layering, and teal banner reveals. Built for narrative hook-denial-reframe structure.",
+    "palette": {
+      "background": "#f0ece4",
+      "backgroundDark": "#0a0a0a",
+      "text": "#1a1a1a",
+      "accent": "#006B4F",
+      "banner": "#1B6B5A",
+      "script": "#2D5A47",
+      "white": "#FFFFFF",
+      "ghostText": "rgba(26,26,26,0.15)"
+    },
+    "fontStyle": {
+      "headline": "ultra-condensed-900-uppercase-tracked-tight",
+      "script": "italic-serif-400-elegant",
+      "keyword": "condensed-900-uppercase-green",
+      "ui": "mono-400-uppercase-tracked-wide-small"
+    },
+    "elements": [
+      {
+        "name": "halftoneHero",
+        "type": "product-showcase",
+        "description": "Central product image with radial halftone dot pattern backdrop. Dots ~4px diameter, ~8px spacing, teal-grey color, circular gradient fade from center. Product has slight 3D rotation.",
+        "position": "center",
+        "size": "40% width"
+      },
+      {
+        "name": "floatingDecorations",
+        "type": "parallax-elements",
+        "description": "4 cropped decorative elements (beans/objects) at corners, slow continuous rotation, parallax depth. Extend beyond frame edges.",
+        "position": "corners",
+        "motion": "continuous slow orbit rotation ~2deg/s"
+      },
+      {
+        "name": "giantType",
+        "type": "headline-block",
+        "description": "Massive condensed black uppercase text, left-aligned, occupying 60-70% of screen height. Chromatic aberration RGB offset ~2px.",
+        "position": "left-aligned full height",
+        "size": "100-200px font size"
+      },
+      {
+        "name": "scriptAccent",
+        "type": "accent-text",
+        "description": "Italic script in dark green, used for emotional/poetic lines. Contrasts with bold condensed headlines.",
+        "position": "floating near headlines",
+        "size": "40-60px"
+      },
+      {
+        "name": "bannerReveal",
+        "type": "text-banner",
+        "description": "Teal/green horizontal bar with white bold text inside. Slides in from left. Key reveal moment.",
+        "position": "horizontal center",
+        "size": "80% width, ~50px height"
+      },
+      {
+        "name": "photoInserts",
+        "type": "image-stack",
+        "description": "3 stacked rectangular photos, desaturated/B&W treatment, thin blue border with chromatic offset. Cafe/lifestyle imagery.",
+        "position": "right side stacked",
+        "size": "35% width each"
+      },
+      {
+        "name": "leafShadows",
+        "type": "overlay-decoration",
+        "description": "Organic plant/leaf shadow shapes at ~10% opacity, drifting slowly across cream background. Adds organic warmth to geometric layout.",
+        "motion": "continuous horizontal drift ~20px/s"
+      },
+      {
+        "name": "uiFramework",
+        "type": "persistent-chrome",
+        "description": "Header bar (brand + counter), footer bar (copyright + barcode + micro-text), halftone step graphic bottom-left. Persists across scenes.",
+        "position": "top and bottom edges"
+      },
+      {
+        "name": "bracketFrame",
+        "type": "decorative-frame",
+        "description": "White thin bracket corners [ ] around text banners in dark scenes. Draws in from corners.",
+        "position": "around banner element"
+      }
+    ],
+    "camera": {
+      "style": "subtle-float-parallax",
+      "movement": "gentle 2D drift 5px amplitude, vertical scroll between sections",
+      "parallaxLayers": 3,
+      "shake": false
+    },
+    "elementMotion": {
+      "textEntrance": {
+        "toolkit": "CharStagger",
+        "spring": "snappy",
+        "description": "Words stagger in one by one, 0.1s delay, spring ease"
+      },
+      "bannerSlide": {
+        "toolkit": "MaskExpand",
+        "spring": "snappy",
+        "description": "Horizontal mask expand revealing teal banner from left"
+      },
+      "productScale": {
+        "toolkit": "ArcEntrance",
+        "spring": "elastic",
+        "description": "Product scales from 0.3 to 1.0 with elastic overshoot"
+      },
+      "photoStack": {
+        "toolkit": "StaggerGrid",
+        "spring": "snappy",
+        "description": "Photos enter from right, staggered 0.15s each"
+      },
+      "keywordSwap": {
+        "toolkit": "SplitReveal",
+        "spring": "snappy",
+        "description": "Keywords vertical slide swap with slight perspective tilt"
+      },
+      "glitchCTA": {
+        "toolkit": "GlitchSlice",
+        "spring": "slam",
+        "description": "Giant text scales to overflow with vertical slice distortion"
+      },
+      "logoFloat": {
+        "toolkit": "OrbitMotion",
+        "spring": "gentle",
+        "description": "Brand logos orbit at varied scales and speeds"
+      },
+      "ghostText": {
+        "toolkit": "KineticLine",
+        "spring": "gentle",
+        "description": "Previous scene text fades to 15% and persists as architectural backdrop"
+      }
+    },
+    "sceneStructure": [
+      {
+        "id": 1,
+        "name": "flash-intro",
+        "duration": "0.5s",
+        "transition": "white flash blowout"
+      },
+      {
+        "id": 2,
+        "name": "hook-question",
+        "duration": "3s",
+        "layout": "center-hero + peripheral decorations",
+        "transition": "text stagger build -> banner slam reveal"
+      },
+      {
+        "id": 3,
+        "name": "statement-wall",
+        "duration": "2s",
+        "layout": "giant left type + right photo stack",
+        "transition": "type slams from bottom + photo stagger"
+      },
+      {
+        "id": 4,
+        "name": "keyword-carousel",
+        "duration": "6s",
+        "layout": "ghost bg + center photo with keyword overlay",
+        "transition": "photo expand + keyword vertical swap cycle"
+      },
+      {
+        "id": 5,
+        "name": "emotional-close",
+        "duration": "2s",
+        "layout": "vertical scroll with script text",
+        "transition": "parallax scroll reveal"
+      },
+      {
+        "id": 6,
+        "name": "logo-float",
+        "duration": "2s",
+        "layout": "scattered logos + script text on clean field",
+        "transition": "gentle fade with orbit elements"
+      },
+      {
+        "id": 7,
+        "name": "dark-mood-shift",
+        "duration": "4s",
+        "layout": "dark bg + centered text banner with bracket frame",
+        "transition": "dramatic light-to-dark crossfade"
+      },
+      {
+        "id": 8,
+        "name": "glitch-cta",
+        "duration": "2s",
+        "layout": "fullscreen exploding typography",
+        "transition": "slam scale + glitch slice -> white flash to loop"
+      }
+    ],
+    "signatureAnimations": [
+      "Chromatic aberration RGB split on all bold type (~2px red-left blue-right offset)",
+      "Halftone radial dot backdrop behind hero product",
+      "Ghost text layering (previous scene at 15% as architectural backdrop)",
+      "Banner mask-expand reveal for key statements",
+      "Glitch slice zoom for CTA moments",
+      "Floating corner decorations with continuous slow orbit"
+    ],
+    "signatureEffects": [
+      "ChromaticAberration: 2px RGB split on headlines and photo borders",
+      "Grain: subtle 4% film grain on cream background",
+      "Dots: radial halftone pattern behind hero product",
+      "Vignette: subtle on dark scenes only",
+      "Bokeh: colorful circles in dark holiday scene",
+      "Ghost: previous text persists at 15% opacity as architectural layer"
+    ],
+    "imageStyle": {
+      "product": "Clean cutout on halftone, slight 3D rotation, warm tones",
+      "lifestyle": "Desaturated/B&W, thin blue border with chromatic offset, cafe/interior scenes",
+      "atmospheric": "Dark moody with bokeh lights for emotional contrast scenes",
+      "shadows": "Organic leaf/plant shadow overlays at 10% for warmth"
+    },
+    "moodKeywords": [
+      "editorial",
+      "premium",
+      "magazine",
+      "risograph",
+      "halftone",
+      "brand-confident",
+      "sophisticated",
+      "warm-minimal",
+      "typographic-power",
+      "narrative-hook"
+    ],
+    "bestFor": [
+      "Brand storytelling reels",
+      "Corporate identity case studies",
+      "Product narrative hooks (question->revelation)",
+      "Luxury/premium brand social content",
+      "Editorial-style motivational content",
+      "Any content needing strong typographic hierarchy with warmth"
+    ]
+  }
+}

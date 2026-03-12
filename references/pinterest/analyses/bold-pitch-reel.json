@@ -1,0 +1,1524 @@
+{
+  "name": "Bold Pitch Reel",
+  "sourceFile": "motion_01.mp4",
+  "duration": 160,
+  "analyzedDuration": 30,
+  "resolution": { "width": 720, "height": 1280 },
+  "fps": 25,
+  "overview": "A high-energy, dual-tone (cream/dark) promotional reel for a video editing service. Alternates aggressively between a bright cream-white world with 3D objects (lightbulb, keyboard, emojis, pinned notes) and a cinematic dark world with halftone businessman figure, neon-glow text, and money briefcase. Text appears word-by-word in sync with narration. Strong red accent color throughout. The overall feel is a persuasive pitch: 'You have ideas but your growth is stuck — content without strategy is noise — Instagram rewards strategy — hit the DM button.'",
+
+  "quoi": {
+    "type": "promotional-reel",
+    "elements": [
+      "3D lightbulb illustration",
+      "barcode decorative element",
+      "wireframe grid overlay",
+      "blue butterfly 3D element",
+      "halftone dot-pattern businessman silhouette",
+      "white circle (head/speech bubble)",
+      "clown emoji scattered",
+      "sunglasses emoji",
+      "3D money briefcase",
+      "grey pinned note card",
+      "Instagram gradient wordmark",
+      "keyboard 3D object",
+      "Instagram profile screenshot (imran_visuals)",
+      "HD/4K badge bottom bar"
+    ],
+    "scenes": [
+      {
+        "id": 1,
+        "name": "hook-lightbulb",
+        "timeRange": "0s-2s",
+        "frameRange": "0001-0010",
+        "framesAtFps25": [0, 50],
+        "background": "#f2ede6",
+        "description": "Cream background. Large 3D glass lightbulb on center-left, slight upward drift. Text appears word by word: 'You've got the ideas and'. Barcode decorative element top-right corner. Wireframe dot-grid behind text. Blue butterfly enters from right. HD/4K badge strip at bottom center.",
+        "elements": [
+          {
+            "type": "3d-object",
+            "name": "lightbulb",
+            "description": "Photorealistic 3D glass lightbulb with silver screw cap, visible filament, faint white glow wave inside lower half",
+            "position": { "x": "15%", "y": "30%" },
+            "size": { "width": "55%", "height": "50%" },
+            "animation": {
+              "enter": {
+                "technique": "scale + slide-left",
+                "from": { "scale": 0.6, "x": "-100px", "opacity": 0 },
+                "to": { "scale": 1, "x": "0", "opacity": 1 },
+                "duration": 12,
+                "easing": "ease-out-back",
+                "spring": "elastic(300,8,0.4)"
+              },
+              "during": {
+                "technique": "subtle-float",
+                "description": "Slow Y oscillation +/-8px over 50 frames, noise-based drift",
+                "amplitude": 8,
+                "period": 50
+              },
+              "exit": {
+                "technique": "slide-left + scale-down",
+                "to": { "x": "-200px", "scale": 0.7, "opacity": 0 },
+                "duration": 8,
+                "easing": "ease-in-quad"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "content": "You've got the",
+            "position": { "x": "35%", "y": "38%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 700,
+              "fontSize": "42px",
+              "color": "#1a1a1a",
+              "letterSpacing": "-0.02em"
+            },
+            "animation": {
+              "enter": {
+                "technique": "word-by-word-pop",
+                "description": "Each word pops in sequentially with scale 0.5->1 and opacity 0->1, stagger 4 frames per word",
+                "from": { "scale": 0.5, "opacity": 0 },
+                "to": { "scale": 1, "opacity": 1 },
+                "stagger": 4,
+                "duration": 5,
+                "spring": "snappy(200,18,0.6)"
+              }
+            },
+            "toolkitMapping": "CharStagger"
+          },
+          {
+            "type": "text",
+            "content": "ideas",
+            "position": { "x": "35%", "y": "46%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 900,
+              "fontSize": "52px",
+              "color": "#e02020",
+              "letterSpacing": "-0.02em"
+            },
+            "animation": {
+              "enter": {
+                "technique": "scale-bounce",
+                "from": { "scale": 0, "opacity": 0 },
+                "to": { "scale": 1, "opacity": 1 },
+                "duration": 8,
+                "delay": 12,
+                "spring": "elastic(300,8,0.4)"
+              }
+            },
+            "toolkitMapping": "SplitReveal"
+          },
+          {
+            "type": "text",
+            "content": "and",
+            "position": { "x": "62%", "y": "46%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 400,
+              "fontSize": "42px",
+              "color": "#1a1a1a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-slide-right",
+                "from": { "x": "-20px", "opacity": 0 },
+                "to": { "x": "0", "opacity": 1 },
+                "duration": 5,
+                "delay": 16,
+                "easing": "ease-out"
+              }
+            }
+          },
+          {
+            "type": "decorative",
+            "name": "barcode",
+            "position": { "x": "72%", "y": "12%" },
+            "size": { "width": "18%", "height": "6%" },
+            "color": "#1a1a1a",
+            "description": "Horizontal barcode decorative element, static, acts as design ornament"
+          },
+          {
+            "type": "decorative",
+            "name": "wireframe-grid",
+            "position": { "x": "40%", "y": "35%" },
+            "size": { "width": "40%", "height": "30%" },
+            "color": "#c8c8c8",
+            "opacity": 0.3,
+            "description": "Dot-connected wireframe grid behind text, subtle perspective tilt, fine lines ~1px, dots at intersections ~3px"
+          },
+          {
+            "type": "3d-object",
+            "name": "butterfly",
+            "description": "Blue morpho butterfly, 3D rendered, wings slightly animated",
+            "position": { "x": "70%", "y": "48%" },
+            "size": { "width": "12%", "height": "8%" },
+            "animation": {
+              "enter": {
+                "technique": "fly-in-from-right",
+                "from": { "x": "120%", "y": "-20%", "rotation": -15, "opacity": 0 },
+                "to": { "x": "0", "y": "0", "rotation": 0, "opacity": 1 },
+                "duration": 10,
+                "delay": 10,
+                "easing": "ease-out-quad"
+              },
+              "during": {
+                "technique": "wing-flutter",
+                "description": "Subtle scaleX oscillation 0.9-1.1 to simulate wing movement, period ~8 frames"
+              }
+            }
+          },
+          {
+            "type": "decorative",
+            "name": "hd-badge-bar",
+            "position": { "x": "30%", "y": "94%" },
+            "size": { "width": "40%", "height": "3%" },
+            "description": "Small grey bar with globe icon, HD badge, text 'VIDEO INTERNATIONAL COMEDY PLEASE DO NOT THROW AWAY', 4K badge. Persistent across cream scenes.",
+            "color": "#888888",
+            "fontSize": "8px"
+          }
+        ],
+        "transition": {
+          "to": "scene2",
+          "type": "hard-cut-to-black",
+          "description": "Instant cut to pure black, no crossfade, at frame ~0008. The cream scene snaps to black in 1-2 frames.",
+          "duration": 1
+        }
+      },
+      {
+        "id": 2,
+        "name": "dark-businessman-growth",
+        "timeRange": "2s-4s",
+        "frameRange": "0008-0020",
+        "framesAtFps25": [50, 100],
+        "background": "#000000",
+        "description": "Pure black background with radial vignette glow from center. Halftone-dot-pattern businessman figure (no face, white circle head). Text inside circle: 'But your growth?' with 'growth' in red. Below figure: 'still stuck' in bold white with slight glow. Cinematic dark feel.",
+        "elements": [
+          {
+            "type": "illustration",
+            "name": "halftone-businessman",
+            "description": "Stylized businessman silhouette made of white halftone dots on black. Wearing suit with polka-dot tie, pocket square visible. Hands at hips pose. Head replaced by large white circle (~280px diameter) serving as text container. Subtle white glow/rim light on edges.",
+            "position": { "x": "50%", "y": "40%" },
+            "size": { "width": "70%", "height": "60%" },
+            "style": {
+              "halftonePattern": "dots",
+              "dotSize": "3-6px",
+              "dotColor": "#ffffff",
+              "bgColor": "#000000"
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-in + slight-scale",
+                "from": { "opacity": 0, "scale": 0.9 },
+                "to": { "opacity": 1, "scale": 1 },
+                "duration": 10,
+                "easing": "ease-out"
+              },
+              "during": {
+                "technique": "subtle-breathing",
+                "description": "Scale oscillation 1.0-1.02, period 30 frames, gives living feel"
+              }
+            }
+          },
+          {
+            "type": "shape",
+            "name": "head-circle",
+            "description": "Large white filled circle, acts as head and text container",
+            "position": { "x": "50%", "y": "28%" },
+            "size": { "width": "280px", "height": "280px" },
+            "color": "#ffffff",
+            "animation": {
+              "enter": {
+                "technique": "mask-expand-circular",
+                "from": { "scale": 0, "opacity": 0 },
+                "to": { "scale": 1, "opacity": 1 },
+                "duration": 8,
+                "spring": "snappy(200,18,0.6)"
+              }
+            },
+            "toolkitMapping": "MaskExpand"
+          },
+          {
+            "type": "text",
+            "content": "But your",
+            "position": { "x": "50%", "y": "25%" },
+            "anchor": "center",
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 700,
+              "fontSize": "38px",
+              "color": "#333333"
+            },
+            "animation": {
+              "enter": {
+                "technique": "word-by-word-fade",
+                "from": { "opacity": 0, "y": "+15px" },
+                "to": { "opacity": 1, "y": "0" },
+                "stagger": 4,
+                "duration": 5
+              }
+            },
+            "toolkitMapping": "CharStagger"
+          },
+          {
+            "type": "text",
+            "content": "growth?",
+            "position": { "x": "50%", "y": "33%" },
+            "anchor": "center",
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 900,
+              "fontSize": "48px",
+              "color": "#e02020"
+            },
+            "animation": {
+              "enter": {
+                "technique": "scale-bounce-in",
+                "from": { "scale": 0.3, "opacity": 0 },
+                "to": { "scale": 1, "opacity": 1 },
+                "duration": 8,
+                "delay": 8,
+                "spring": "elastic(300,8,0.4)"
+              }
+            },
+            "toolkitMapping": "SplitReveal"
+          },
+          {
+            "type": "text",
+            "content": "still stuck",
+            "position": { "x": "50%", "y": "78%" },
+            "anchor": "center",
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 900,
+              "fontSize": "64px",
+              "color": "#ffffff",
+              "textShadow": "0 0 20px rgba(255,255,255,0.3)"
+            },
+            "animation": {
+              "enter": {
+                "technique": "slide-up + fade",
+                "from": { "y": "+80px", "opacity": 0 },
+                "to": { "y": "0", "opacity": 1 },
+                "duration": 8,
+                "delay": 12,
+                "spring": "heavy(60,14,1.5)"
+              }
+            },
+            "toolkitMapping": "SplitReveal"
+          }
+        ],
+        "transition": {
+          "to": "scene3",
+          "type": "hard-cut",
+          "description": "Hard cut back to dark/black, text fades, then scene 3 text appears",
+          "duration": 2
+        }
+      },
+      {
+        "id": 3,
+        "name": "dark-because-content",
+        "timeRange": "4s-5s",
+        "frameRange": "0018-0022",
+        "framesAtFps25": [100, 125],
+        "background": "#000000",
+        "description": "Pure black background. Centered text: 'Because content' — 'Because' in white, 'content' in bold red with red backlight glow effect behind it. Minimal, cinematic, high contrast.",
+        "elements": [
+          {
+            "type": "text",
+            "content": "Because",
+            "position": { "x": "28%", "y": "52%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 600,
+              "fontSize": "36px",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-in",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 1 },
+                "duration": 5,
+                "easing": "ease-out"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "content": "content",
+            "position": { "x": "58%", "y": "52%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 900,
+              "fontSize": "42px",
+              "color": "#e02020",
+              "textShadow": "0 0 40px rgba(224,32,32,0.6), 0 0 80px rgba(224,32,32,0.3)"
+            },
+            "animation": {
+              "enter": {
+                "technique": "glow-pulse-in",
+                "description": "'content' fades in with expanding red glow behind it, glow radius grows from 0 to 80px over 8 frames",
+                "from": { "opacity": 0, "glowRadius": 0 },
+                "to": { "opacity": 1, "glowRadius": 80 },
+                "duration": 8,
+                "delay": 3,
+                "easing": "ease-out"
+              }
+            },
+            "toolkitMapping": "SplitReveal"
+          },
+          {
+            "type": "effect",
+            "name": "red-backglow",
+            "description": "Diffuse red radial glow centered behind 'content' word, ~200px radius, color #e02020 at 30% opacity",
+            "position": { "x": "58%", "y": "52%" },
+            "size": "200px radius",
+            "color": "rgba(224,32,32,0.3)"
+          }
+        ],
+        "transition": {
+          "to": "scene4",
+          "type": "quick-zoom-cut",
+          "description": "Text zooms slightly then hard cut to cream scene with clown emojis",
+          "duration": 2
+        }
+      },
+      {
+        "id": 4,
+        "name": "cream-noise-clowns",
+        "timeRange": "5s-7s",
+        "frameRange": "0025-0035",
+        "framesAtFps25": [125, 175],
+        "background": "#f2ede6",
+        "description": "Cream background with grey S-curve ribbon path. Multiple clown emojis scattered at different sizes and opacities, some blurred (depth of field effect). Text 'is just noise' appears — 'noise' in red bold. Emojis appear to be falling/floating along the grey ribbon path. Playful chaos feel.",
+        "elements": [
+          {
+            "type": "decorative",
+            "name": "s-curve-ribbon",
+            "description": "Wide grey S-shaped ribbon/path going from top to bottom of screen, ~80px wide, color #c0bcb6, smooth bezier curve",
+            "position": { "x": "50%", "y": "50%" },
+            "size": { "width": "80px", "height": "100%" },
+            "color": "#c0bcb6"
+          },
+          {
+            "type": "3d-emoji",
+            "name": "clown-emojis",
+            "description": "5-7 clown face emojis at varying sizes (60px-180px), scattered along S-curve. Some fully opaque, some at 20-40% opacity (bokeh/depth blur). Central one largest ~180px.",
+            "instances": [
+              { "position": { "x": "65%", "y": "10%" }, "size": "100px", "opacity": 0.3, "blur": "4px" },
+              { "position": { "x": "35%", "y": "30%" }, "size": "80px", "opacity": 0.25, "blur": "6px" },
+              { "position": { "x": "50%", "y": "50%" }, "size": "180px", "opacity": 1, "blur": "0" },
+              { "position": { "x": "30%", "y": "70%" }, "size": "120px", "opacity": 0.3, "blur": "5px" },
+              { "position": { "x": "60%", "y": "85%" }, "size": "90px", "opacity": 0.2, "blur": "8px" }
+            ],
+            "animation": {
+              "enter": {
+                "technique": "stagger-fall-in",
+                "description": "Each emoji drops in from above with slight rotation, stagger 3 frames, spring bounce on landing",
+                "from": { "y": "-200px", "rotation": -30, "opacity": 0 },
+                "to": { "y": "0", "rotation": 0, "opacity": "varies" },
+                "stagger": 3,
+                "duration": 8,
+                "spring": "wobbly(180,6,0.5)"
+              },
+              "during": {
+                "technique": "slow-drift",
+                "description": "Slow downward drift ~2px/frame with slight horizontal sway"
+              }
+            },
+            "toolkitMapping": "StaggerGrid"
+          },
+          {
+            "type": "text",
+            "content": "is just",
+            "position": { "x": "35%", "y": "42%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 600,
+              "fontSize": "36px",
+              "color": "#1a1a1a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-slide-right",
+                "from": { "x": "-30px", "opacity": 0 },
+                "to": { "x": "0", "opacity": 1 },
+                "duration": 5,
+                "easing": "ease-out"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "content": "noise",
+            "position": { "x": "60%", "y": "42%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 900,
+              "fontSize": "48px",
+              "color": "#e02020",
+              "letterSpacing": "-0.02em"
+            },
+            "animation": {
+              "enter": {
+                "technique": "scale-pop",
+                "from": { "scale": 0, "opacity": 0 },
+                "to": { "scale": 1, "opacity": 1 },
+                "duration": 6,
+                "delay": 5,
+                "spring": "slam(400,22,0.3)"
+              }
+            },
+            "toolkitMapping": "SplitReveal"
+          }
+        ],
+        "transition": {
+          "to": "scene5",
+          "type": "hard-cut-to-dark",
+          "duration": 1
+        }
+      },
+      {
+        "id": 5,
+        "name": "dark-audience-briefcase",
+        "timeRange": "7s-9s",
+        "frameRange": "0035-0045",
+        "framesAtFps25": [175, 225],
+        "background": "#000000",
+        "description": "Dark scene. 3D open briefcase full of dollar bills in center. Text above: 'And the audience' with 'audience' in big red bold. Text below: 'is the'. Wireframe grid behind briefcase. Red backglow behind 'audience'.",
+        "elements": [
+          {
+            "type": "3d-object",
+            "name": "money-briefcase",
+            "description": "Photorealistic 3D silver/grey metal briefcase, open lid, stuffed with US dollar bill bundles. Metallic clasp visible. Slight 3D rotation ~15deg on Y axis.",
+            "position": { "x": "50%", "y": "55%" },
+            "size": { "width": "60%", "height": "35%" },
+            "animation": {
+              "enter": {
+                "technique": "3d-rotate-in",
+                "description": "Briefcase rotates in from Y:-90deg to Y:0deg with scale 0.5->1, simultaneously floating upward",
+                "from": { "rotateY": -90, "scale": 0.5, "opacity": 0 },
+                "to": { "rotateY": -15, "scale": 1, "opacity": 1 },
+                "duration": 15,
+                "spring": "heavy(60,14,1.5)"
+              },
+              "during": {
+                "technique": "slow-hover",
+                "description": "Gentle Y oscillation +/-5px, period 40 frames"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "content": "And the",
+            "position": { "x": "25%", "y": "28%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 600,
+              "fontSize": "32px",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-in",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 1 },
+                "duration": 5
+              }
+            }
+          },
+          {
+            "type": "text",
+            "content": "audience",
+            "position": { "x": "52%", "y": "28%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 900,
+              "fontSize": "52px",
+              "color": "#e02020",
+              "textShadow": "0 0 30px rgba(224,32,32,0.5)"
+            },
+            "animation": {
+              "enter": {
+                "technique": "glow-slam-in",
+                "from": { "scale": 1.5, "opacity": 0 },
+                "to": { "scale": 1, "opacity": 1 },
+                "duration": 6,
+                "delay": 4,
+                "spring": "slam(400,22,0.3)"
+              }
+            },
+            "toolkitMapping": "SplitReveal"
+          },
+          {
+            "type": "text",
+            "content": "is the",
+            "position": { "x": "65%", "y": "75%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 400,
+              "fontSize": "28px",
+              "color": "#aaaaaa"
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-up",
+                "from": { "y": "+20px", "opacity": 0 },
+                "to": { "y": "0", "opacity": 1 },
+                "duration": 5,
+                "delay": 8
+              }
+            }
+          },
+          {
+            "type": "decorative",
+            "name": "wireframe-grid-dark",
+            "description": "Dark wireframe grid behind briefcase, thin white lines at ~15% opacity, dot intersections",
+            "position": { "x": "50%", "y": "55%" },
+            "color": "rgba(255,255,255,0.15)"
+          }
+        ],
+        "transition": {
+          "to": "scene6",
+          "type": "hard-cut-to-cream",
+          "duration": 1
+        }
+      },
+      {
+        "id": 6,
+        "name": "cream-value-pinned-note",
+        "timeRange": "9s-11s",
+        "frameRange": "0040-0055",
+        "framesAtFps25": [225, 275],
+        "background": "#f2ede6",
+        "description": "Cream background with S-curve grey ribbon. Grey pinned note card center-screen with red pushpin at top. Card shows 'Value' as header with underline, then stacked list: crossed-eye icon 'No eyeballs', target icon 'No impact', money icon 'No earnings' — items appear one by one with stagger.",
+        "elements": [
+          {
+            "type": "decorative",
+            "name": "s-curve-ribbon",
+            "description": "Same grey S-curve ribbon from scene 4, continuous visual motif",
+            "color": "#c0bcb6"
+          },
+          {
+            "type": "card",
+            "name": "pinned-note",
+            "description": "Rectangular grey card ~280x360px, color #9a9590, slight drop shadow, slight rotation ~-3deg. Red 3D pushpin at top center.",
+            "position": { "x": "50%", "y": "52%" },
+            "size": { "width": "280px", "height": "360px" },
+            "style": {
+              "backgroundColor": "#9a9590",
+              "borderRadius": "4px",
+              "boxShadow": "4px 8px 20px rgba(0,0,0,0.25)",
+              "rotation": -3
+            },
+            "animation": {
+              "enter": {
+                "technique": "drop-from-above-with-pin",
+                "description": "Card drops from Y:-400px to center with slight swing oscillation like being pinned to a board",
+                "from": { "y": "-400px", "rotation": -10, "opacity": 0 },
+                "to": { "y": "0", "rotation": -3, "opacity": 1 },
+                "duration": 12,
+                "spring": "wobbly(180,6,0.5)"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "content": "Value",
+            "position": { "x": "50%", "y": "48%" },
+            "parentElement": "pinned-note",
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 900,
+              "fontSize": "48px",
+              "color": "#ffffff"
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-in",
+                "delay": 8,
+                "duration": 5
+              }
+            }
+          },
+          {
+            "type": "divider",
+            "position": { "x": "50%", "y": "52%" },
+            "parentElement": "pinned-note",
+            "style": { "width": "80%", "height": "2px", "color": "#666666" }
+          },
+          {
+            "type": "list-item",
+            "content": "No eyeballs",
+            "icon": "crossed-eye",
+            "position": { "y": "56%" },
+            "parentElement": "pinned-note",
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 700,
+              "fontSize": "28px",
+              "color": "#1a1a1a",
+              "iconColor": "#333333"
+            },
+            "animation": {
+              "enter": {
+                "technique": "slide-in-left + fade",
+                "from": { "x": "-40px", "opacity": 0 },
+                "to": { "x": "0", "opacity": 1 },
+                "duration": 6,
+                "delay": 12,
+                "easing": "ease-out"
+              }
+            }
+          },
+          {
+            "type": "list-item",
+            "content": "No impact",
+            "icon": "target",
+            "position": { "y": "62%" },
+            "parentElement": "pinned-note",
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 700,
+              "fontSize": "28px",
+              "color": "#1a1a1a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "slide-in-left + fade",
+                "from": { "x": "-40px", "opacity": 0 },
+                "to": { "x": "0", "opacity": 1 },
+                "duration": 6,
+                "delay": 18,
+                "easing": "ease-out"
+              }
+            }
+          },
+          {
+            "type": "list-item",
+            "content": "No earnings",
+            "icon": "money-crossed",
+            "position": { "y": "68%" },
+            "parentElement": "pinned-note",
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 700,
+              "fontSize": "28px",
+              "color": "#888888"
+            },
+            "animation": {
+              "enter": {
+                "technique": "slide-in-left + fade",
+                "from": { "x": "-40px", "opacity": 0 },
+                "to": { "x": "0", "opacity": 1 },
+                "duration": 6,
+                "delay": 24,
+                "easing": "ease-out"
+              }
+            }
+          }
+        ],
+        "transition": {
+          "to": "scene7",
+          "type": "hard-cut-to-cream",
+          "duration": 1
+        }
+      },
+      {
+        "id": 7,
+        "name": "cream-instagram-wordmark",
+        "timeRange": "10s-12s",
+        "frameRange": "0050-0060",
+        "framesAtFps25": [250, 300],
+        "background": "#f2ede6",
+        "description": "Cream background. Large Instagram wordmark in gradient (purple->magenta->orange->yellow) centered. Below it: 'doesn't reward effort' with 'reward' in red bold. Clean, minimal layout.",
+        "elements": [
+          {
+            "type": "text",
+            "content": "Instagram",
+            "position": { "x": "50%", "y": "42%" },
+            "anchor": "center",
+            "style": {
+              "fontFamily": "Instagram Script / Billabong-like cursive",
+              "fontWeight": 400,
+              "fontSize": "72px",
+              "background": "linear-gradient(45deg, #5B51D8, #C13584, #E1306C, #FD1D1D, #F77737, #FCAF45)",
+              "webkitBackgroundClip": "text",
+              "color": "transparent"
+            },
+            "animation": {
+              "enter": {
+                "technique": "scale-up + fade",
+                "from": { "scale": 0.6, "opacity": 0 },
+                "to": { "scale": 1, "opacity": 1 },
+                "duration": 10,
+                "spring": "gentle(40,20,2)"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "content": "doesn't",
+            "position": { "x": "22%", "y": "52%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 400,
+              "fontSize": "30px",
+              "color": "#1a1a1a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-in",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 1 },
+                "duration": 5,
+                "delay": 8
+              }
+            }
+          },
+          {
+            "type": "text",
+            "content": "reward",
+            "position": { "x": "45%", "y": "52%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 900,
+              "fontSize": "34px",
+              "color": "#e02020"
+            },
+            "animation": {
+              "enter": {
+                "technique": "slam-in",
+                "from": { "scale": 2, "opacity": 0 },
+                "to": { "scale": 1, "opacity": 1 },
+                "duration": 6,
+                "delay": 12,
+                "spring": "slam(400,22,0.3)"
+              }
+            },
+            "toolkitMapping": "SplitReveal"
+          },
+          {
+            "type": "text",
+            "content": "effort",
+            "position": { "x": "70%", "y": "52%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 400,
+              "fontSize": "30px",
+              "color": "#1a1a1a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-in",
+                "duration": 5,
+                "delay": 14
+              }
+            }
+          }
+        ],
+        "transition": {
+          "to": "scene8",
+          "type": "hard-cut",
+          "duration": 1
+        }
+      },
+      {
+        "id": 8,
+        "name": "cream-it-rewards-strategy",
+        "timeRange": "12s-14s",
+        "frameRange": "0060-0070",
+        "framesAtFps25": [300, 350],
+        "background": "#f2ede6",
+        "description": "Cream background. Centered text: 'It rewards' in black, then 'strategy' below in large red bold. 'strategy' fades in from light pink (ghosted) to full red — a color-reveal animation.",
+        "elements": [
+          {
+            "type": "text",
+            "content": "It rewards",
+            "position": { "x": "50%", "y": "46%" },
+            "anchor": "center",
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 600,
+              "fontSize": "34px",
+              "color": "#1a1a1a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-in",
+                "from": { "opacity": 0 },
+                "to": { "opacity": 1 },
+                "duration": 5
+              }
+            }
+          },
+          {
+            "type": "text",
+            "content": "strategy",
+            "position": { "x": "50%", "y": "54%" },
+            "anchor": "center",
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 900,
+              "fontSize": "68px",
+              "letterSpacing": "-0.03em"
+            },
+            "animation": {
+              "enter": {
+                "technique": "color-reveal",
+                "description": "Text starts as very light pink #f5c8c8 (ghost) and transitions to full red #e02020 over 12 frames. Simultaneously slight scale 0.95->1.",
+                "from": { "color": "#f5c8c8", "scale": 0.95 },
+                "to": { "color": "#e02020", "scale": 1 },
+                "duration": 12,
+                "delay": 5,
+                "easing": "ease-out-quad"
+              }
+            },
+            "toolkitMapping": "SplitReveal"
+          }
+        ],
+        "transition": {
+          "to": "scene9",
+          "type": "hard-cut-to-dark",
+          "duration": 1
+        }
+      },
+      {
+        "id": 9,
+        "name": "dark-instagram-profile",
+        "timeRange": "14s-16s",
+        "frameRange": "0070-0080",
+        "framesAtFps25": [350, 400],
+        "background": "#000000",
+        "description": "Dark background. Real Instagram profile screenshot of 'imran_visuals' displayed as a floating card with perspective tilt. Profile shows: 19 posts, 504 followers, 68 following. Bio: 'Helping Creators & Brands Grow with High-Quality Video Editing'. Card has slight 3D rotation and floats with parallax.",
+        "elements": [
+          {
+            "type": "screenshot",
+            "name": "instagram-profile-card",
+            "description": "Instagram dark-mode profile screenshot showing @imran_visuals account. Rounded corners, slight perspective tilt ~5deg X-axis. Glowing edges.",
+            "position": { "x": "50%", "y": "40%" },
+            "size": { "width": "85%", "height": "auto" },
+            "style": {
+              "borderRadius": "16px",
+              "boxShadow": "0 0 40px rgba(255,255,255,0.08)",
+              "transform": "perspective(800px) rotateX(5deg)"
+            },
+            "animation": {
+              "enter": {
+                "technique": "3d-flip-in",
+                "description": "Card flips in from rotateX:90deg to rotateX:5deg, simultaneously scaling from 0.7 to 1 and fading in",
+                "from": { "rotateX": 90, "scale": 0.7, "opacity": 0 },
+                "to": { "rotateX": 5, "scale": 1, "opacity": 1 },
+                "duration": 15,
+                "spring": "heavy(60,14,1.5)"
+              },
+              "during": {
+                "technique": "subtle-float",
+                "description": "Gentle Y oscillation +/-4px, period 50 frames"
+              }
+            },
+            "toolkitMapping": "PerspectiveTilt"
+          }
+        ],
+        "transition": {
+          "to": "scene10",
+          "type": "zoom-out-fade",
+          "description": "Profile card scales down and fades, then cut",
+          "duration": 5
+        }
+      },
+      {
+        "id": 10,
+        "name": "cream-keyboard-working",
+        "timeRange": "15s-17s",
+        "frameRange": "0075-0085",
+        "framesAtFps25": [375, 425],
+        "background": "#f2ede6",
+        "description": "Cream background. 3D keyboard rotated ~30deg entering from top-right. Text: 'Your content's working' with 'working' in red bold below. HD badge bar at top. Keyboard acts as visual metaphor for work/typing.",
+        "elements": [
+          {
+            "type": "3d-object",
+            "name": "keyboard",
+            "description": "Dark grey/black 3D mechanical keyboard, viewed at ~30deg angle, partial view showing Esc, F-row, number row, QWERTY rows. Realistic keycaps with blue legends.",
+            "position": { "x": "65%", "y": "25%" },
+            "size": { "width": "70%", "height": "35%" },
+            "style": { "rotation": 30 },
+            "animation": {
+              "enter": {
+                "technique": "slide-in-from-top-right + rotate",
+                "from": { "x": "+200px", "y": "-300px", "rotation": 45, "opacity": 0 },
+                "to": { "x": "0", "y": "0", "rotation": 30, "opacity": 1 },
+                "duration": 12,
+                "spring": "elastic(300,8,0.4)"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "content": "Your content's",
+            "position": { "x": "50%", "y": "55%" },
+            "anchor": "center",
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 700,
+              "fontSize": "40px",
+              "color": "#1a1a1a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-slide-up",
+                "from": { "y": "+30px", "opacity": 0 },
+                "to": { "y": "0", "opacity": 1 },
+                "duration": 6
+              }
+            }
+          },
+          {
+            "type": "text",
+            "content": "working",
+            "position": { "x": "50%", "y": "64%" },
+            "anchor": "center",
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 900,
+              "fontSize": "72px",
+              "color": "#e02020",
+              "letterSpacing": "-0.03em"
+            },
+            "animation": {
+              "enter": {
+                "technique": "scale-bounce",
+                "from": { "scale": 0.3, "opacity": 0 },
+                "to": { "scale": 1, "opacity": 1 },
+                "duration": 8,
+                "delay": 6,
+                "spring": "slam(400,22,0.3)"
+              }
+            },
+            "toolkitMapping": "SplitReveal"
+          }
+        ],
+        "transition": {
+          "to": "scene11",
+          "type": "hard-cut",
+          "duration": 1
+        }
+      },
+      {
+        "id": 11,
+        "name": "cream-but-not-sunglasses",
+        "timeRange": "17s-18s",
+        "frameRange": "0080-0090",
+        "framesAtFps25": [425, 450],
+        "background": "#f2ede6",
+        "description": "Cream background with grey S-curve ribbon. Large sunglasses-pointing emoji centered. Text: 'But not' in black. Scattered blurred sunglasses emojis at edges (depth-of-field). Playful tone.",
+        "elements": [
+          {
+            "type": "decorative",
+            "name": "s-curve-ribbon",
+            "color": "#c0bcb6"
+          },
+          {
+            "type": "3d-emoji",
+            "name": "sunglasses-emoji",
+            "description": "Large 3D sunglasses face emoji with pointing finger, ~200px, centered. Smaller blurred copies at corners.",
+            "position": { "x": "50%", "y": "55%" },
+            "size": "200px",
+            "animation": {
+              "enter": {
+                "technique": "bounce-in",
+                "from": { "scale": 0, "rotation": -20 },
+                "to": { "scale": 1, "rotation": 0 },
+                "duration": 10,
+                "spring": "elastic(300,8,0.4)"
+              }
+            }
+          },
+          {
+            "type": "text",
+            "content": "But not",
+            "position": { "x": "42%", "y": "42%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 700,
+              "fontSize": "40px",
+              "color": "#1a1a1a"
+            },
+            "animation": {
+              "enter": {
+                "technique": "fade-in",
+                "duration": 5
+              }
+            }
+          }
+        ],
+        "transition": {
+          "to": "scene12",
+          "type": "hard-cut",
+          "duration": 1
+        }
+      },
+      {
+        "id": 12,
+        "name": "loop-restart-lightbulb",
+        "timeRange": "18s-20s",
+        "frameRange": "0090-0100",
+        "framesAtFps25": [450, 500],
+        "background": "#f2ede6",
+        "description": "Appears to loop/restart with the lightbulb scene again — same cream background, same 3D lightbulb, barcode, wireframe grid. This suggests the video has a repeating structure or the narration loops for emphasis.",
+        "elements": [
+          {
+            "type": "note",
+            "content": "This is a visual loop back to scene 1 structure. Same elements reappear — lightbulb, barcode, grid. The video uses this looping pattern for reinforcement."
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "name": "dark-businessman-reprise",
+        "timeRange": "20s-22s",
+        "frameRange": "0100-0115",
+        "framesAtFps25": [500, 575],
+        "background": "#000000",
+        "description": "Reprise of the halftone businessman scene. Same visual — white circle head with 'But your growth?' text, 'still stuck' below. Then transitions through black to briefcase scene.",
+        "elements": [
+          {
+            "type": "note",
+            "content": "Reprise of scene 2. Same halftone businessman, same text layout. Video loops its hook structure."
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "name": "dark-hit-dm-button",
+        "timeRange": "22s-24s",
+        "frameRange": "0105-0120",
+        "framesAtFps25": [525, 600],
+        "background": "#000000",
+        "description": "Dark background. Text centered: 'Hit the DM button' — 'DM' in red bold, rest in white. Red backglow behind 'DM'. Ghost/echo text effect visible — a faint duplicate shifted slightly right and down at lower opacity, creating a motion blur/echo feel.",
+        "elements": [
+          {
+            "type": "text",
+            "content": "Hit the",
+            "position": { "x": "30%", "y": "50%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 600,
+              "fontSize": "32px",
+              "color": "#ffffff"
+            }
+          },
+          {
+            "type": "text",
+            "content": "DM",
+            "position": { "x": "52%", "y": "50%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 900,
+              "fontSize": "40px",
+              "color": "#e02020",
+              "textShadow": "0 0 25px rgba(224,32,32,0.5)"
+            },
+            "animation": {
+              "enter": {
+                "technique": "slam-scale",
+                "from": { "scale": 3, "opacity": 0 },
+                "to": { "scale": 1, "opacity": 1 },
+                "duration": 5,
+                "spring": "slam(400,22,0.3)"
+              }
+            },
+            "toolkitMapping": "SplitReveal"
+          },
+          {
+            "type": "text",
+            "content": "button",
+            "position": { "x": "68%", "y": "50%" },
+            "style": {
+              "fontFamily": "Inter",
+              "fontWeight": 600,
+              "fontSize": "32px",
+              "color": "#ffffff"
+            }
+          },
+          {
+            "type": "effect",
+            "name": "ghost-echo",
+            "description": "Faint duplicate of entire text line shifted +5px right and +3px down at 20% opacity, creating motion blur echo",
+            "opacity": 0.2,
+            "offset": { "x": 5, "y": 3 },
+            "toolkitMapping": "Ghost"
+          }
+        ],
+        "transition": {
+          "to": "scene15",
+          "type": "hard-cut",
+          "duration": 1
+        }
+      },
+      {
+        "id": 15,
+        "name": "cream-value-note-reprise",
+        "timeRange": "26s-28s",
+        "frameRange": "0130-0140",
+        "framesAtFps25": [650, 700],
+        "background": "#f2ede6",
+        "description": "Reprise of the pinned note card scene — same grey card, red pushpin, 'Value', list items. The video loops its structure for the second pass of narration."
+      },
+      {
+        "id": 16,
+        "name": "cream-instagram-reprise",
+        "timeRange": "28s-30s",
+        "frameRange": "0140-0150",
+        "framesAtFps25": [700, 750],
+        "background": "#f2ede6",
+        "description": "Reprise of Instagram wordmark scene. Same gradient text, 'It rewards strategy' text below with red color-reveal animation."
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "primary": [
+        { "name": "Cream BG", "hex": "#f2ede6", "usage": "Light scene backgrounds, warm off-white" },
+        { "name": "Pure Black", "hex": "#000000", "usage": "Dark scene backgrounds, high contrast" },
+        { "name": "Accent Red", "hex": "#e02020", "usage": "Key words emphasis, always on the most important word per line" },
+        { "name": "Text Dark", "hex": "#1a1a1a", "usage": "Body text on light backgrounds" },
+        { "name": "Text White", "hex": "#ffffff", "usage": "Body text on dark backgrounds, circle head fill" }
+      ],
+      "secondary": [
+        { "name": "Grey Ribbon", "hex": "#c0bcb6", "usage": "S-curve decorative ribbon on cream scenes" },
+        { "name": "Note Card", "hex": "#9a9590", "usage": "Pinned note card background" },
+        { "name": "Instagram Purple", "hex": "#5B51D8", "usage": "Instagram gradient start" },
+        { "name": "Instagram Pink", "hex": "#C13584", "usage": "Instagram gradient mid" },
+        { "name": "Instagram Orange", "hex": "#F77737", "usage": "Instagram gradient end" },
+        { "name": "Ghost Pink", "hex": "#f5c8c8", "usage": "Pre-reveal ghost text color" },
+        { "name": "Subtle Grey", "hex": "#888888", "usage": "Secondary text, muted info" }
+      ],
+      "ratio": "Strict dual-tone: 50% cream scenes / 50% dark scenes. Red accent never exceeds 1 word per text block."
+    },
+    "typography": {
+      "primary": {
+        "fontFamily": "Inter (or similar geometric sans-serif)",
+        "weights": [400, 600, 700, 900],
+        "usage": "All body text and headings. 900 for keyword emphasis, 600-700 for supporting text, 400 for articles/prepositions"
+      },
+      "secondary": {
+        "fontFamily": "Billabong / Instagram Script",
+        "weights": [400],
+        "usage": "Instagram wordmark only"
+      },
+      "sizes": {
+        "heroKeyword": "64-72px (e.g., 'working', 'strategy', 'still stuck')",
+        "accentWord": "42-52px (e.g., 'ideas', 'growth', 'audience', 'content')",
+        "bodyText": "30-40px (e.g., 'You've got the', 'Because', 'But not')",
+        "smallText": "28px (e.g., 'is the', list items on note card)",
+        "micro": "8px (HD badge bar)"
+      },
+      "hierarchy": "Every sentence has ONE red keyword in weight 900, rest is dark/white in 400-700. The red word is always the conceptual anchor (ideas, growth, content, noise, audience, strategy, working, DM)."
+    },
+    "animations": {
+      "textEntrance": [
+        {
+          "name": "word-by-word-pop",
+          "description": "Words appear sequentially, each popping from scale:0.5 + opacity:0 to scale:1 + opacity:1",
+          "stagger": "3-5 frames between words",
+          "duration": "5-8 frames per word",
+          "spring": "snappy(200,18,0.6)",
+          "frequency": "Very high — used in most text reveals"
+        },
+        {
+          "name": "slam-scale-in",
+          "description": "Red keyword scales from 1.5-3x down to 1x with slam spring, creates emphasis",
+          "spring": "slam(400,22,0.3)",
+          "frequency": "Used for every red accent word"
+        },
+        {
+          "name": "color-reveal",
+          "description": "Text starts ghost-pink (#f5c8c8) and transitions to full red (#e02020) over ~12 frames",
+          "frequency": "Used once for 'strategy'"
+        },
+        {
+          "name": "glow-pulse-in",
+          "description": "Red text appears with expanding background glow that pulses then settles",
+          "frequency": "Used on dark backgrounds for 'content'"
+        }
+      ],
+      "objectEntrance": [
+        {
+          "name": "elastic-bounce-in",
+          "description": "3D objects enter with elastic overshoot, scale 0->1.1->1",
+          "spring": "elastic(300,8,0.4)"
+        },
+        {
+          "name": "3d-rotate-reveal",
+          "description": "Objects rotate on Y-axis from -90deg to final position"
+        },
+        {
+          "name": "drop-pin",
+          "description": "Card drops from above and lands with wobble, simulating being pinned to a board"
+        },
+        {
+          "name": "stagger-scatter",
+          "description": "Emoji elements scatter in with staggered delays, different sizes and blur levels for depth"
+        }
+      ],
+      "idleAnimations": [
+        {
+          "name": "subtle-float",
+          "description": "All 3D objects have slow Y oscillation +/-5-8px, period 40-50 frames, noise-based"
+        },
+        {
+          "name": "breathing-scale",
+          "description": "Halftone businessman has 1.0-1.02 scale oscillation"
+        }
+      ]
+    },
+    "transitions": {
+      "primary": {
+        "type": "hard-cut",
+        "description": "Nearly all transitions are hard cuts — no dissolves, no wipes. The alternation between cream (#f2ede6) and black (#000000) creates maximum contrast impact.",
+        "frequency": "95% of transitions"
+      },
+      "secondary": {
+        "type": "zoom-cut",
+        "description": "Occasional slight zoom (1.0->1.05) on last frame before cut, creating a punch-zoom effect",
+        "frequency": "~5% of transitions"
+      },
+      "rhythm": "Cuts happen every 1.5-3 seconds, extremely fast pace. Each scene exists only long enough for text to be read."
+    },
+    "effects": {
+      "redBackglow": {
+        "description": "On dark scenes, red accent words have a diffuse red glow behind them, ~200px radius, 30% opacity. Creates neon-sign feel.",
+        "toolkitMapping": "LightLeak (red tinted)"
+      },
+      "halftone": {
+        "description": "Businessman figure uses halftone dot pattern — white dots 3-6px on black, creating a pop-art/editorial illustration style",
+        "toolkitMapping": "Dots"
+      },
+      "depthOfField": {
+        "description": "Emoji scenes use bokeh-blur on edge elements (20-40% opacity + 4-8px gaussian blur) to simulate depth of field around the focal center element",
+        "toolkitMapping": "Bokeh"
+      },
+      "ghostEcho": {
+        "description": "On 'Hit the DM button' scene, faint text duplicate shifted +5px right at 20% opacity creates motion echo",
+        "toolkitMapping": "Ghost"
+      },
+      "wireframeGrid": {
+        "description": "Thin dot-connected grid appears behind text on both cream and dark scenes, ~15-30% opacity, adds technical/structured feel"
+      },
+      "pushpinRealism": {
+        "description": "Red 3D pushpin on note card has specular highlight and cast shadow, adds tactile depth"
+      }
+    },
+    "rhythm": {
+      "pace": "Very fast — 1.5-3s per scene, ~12-15 scenes in 30 seconds",
+      "pattern": "Strict alternation: CREAM -> DARK -> CREAM -> DARK. Never two same-tone scenes in a row.",
+      "textSync": "Text appears word-by-word synchronized to voiceover narration. One sentence per scene. Red keyword appears last with emphasis animation.",
+      "beatStructure": "Each scene follows: BG appears (0f) -> supporting text fades in (0-5f) -> red keyword slams in (5-12f) -> hold (12-20f) -> hard cut to next scene"
+    },
+    "camera": {
+      "movement": "No traditional camera movement. The sensation of motion comes entirely from object and text animations entering/exiting.",
+      "perspective": "Occasional perspective tilt on cards and profile screenshots (5-10deg X rotation with perspective:800px)",
+      "depth": "Z-depth simulated via blur and opacity on background elements (emojis at edges)"
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Aggressive, confident, sales-pitch energy. Alternating between warm-approachable (cream scenes with friendly 3D objects) and cinematic-serious (dark scenes with neon text). The contrast creates tension and urgency.",
+    "principesAppliques": [
+      "Dual-tone alternation: cream/black creates rhythm and prevents visual fatigue",
+      "Single red accent word per scene: forces eye to the key concept",
+      "Word-by-word text sync to narration: maintains attention and readability",
+      "3D objects as visual metaphors: lightbulb=ideas, briefcase=money, keyboard=work",
+      "Hard cuts only: maintains energy, no slow transitions that would break pace",
+      "Looping structure: the pitch repeats its hook for reinforcement",
+      "Depth simulation via blur/opacity: creates visual richness without real 3D camera"
+    ],
+    "forces": [
+      "Extremely high contrast between scenes creates visual energy",
+      "Red accent system is perfectly consistent — always the most important word",
+      "3D objects add production value and visual interest",
+      "Fast pace matches the urgency of the sales message",
+      "The halftone businessman is a unique and memorable visual motif",
+      "Instagram profile screenshot adds social proof/credibility"
+    ],
+    "faiblesses": [
+      "The looping structure means the second 15s largely repeats the first 15s",
+      "No smooth transitions — the constant hard cuts can feel jarring",
+      "Emoji use (clown, sunglasses) can feel casual/unprofessional for some audiences",
+      "The HD/4K badge bar is a distracting watermark element",
+      "Some text appears and disappears too quickly to read comfortably"
+    ],
+    "inspiration": [
+      "Social media agency promotional reels",
+      "Instagram growth coach content",
+      "Pop-art halftone illustration style",
+      "Magazine editorial layouts with pinned notes",
+      "Neon-sign typography on dark backgrounds"
+    ]
+  },
+
+  "daTemplate": {
+    "name": "Bold Pitch Reel",
+    "description": "A dual-tone (cream/dark) fast-paced promotional template that alternates between warm 3D-object scenes on cream backgrounds and cinematic text-glow scenes on black backgrounds. Each scene delivers one sentence with a single red keyword emphasized via slam-scale animation. Hard cuts only. 3D objects serve as visual metaphors.",
+    "palette": {
+      "bg_light": "#f2ede6",
+      "bg_dark": "#000000",
+      "accent": "#e02020",
+      "text_dark": "#1a1a1a",
+      "text_light": "#ffffff",
+      "decorative_grey": "#c0bcb6",
+      "card_grey": "#9a9590",
+      "ghost_pink": "#f5c8c8"
+    },
+    "fontStyle": {
+      "primary": {
+        "family": "Inter",
+        "weights": [400, 600, 700, 900],
+        "rule": "900 for red keyword, 700 for supporting bold, 400-600 for articles/connectors"
+      },
+      "sizes": {
+        "hero": "64-72px",
+        "accent": "42-52px",
+        "body": "30-40px",
+        "small": "28px"
+      },
+      "colorRule": "ONE red word per scene = the concept anchor. Everything else is dark or white depending on BG."
+    },
+    "elements": [
+      "3D photorealistic objects (lightbulb, keyboard, briefcase) as visual metaphors",
+      "Halftone dot-pattern illustration (businessman silhouette)",
+      "Large white circle as text container/head",
+      "Grey S-curve ribbon path on cream scenes",
+      "Wireframe dot-grid overlay behind text",
+      "Pinned grey note card with red pushpin",
+      "3D emoji elements with depth-of-field blur",
+      "Barcode decorative ornament",
+      "Blue butterfly accent element",
+      "Instagram-style gradient wordmark",
+      "Real Instagram profile screenshot"
+    ],
+    "camera": {
+      "type": "static",
+      "movement": "None — motion comes from element animations only",
+      "perspective": "Occasional perspective(800px) rotateX(5-10deg) on cards",
+      "depth": "Simulated via blur (4-8px) and opacity (20-40%) on non-focal elements"
+    },
+    "elementMotion": {
+      "textEntrance": {
+        "supporting": {
+          "technique": "fade + slight slide (Y:+20px or X:-20px to 0)",
+          "duration": "5 frames",
+          "easing": "ease-out"
+        },
+        "keyword": {
+          "technique": "slam-scale from 1.5-3x to 1x OR color-reveal from ghost-pink to red",
+          "duration": "5-8 frames",
+          "spring": "slam(400,22,0.3)",
+          "delay": "appears last in stagger sequence"
+        }
+      },
+      "objectEntrance": {
+        "3dObjects": {
+          "technique": "elastic scale + rotation entrance",
+          "spring": "elastic(300,8,0.4)",
+          "duration": "10-15 frames"
+        },
+        "emojis": {
+          "technique": "stagger-scatter with depth blur",
+          "spring": "wobbly(180,6,0.5)"
+        },
+        "cards": {
+          "technique": "drop-from-above with wobble",
+          "spring": "wobbly(180,6,0.5)"
+        }
+      },
+      "idle": {
+        "technique": "subtle float Y +/-5-8px, period 40-50 frames, noise-based"
+      }
+    },
+    "sceneStructure": {
+      "pattern": "Strict alternation: CREAM scene -> DARK scene -> CREAM scene -> ...",
+      "duration": "1.5-3s per scene (37-75 frames at 25fps)",
+      "transition": "Hard cut (1-2 frames), no dissolves",
+      "beatPerScene": "BG(0f) -> supporting text(0-5f) -> keyword slam(5-12f) -> hold(12-20f) -> cut",
+      "contentRule": "One sentence per scene. One red keyword per sentence."
+    },
+    "signatureAnimations": [
+      {
+        "name": "Keyword Slam",
+        "description": "The red accent word scales from 2-3x down to 1x with slam spring, creating a punchy emphasis. Always the last word to appear.",
+        "spring": "slam(400,22,0.3)",
+        "toolkitMapping": "SplitReveal with scale"
+      },
+      {
+        "name": "Dual-Tone Hard Cut",
+        "description": "Instant alternation between cream (#f2ede6) and black (#000000) backgrounds with no transition. The contrast itself is the transition.",
+        "toolkitMapping": "N/A — scene-level"
+      },
+      {
+        "name": "Color Reveal",
+        "description": "Text starts as ghost/faded version of its final color and saturates to full over 12 frames. Used for maximum anticipation.",
+        "toolkitMapping": "SplitReveal with interpolateColors"
+      },
+      {
+        "name": "Red Backglow",
+        "description": "On dark scenes, red text has an expanding diffuse glow (boxShadow/radialGradient) that pulses from 0 to 80px radius",
+        "toolkitMapping": "LightLeak"
+      }
+    ],
+    "signatureEffects": [
+      {
+        "name": "Halftone Dots",
+        "description": "White dot pattern 3-6px creating editorial illustration style on dark backgrounds",
+        "toolkitMapping": "Dots"
+      },
+      {
+        "name": "Depth Bokeh",
+        "description": "Non-focal 3D elements blurred 4-8px at 20-40% opacity to simulate camera depth of field",
+        "toolkitMapping": "Bokeh"
+      },
+      {
+        "name": "Ghost Echo",
+        "description": "Faint text duplicate offset +5px at 20% opacity for motion blur effect",
+        "toolkitMapping": "Ghost"
+      },
+      {
+        "name": "Wireframe Grid",
+        "description": "Thin dot-connected grid at 15-30% opacity behind text, adds structure and tech feel"
+      }
+    ],
+    "imageStyle": {
+      "3dObjects": "Photorealistic 3D renders on transparent background — glass lightbulb, metal briefcase, mechanical keyboard. High specular highlights, subtle shadows.",
+      "illustrations": "Halftone dot-pattern pop-art style for character silhouettes. White on black.",
+      "emojis": "Apple-style 3D emoji rendered at various sizes with depth-of-field blur for non-focal instances.",
+      "screenshots": "Real app screenshots displayed as floating cards with perspective tilt and subtle glow edges."
+    },
+    "moodKeywords": [
+      "aggressive",
+      "dual-tone",
+      "sales-pitch",
+      "fast-paced",
+      "high-contrast",
+      "editorial",
+      "pop-art",
+      "3d-objects",
+      "red-accent",
+      "word-by-word",
+      "hard-cuts",
+      "neon-glow"
+    ],
+    "bestFor": [
+      "Agency/service promotional reels",
+      "Social media growth marketing",
+      "Video editing service ads",
+      "SaaS or tool promotional shorts",
+      "Persuasive pitch content",
+      "Before/after comparison narratives"
+    ]
+  }
+}

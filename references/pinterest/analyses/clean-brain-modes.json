@@ -1,0 +1,419 @@
+{
+  "name": "Clean Brain Modes",
+  "sourceFile": "motion_05.mp4",
+  "duration": 49.3,
+  "resolution": { "width": 720, "height": 1280 },
+  "fps": 60,
+
+  "overview": "Educational motion graphic explaining that the brain operates in two distinct modes. Ultra-clean white minimal aesthetic with a central 3D brain illustration as the hero element. The video is a seamless loop (~10s cycle repeated ~5x) alternating between a title card with a small grey brain on a pin, and two detail sections showing a large pink 3D brain with bulleted trait lists. Typography mixes bold sans-serif for headlines and elegant serif italic for descriptive words. Decorative zigzag/chevron accents animate in corners. Background features subtle dot-grid and curved swoosh overlays.",
+
+  "quoi": {
+    "type": "educational-explainer-loop",
+    "elements": [
+      "3D brain illustration (small grey monochrome version ~120px on title card)",
+      "3D brain illustration (large pink/coral version ~550px on detail cards, positioned left or right)",
+      "Pin/needle element: thin vertical grey line with inverted triangle top, brain sits atop it like a specimen pin",
+      "Large ghost text 'brains' in very light grey (~#d5d5d5), ~140px, behind the small brain as watermark",
+      "Bold sans-serif headline 'our' (small, ~20px, black) + 'brains' embedded in ghost text",
+      "Subline 'operates in two distinct' in medium sans-serif (~22px, black) + 'modes' in red (#d4382c) serif italic (~48px)",
+      "Zigzag/chevron decorative marks in corners (top-left, bottom-right), dark grey, ~40px, animated entry",
+      "Bulleted trait lists with dot prefix, serif italic, ~36-44px, staggered fade-in",
+      "Background dot-grid overlay (fine dots ~4px spacing, light grey #c8c8c8, covers ~60% of frame on detail cards)",
+      "Curved swoosh/arc: subtle light grey gradient curve sweeping from top-right to bottom-left on detail cards",
+      "Persistent '@frameco' watermark, sans-serif bold ~16px, positioned top-right (~85%, 15%)",
+      "Second large pink brain appearing from bottom during transition (frame 160-170)"
+    ],
+    "scenes": [
+      {
+        "id": "S1-title",
+        "label": "Title Card - Our Brains",
+        "timeRange": "0.0s - 2.0s (frames 0001-0010)",
+        "durationFrames": 120,
+        "description": "Clean white background. Small grey monochrome 3D brain (~120px) centered vertically at ~45% height, sitting atop a thin pin/needle element (vertical line + inverted triangle). Behind the brain, very large ghost text 'brains' in ultra-light grey acts as a typographic watermark. Small label 'our' in black sans-serif sits just above-left of the brain. Text animates in sequentially: first 'our', then 'operates' fades up below, then zigzag decorations appear in top-left and bottom-right corners.",
+        "elements": [
+          { "type": "3d-brain-small", "position": "center (50%, 45%)", "size": "~120x90px", "color": "greyscale #7a7a7a to #a0a0a0", "animation": "static, slight float" },
+          { "type": "pin-needle", "position": "center-bottom from brain to ~85% height", "size": "2px wide, ~40% viewport tall", "color": "#b0b0b0", "animation": "static" },
+          { "type": "ghost-text", "content": "brains", "position": "centered behind brain", "size": "~140px", "color": "#d5d5d5", "font": "sans-serif bold", "animation": "static watermark" },
+          { "type": "text-label", "content": "our", "position": "above-left of brain (~22%, 40%)", "size": "~20px", "color": "#1a1a1a", "font": "sans-serif regular", "animation": "fade-in 0.3s" },
+          { "type": "text-subline", "content": "operates", "position": "below brain-left (~18%, 55%)", "size": "~20px", "color": "#1a1a1a", "font": "sans-serif regular", "animation": "fade-in delayed 0.4s" },
+          { "type": "zigzag-decor", "position": "top-left (5%, 12%) and bottom-right (85%, 88%)", "size": "~40px wide", "color": "#2a2a2a", "animation": "slide-in from edge, 0.3s" }
+        ]
+      },
+      {
+        "id": "S2-modes-reveal",
+        "label": "Two Distinct Modes Reveal",
+        "timeRange": "2.0s - 4.0s (frames 0010-0020)",
+        "durationFrames": 120,
+        "description": "The subtitle text completes: 'operates in two distinct' appears in black sans-serif (~22px) below the brain, then 'modes' pops in larger in red serif italic (~48px) at the end of the line. The word 'modes' has a distinctive scale-up spring animation. Zigzag decorations are fully visible in corners.",
+        "elements": [
+          { "type": "text-subline-full", "content": "operates in two distinct", "position": "below brain (~18%, 55%)", "size": "~22px", "color": "#1a1a1a", "font": "sans-serif regular" },
+          { "type": "text-accent", "content": "modes", "position": "end of subline (~55%, 55%)", "size": "~48px", "color": "#d4382c", "font": "serif italic (Playfair-like)", "animation": "scale spring from 0 to 1, overshoot, 0.4s" }
+        ]
+      },
+      {
+        "id": "S3-transition-to-system1",
+        "label": "Zoom Transition to System 1",
+        "timeRange": "4.0s - 5.0s (frames 0020-0025)",
+        "durationFrames": 60,
+        "description": "Quick transition: the title card elements fade/scale out. The large pink/coral 3D brain scales up from the small grey brain position, transitioning from greyscale to full color. The brain shifts to the right side of frame. Background swoosh curve and dot-grid overlay fade in. Text clears for new content.",
+        "elements": [
+          { "type": "transition", "style": "scale-morph: small grey brain grows into large pink brain, shifts right", "duration": "0.5-1.0s", "easing": "easeOutBack" }
+        ]
+      },
+      {
+        "id": "S4-system1-fast",
+        "label": "System 1 - Fast/Automatic/Unconscious",
+        "timeRange": "5.0s - 8.0s (frames 0025-0040)",
+        "durationFrames": 180,
+        "description": "Large pink 3D brain (~550px, ~70% of viewport width) positioned right-center, slightly cropped by right edge. Background shows subtle dot-grid (left half) and curved grey swoosh arc (right side sweeping down). Bulleted list appears on the left side, staggered: first 'Fast' (bold serif italic ~44px), then 'Automatic' (~40px), then 'Unconscious' (~40px). Each line preceded by a bullet dot. Text is black serif italic. The brain has a very subtle slow rotation/float animation. Between frames 0020-0030 we see 'Fast' and 'Automatic' appearing; by frame 0030 'Unconscious' is fully visible.",
+        "elements": [
+          { "type": "3d-brain-large", "position": "right-center (65%, 50%), partially cropped right", "size": "~550px wide", "color": "pink/coral gradient #e8706a to #c94f4a, fleshy realistic 3D render", "animation": "subtle slow rotation ~2deg, gentle float up/down ~5px over 2s" },
+          { "type": "dot-grid", "position": "left-center overlay, ~60% width", "size": "fine 4px dot spacing", "color": "#c8c8c8 on white", "animation": "static, fades in with scene" },
+          { "type": "swoosh-curve", "position": "right side, sweeping from top-right to bottom-left", "size": "full height arc", "color": "light grey gradient #e0e0e0 to #d0d0d0", "animation": "static decorative" },
+          { "type": "bullet-text", "content": "Fast", "position": "left (8%, 28%)", "size": "~44px", "color": "#1a1a1a", "font": "serif bold italic (Playfair Display style)", "animation": "fade-in + slide-up 20px, 0.4s, easeOut" },
+          { "type": "bullet-text", "content": "Automatic", "position": "left (8%, 36%)", "size": "~40px", "color": "#1a1a1a", "font": "serif bold italic", "animation": "fade-in + slide-up 20px, 0.4s, delay 0.3s" },
+          { "type": "bullet-text", "content": "Unconscious", "position": "left (8%, 44%)", "size": "~40px", "color": "#1a1a1a", "font": "serif bold italic", "animation": "fade-in + slide-up 20px, 0.4s, delay 0.6s" }
+        ]
+      },
+      {
+        "id": "S5-transition-to-system2",
+        "label": "Transition to System 2",
+        "timeRange": "8.0s - 9.0s (frames 0040-0045)",
+        "durationFrames": 60,
+        "description": "The System 1 text fades out. The large pink brain slides/pans from right to left side of the frame. The dot-grid and swoosh remain but shift spatially. The brain is now left-aligned, partially cropped by left edge. New text area opens on the right-bottom.",
+        "elements": [
+          { "type": "transition", "style": "brain slides right-to-left, text cross-fade", "duration": "0.8s", "easing": "easeInOutCubic" }
+        ]
+      },
+      {
+        "id": "S6-system2-slow",
+        "label": "System 2 - Slow/Conscious/Effortful",
+        "timeRange": "9.0s - 12.0s (frames 0045-0060)",
+        "durationFrames": 180,
+        "description": "Large pink brain now left-center (~35%, 40%), partially cropped left. Same dot-grid and swoosh curve but mirrored/shifted. Bulleted list appears bottom-right, staggered: 'Slow', 'Conscious', 'Effortful' (note: spelled 'Efortfull' in original). Same serif italic styling. Each word fades in sequentially with slide-up. By frame 0050 we see 'Slow' + 'Conscious'; by frame 0055 'Effortful' appears.",
+        "elements": [
+          { "type": "3d-brain-large", "position": "left-center (35%, 40%), partially cropped left", "size": "~550px wide", "color": "same pink/coral 3D render", "animation": "subtle rotation, gentle float" },
+          { "type": "bullet-text", "content": "Slow", "position": "right-bottom (45%, 68%)", "size": "~44px", "color": "#1a1a1a", "font": "serif bold italic", "animation": "fade-in + slide-up 20px, 0.4s" },
+          { "type": "bullet-text", "content": "Conscious", "position": "right-bottom (48%, 76%)", "size": "~40px", "color": "#1a1a1a", "font": "serif bold italic", "animation": "fade-in + slide-up, delay 0.3s" },
+          { "type": "bullet-text", "content": "Effortful", "position": "right-bottom (50%, 84%)", "size": "~40px", "color": "#1a1a1a", "font": "serif bold italic", "animation": "fade-in + slide-up, delay 0.6s" }
+        ]
+      },
+      {
+        "id": "S7-loop-reset",
+        "label": "Loop Reset Transition",
+        "timeRange": "12.0s - 14.0s (frames 0060-0070)",
+        "durationFrames": 120,
+        "description": "All elements fade out or scale down. The large pink brain shrinks and desaturates back to the small grey brain. The pin/needle reappears. Ghost text 'brains' fades back in. The scene resets to the title card state (S1) for the next loop cycle. Brief moment of near-empty white with just the dot-grid and swoosh visible (frame 0247 shows this clean state).",
+        "elements": [
+          { "type": "transition", "style": "scale-down + desaturate, cross-dissolve to title card", "duration": "1.0-1.5s", "easing": "easeInOutQuad" }
+        ]
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "background": "#f5f5f5 (warm near-white, subtle grey tint)",
+      "backgroundPure": "#ffffff (used in title card center)",
+      "textPrimary": "#1a1a1a (near-black, all body text)",
+      "textAccent": "#d4382c (red, used only for 'modes' keyword)",
+      "ghostText": "#d5d5d5 (very light grey watermark 'brains')",
+      "brainGrey": "#7a7a7a to #a0a0a0 (small monochrome brain)",
+      "brainPink": "#e8706a primary, #c94f4a shadows, #f0918b highlights (large 3D brain)",
+      "pinNeedle": "#b0b0b0 (grey line)",
+      "dotGrid": "#c8c8c8 (subtle dots on white)",
+      "swooshCurve": "#e0e0e0 to #d0d0d0 (gradient arc)",
+      "zigzagDecor": "#2a2a2a (dark grey chevrons)",
+      "watermark": "#1a1a1a (@frameco text)"
+    },
+    "typography": {
+      "headline": {
+        "font": "Sans-serif bold (similar to Inter 900 or Montserrat Black)",
+        "size": "~100-140px for ghost 'brains', ~48px for 'modes'",
+        "weight": "900",
+        "case": "lowercase",
+        "color": "#d5d5d5 ghost / #1a1a1a solid",
+        "tracking": "tight, ~-2px"
+      },
+      "bodyLabel": {
+        "font": "Sans-serif regular (Inter-like)",
+        "size": "~20-22px",
+        "weight": "400",
+        "color": "#1a1a1a",
+        "tracking": "normal"
+      },
+      "bulletList": {
+        "font": "Serif bold italic (Playfair Display or similar high-contrast didone)",
+        "size": "~36-44px",
+        "weight": "700 italic",
+        "color": "#1a1a1a",
+        "tracking": "normal",
+        "bulletPrefix": "solid dot bullet '.' before each word, ~8px diameter"
+      },
+      "accentWord": {
+        "font": "Serif italic (same as bullet list family)",
+        "size": "~48px",
+        "weight": "700 italic",
+        "color": "#d4382c (red)",
+        "usage": "only the word 'modes'"
+      },
+      "watermark": {
+        "font": "Sans-serif bold",
+        "size": "~16px",
+        "content": "@frameco",
+        "position": "fixed top-right"
+      }
+    },
+    "animations": {
+      "textEntry": "Staggered fade-in + slide-up (translateY: 20px to 0, opacity 0 to 1). Each bullet delayed ~0.3s after previous. Duration ~0.4s per item. Easing: easeOut.",
+      "accentWordPop": "'modes' enters with spring scale (0 to 1 with slight overshoot). Uses snappy-type spring. Duration ~0.4s.",
+      "ghostTextFade": "Large watermark 'brains' fades between visible (#d5d5d5) and invisible over ~0.5s during transitions.",
+      "brainMorph": "Small grey brain scales up to large pink brain with color transition (greyscale to saturated coral). Scale factor ~4.5x. Duration ~0.8s. Easing: easeOutBack.",
+      "brainFloat": "Continuous subtle float: translateY oscillation of ~5px over 2s cycle, plus ~2deg rotation oscillation. Creates living/breathing feel.",
+      "brainSlide": "Large brain slides horizontally from right-center to left-center between System 1 and System 2 sections. Duration ~0.8s. Easing: easeInOutCubic.",
+      "zigzagEntry": "Chevron marks slide in from off-screen edges. Duration ~0.3s. Only present during title card.",
+      "loopReset": "All elements scale down and fade, brain desaturates, returns to title card state. Smooth cross-dissolve ~1.0s."
+    },
+    "transitions": {
+      "titleToSystem1": "Scale-morph: brain grows from small grey to large pink, shifts right. Background elements (grid, swoosh) fade in. ~1.0s.",
+      "system1ToSystem2": "Horizontal slide: brain pans left, text cross-fades. Bullet lists swap. ~0.8s.",
+      "system2ToTitle": "Scale-down + desaturate: brain shrinks to small grey, pin returns, ghost text fades in. ~1.0s.",
+      "style": "No hard cuts. All transitions are smooth morphs/dissolves. Maintains visual continuity through the brain element."
+    },
+    "effects": {
+      "dotGrid": "Fine dot-grid overlay (4px spacing) appears on detail cards behind the brain. Semi-transparent, adds subtle texture. Covers ~60% of frame (left or right depending on brain position).",
+      "swooshCurve": "Large sweeping arc/curve in light grey gradient. Decorative, adds depth and direction. Always positioned opposite to the brain. Creates visual flow guiding eye toward text.",
+      "subtleShadow": "Brain casts very soft drop shadow (~10px blur, 5% opacity) giving slight 3D lift from background.",
+      "vignette": "Very subtle radial vignette, barely perceptible, darkens edges ~2-3%."
+    },
+    "rhythm": {
+      "tempo": "Moderate, educational pace. ~10s per full loop cycle.",
+      "beatStructure": "Title (2s) -> Transition (1s) -> System1 detail (3s) -> Transition (1s) -> System2 detail (3s) -> Reset (2s) -> Loop",
+      "textTiming": "Bullets appear every ~0.3s, giving reading time. 3 words over ~1.2s total stagger.",
+      "breathingRoom": "Generous white space in every frame. Never more than 3 text elements + brain visible simultaneously."
+    },
+    "camera": {
+      "type": "flat 2D with implied depth through scale changes",
+      "movement": "No true camera movement. Achieved through element translation and scale. Brain 'zoom' simulates camera push-in.",
+      "depthLayers": "3 implied layers: (Z0) background white + swoosh, (Z1) dot-grid overlay, (Z2) brain + text foreground"
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Clinical, calm, intellectual, premium educational. The white space and serif typography create a medical/scientific journal aesthetic. The pink brain color adds warmth and approachability to otherwise sterile design.",
+    "principesAppliques": [
+      "Minimal palette (95% achromatic + one red accent) focuses attention entirely on content",
+      "Object-as-letter technique: brain replaces 'a' in 'brains', creating visual pun and memorability",
+      "Staggered text reveal controls reading pace and creates micro-anticipation",
+      "Scale contrast between small grey brain (overview) and large pink brain (detail) creates zoom-in storytelling",
+      "Loop structure reinforces key message through repetition without feeling repetitive due to smooth transitions",
+      "Typography hierarchy: ghost text (awareness) -> headline (attention) -> bullet list (comprehension)",
+      "Asymmetric layout on detail cards (brain left/text right, then mirror) creates visual rhythm and prevents monotony"
+    ],
+    "forces": [
+      "Exceptional whitespace management - every element has breathing room",
+      "Object integration with typography (brain-as-letter) is creative and memorable",
+      "Smooth looping creates seamless replay value for social media autoplay",
+      "Dual typography system (sans-serif structural + serif italic descriptive) creates clear hierarchy",
+      "Single accent color (red 'modes') creates perfect focal point without clutter",
+      "3D brain render quality is high, with realistic folds and subsurface scattering on pink version"
+    ],
+    "faiblesses": [
+      "Typo: 'Efortfull' should be 'Effortful' - spelling error in original",
+      "Loop structure means very limited content depth (~6 unique words of information)",
+      "49.3s total duration is mostly repetition of same 10s loop - could be shortened",
+      "No call-to-action or content progression beyond the initial loop",
+      "Zigzag decorations feel slightly disconnected from the medical/scientific aesthetic"
+    ],
+    "inspiration": "Medical textbook meets premium social media infographic. References Kahneman's 'Thinking, Fast and Slow' (System 1 vs System 2). Visual language similar to TED-Ed or Kurzgesagt simplified science communication, but with a more editorial/magazine feel."
+  },
+
+  "daTemplate": {
+    "name": "Clean Brain Modes",
+    "description": "Ultra-minimal white educational explainer with a hero 3D object integrated into typography. Uses object-as-letter technique, staggered serif bullet lists, and smooth scale-morph transitions between overview and detail views. Looping structure for social media. Ideal for concept explanations with 2-3 contrasting traits.",
+
+    "palette": {
+      "background": "#f5f5f5",
+      "surface": "#ffffff",
+      "textPrimary": "#1a1a1a",
+      "textGhost": "#d5d5d5",
+      "accent": "#d4382c",
+      "decorative": "#c8c8c8",
+      "heroObject": "#e8706a"
+    },
+
+    "fontStyle": {
+      "primary": {
+        "family": "Inter or equivalent geometric sans-serif",
+        "weights": [400, 900],
+        "usage": "headlines, labels, ghost watermark text, watermarks"
+      },
+      "secondary": {
+        "family": "Playfair Display or equivalent high-contrast serif",
+        "weights": ["700 italic"],
+        "usage": "bullet list items, accent keywords, descriptive words"
+      },
+      "scale": {
+        "ghostWatermark": "120-140px, weight 900, color ghost",
+        "accentKeyword": "44-48px, weight 700 italic, color accent",
+        "bulletItem": "36-44px, weight 700 italic, color primary",
+        "bodyLabel": "20-22px, weight 400, color primary",
+        "watermark": "14-16px, weight 700, color primary"
+      }
+    },
+
+    "elements": [
+      {
+        "name": "hero-3d-object",
+        "description": "Central 3D rendered object (brain, heart, molecule, etc.) that serves as both illustration and letterform replacement. Has two states: small monochrome (overview) and large saturated (detail). Small version ~120px, large version ~550px.",
+        "remotionImpl": "Use <Img> with two PNG renders (grey + color). Animate between them with interpolate() on scale (0.2 to 1.0) and filter grayscale (1 to 0). Position with translateX for left/right placement."
+      },
+      {
+        "name": "pin-needle",
+        "description": "Thin vertical line (2px) with inverted triangle at top. Object sits atop it like a specimen pin. Creates museum/scientific display feel.",
+        "remotionImpl": "Two <div>s: line (width:2, height:40%, bg:#b0b0b0) and triangle (CSS border trick or SVG, ~12px). Position absolute center-x, below brain."
+      },
+      {
+        "name": "ghost-watermark-text",
+        "description": "Very large word in ultra-light grey behind the hero object. Acts as typographic background texture. Object replaces one letter in the word.",
+        "remotionImpl": "Large <span> with fontSize:140, color:#d5d5d5, fontWeight:900, position absolute. Use letter-spacing to leave gap where object sits. Fade opacity with interpolate()."
+      },
+      {
+        "name": "staggered-bullet-list",
+        "description": "3 words in serif bold italic, each preceded by a solid dot bullet. Appear one by one with fade+slide-up animation. Positioned as a left-aligned or right-aligned stack.",
+        "remotionImpl": "Map over items array. Each item: <div style={{opacity: interpolate(frame-delay, [0,15], [0,1]), transform: `translateY(${interpolate(frame-delay, [0,15], [20,0])}px)`}}> with CharStagger or simple interpolate. Delay = index * 18 frames (0.3s at 60fps)."
+      },
+      {
+        "name": "dot-grid-overlay",
+        "description": "Fine regular grid of small dots (~2px radius, ~20px spacing). Semi-transparent, positioned behind brain on detail cards. Adds subtle texture.",
+        "remotionImpl": "SVG pattern or CSS repeating-radial-gradient. Size ~60% of viewport. Opacity 0.3. Fade in with scene transition."
+      },
+      {
+        "name": "swoosh-curve",
+        "description": "Large decorative arc in light grey. Sweeps from one corner to the opposite, creating visual flow direction.",
+        "remotionImpl": "SVG <path> with cubic bezier curve, stroke:none, fill:linear-gradient(#e0e0e0, #d0d0d0). Width ~200px, full height. Position absolute."
+      },
+      {
+        "name": "zigzag-decor",
+        "description": "Small zigzag/chevron marks (~40px) in dark grey, positioned in opposite corners. Adds graphic energy to title card.",
+        "remotionImpl": "SVG polyline or <PathFollower> with zigzag path. Animate with slide-in from edge. Only visible during title scenes."
+      }
+    ],
+
+    "camera": {
+      "type": "flat-2d-simulated-zoom",
+      "description": "No true camera movement. Depth is simulated through element scale changes and horizontal translations. Brain scale-up simulates a push-in zoom. Brain slide simulates a pan.",
+      "movements": [
+        { "name": "push-in", "trigger": "title to detail transition", "impl": "scale(0.2) to scale(1.0) on brain element, duration 48 frames, easeOutBack" },
+        { "name": "pan-horizontal", "trigger": "system1 to system2", "impl": "translateX(+30%) to translateX(-30%) on brain, duration 48 frames, easeInOutCubic" },
+        { "name": "pull-out", "trigger": "detail to title reset", "impl": "scale(1.0) to scale(0.2) + grayscale filter, duration 60 frames, easeInOutQuad" }
+      ]
+    },
+
+    "elementMotion": {
+      "textEntry": {
+        "type": "fade-slide-up",
+        "params": { "translateY": 20, "opacity": [0, 1], "duration": 15, "easing": "easeOut" },
+        "toolkitMatch": "CharStagger (for individual word reveals) or simple interpolate"
+      },
+      "accentPop": {
+        "type": "spring-scale",
+        "params": { "from": 0, "to": 1, "spring": "snappy" },
+        "toolkitMatch": "spring({ mass: 0.5, damping: 18, stiffness: 200 })"
+      },
+      "brainFloat": {
+        "type": "continuous-oscillation",
+        "params": { "translateY": "Math.sin(frame/30)*5", "rotate": "Math.sin(frame/45)*2" },
+        "toolkitMatch": "Custom interpolate with Math.sin"
+      },
+      "brainMorph": {
+        "type": "scale-color-transition",
+        "params": { "scaleFrom": 0.2, "scaleTo": 1.0, "grayscaleFrom": 1, "grayscaleTo": 0, "duration": 48 },
+        "toolkitMatch": "interpolate() with easeOutBack on scale, interpolate() on CSS filter grayscale"
+      },
+      "bulletStagger": {
+        "type": "sequential-fade-slide",
+        "params": { "itemDelay": 18, "slidePx": 20, "fadeDuration": 15 },
+        "toolkitMatch": "CharStagger with word-level delay, or manual map with index-based delay"
+      }
+    },
+
+    "sceneStructure": {
+      "pattern": "A-B-C-B'-A (loop)",
+      "description": "Title card (A) morphs into detail-right (B: System 1 traits), slides to detail-left (C: System 2 traits), resets to title (A). Full cycle ~10s at 60fps = 600 frames. Repeats ~5 times for 49.3s total.",
+      "scenes": [
+        { "id": "title", "duration": 120, "content": "Ghost text + small brain + labels" },
+        { "id": "transition-in", "duration": 60, "content": "Brain scale-up morph" },
+        { "id": "system1", "duration": 180, "content": "Large brain right + Fast/Automatic/Unconscious left" },
+        { "id": "slide", "duration": 48, "content": "Brain slides right to left" },
+        { "id": "system2", "duration": 180, "content": "Large brain left + Slow/Conscious/Effortful right" },
+        { "id": "transition-out", "duration": 60, "content": "Brain shrinks + desaturates to loop" }
+      ],
+      "totalCycleFrames": 648,
+      "totalCycleSeconds": 10.8
+    },
+
+    "signatureAnimations": [
+      {
+        "name": "object-as-letter-morph",
+        "description": "3D object sits inside a word, replacing a letter. The object then scales up dramatically (4-5x) while separating from the text, transitioning from monochrome to full color. The ghost text fades away as the object takes center stage.",
+        "impl": "Two states: embedded (small, grey, position matches letter gap) and hero (large, colored, position left/right). Use interpolate(frame, [startFrame, startFrame+48], [0.2, 1.0], {easing: Easing.bezier(0.34, 1.56, 0.64, 1)}) for scale. Filter: `grayscale(${interpolate(frame, [s, s+48], [1, 0])})`."
+      },
+      {
+        "name": "staggered-serif-bullets",
+        "description": "Bulleted keywords in serif italic appear one by one with fade+slide-up. Each item has a dot prefix. Stagger delay ~0.3s between items.",
+        "impl": "items.map((item, i) => { const delay = i * 18; const progress = interpolate(frame - sceneStart - delay, [0, 15], [0, 1], {extrapolateLeft:'clamp', extrapolateRight:'clamp'}); return <div style={{opacity: progress, transform: `translateY(${(1-progress)*20}px)`, fontFamily:'Playfair Display', fontStyle:'italic', fontWeight:700, fontSize:42}}>{'\\u2022 ' + item}</div> })"
+      },
+      {
+        "name": "brain-horizontal-slide",
+        "description": "Large brain element slides from right-aligned to left-aligned (or vice versa) to reveal new text content on the vacated side.",
+        "impl": "translateX: interpolate(frame, [slideStart, slideStart+48], [translateRight, translateLeft], {easing: Easing.bezier(0.65, 0, 0.35, 1)})"
+      }
+    ],
+
+    "signatureEffects": [
+      {
+        "name": "dot-grid-texture",
+        "description": "Fine regular dot grid as background texture behind 3D elements. Creates clinical/scientific paper feel.",
+        "impl": "Dots component or CSS background: `radial-gradient(circle, #c8c8c8 1px, transparent 1px)`, backgroundSize: '20px 20px'. Wrap in div with opacity 0.4."
+      },
+      {
+        "name": "swoosh-arc",
+        "description": "Large decorative arc/curve in light grey gradient sweeping across the frame. Adds depth and directional flow.",
+        "impl": "SVG path element with cubic bezier, filled with linearGradient from #e0e0e0 to transparent. Position absolute, z-index behind brain."
+      },
+      {
+        "name": "ghost-watermark",
+        "description": "Very large text in near-white grey behind content. Creates typographic depth layer without visual clutter.",
+        "impl": "Absolute positioned text, fontSize: 140, fontWeight: 900, color: '#d5d5d5', zIndex: 0. Fade opacity during transitions."
+      }
+    ],
+
+    "imageStyle": {
+      "description": "High-quality 3D renders on pure white/near-white backgrounds. Objects are realistic with soft studio lighting, subtle subsurface scattering (visible on pink brain). Two render variants: desaturated/monochrome (small, overview) and fully saturated (large, detail). No outline strokes, no flat illustration - purely photorealistic 3D.",
+      "lighting": "Soft diffused studio light from upper-left. Subtle ambient occlusion at brain folds. Very soft drop shadow (10px blur, 5% opacity).",
+      "renderStyle": "Photorealistic 3D, smooth surfaces, anatomically simplified. Think medical illustration meets product photography."
+    },
+
+    "moodKeywords": [
+      "clinical",
+      "minimal",
+      "scientific",
+      "editorial",
+      "premium-educational",
+      "white-space-heavy",
+      "serif-meets-sans",
+      "3d-object-hero",
+      "calm-authority"
+    ],
+
+    "bestFor": [
+      "Educational concept explainers (dual concepts, comparisons, before/after)",
+      "Science and psychology topics (brain modes, systems, processes)",
+      "Social media loops (Instagram Reels, TikTok, YouTube Shorts)",
+      "Premium brand educational content",
+      "Medical or wellness product explainers",
+      "Concept breakdowns with 2-3 key traits per concept"
+    ]
+  }
+}

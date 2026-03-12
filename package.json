@@ -1,0 +1,30 @@
+{
+  "name": "remotion",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "npx remotion studio src/index.ts",
+    "render": "npx remotion render src/index.ts ScaleReveal out/video.mp4 --codec=h264",
+    "build": "npx remotion render src/index.ts ScaleReveal out/video.mp4 --codec=h264 --crf=18"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@fal-ai/client": "^1.9.4",
+    "@remotion/cli": "^4.0.434",
+    "@remotion/google-fonts": "^4.0.434",
+    "@remotion/motion-blur": "^4.0.434",
+    "@remotion/noise": "^4.0.434",
+    "@remotion/paths": "^4.0.434",
+    "@remotion/shapes": "^4.0.434",
+    "@remotion/transitions": "^4.0.434",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "remotion": "^4.0.434",
+    "typescript": "^5.9.3"
+  }
+}

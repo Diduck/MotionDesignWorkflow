@@ -1,0 +1,252 @@
+{
+  "id": "hormone-erreur-cardio",
+  "title": "Erreur des +40 ans — Rééquilibrage hormonal",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "durationFrames": 120 },
+  "palette": {
+    "dark": "#0a0a0a",
+    "light": "#f4f0ea",
+    "accent": "#d4382c",
+    "text": "#ffffff",
+    "textDark": "#1a1915",
+    "subtle": "#b8b2a8"
+  },
+
+  "scenes": [
+    {
+      "id": "hook",
+      "startFrame": 0,
+      "endFrame": 39,
+      "background": "dark",
+      "layout": "kinetic-fullscreen",
+      "description": "Hook — mots géants de directions différentes",
+
+      "transition": {
+        "enter": { "type": "cut" },
+        "exit": { "type": "motion-blur-wipe", "direction": "left", "durationFrames": 6, "blurMax": 30 }
+      },
+
+      "icon": {
+        "type": "warning-triangle",
+        "position": "top-right",
+        "size": "small",
+        "entrance": "rotate-in",
+        "entranceDelay": 0,
+        "opacity": 0.6
+      },
+
+      "glow": {
+        "color": "accent",
+        "position": { "x": -100, "y": 400 },
+        "size": 900,
+        "intensity": 0.35
+      },
+
+      "textBlocks": [
+        {
+          "text": "Toutes les",
+          "fontSize": 46,
+          "fontWeight": 300,
+          "color": "subtle",
+          "align": "left",
+          "position": { "x": 70, "y": 400 },
+          "entrance": { "type": "slide", "from": "left", "distance": 600, "delay": 2, "motionBlur": true },
+          "letterSpacing": "0.08em",
+          "textTransform": "uppercase"
+        },
+        {
+          "text": "femmes de",
+          "fontSize": 50,
+          "fontWeight": 400,
+          "color": "text",
+          "align": "right",
+          "position": { "x": -70, "y": 470 },
+          "entrance": { "type": "slide", "from": "right", "distance": 600, "delay": 5, "motionBlur": true }
+        },
+        {
+          "text": "+40\nANS",
+          "fontSize": [200, 160],
+          "fontWeight": 900,
+          "color": "text",
+          "align": "center",
+          "position": { "y": 570 },
+          "entrance": { "type": "slide-scale", "from": "bottom", "distance": 400, "startScale": 1.3, "delay": 8, "motionBlur": true }
+        },
+        {
+          "text": "font cette",
+          "fontSize": 44,
+          "fontWeight": 300,
+          "color": "subtle",
+          "align": "left",
+          "position": { "x": 80, "y": 1080 },
+          "entrance": { "type": "slide", "from": "left", "distance": 500, "delay": 13 }
+        },
+        {
+          "text": "ERREUR",
+          "fontSize": 180,
+          "fontWeight": 900,
+          "color": "accent",
+          "align": "center",
+          "position": { "y": 1180 },
+          "entrance": { "type": "scale-explode", "startScale": 4, "delay": 16, "motionBlur": true },
+          "glow": { "color": "accent", "blur": [80, 160], "opacity": [0.5, 0.25] },
+          "impact": {
+            "screenShake": { "intensity": 8, "decay": 8, "delay": 16 },
+            "expandingRing": { "maxRadius": 500, "delay": 16 },
+            "particles": { "count": 10, "spread": 250, "delay": 16 }
+          }
+        }
+      ],
+
+      "decorations": {
+        "lines": [
+          { "from": [0, 350], "to": [1080, 550], "color": "accent", "width": 1.5, "opacity": 0.2, "delay": 1 },
+          { "from": [1080, 800], "to": [480, 1200], "color": "text", "width": 0.8, "opacity": 0.1, "delay": 7 }
+        ]
+      }
+    },
+
+    {
+      "id": "problem",
+      "startFrame": 40,
+      "endFrame": 79,
+      "background": "light",
+      "layout": "split-vertical",
+      "description": "Split screen — running figure + X à gauche, texte à droite avec rotation",
+
+      "transition": {
+        "enter": { "type": "zoom-in", "startScale": 1.3, "durationFrames": 8 },
+        "exit": { "type": "zoom-punch", "endScale": 2.5, "durationFrames": 6, "blurMax": 25 }
+      },
+
+      "icon": {
+        "type": "running-figure",
+        "position": "left-half",
+        "size": "large",
+        "entrance": "slide-rotate",
+        "entranceDelay": 3,
+        "rotation": { "from": -15, "to": 0 },
+        "crossOut": {
+          "type": "red-x",
+          "delay": 10,
+          "rotateIn": true,
+          "screenShake": { "type": "rotation", "intensity": 1.5, "decay": 10 },
+          "expandingRing": { "maxRadius": 300, "delay": 10 }
+        }
+      },
+
+      "separator": {
+        "type": "vertical-line",
+        "position": "center",
+        "color": "accent",
+        "delay": 2
+      },
+
+      "textBlocks": [
+        {
+          "text": "La solution\nc'est pas",
+          "fontSize": 36,
+          "fontWeight": 300,
+          "color": "subtle",
+          "align": "left",
+          "position": { "x": 560, "y": 550 },
+          "entrance": { "type": "slide-rotate", "from": "right", "distance": 500, "rotation": { "from": 8, "to": 0 }, "delay": 6, "motionBlur": true }
+        },
+        {
+          "text": "le\nCARDIO",
+          "fontSize": 110,
+          "fontWeight": 900,
+          "color": "textDark",
+          "accentWord": "CARDIO",
+          "accentColor": "accent",
+          "align": "left",
+          "position": { "x": 540, "y": 720 },
+          "entrance": { "type": "slide-rotate-scale", "from": "bottom-right", "distance": [400, 200], "rotation": { "from": -12, "to": 0 }, "startScale": 1.8, "delay": 14, "motionBlur": true },
+          "strikethrough": { "delay": 22, "color": "accent", "thickness": 6 }
+        },
+        {
+          "text": "à outrance",
+          "fontSize": 38,
+          "fontWeight": 400,
+          "color": "textDark",
+          "align": "left",
+          "position": { "x": 570, "y": 1020 },
+          "entrance": { "type": "slide", "from": "right", "distance": 300, "delay": 20 }
+        }
+      ]
+    },
+
+    {
+      "id": "solution",
+      "startFrame": 80,
+      "endFrame": 120,
+      "background": "dark",
+      "layout": "diagonal-typography",
+      "description": "DNA géant en background + texte en diagonale qui snap à l'horizontale",
+
+      "transition": {
+        "enter": { "type": "zoom-out", "startScale": 3, "durationFrames": 12, "blurMax": 20, "origin": "center 70%" },
+        "exit": { "type": "fade", "durationFrames": 6 }
+      },
+
+      "backgroundIcon": {
+        "type": "dna-helix",
+        "position": "center",
+        "size": "fullscreen",
+        "opacity": 0.12,
+        "continuousRotation": { "speed": 1.5 }
+      },
+
+      "glow": {
+        "color": "accent",
+        "position": "bottom-right",
+        "size": 1000,
+        "intensity": 0.4
+      },
+
+      "textBlocks": [
+        {
+          "text": "C'est le",
+          "fontSize": 44,
+          "fontWeight": 300,
+          "color": "subtle",
+          "align": "left",
+          "position": { "x": 100, "y": 800 },
+          "entrance": { "type": "slide-rotate", "from": "top-left", "distance": [300, 150], "rotation": { "from": -20, "to": 0 }, "delay": 5, "motionBlur": true }
+        },
+        {
+          "text": "rééquilibrage",
+          "fontSize": 78,
+          "fontWeight": 600,
+          "color": "text",
+          "align": "left",
+          "position": { "x": 80, "y": 900 },
+          "entrance": { "type": "slide-rotate", "from": "right", "distance": 400, "rotation": { "from": 10, "to": 0 }, "delay": 9, "motionBlur": true }
+        },
+        {
+          "text": "HORMONAL",
+          "fontSize": 150,
+          "fontWeight": 900,
+          "color": "accent",
+          "align": "center",
+          "position": { "y": 1080 },
+          "entrance": { "type": "slide-rotate-scale", "from": "bottom", "distance": 350, "rotation": { "from": -8, "to": 0 }, "startScale": 2, "delay": 14, "motionBlur": true },
+          "glow": { "color": "accent", "blur": [80, 160, 240], "opacity": [0.56, 0.3, 0.18] },
+          "underline": { "width": 900, "delay": 20, "fromDirection": "left" },
+          "impact": {
+            "expandingRects": [
+              { "width": 600, "height": 200, "delay": 13 },
+              { "width": 800, "height": 300, "delay": 15 }
+            ],
+            "diagonalRays": { "count": 6, "angleSpread": [-30, 270], "maxLength": 400, "delay": 14 }
+          }
+        }
+      ],
+
+      "tag": {
+        "text": "ÉQUILIBRE · HORMONES · SANTÉ",
+        "position": { "y": 1340 },
+        "delay": 24
+      }
+    }
+  ]
+}

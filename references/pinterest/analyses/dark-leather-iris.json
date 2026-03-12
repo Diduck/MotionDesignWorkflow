@@ -1,0 +1,522 @@
+{
+  "name": "Dark Leather Iris",
+  "sourceFile": "motion_12.mp4",
+  "duration": 43,
+  "resolution": { "width": 720, "height": 1280 },
+  "fps": 30,
+  "overview": "High-contrast motivational hook video alternating between dark leather-textured scenes and bright spotlight scenes. Uses a recurring red eye/iris motif as signature transition, with bold kinetic typography revealing a quote word-by-word. Dark scenes carry ominous tension (question marks, leather grain, red glow), light scenes deliver the empowering message (asterisk ornaments, clean sans-serif). The eye opens and closes as a wipe, bleeding a red laser beam vertically.",
+
+  "quoi": {
+    "type": "motivational-hook-reel",
+    "elements": [
+      "Leather grain texture background (dark scenes)",
+      "Radial spotlight vignette background (light scenes)",
+      "Red eye icon with white sclera, red iris, dark pupil",
+      "Red vertical laser beam emitting from eye",
+      "Floating outlined question mark glyphs (dark scenes)",
+      "Outlined asterisk/star decorative glyphs (light scenes, top-right + bottom-left)",
+      "Faceless humanoid figure in dark suit (3D-rendered, pale mask face)",
+      "Red glowing dot array (6 dots, semicircle above figure)",
+      "Bold kinetic text: keyword in red, secondary in dark/white",
+      "Large 'SECRET' stamp text with red bar behind it"
+    ],
+    "scenes": [
+      {
+        "id": 1,
+        "label": "cold-open",
+        "time": "0s-2s",
+        "frames": "0001",
+        "duration_s": 2,
+        "background": "Black leather texture, heavy vignette, near-total darkness",
+        "elements": ["Tiny white 'he' text fragment fading in center-left"],
+        "motion": "Fade from black, subtle text character reveal starting mid-word",
+        "notes": "Tease opener -- barely visible text creates curiosity gap"
+      },
+      {
+        "id": 2,
+        "label": "eye-opens",
+        "time": "2s-4s",
+        "frames": "0010",
+        "duration_s": 2,
+        "background": "Black leather texture with center spotlight",
+        "elements": ["Red eye icon: white almond-shaped sclera, red circle iris, dark pupil, centered"],
+        "motion": "Eye sclera expands horizontally from zero-width slit to full almond shape (MaskExpand horizontal). Red iris scales in with elastic spring. Spotlight grows behind eye.",
+        "notes": "Iris-wipe open -- signature transition element. Eye starts as thin horizontal line and opens."
+      },
+      {
+        "id": 3,
+        "label": "figure-reveal",
+        "time": "4s-6s",
+        "frames": "0020",
+        "duration_s": 2,
+        "background": "Black leather texture, dark red ambient glow",
+        "elements": [
+          "Faceless humanoid figure (pale smooth mask, black suit) entering from bottom",
+          "6 red glowing dots arranged in arc above figure",
+          "Red ambient light bleeding from dots onto leather"
+        ],
+        "motion": "Figure slides up from bottom (translateY spring). Red dots fade in with stagger (top row first, then sides). Subtle red glow pulses.",
+        "notes": "Ominous surveillance aesthetic. Figure is anonymous/mysterious."
+      },
+      {
+        "id": 4,
+        "label": "light-text-opportunities",
+        "time": "6s-8s",
+        "frames": "0030",
+        "duration_s": 2,
+        "background": "Light gray (#d8d4ce) with radial white spotlight center, dark vignette edges",
+        "elements": [
+          "'the more' in dark text (small, above)",
+          "'opportunities' in red (#e03028), very large bold",
+          "'you' in dark gray text (small, below)"
+        ],
+        "motion": "Hard cut to light mode. Text words stagger in: 'the more' fades/slides, 'opportunities' scales from 0 with slam spring, 'you' fades in after.",
+        "notes": "Dramatic tonal shift dark-to-light. Keyword hierarchy: red large = important."
+      },
+      {
+        "id": 5,
+        "label": "light-text-creating",
+        "time": "8s-10s",
+        "frames": "0040",
+        "duration_s": 2,
+        "background": "Light gray with spotlight, asterisk ornaments in corners",
+        "elements": [
+          "'Creating' in bold red (#e03028), large, center",
+          "Outlined asterisk glyph top-right corner (black stroke, no fill, ~120px)",
+          "Outlined asterisk glyph bottom-left corner (black stroke, no fill, ~120px)"
+        ],
+        "motion": "'Creating' text scales in with snappy spring. Asterisks rotate slowly (continuous, ~30deg/s). Slight parallax drift on asterisks.",
+        "notes": "Asterisks are purely decorative, add graphic design energy. They persist across multiple light scenes."
+      },
+      {
+        "id": 6,
+        "label": "dark-nobody-tell",
+        "time": "10s-14s",
+        "frames": "0050-0060",
+        "duration_s": 4,
+        "background": "Black leather texture with soft center spotlight",
+        "elements": [
+          "'nobody' in bold red (#e03028), large",
+          "'tell' / 'tell you' in white (#f0ece6), smaller below",
+          "Floating outlined question mark glyphs (gray stroke, ~4 visible, various sizes, scattered)"
+        ],
+        "motion": "Question marks drift slowly (noise-based wander, ~2px/frame). 'nobody' slams in with scale + slight Y bounce. 'tell you' types in character by character. Red glow bleeds behind 'nobody'.",
+        "notes": "Question marks reinforce mystery. Text builds phrase progressively across frames."
+      },
+      {
+        "id": 7,
+        "label": "white-transition",
+        "time": "14s-15s",
+        "frames": "0070",
+        "duration_s": 1,
+        "background": "Near-white with faint leather texture visible through overexposure",
+        "elements": ["Faint humanoid figure silhouette at bottom edge, nearly washed out"],
+        "motion": "Full white flash/wipe transition. Exposure ramps to overblown white. Figure barely visible as ghost.",
+        "notes": "Palette inversion transition. Uses brightness as wipe mechanism."
+      },
+      {
+        "id": 8,
+        "label": "light-opportunities-repeat",
+        "time": "15s-18s",
+        "frames": "0080",
+        "duration_s": 3,
+        "background": "Light warm gray with radial spotlight",
+        "elements": [
+          "'the more' in dark text",
+          "'opportunities' in muted red/pink (#d86070), large bold"
+        ],
+        "motion": "Text fades in with gentle spring. 'opportunities' has slightly desaturated red compared to earlier (pink tint). Slower, more contemplative pacing.",
+        "notes": "Repetition of key phrase with softer color treatment. Building message through repetition."
+      },
+      {
+        "id": 9,
+        "label": "light-stop-scrolling",
+        "time": "18s-20s",
+        "frames": "0090",
+        "duration_s": 2,
+        "background": "Light gray with spotlight, asterisk ornaments in corners",
+        "elements": [
+          "'scrolling' in bold red (#e03028), very large",
+          "'stop' in dark gray, smaller, positioned above-right of 'scrolling'",
+          "Asterisk ornaments top-right and bottom-left"
+        ],
+        "motion": "'scrolling' slams in from left with heavy spring. 'stop' snaps in above. Asterisks continue slow rotation. Text slightly off-center-left for dynamic composition.",
+        "notes": "Hook/CTA text. Mixed size hierarchy creates visual tension."
+      },
+      {
+        "id": 10,
+        "label": "dark-secret",
+        "time": "20s-24s",
+        "frames": "0100",
+        "duration_s": 4,
+        "background": "Black leather texture with narrow vertical spotlight",
+        "elements": [
+          "'SECRET' in large red outline/stamp text, slightly distressed",
+          "'here\\'s the secret' in white, smaller, overlapping SECRET",
+          "Red horizontal bar/stripe behind text"
+        ],
+        "motion": "'SECRET' stamp slams in with GlitchSlice effect. White text types over it. Red bar wipes horizontally behind. Spotlight narrows to vertical strip.",
+        "notes": "Layered text composition -- large background word + small foreground phrase. Stamp/classified aesthetic."
+      },
+      {
+        "id": 11,
+        "label": "eye-beam",
+        "time": "24s-28s",
+        "frames": "0120",
+        "duration_s": 4,
+        "background": "Black leather texture",
+        "elements": [
+          "Red eye icon (same as scene 2) positioned upper-center",
+          "Vertical red beam (#e03028) extending from eye downward to bottom edge",
+          "Beam width ~80px, straight vertical, slight glow/bleed on edges"
+        ],
+        "motion": "Eye opens (MaskExpand). Red beam shoots downward from pupil (scaleY from 0 to full, origin at eye). Beam has subtle pulse/throb. Glow intensifies.",
+        "notes": "Most dramatic visual -- surveillance laser aesthetic. Beam is the eye 'looking down' at viewer."
+      },
+      {
+        "id": 12,
+        "label": "light-asterisk-transition",
+        "time": "28s-30s",
+        "frames": "0140",
+        "duration_s": 2,
+        "background": "Light gray with bright center spotlight, dark edge vignette",
+        "elements": [
+          "Asterisk ornaments (top-right, bottom-left)",
+          "Faint text beginning to appear center ('slap' or partial word)"
+        ],
+        "motion": "Clean transition to light mode. Asterisks rotate in. Spotlight expands from center.",
+        "notes": "Breathing room between dark intensity scenes."
+      },
+      {
+        "id": 13,
+        "label": "eye-full-open",
+        "time": "30s-32s",
+        "frames": "0160",
+        "duration_s": 2,
+        "background": "Black leather texture with strong center spotlight",
+        "elements": [
+          "Large red eye icon, fully open, centered",
+          "White almond sclera wider than scene 2",
+          "Red iris with dark pupil"
+        ],
+        "motion": "Eye at maximum open state. Slight throb/pulse on iris (scale oscillation 1.0-1.05). Spotlight behind creates halo effect.",
+        "notes": "Eye is larger than earlier appearances -- building intensity."
+      },
+      {
+        "id": 14,
+        "label": "light-opportunities-full",
+        "time": "32s-36s",
+        "frames": "0160-0180",
+        "duration_s": 4,
+        "background": "Light gray with spotlight, asterisk ornaments",
+        "elements": [
+          "'the more' in black, small",
+          "'opportunities' in red (#e03028), large bold",
+          "'you creat[e]' in dark gray, below (partially cut off at edge)"
+        ],
+        "motion": "Full phrase assembly. Words stagger in top-to-bottom with CharStagger. Text slightly oversized, bleeding off right edge intentionally.",
+        "notes": "Text deliberately overflows frame -- suggests abundance/expansion beyond boundaries."
+      },
+      {
+        "id": 15,
+        "label": "dark-nobody-full",
+        "time": "36s-38s",
+        "frames": "0180",
+        "duration_s": 2,
+        "background": "Black leather with spotlight, floating question marks",
+        "elements": [
+          "'nobody' in bold red, large",
+          "'tell you' in white below",
+          "Question mark glyphs (outlined, gray, 4-5 floating)"
+        ],
+        "motion": "Same composition as scene 6 but with complete phrase. Question marks drift. Text holds steady.",
+        "notes": "Message repetition reinforces memorability."
+      },
+      {
+        "id": 16,
+        "label": "light-opportunities-soft",
+        "time": "38s-40s",
+        "frames": "0200",
+        "duration_s": 2,
+        "background": "Light warm gray with radial spotlight",
+        "elements": [
+          "'the more' in black",
+          "'opportunities' in muted pink-red (#d86070), large"
+        ],
+        "motion": "Gentle fade in. Softer color palette than earlier red scenes.",
+        "notes": "Contemplative beat before finale."
+      },
+      {
+        "id": 17,
+        "label": "finale-start-creating",
+        "time": "40s-43s",
+        "frames": "0215",
+        "duration_s": 3,
+        "background": "Light gray with spotlight, asterisk ornaments",
+        "elements": [
+          "'Start' in dark gray/black, smaller, above",
+          "'Creating' in bold red (#e03028), very large below",
+          "Asterisk ornaments in corners"
+        ],
+        "motion": "'Start' slides down from top. 'Creating' scales up with slam spring from center. Asterisks at maximum rotation. Final hold for 1s.",
+        "notes": "CTA finale. Same visual language as earlier light scenes but now delivering the conclusion."
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "dark_bg": "#0a0a0a",
+      "leather_texture": "#1a1816",
+      "light_bg": "#d8d4ce",
+      "spotlight_center": "#f0ece6",
+      "accent_red": "#e03028",
+      "soft_red": "#d86070",
+      "dark_red_glow": "#8b1a1a",
+      "text_dark": "#1a1a1a",
+      "text_white": "#f0ece6",
+      "ornament_stroke": "#2a2a2a",
+      "question_mark_gray": "#4a4a4a",
+      "eye_sclera": "#f5f5f0",
+      "pupil_dark": "#1a0808"
+    },
+    "typography": {
+      "primary_font": "Sans-serif bold (Inter/Helvetica-like), weight 800-900",
+      "keyword_style": "Red (#e03028), very large (120-180px equivalent at 1080p), bold, lowercase",
+      "secondary_style": "Dark gray or white, medium (40-60px), weight 400, lowercase",
+      "stamp_style": "Red outline, uppercase, slightly distressed/offset for SECRET text",
+      "hierarchy": "2-level: giant red keyword + small neutral connector words",
+      "alignment": "Center-ish but intentionally off-center for dynamic tension, text bleeds off edges"
+    },
+    "animations": {
+      "text_entry": {
+        "keyword": "Scale from 0 to 1 with slam spring (400,22,0.3), origin center",
+        "secondary": "Fade + slight translateY(-20px) with snappy spring",
+        "typewriter": "Character-by-character reveal for white text on dark scenes"
+      },
+      "eye_iris": {
+        "open": "Horizontal MaskExpand: sclera clipPath from 0% width to 100%, 0.5s duration",
+        "close": "Reverse MaskExpand to thin slit",
+        "iris_scale": "elastic spring (300,8,0.4) for iris circle appearing",
+        "pulse": "Continuous subtle scale oscillation 1.0-1.05 on iris, 2s period"
+      },
+      "beam": {
+        "extend": "scaleY from 0 to 1 with transform-origin at top (eye position), heavy spring",
+        "glow": "Red box-shadow pulses 0-15px blur, 1.5s period"
+      },
+      "decorative": {
+        "asterisks": "Continuous rotation ~30deg/s, slight translateX/Y wander with noise",
+        "question_marks": "Slow drift with noise2D (2px amplitude, 0.5Hz), slight opacity flutter 0.3-0.6",
+        "red_dots": "StaggerGrid fade-in with 100ms delay between each, subtle pulse after"
+      }
+    },
+    "transitions": {
+      "dark_to_light": "Hard cut with 2-frame white flash (exposure ramp to #ffffff then settle to light bg)",
+      "light_to_dark": "Hard cut with 2-frame black flash",
+      "eye_wipe": "Eye opens as transition IN, eye closes as transition OUT (iris-wipe)",
+      "within_scene": "Text elements stagger with 150-300ms delays between words"
+    },
+    "effects": [
+      {
+        "name": "Grain",
+        "params": "intensity 0.15, monochrome, visible on both dark and light scenes"
+      },
+      {
+        "name": "Vignette",
+        "params": "intensity 0.7 on dark scenes (heavy), 0.4 on light scenes (subtle), radial"
+      },
+      {
+        "name": "LightLeak",
+        "params": "Center spotlight effect, warm white on light scenes, cool white on dark scenes, radius 40-60% of frame"
+      },
+      {
+        "name": "Ghost",
+        "params": "Used on figure silhouette in white transition scene, opacity 0.1-0.2"
+      }
+    ],
+    "rhythm": {
+      "bpm_feel": "~100 BPM, scene cuts roughly every 2-4s",
+      "pattern": "DARK(tension) -> LIGHT(release) -> DARK(tension) -> LIGHT(release), accelerating toward end",
+      "pacing": "Slow mysterious open (0-6s), rhythmic alternation (6-36s), decisive finale (36-43s)",
+      "hold_time": "Keywords hold for 1-2s at full scale before next cut"
+    },
+    "camera": {
+      "type": "Static with subtle drift",
+      "spotlight": "Radial gradient spotlight follows content center, slight noise-based wander (3-5px amplitude)",
+      "zoom": "No camera zoom, but elements scale in/out to simulate depth",
+      "parallax": "2-layer: background texture fixed, decorative elements (asterisks/question marks) drift at 0.5x speed"
+    }
+  },
+
+  "pourquoi": {
+    "mood": "Mysterious, conspiratorial, then empowering -- like being let in on a secret",
+    "principesAppliques": [
+      "Contrast polarity: dark/ominous vs bright/clean creates emotional oscillation",
+      "Progressive disclosure: phrase revealed word-by-word across scenes builds anticipation",
+      "Motif repetition: eye icon and key phrases repeat to burn into memory",
+      "Hierarchy through scale: 3-4x size difference between keyword and connector words",
+      "Texture as depth: leather grain adds tactile materiality to flat 2D composition",
+      "Controlled overflow: text bleeding off edges suggests content bigger than the frame"
+    ],
+    "forces": [
+      "Extremely strong hook mechanics (eye motif is viscerally attention-grabbing)",
+      "High contrast between dark/light modes creates visual rhythm without complex animation",
+      "Leather texture adds premium, tactile feel uncommon in motion graphics",
+      "Red eye beam is a unique signature moment with high recall",
+      "Simple but effective decorative system (asterisks + question marks = two moods)"
+    ],
+    "faiblesses": [
+      "Limited animation complexity -- mostly scale/fade, no path-based motion",
+      "Repetitive structure could feel formulaic past 30s",
+      "Text occasionally clips frame edges in a way that may be unintentional vs. intentional overflow",
+      "Figure character appears only once, underutilized as a visual asset"
+    ],
+    "inspiration": "Surveillance camera aesthetics meets editorial typography. Think: dystopian title sequence (Black Mirror/Mr Robot) crossed with motivational Instagram reels. The eye-as-transition is reminiscent of illuminati/all-seeing-eye conspiracy visuals repurposed for self-help content."
+  },
+
+  "daTemplate": {
+    "name": "Dark Leather Iris",
+    "description": "Dual-polarity kinetic typography template alternating between dark leather-textured scenes (mystery/tension) and bright spotlight scenes (clarity/empowerment). Signature element is a red eye icon that opens/closes as an iris-wipe transition and emits a vertical laser beam. Text uses 2-level hierarchy: giant red keywords + small neutral connectors.",
+    "palette": {
+      "dark_bg": "#0a0a0a",
+      "light_bg": "#d8d4ce",
+      "spotlight": "#f0ece6",
+      "accent": "#e03028",
+      "accent_soft": "#d86070",
+      "text_on_dark": "#f0ece6",
+      "text_on_light": "#1a1a1a",
+      "ornament_stroke": "#2a2a2a"
+    },
+    "fontStyle": {
+      "primary": "Inter or similar geometric sans-serif, weight 800-900, lowercase keywords",
+      "secondary": "Same family, weight 400, smaller, for connector words",
+      "sizing": "Keywords 140-180px at 1080w, connectors 40-60px",
+      "color_rule": "Keywords always in accent red, connectors in neutral (dark or white depending on bg)"
+    },
+    "elements": [
+      {
+        "name": "EyeIcon",
+        "type": "svg-shape",
+        "description": "Almond-shaped white sclera with red circle iris and dark pupil. Used as transition wipe and standalone motif.",
+        "size": "~300x140px at 1080w",
+        "animation": "MaskExpand horizontal for open/close, elastic spring on iris scale"
+      },
+      {
+        "name": "LaserBeam",
+        "type": "div",
+        "description": "Vertical red rectangle extending from eye downward, ~80px wide, full remaining height",
+        "animation": "scaleY 0->1 from top origin, heavy spring, pulsing glow"
+      },
+      {
+        "name": "LeatherTexture",
+        "type": "background-image",
+        "description": "Subtle leather grain texture overlaid on dark background. Adds tactile depth.",
+        "implementation": "CSS background-image or overlay div with multiply blend mode"
+      },
+      {
+        "name": "AsteriskOrnament",
+        "type": "svg-shape",
+        "description": "6-pointed asterisk, outlined stroke only (~4px), no fill, ~120px. Placed in opposite corners (top-right + bottom-left).",
+        "animation": "Continuous slow rotation, slight noise-based drift"
+      },
+      {
+        "name": "QuestionMarkFloat",
+        "type": "text-glyph",
+        "description": "Large outlined question marks (~200px), gray stroke, scattered on dark scenes. 4-5 instances at various depths.",
+        "animation": "Slow noise2D wander, opacity flutter 0.3-0.6"
+      },
+      {
+        "name": "RedDotArray",
+        "type": "div-circles",
+        "description": "6 red glowing circles arranged in arc/semicircle, used behind figure. Each ~30px diameter with 15px glow.",
+        "animation": "StaggerGrid fade-in, then subtle pulse"
+      },
+      {
+        "name": "FacelessFigure",
+        "type": "image",
+        "description": "3D-rendered humanoid in black suit with smooth pale mask face. No features. Enters from bottom.",
+        "animation": "translateY spring from below, used sparingly (1 scene)"
+      }
+    ],
+    "camera": {
+      "base": "Static, no pan/zoom",
+      "spotlight": "Radial gradient centered, radius 50-60% frame, subtle noise wander 3-5px",
+      "parallax": "2-layer: bg fixed, decorative ornaments drift at 0.5x"
+    },
+    "elementMotion": {
+      "keywords": {
+        "entry": "scale(0) -> scale(1) with slam spring (400,22,0.3)",
+        "hold": "1-2s static",
+        "exit": "Instant cut (no animated exit)"
+      },
+      "connectors": {
+        "entry": "opacity 0->1 + translateY(-20px->0) with snappy spring, 150ms delay after keyword",
+        "exit": "Instant cut"
+      },
+      "eye": {
+        "open": "clipPath horizontal expand 0.5s, iris elastic spring",
+        "beam": "scaleY 0->1, transformOrigin top, heavy spring 0.8s",
+        "close": "Reverse clipPath 0.3s"
+      },
+      "decorative": {
+        "asterisks": "rotation: continuous 30deg/s, translate: noise2D 5px amp 0.3Hz",
+        "questionMarks": "translate: noise2D 2px amp 0.5Hz, opacity: oscillate 0.3-0.6"
+      }
+    },
+    "sceneStructure": {
+      "pattern": "Alternating DARK/LIGHT polarity with eye transitions as punctuation",
+      "dark_scenes": {
+        "bg": "Leather texture + heavy vignette + center spotlight",
+        "text_color": "Red keyword + white connector",
+        "decorative": "Floating question marks, red glow accents",
+        "mood": "Mysterious, ominous, conspiratorial"
+      },
+      "light_scenes": {
+        "bg": "Warm gray + radial spotlight + subtle vignette",
+        "text_color": "Red keyword + dark connector",
+        "decorative": "Corner asterisks rotating",
+        "mood": "Clean, empowering, editorial"
+      },
+      "transitions": {
+        "primary": "Hard cut with 2-frame flash (white or black)",
+        "signature": "Eye iris-wipe open/close",
+        "within_scene": "Staggered text reveal 150-300ms delays"
+      },
+      "timing": "2-4s per scene, 10-17 scenes for 43s video"
+    },
+    "signatureAnimations": [
+      {
+        "name": "IrisWipe",
+        "toolkit": "MaskExpand",
+        "description": "Eye shape clipPath expands horizontally from center slit to full almond. Iris circle scales with elastic spring inside.",
+        "usage": "Major transition between dark scenes or as scene opener"
+      },
+      {
+        "name": "BeamDrop",
+        "toolkit": "MaskExpand",
+        "description": "Vertical red beam extends downward from eye icon, scaleY 0->1 with heavy spring, pulsing glow edge",
+        "usage": "Dramatic reveal moment, used once for maximum impact"
+      },
+      {
+        "name": "KeywordSlam",
+        "toolkit": "CharStagger",
+        "description": "Large red keyword scales from 0 with slam spring, slight overshoot bounce",
+        "usage": "Every keyword entry across all scenes"
+      },
+      {
+        "name": "QuestionDrift",
+        "toolkit": "WaveDistort",
+        "description": "Question mark glyphs float with noise-based wander, opacity flickering",
+        "usage": "Ambient motion on all dark scenes"
+      }
+    ],
+    "signatureEffects": [
+      { "effect": "Grain", "intensity": 0.15, "scope": "global" },
+      { "effect": "Vignette", "intensity_dark": 0.7, "intensity_light": 0.4, "scope": "global" },
+      { "effect": "LightLeak", "style": "center-spotlight-radial", "scope": "per-scene" }
+    ],
+    "imageStyle": "Leather texture background (tiled or large image), 3D faceless figure as accent image. No photography. All other elements are pure vector/typography.",
+    "moodKeywords": ["conspiratorial", "surveillance", "premium-dark", "editorial-clean", "dual-polarity", "eye-motif", "leather-tactile", "red-accent-dominant"],
+    "bestFor": ["motivational hooks", "secret-reveal content", "before/after narratives", "contrarian advice reels", "dark-luxury brand storytelling", "attention-grabbing openers"]
+  }
+}
