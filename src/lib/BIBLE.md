@@ -291,6 +291,56 @@ complètement hors écran, surtout si le texte n'est pas centré.
 Le contenu d'une scène (hero visuel + texte) doit être centré verticalement dans le
 cadre 1080×1920. Le centre optique est à ~45% de la hauteur (y=864).
 
+### ⚠ transformOrigin — ABSOLUTE RULE
+
+```
+✅ transformOrigin: "center center"     — TOUJOURS pour le texte accent
+❌ transformOrigin: "left center"       — INTERDIT, scale pousse texte hors écran à gauche  
+❌ transformOrigin: "right center"      — INTERDIT
+❌ transformOrigin: "0% 50%"            — INTERDIT
+```
+
+Si le texte est aligné à gauche (textAlign: "left"), utilise QUAND MÊME `"center center"`.
+Le texte sera légèrement décalé pendant l'animation mais ne sortira JAMAIS de l'écran.
+
+### ⚠ Remplissage vertical — pas de bottom 30% vide
+
+Le contenu doit couvrir Y=120 à Y=1700 minimum. Si le hero est en haut (y=200-800)
+et le texte en bas (y=1300-1500), il faut des éléments décoratifs entre les deux :
+- Body filler text (serif 10px, decorative)
+- Ligne décorative horizontale
+- Icône secondaire
+- Shape animée
+
+```
+MAUVAIS (bottom 30% vide) :
+  Hero y=200-800
+  Texte y=1000-1200
+  rien y=1200-1920 ← 37% de la frame perdu !
+
+BON (remplissage complet) :
+  Hero y=200-800
+  Éléments secondaires y=850-1050
+  Texte y=1100-1400
+  Body filler y=1450-1600
+  Éléments décoratifs y=1600-1800
+```
+
+### ⚠ Positionnement des éléments — centré horizontalement par défaut
+
+Les éléments qui ne sont pas explicitement dans un layout asymétrique doivent être
+centrés horizontalement. Le centre est x=540.
+
+```
+✅ left: 540 - width/2       — centré
+✅ left: 80, right: 80       — marges symétriques
+❌ left: 0                   — collé au bord
+❌ left: 140                 — trop à gauche pour un élément large (800px card à x=140 = overflow droit)
+```
+
+Pour un élément de largeur W centré : `left = 540 - W/2`.
+Pour un élément de largeur W avec marge gauche : `left = max(80, 540 - W/2)`.
+
 ```
 ❌ Image top: 200, text top: 400  // Tout en haut, 60% du bas vide
 ✅ Image top: 460-560              // Juste au-dessus du centre optique
