@@ -430,7 +430,7 @@ export const IconBrain: React.FC<IconBaseProps> = ({
 };
 
 /**
- * IconCalculator — Calculatrice schématique (était inline dans CashflowErreurV6)
+ * IconCalculator — Calculatrice schématique
  */
 export const IconCalculator: React.FC<IconBaseProps> = ({
   delay = 0, size = 200, color = "#d4382c", exitFrame, exitDuration, style,

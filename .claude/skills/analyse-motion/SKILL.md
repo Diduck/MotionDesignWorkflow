@@ -21,7 +21,7 @@ Si aucun argument → `all`.
 1. `src/lib/BIBLE.md` — les principes de motion design (pour structurer ton analyse)
 2. `src/lib/toolkit.tsx` — les techniques existantes (pour mapper ce que tu vois)
 3. `src/lib/effects.tsx` — les effets existants (pour mapper ce que tu vois)
-4. `src/videos/CashflowErreurV6.tsx` (REFERENCE) — pour voir le niveau de détail attendu dans le code final
+4. `src/videos/CashflowErreurV6.tsx` (RÉFÉRENCE) — niveau de détail attendu (5 Z-layers, camera, staging)
 
 ## Étapes par vidéo
 

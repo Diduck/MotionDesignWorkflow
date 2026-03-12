@@ -1,7 +1,7 @@
 ---
 name: from-transcript
 description: "Pipeline complet : transcription → scénario JSON → images AI → animation TSX → render MP4. One-shot."
-argument-hint: "[nom] [transcription ou sous-titres collés ici]"
+argument-hint: "[nom] [transcription ou sous-titres] [template-design?]"
 ---
 
 # From Transcript — Pipeline complet
@@ -11,7 +11,21 @@ Tu prends une transcription/sous-titres bruts et tu produis une vidéo motion de
 ## Arguments
 
 - `$ARGUMENTS[0]` — nom de la vidéo (kebab-case, ex: `immo-erreur-v1`)
-- `$ARGUMENTS[1...]` — la transcription, les sous-titres, ou le texte brut
+- Le **dernier argument** peut être un design template (optionnel). Pour le détecter :
+  - Vérifie si le dernier mot correspond à un fichier dans `src/designs/*.md`
+  - Si oui → c'est le template, le reste est la transcription
+  - Si non → pas de template, tout est transcription → design par défaut
+- Le reste des arguments — la transcription, les sous-titres, ou le texte brut
+
+### Détection du template
+
+```
+/from-transcript dopamine "La dopamine détruit ta motivation" crypto-narrator
+                 ↑ nom     ↑ transcription                    ↑ template (existe dans src/designs/)
+
+/from-transcript dopamine "La dopamine détruit ta motivation"
+                 ↑ nom     ↑ transcription (pas de template → défaut)
+```
 
 ## Pipeline
 
@@ -34,7 +48,9 @@ Exécute mentalement `/create-scenario` avec le contenu extrait :
 - Lis `src/lib/BIBLE.md`
 - Lis `src/lib/visuals.tsx` (pour connaître les composants visuels disponibles)
 - Lis `src/lib/toolkit.tsx` (pour les text reveals)
-- Propose un template design adapté au sujet (ou utilise le défaut)
+- **Si template détecté** → lis `src/designs/[template].md` et applique sa DA
+- **Si pas de template** → utilise le design par défaut (`src/lib/design.ts`)
+- Inscris `"designTemplate": "[template]"` dans le JSON (ou `null` si défaut)
 - Crée `src/scenarios/$ARGUMENTS[0].json` avec :
   - 3 scènes minimum
   - Texte condensé (PAS la transcription mot-à-mot)
@@ -58,11 +74,11 @@ Si la génération échoue, continue quand même — le TSX utilisera les compos
 
 Conversion du nom : `$ARGUMENTS[0]` (kebab-case) → PascalCase pour le composant :
 - `immo-erreur-v1` → `ImmoErreurV1`
-- `cashflow-erreur` → `CashflowErreur`
+- `crypto-crash` → `CryptoCrash`
 - Règle : supprime les `-`, capitalize chaque segment, garde les chiffres
 
 Exécute mentalement `/create-animation` :
-- Lis `src/videos/CashflowErreurV6.tsx` comme framework
+- Lis `src/videos/CashflowErreurV6.tsx` comme RÉFÉRENCE de structure
 - Crée `src/videos/[NomPascalCase].tsx`
 - **5 Z-layers** avec parallax
 - **Camera wander** noise2D

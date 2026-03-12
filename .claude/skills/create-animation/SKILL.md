@@ -10,12 +10,12 @@ Tu transformes `src/scenarios/$ARGUMENTS[0].json` en `src/videos/$ARGUMENTS[1].t
 
 ## AVANT TOUT — Lis ces fichiers dans cet ordre
 
-1. `src/lib/BIBLE.md` — les principes + le catalogue d'éléments visuels (OBLIGATOIRE — relis les sections Camera, Z-layers, Cadence, ET la nouvelle section "Éléments visuels")
+1. `src/lib/BIBLE.md` — les principes + le catalogue d'éléments visuels (OBLIGATOIRE — relis les sections Camera, Z-layers, Cadence, ET la section "Éléments visuels")
 2. `src/scenarios/$ARGUMENTS[0].json` — le plan de cette vidéo
 3. **Si le JSON contient `"designTemplate"`** : lis `src/designs/[designTemplate].md` — la DA complète
-4. `src/videos/CashflowErreurV6.tsx` — LE FRAMEWORK. Tu COPIES la structure et tu remplaces le contenu.
+4. `src/videos/CashflowErreurV6.tsx` — RÉFÉRENCE de structure (3 scènes, 5 Z-layers, camera). NE PAS copier-coller, mais suivre le même pattern.
 5. `src/lib/toolkit.tsx` — les composants texte à importer
-6. `src/lib/visuals.tsx` — **NOUVEAU** : les composants visuels (icônes, data-viz, shapes). Lis les exports et comprends chaque composant.
+6. `src/lib/visuals.tsx` — les composants visuels (icônes, data-viz, shapes, AnimatedImage). Lis les exports.
 7. `src/lib/effects.tsx` — les effets post-process
 
 ## Étape A : Imports — Design + Toolkit + Visuals
@@ -110,7 +110,7 @@ Pour les SCALES et TRANSLATIONS, laisse l'overshoot libre.
 
 ## Étape B : Construire chaque scène — FRAMEWORK COMPLET
 
-Chaque scène suit CE pattern exact (copié de CashflowErreurV6, enrichi avec les visuels) :
+Chaque scène suit CE pattern (même structure que la référence CashflowErreurV6.tsx, enrichi avec les composants visuels) :
 
 ```tsx
 const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
@@ -119,7 +119,7 @@ const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
   const fl = Math.max(0, frame - START);
 
   // ════════════════════════════════════════════════════════════════
-  // CAMERA (identique au pattern CashflowErreurV6)
+  // CAMERA (wander + open + exit + shake)
   // ════════════════════════════════════════════════════════════════
   // Wander organique (TOUJOURS — seeds uniques par scène "cNx")
   const wX = noise2D("cNx", fl * 0.012, 0) * 10;
@@ -399,9 +399,9 @@ Pour chaque `textBlock` du JSON, selon `textRevealTechnique` :
 | `SplitReveal` | `<SplitReveal text={...} delay={...} ... />` |
 | `CounterRoll` | `<CounterRoll to={N} delay={...} ... />` |
 | `Typewriter` | `<Typewriter text={...} delay={...} ... />` |
-| `scale-explode` | Code manuel (copie pattern `t2` de CashflowErreurV6 Scene1) |
-| `slide-rotate` | Code manuel (copie pattern `t2` de CashflowErreurV6 Scene2) |
-| `fade-slide` | Code manuel (spring + translateY + opacity, pattern `t1` de Scene1) |
+| `scale-explode` | Code manuel : scale 4→1 + blur 15→0 + rotation + ChromaticAberration |
+| `slide-rotate` | Code manuel : translateX large + rotation + blur → 0 |
+| `fade-slide` | Code manuel : spring + translateY(-40→0) + opacity 0→1 |
 | `clip-reveal` | Code manuel (clipPath animé) |
 
 ## Étape E : Vérification BIBLE compliance + divergence créative

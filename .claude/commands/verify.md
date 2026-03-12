@@ -15,7 +15,7 @@ npx tsc --noEmit
 Si erreurs → liste-les et propose les fixes.
 
 ### 2. Root.tsx
-Vérifie que chaque fichier dans `src/videos/*.tsx` a une `<Composition>` correspondante dans `src/Root.tsx`.
+Vérifie que chaque fichier dans `src/videos/*.tsx` (sauf CashflowErreurV6.tsx qui est une référence non-enregistrée) a une `<Composition>` correspondante dans `src/Root.tsx`.
 
 ### 3. Cohérence scénario ↔ code
 Pour chaque vidéo qui a un scénario JSON :
@@ -36,8 +36,8 @@ Vérifie sur les fichiers modifiés (non commités) :
 
 ```
 ✅ TypeScript : OK (0 erreurs)
-✅ Root.tsx : 3/3 vidéos enregistrées
-⚠️ Cohérence : cashflow-erreur-v2.json → manque Scene3 dans le TSX
+✅ Root.tsx : N/N vidéos enregistrées
+✅ Cohérence : scénarios ↔ TSX OK
 ✅ Imports : OK
-⚠️ BIBLE : CashflowErreurV6.tsx:142 — interpolate sans easing
+✅ BIBLE compliance : OK
 ```

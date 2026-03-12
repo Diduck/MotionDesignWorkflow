@@ -9,7 +9,7 @@ paths:
 
 1. **Research** — Lis les fichiers pertinents avant de coder
 2. **Plan** — Structure l'approche (scènes, composants, timing)
-3. **Implement** — Code en suivant le framework existant (CashflowErreurV6 comme modèle)
+3. **Implement** — Code en suivant le framework BIBLE.md (CashflowErreurV6.tsx comme référence structurelle)
 4. **Verify** — `npx tsc --noEmit` + vérification BIBLE compliance
 5. **Commit** — Conventional commits (`feat:`, `fix:`, `refactor:`)
 

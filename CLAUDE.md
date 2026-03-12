@@ -34,7 +34,7 @@ out/                  — Vidéos rendues (MP4)
 ### Research-First Development
 1. **Lis BIBLE.md** avant toute création de vidéo
 2. Lis le design template `.md` s'il existe
-3. Lis `CashflowErreurV6.tsx` comme référence de structure
+3. Lis `CashflowErreurV6.tsx` comme référence de structure (fichier non-enregistré dans Root.tsx, étude uniquement)
 4. Ne code jamais une animation sans comprendre le scénario JSON
 
 ### Code Style

@@ -9,7 +9,7 @@ paths:
 
 ```
 feat: add new video component HormoneV1
-fix: correct Z-layer parallax in CashflowErreurV6
+fix: correct Z-layer parallax in HormoneV1
 refactor: extract camera shake into toolkit
 chore: update remotion to 4.0.435
 docs: add arc motion examples to BIBLE.md

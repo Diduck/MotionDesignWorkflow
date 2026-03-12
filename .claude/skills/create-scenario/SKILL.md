@@ -10,13 +10,13 @@ Tu crées `src/scenarios/$ARGUMENTS[0].json` à partir du contenu fourni (transc
 
 ## AVANT TOUT — Lis ces fichiers dans cet ordre
 
-1. `src/lib/BIBLE.md` — les principes de motion design (OBLIGATOIRE, lis TOUT, surtout les nouvelles sections "Éléments visuels" et "Catalogue d'éléments")
-2. `src/scenarios/cashflow-erreur-v2.json` — le format JSON de référence
-3. `src/lib/toolkit.tsx` — les techniques de texte disponibles (lis les exports)
-4. `src/lib/visuals.tsx` — les composants visuels disponibles (icônes, data-viz, shapes — lis les exports et comprends chaque composant)
-5. `src/lib/effects.tsx` — les effets post-process disponibles
-6. **Si un template design est spécifié** (`$ARGUMENTS[2]`) : lis `src/designs/$ARGUMENTS[2].md`
-   - Sinon, liste les templates avec `ls src/designs/*.md` et propose un choix, OU utilise le design par défaut.
+1. `src/lib/BIBLE.md` — les principes de motion design (OBLIGATOIRE, lis TOUT y compris "Éléments visuels", "Transitions", "spring() overshoot", "Effets API")
+2. `src/lib/toolkit.tsx` — les techniques de texte disponibles (lis les exports)
+3. `src/lib/visuals.tsx` — les composants visuels disponibles (icônes, data-viz, shapes — lis les exports)
+4. `src/lib/effects.tsx` — les effets post-process disponibles
+5. **Si un template design est spécifié** (`$ARGUMENTS[2]`) : lis `src/designs/$ARGUMENTS[2].md`
+   - Sinon → design par défaut (`src/lib/design.ts`)
+   - L'utilisateur peut voir les templates avec `/list-designs`
 
 ## Phase 1 : Analyser le contenu d'entrée
 

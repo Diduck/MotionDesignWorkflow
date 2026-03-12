@@ -28,7 +28,7 @@ npx remotion render src/index.ts [CompositionId] out/[kebab-name]/v[N].mp4 --cod
 
 ## Conventions de nommage
 
-- PascalCase → kebab-case pour le dossier (ex: `CashflowErreur` → `cashflow-erreur`)
+- PascalCase → kebab-case pour le dossier (ex: `CryptoCrash` → `crypto-crash`)
 - Versions numérotées : v1.mp4, v2.mp4, v3.mp4...
 - Un dossier par vidéo dans `out/`
 
