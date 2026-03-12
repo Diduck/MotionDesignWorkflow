@@ -1,5 +1,5 @@
 ---
-name: analyse-motion
+name: motion-analyse
 description: "Analyser une vidéo de motion design en profondeur — QUOI, COMMENT, POURQUOI — et générer un DA-template"
 argument-hint: "[fichier.mp4 | all]"
 ---
@@ -510,5 +510,5 @@ Templates disponibles :
   ...
 
 Pour créer un design à partir d'un template :
-→ /create-design [nom-design] [copier le style de "DA-template name"]
+→ /motion-design [nom-design] [copier le style de "DA-template name"]
 ```

@@ -1,5 +1,5 @@
 ---
-name: render
+name: motion-render
 description: "Re-render une vidéo après modifications manuelles (le render est automatique dans create-animation et from-transcript)"
 argument-hint: "[NomComposant]"
 ---
@@ -37,8 +37,8 @@ Affiche la taille du fichier et liste les versions dans le dossier.
 ✓ Rendu terminé : out/[dossier]/v[N].mp4
 
 Pour créer une nouvelle vidéo :
-→ /create-scenario [nom] [sujet de la vidéo]
+→ /motion-scenario [nom] [sujet de la vidéo]
 
 Pour itérer sur celle-ci :
-→ Décris les changements voulus, puis /render $ARGUMENTS
+→ Décris les changements voulus, puis /motion-render $ARGUMENTS
 ```

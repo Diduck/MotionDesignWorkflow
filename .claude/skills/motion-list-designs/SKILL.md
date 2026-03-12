@@ -1,5 +1,5 @@
 ---
-name: list-designs
+name: motion-list-designs
 description: "Liste les templates de direction artistique disponibles avec une description visuelle de chaque style"
 argument-hint: ""
 ---
@@ -18,8 +18,8 @@ Affiche la liste des design templates disponibles dans `src/designs/`.
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
 │  DESIGN TEMPLATES — Direction Artistique                            │
-│  Utilisation : /from-transcript nom "texte" template                │
-│            ou : /create-scenario nom "sujet" template               │
+│  Utilisation : /motion-from-transcript nom "texte" template          │
+│            ou : /motion-scenario nom "sujet" template               │
 └──────────────────────────────────────────────────────────────────────┘
 
   ID                    │ Style
@@ -46,7 +46,7 @@ Affiche la liste des design templates disponibles dans `src/designs/`.
   ──────────────────────┴───────────────────────────────────────────────
 
   💡 Sans template → le design par défaut (rouge/noir) s'applique.
-  💡 /create-design [nom] [description] → crée un nouveau template.
+  💡 /motion-design [nom] [description] → crée un nouveau template.
 ```
 
 ## Si des fichiers .md existent dans src/designs/ qui ne sont PAS dans la liste ci-dessus

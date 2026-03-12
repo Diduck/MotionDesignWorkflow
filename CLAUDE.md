@@ -4,10 +4,11 @@
 
 Pipeline de création de vidéos motion design en **React + Remotion**. Format vertical 1080×1920 @ 24fps.
 
-### Workflow en 3 étapes
-1. `/create-scenario` → JSON dans `src/scenarios/`
-2. `/create-animation` → TSX dans `src/videos/`
-3. `/render` → MP4 dans `out/`
+### Workflow
+1. `/motion-scenario` → JSON dans `src/scenarios/`
+2. `/motion-animate` → TSX dans `src/videos/` + MP4
+Ou one-shot : `/motion-from-transcript` → tout automatique
+Voir : `/motion-help` et `/motion-list-designs`
 
 ### Architecture
 

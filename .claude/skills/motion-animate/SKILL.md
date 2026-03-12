@@ -1,5 +1,5 @@
 ---
-name: create-animation
+name: motion-animate
 description: "Étape 2/2 — Scénario JSON → images AI → composant TSX → render MP4"
 argument-hint: "[nom-scenario] [NomComposant]"
 ---
@@ -511,5 +511,5 @@ Techniques texte :
 BIBLE compliance : ✓ (5 Z-layers, camera wander, staging, follow-through, easing)
 
 → Pour prévisualiser dans Remotion Studio : npm run dev
-→ Pour re-rendre après modifications : /render $ARGUMENTS[1]
+→ Pour re-rendre après modifications : /motion-render $ARGUMENTS[1]
 ```

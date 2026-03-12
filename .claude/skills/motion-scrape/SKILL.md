@@ -1,5 +1,5 @@
 ---
-name: scrape-pinterest
+name: motion-scrape
 description: "Scraper et télécharger des vidéos de motion design depuis Pinterest"
 argument-hint: "[nombre] [recherche pinterest]"
 ---
@@ -91,7 +91,7 @@ Fichiers :
   [liste des .mp4 téléchargés]
 
 Pour relancer avec une autre recherche :
-→ /scrape-pinterest 20 kinetic typography dark
+→ /motion-scrape 20 kinetic typography dark
 ```
 
 ## Notes

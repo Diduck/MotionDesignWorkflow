@@ -240,5 +240,5 @@ Frame 298 → loop back to Frame 0
 ## Next Step
 
 ```
-/create-animation white-gallery WhiteGalleryLoop
+/motion-animate white-gallery WhiteGalleryLoop
 ```

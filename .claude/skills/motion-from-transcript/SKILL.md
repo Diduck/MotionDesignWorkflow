@@ -1,5 +1,5 @@
 ---
-name: from-transcript
+name: motion-from-transcript
 description: "Pipeline complet : transcription → scénario JSON → images AI → animation TSX → render MP4. One-shot."
 argument-hint: "[nom] [transcription ou sous-titres] [template-design?]"
 ---
@@ -20,11 +20,11 @@ Tu prends une transcription/sous-titres bruts et tu produis une vidéo motion de
 ### Détection du template
 
 ```
-/from-transcript dopamine "La dopamine détruit ta motivation" crypto-narrator
-                 ↑ nom     ↑ transcription                    ↑ template (existe dans src/designs/)
+/motion-from-transcript dopamine "La dopamine détruit ta motivation" crypto-narrator
+                        ↑ nom     ↑ transcription                    ↑ template
 
-/from-transcript dopamine "La dopamine détruit ta motivation"
-                 ↑ nom     ↑ transcription (pas de template → défaut)
+/motion-from-transcript dopamine "La dopamine détruit ta motivation"
+                        ↑ nom     ↑ transcription (pas de template → défaut)
 ```
 
 ## Pipeline
@@ -44,7 +44,7 @@ Tu prends une transcription/sous-titres bruts et tu produis une vidéo motion de
 
 ### Étape 2 — Créer le scénario
 
-Exécute mentalement `/create-scenario` avec le contenu extrait :
+Exécute mentalement `/motion-scenario` avec le contenu extrait :
 - Lis `src/lib/BIBLE.md`
 - Lis `src/lib/visuals.tsx` (pour connaître les composants visuels disponibles)
 - Lis `src/lib/toolkit.tsx` (pour les text reveals)
@@ -77,7 +77,7 @@ Conversion du nom : `$ARGUMENTS[0]` (kebab-case) → PascalCase pour le composan
 - `crypto-crash` → `CryptoCrash`
 - Règle : supprime les `-`, capitalize chaque segment, garde les chiffres
 
-Exécute mentalement `/create-animation` :
+Exécute mentalement `/motion-animate` :
 - Lis `src/videos/CashflowErreurV6.tsx` comme RÉFÉRENCE de structure
 - Crée `src/videos/[NomPascalCase].tsx`
 - **5 Z-layers** avec parallax
@@ -196,5 +196,5 @@ Rendu :
   🎥 out/$ARGUMENTS[0]/v[N].mp4 ([taille])
 
 → Pour prévisualiser dans Remotion Studio : npm run dev
-→ Pour re-rendre après modifications : /render [NomPascalCase]
+→ Pour re-rendre après modifications : /motion-render [NomPascalCase]
 ```

@@ -376,8 +376,8 @@ Le texte seul = amateur. Les vidéos premium combinent texte + éléments visuel
 ### Pipeline de génération — AUTOMATIQUE
 
 ```
-1. /create-scenario  →  JSON contient "imageAssets" avec prompts AI
-2. /create-animation →  Génère les images AUTOMATIQUEMENT (HF API)
+1. /motion-scenario  →  JSON contient "imageAssets" avec prompts AI
+2. /motion-animate   →  Génère les images AUTOMATIQUEMENT (HF API)
                          npx ts-node scripts/generate-assets.ts scenario.json --backend huggingface
                          → public/generated/*.png
 3. TSX utilise        →  <AnimatedImage src="generated/brain.png" entrance="scale-rotate" />

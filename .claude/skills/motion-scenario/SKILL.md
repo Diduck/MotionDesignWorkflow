@@ -1,6 +1,6 @@
 ---
-name: create-scenario
-description: "Étape 1/3 — Créer le scénario JSON d'une nouvelle vidéo à partir d'une transcription, de sous-titres, ou d'un sujet"
+name: motion-scenario
+description: "Étape 1/2 — Créer le scénario JSON d'une vidéo à partir d'une transcription, sous-titres, ou sujet"
 argument-hint: "[nom] [transcription/sujet] [template-design (optionnel)]"
 ---
 
@@ -16,7 +16,7 @@ Tu crées `src/scenarios/$ARGUMENTS[0].json` à partir du contenu fourni (transc
 4. `src/lib/effects.tsx` — les effets post-process disponibles
 5. **Si un template design est spécifié** (`$ARGUMENTS[2]`) : lis `src/designs/$ARGUMENTS[2].md`
    - Sinon → design par défaut (`src/lib/design.ts`)
-   - L'utilisateur peut voir les templates avec `/list-designs`
+   - L'utilisateur peut voir les templates avec `/motion-list-designs`
 
 ## Phase 1 : Analyser le contenu d'entrée
 
@@ -443,5 +443,5 @@ Checklist variété :
   Layouts : [liste] — alternés ✓
   Backgrounds : dark → light → dark ✓
 
-Prochaine étape → /create-animation $ARGUMENTS[0] NomDuComposant
+Prochaine étape → /motion-animate $ARGUMENTS[0] NomDuComposant
 ```

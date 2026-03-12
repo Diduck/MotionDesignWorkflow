@@ -1,5 +1,5 @@
 ---
-name: create-design
+name: motion-design
 description: "Créer une Direction Artistique (palette, typo, ambiance) pour un projet vidéo"
 argument-hint: "[nom-du-design] [description de l'ambiance/marque]"
 ---
@@ -120,5 +120,5 @@ Pour l'utiliser dans une vidéo, change l'import dans ton composant :
   (au lieu de "../lib/design")
 
 Pour créer une vidéo avec ce design :
-→ /create-scenario [nom] [sujet]
+→ /motion-scenario [nom] [sujet]
 ```
