@@ -300,6 +300,44 @@ cadre 1080×1920. Le centre optique est à ~45% de la hauteur (y=864).
 **Règle** : le bloc hero+texte combiné doit être centré autour de y=750-1000. Le haut
 (0-400) et le bas (1400-1920) sont pour les éléments décoratifs (Ghost, Zigzag, Bokeh).
 
+### ⚠ Taille des visuels — PROPORTIONNEL à la référence, pas arbitraire
+
+Quand le template dit "silhouette fills 60-80% of frame height", c'est `1150-1540px`.
+Quand il dit "cards 270×270px", c'est 270×270px. **Lis la référence, respecte les tailles.**
+
+```
+Erreur critique fréquente : créer un SVG 300-500px dans un cadre 1920px → MINUSCULE
+  
+Minimums :
+  Personnage plein pied : height ≥ 1920 × 0.55 = 1056px
+  Card / shape centré   : width  ≥ 1080 × 0.55 = 594px
+  Numbered cards        : 180-270px chacune (PAS 100px)
+  DataCard              : width  ≥ 1080 × 0.7  = 756px
+  Globe / circle hero   : diameter ≥ 400px
+  Photo hero plein cadre: couvre 40-80% de la frame
+```
+
+### ⚠ Éléments signature du template — JAMAIS les ignorer
+
+Chaque template a des patterns visuels qui le rendent reconnaissable. Si l'analyse de
+référence les mentionne, ils DOIVENT être présents :
+
+1. **Editorial body filler** (glass-shatter, halftone-editorial) : 2-3 blocs de texte
+   serif 9-10px, couleur subtle, `lineHeight 1.4`, visuellement ESSENTIELS pour le look
+   magazine même s'ils sont illisibles.
+2. **Mirror reflection** (crypto-narrator, desk-grid) : `scaleY(-1)`, opacity 0.2-0.3,
+   mask gradient to transparent. Sous les cards/éléments hero.
+3. **Drop-cap first letter** (glass-shatter) : première lettre d'un mot-clé en couleur
+   différente du reste. Implémenter avec `<span>` séparé.
+4. **Neon rim-light double shadow** (golden-hustle, outreach-hud) :
+   `filter: drop-shadow(0 0 12px color) drop-shadow(0 0 24px color30)`.
+   Un SEUL drop-shadow est fade — toujours DEUX.
+5. **Card glow pulse** (golden-hustle, crypto) : `boxShadow` qui pulse via sine.
+6. **Registration marks** (glass-shatter) : petits cercles de 5px aux coins + traits
+   verticaux fins. Donnent le look "imprimerie/éditorial".
+7. **Light streaks / rain** (crypto-narrator) : fines lignes blanches descendantes,
+   opacity 0.06-0.15, donnent profondeur au fond sombre.
+
 ---
 
 ## Transitions entre scènes — OVERLAP obligatoire

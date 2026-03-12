@@ -143,11 +143,22 @@ utilisent `useCurrentFrame()` qui retourne le frame GLOBAL. Pour les scènes 2+ 
   - Photos moody en Z0 : `entrance="ken-burns"`, full-bleed, `tint`, `objectFit="cover"`
   - Illustrations en Z2 : `entrance="parallax-rise"` ou `"mask-circle"`, 300-500px
 - **Si template vectoriel** : SVG codés complexes, formes CSS, shapes animées
-  - Globe/sphère CSS en Z2 : radial-gradient + rotation + glow
-  - Blob organique SVG : path animé, 300-500px
-  - Silhouettes/personnages SVG : composition complexe, animée
+  - Globe/sphère CSS en Z2 : radial-gradient + rotation + glow, **diamètre ≥ 400px**
+  - Blob organique SVG : path animé, **300-500px**
+  - Silhouettes/personnages SVG : **height ≥ 1056px** (55% du cadre minimum)
 - Lis le template `.md` section "Elements & Assets" pour savoir quel type utiliser
+- **Lis la référence** `references/pinterest/analyses/*.json` pour les tailles/positions EXACTES
 - Les visuels racontent l'histoire — le texte les accompagne, pas l'inverse
+
+### Éléments signature du template — NE JAMAIS IGNORER
+Si la référence mentionne ces patterns, tu DOIS les coder :
+- **Editorial body filler** : blocs texte serif 9px, color subtle, illisible = ok, c'est du décor
+- **Mirror reflection** : scaleY(-1), opacity 0.25, mask gradient → sous les cards/éléments
+- **Drop-cap first letter** : première lettre colorée différemment du reste du mot
+- **Neon double-shadow** : `drop-shadow(0 0 12px c) drop-shadow(0 0 24px c30)` — 2 pas 1
+- **Card glow pulse** : boxShadow animé par sine — donne vie aux éléments statiques
+- **Registration marks** : petits cercles 5px aux coins + lignes verticales
+- **Light streaks** : fines lignes blanches descendantes sur fonds sombres
 
 ### Imports requis
 Chaque fichier vidéo doit importer :

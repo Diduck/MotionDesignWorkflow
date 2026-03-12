@@ -14,8 +14,9 @@ Tu transformes `src/scenarios/$ARGUMENTS[0].json` en `src/videos/$ARGUMENTS[1].t
 2. `src/scenarios/$ARGUMENTS[0].json` — le plan
 3. **Si `"designTemplate"` dans le JSON** : lis `src/designs/[nom].md` — **UNIQUEMENT** pour palette, typo, et style d'images. IGNORE les sections "Effects Stack", "Camera", "What to avoid" du template. La BIBLE a TOUJOURS priorité.
 4. `src/videos/CashflowErreurV6.tsx` — LA RÉFÉRENCE. Lis-le en entier. Ton code doit avoir le même niveau de complexité.
-5. `src/lib/visuals.tsx` — composants visuels disponibles
-6. `src/lib/effects.tsx` — effets post-process
+5. **L'analyse de la vidéo de référence du template** : cherche dans `references/pinterest/analyses/` un JSON qui correspond au template (le nom est similaire, ex: `editorial-shatter.json` → `glass-shatter`). LIS-LE. Compare les **tailles exactes**, les **positions**, les **éléments signature**. Si la référence dit "silhouette fills 60-80% of frame" → ton SVG doit faire ≥ 1056px de haut, PAS 500px.
+6. `src/lib/visuals.tsx` — composants visuels disponibles
+7. `src/lib/effects.tsx` — effets post-process
 
 ## ⚠ RÈGLE FONDAMENTALE : TEMPLATE ≠ BIBLE
 
@@ -268,7 +269,10 @@ Si UN SEUL de ces éléments manque, le résultat sera médiocre :
 | 14 | `<Vignette>` | post-process | Pas de focus central |
 | 15 | `<LightLeak>` + `<ScanLineFlash>` | sur entrée | Pas de punch cinéma |
 | 16 | Safe zone texte | left≥80, right≥80, top≥120 | Texte collé aux bords |
-| 17 | Visuels hero | AnimatedImage OU SVG 300-500px en Z2 | Que du texte = pauvre |
+| 17 | Visuels hero | AnimatedImage OU SVG **à l'échelle de la référence** en Z2 | Que du texte = pauvre |
+| 18 | Taille référence | Personnage ≥1056px height, Card ≥594px width, Globe ≥400px | Visuels minuscules |
+| 19 | Éléments signature template | body filler, mirror reflection, neon double-shadow, etc. | Template non reconnaissable |
+| 20 | Remplissage vertical | contenu couvre 60-70% de la hauteur 1920px, pas 40% | Moitié basse vide |
 
 ### Par mot accent — les 4 non-négociables
 
