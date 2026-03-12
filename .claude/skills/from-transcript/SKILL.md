@@ -1,6 +1,6 @@
 ---
 name: from-transcript
-description: "Pipeline complet : transcription/sous-titres → scénario JSON → animation TSX → vérification. One-shot."
+description: "Pipeline complet : transcription → scénario JSON → images AI → animation TSX → render MP4. One-shot."
 argument-hint: "[nom] [transcription ou sous-titres collés ici]"
 ---
 
@@ -88,6 +88,22 @@ Exécute mentalement `/create-animation` :
    - Vérifie qu'aucun layout/reveal/entrance/SVG n'est réutilisé
    - Le template donne le STYLE, pas la composition
 
+### Étape 5 — Render MP4
+
+Le rendu fait partie du pipeline — on ne s'arrête pas au TSX.
+
+1. **Dossier de sortie** :
+   - Transforme le nom en kebab-case → `out/$ARGUMENTS[0]/`
+   - Crée le dossier si besoin : `mkdir -p out/$ARGUMENTS[0]`
+   - Compte les `.mp4` existants → version = count + 1
+
+2. **Render** :
+```bash
+npx remotion render src/index.ts [NomComposant] out/$ARGUMENTS[0]/v[N].mp4 --codec=h264 --crf=18
+```
+
+3. **Vérifie** que le fichier MP4 existe et affiche sa taille.
+
 ## Règles de condensation du texte
 
 ### ❌ Ce qu'il NE FAUT PAS faire
@@ -146,6 +162,7 @@ Texte d'entrée condensé :
 
 Fichiers créés :
   📋 src/scenarios/$ARGUMENTS[0].json
+  🖼️ public/generated/*.png (images AI)
   🎬 src/videos/[NomPascalCase].tsx
   📦 Root.tsx mis à jour
 
@@ -154,6 +171,9 @@ Vérification :
   Root.tsx   : ✅ Composition enregistrée
   BIBLE      : ✅ 5 Z-layers, camera, staging, visuels
 
-→ Pour prévisualiser : npm run dev
-→ Pour rendre en MP4 : /render [NomPascalCase]
+Rendu :
+  🎥 out/$ARGUMENTS[0]/v[N].mp4 ([taille])
+
+→ Pour prévisualiser dans Remotion Studio : npm run dev
+→ Pour re-rendre après modifications : /render [NomPascalCase]
 ```

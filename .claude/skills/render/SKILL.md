@@ -1,10 +1,10 @@
 ---
 name: render
-description: "Étape 3/3 — Render la vidéo et l'enregistrer dans le bon dossier"
+description: "Re-render une vidéo après modifications manuelles (le render est automatique dans create-animation et from-transcript)"
 argument-hint: "[NomComposant]"
 ---
 
-# Étape 3/3 — Render
+# Re-render une vidéo
 
 Tu render `$ARGUMENTS` en vidéo MP4.
 

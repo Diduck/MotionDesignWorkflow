@@ -26,13 +26,15 @@ Sinon, affiche le guide complet ci-dessous.
   │                                                                 │
   │  Étape 1 → /create-scenario nom "texte ou sujet"               │
   │  Étape 2 → /create-animation nom NomComposant                  │
-  │  Étape 3 → /render NomComposant                                │
+  │            (génère images AI + TSX + render MP4 automatique)    │
   │                                                                 │
   │  OPTION B : One-shot (tout automatique)                        │
   │                                                                 │
   │  /from-transcript nom "transcription ou sous-titres"            │
-  │  → crée le scénario + génère les images AI + crée le TSX       │
-  │    + vérifie TypeScript + enregistre dans Root.tsx              │
+  │  → scénario + images AI + TSX + vérification + render MP4      │
+  │                                                                 │
+  │  Le render MP4 est INCLUS — pas besoin de /render séparément.  │
+  │  /render reste dispo pour re-rendre après modifications.       │
   └─────────────────────────────────────────────────────────────────┘
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -55,15 +57,18 @@ Sinon, affiche le guide complet ci-dessous.
       Ex: /create-scenario immo-v2 "Le cashflow" agency-bold
 
   /create-animation [nom-scenario] [NomComposant]
-      Étape 2/3 — Transforme le JSON en composant TSX animé.
-      Génère automatiquement les images AI si le scénario en contient.
+      Étape 2/2 — Transforme le JSON en composant TSX animé.
+      Génère les images AI + crée le TSX + RENDER MP4 automatique.
       Ex: /create-animation crypto-hack CryptoHackV1
+      → images AI dans public/generated/
+      → src/videos/CryptoHackV1.tsx
+      → out/crypto-hack/v1.mp4
 
   /render [NomComposant]
-      Étape 3/3 — Render en MP4 (H.264, CRF 18).
-      Crée le dossier out/ et versionne automatiquement.
+      Re-render uniquement — après modifications manuelles du TSX.
+      Pas besoin en workflow normal (le render est inclus ci-dessus).
       Ex: /render CryptoHackV1
-      → out/crypto-hack/v1.mp4
+      → out/crypto-hack/v2.mp4
 
   ──── Direction artistique ──────────────────────────────────────────
 
@@ -155,20 +160,25 @@ Sinon, affiche le guide complet ci-dessous.
 
   ⚡ EXEMPLES RAPIDES
 
-  # Vidéo complète en une commande
+  # Vidéo complète en une commande (→ JSON + images + TSX + MP4)
   /from-transcript dopamine "La dopamine détruit ta motivation.
   Chaque notification te vole 23 minutes de concentration."
+  → out/dopamine/v1.mp4
 
-  # Avec un design template spécifique
+  # En deux étapes avec design template
   /create-scenario crypto-crash "FTX a perdu 32 milliards en 72h" crypto-narrator
   /create-animation crypto-crash CryptoCrashV1
+  → out/crypto-crash/v1.mp4 (render automatique)
+
+  # Re-rendre après modifications manuelles
   /render CryptoCrashV1
+  → out/crypto-crash/v2.mp4
 
   # Trouver de l'inspiration
   /scrape-pinterest 10 kinetic typography motion
   /analyse-motion all
 
-  # Prévisualiser
+  # Prévisualiser dans Remotion Studio
   npm run dev
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

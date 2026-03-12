@@ -1,6 +1,6 @@
 ---
 name: create-animation
-description: "Étape 2/3 — Transformer un scénario JSON en composant TSX animé avec des visuels riches"
+description: "Étape 2/2 — Scénario JSON → images AI → composant TSX → render MP4"
 argument-hint: "[nom-scenario] [NomComposant]"
 ---
 
@@ -413,10 +413,42 @@ Crée le dossier : `mkdir -p out/$ARGUMENTS[0]`
 
 Lance `npx tsc --noEmit` — corrige TOUTE erreur avant de terminer.
 
+## Étape H : Render MP4
+
+Le rendu est la dernière étape — le pipeline produit un MP4 prêt à l'emploi.
+
+### 1. Dossier de sortie
+
+```bash
+# Transforme le nom du scénario en kebab-case pour le dossier
+mkdir -p out/$ARGUMENTS[0]
+```
+
+### 2. Versioning
+
+Compte les `.mp4` existants dans `out/$ARGUMENTS[0]/` → version = count + 1
+
+### 3. Render
+
+```bash
+npx remotion render src/index.ts $ARGUMENTS[1] out/$ARGUMENTS[0]/v[N].mp4 --codec=h264 --crf=18
+```
+
+### 4. Vérification
+
+Vérifie que le fichier MP4 existe et affiche sa taille.
+
 ## TOUJOURS terminer par
 
 ```
-✓ Animation "$ARGUMENTS[1]" créée : src/videos/$ARGUMENTS[1].tsx
+✓ Animation "$ARGUMENTS[1]" terminée
+
+Fichiers :
+  📋 src/scenarios/$ARGUMENTS[0].json (scénario)
+  🖼️ public/generated/*.png (images AI)
+  🎬 src/videos/$ARGUMENTS[1].tsx (animation)
+  📦 Root.tsx mis à jour
+  🎥 out/$ARGUMENTS[0]/v[N].mp4 ([taille])
 
 Visuels utilisés :
   Scène 1 : [liste des composants visuels]
@@ -428,5 +460,6 @@ Techniques texte :
 
 BIBLE compliance : ✓ (5 Z-layers, camera wander, staging, follow-through, easing)
 
-Prochaine étape → /render $ARGUMENTS[1]
+→ Pour prévisualiser dans Remotion Studio : npm run dev
+→ Pour re-rendre après modifications : /render $ARGUMENTS[1]
 ```
