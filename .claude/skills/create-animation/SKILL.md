@@ -259,62 +259,84 @@ Quand le JSON dit `"color": "accent"`, résous vers la constante :
 - `"textDark"` → `TX_DARK`
 - `"#hex"` → utilise tel quel
 
-## Étape C-bis : Images AI — Générer et utiliser
+## Étape C-bis : Images AI — AUTOMATIQUE dans le pipeline
 
-Si le scénario contient des `imageAssets` ou des `visualElements` de type `ai-image` :
+La génération d'images fait partie intégrante du pipeline d'animation. Quand le scénario contient des `imageAssets`, tu DOIS les générer AVANT de créer le TSX.
 
-### 1. Générer les images AVANT le rendu
+### 1. GÉNÉRER LES IMAGES (obligatoire si imageAssets existe)
 
 ```bash
-# Générer avec GPU local (FLUX Schnell, RTX 4070)
-npx ts-node scripts/generate-assets.ts src/scenarios/$ARGUMENTS[0].json
-
-# Ou avec fal.ai (cloud, si pas de GPU)
-npx ts-node scripts/generate-assets.ts src/scenarios/$ARGUMENTS[0].json --backend fal
-
-# Ou avec HuggingFace (fallback)
-npx ts-node scripts/generate-assets.ts src/scenarios/$ARGUMENTS[0].json --backend huggingface
+# Exécute AUTOMATIQUEMENT — ne demande PAS au user de le faire
+HF_TOKEN=$(cat .env | grep HF_TOKEN | cut -d= -f2) npx ts-node scripts/generate-assets.ts src/scenarios/$ARGUMENTS[0].json --backend huggingface
 ```
 
-### 2. Utiliser dans le composant TSX
+Si la génération échoue, continue avec le TSX et ajoute un fallback placeholder.
 
-```tsx
-import { AnimatedImage } from "../lib/visuals";
+### 2. Types d'images et quand les utiliser
 
-// Dans Z2 d'une scène :
-<div style={{ position: "absolute", left: 300, top: 400 }}>
-  <AnimatedImage
-    src="generated/hero-brain.png"   // → staticFile("generated/hero-brain.png")
-    delay={4}
-    width={300}
-    height={300}
-    entrance="scale-rotate"          // ou: "mask-circle", "arc-entrance", "fade-float"
-    borderRadius="16px"              // ou "50%" pour cercle
-    shadow
-  />
-</div>
-```
+Les images AI ne sont PAS que des icônes. Voici les catégories :
 
-### 3. Entrées disponibles pour AnimatedImage
+| Catégorie | Exemple | Style de prompt | Entrance recommandé | objectFit |
+|-----------|---------|-----------------|---------------------|-----------|
+| **3D Icon** | Cerveau glossy, target, lock | "3D rendered [objet], glossy plastic, isolated transparent bg" | `scale-rotate` | `contain` |
+| **Flat Illustration** | Personnages, silhouettes, scènes | "Flat vector illustration, minimal geometric style, [sujet]" | `parallax-rise`, `fade-float` | `contain` |
+| **Photo moody** | Bureau sombre, ville nocturne, texture | "Dark moody photograph, [sujet], cinematic lighting, shallow DOF" | `ken-burns` | `cover` |
+| **Background texture** | Béton, bois, papier, gradient | "Seamless [matière] texture, high resolution, [mood]" | `ken-burns` (lent) | `cover` |
+| **Produit / objet** | Livre, téléphone, carte bancaire | "Product photography, [objet], studio lighting, white bg" | `arc-entrance`, `scale-rotate` | `contain` |
+| **Scène narrative** | Homme devant un écran, réunion | "Flat vector [scène], [palette du design], clean edges, transparent bg" | `parallax-rise`, `mask-circle` | `contain` |
+| **Data / chart 3D** | Graphique 3D, diagramme | "3D rendered [chart type], colorful bars, glossy, transparent bg" | `scale-up`, `slide-up` | `contain` |
+| **Ambiance / mood** | Particules, lumière, abstract | "Abstract [mood], particles, soft lighting, dark background" | `fade-float` | `cover` |
 
-| Entrance | Effet | Usage |
+### 3. Choisir l'entrance par STYLE d'image
+
+| Entrance | Pour quel type d'image | Effet |
 |---|---|---|
-| `scale-rotate` | Scale 0.3→1 + rotation -15→0° + blur | Icône 3D, produit |
-| `scale-up` | Scale 0→1 avec overshoot | Logo, badge |
-| `slide-up` | Slide Y +80→0 + fade | Photo, illustration |
-| `mask-circle` | Reveal circulaire depuis le centre | Portrait, photo hero |
-| `mask-horizontal` | Reveal horizontal symétrique | Image panoramique |
-| `fade-float` | Fade + léger float organique | Élément d'ambiance |
-| `arc-entrance` | Trajectoire en arc de cercle | Élément dynamique |
+| `scale-rotate` | Icônes 3D, produits isolés | Scale + rotation + blur → product landing |
+| `scale-up` | Logos, badges, petits éléments | Scale 0→1 avec overshoot |
+| `slide-up` | Illustrations, éléments informatifs | Glissement vertical naturel |
+| `mask-circle` | Portraits, photos hero rondes | Reveal circulaire cinématique |
+| `mask-diamond` | Éléments luxe, graphiques stylisés | Reveal en losange, premium |
+| `mask-hexagon` | Tech, data, sci-fi | Reveal hexagonal futuriste |
+| `mask-horizontal` | Bannières, panoramas, photos larges | Reveal horizontal symétrique |
+| `ken-burns` | **Photos moody, backgrounds, ambiance** | Slow zoom cinématique continu |
+| `parallax-rise` | Illustrations de scènes, personnages | Rise + blur → profondeur |
+| `fade-float` | Textures, éléments d'ambiance légers | Fade doux + flottement organique |
+| `arc-entrance` | Produits, éléments dynamiques | Arc de cercle → dynamisme |
+| `glitch-in` | Crypto, tech, edgy content | Glitch frames → apparition |
+| `split-doors` | Reveals dramatiques, moments forts | Split vertical comme des portes |
 
-### 4. Si l'image n'existe pas encore
-
-Ajoute un commentaire TODO dans le code pour que le user sache qu'il faut générer :
+### 4. Props avancées d'AnimatedImage
 
 ```tsx
-// TODO: run `npx ts-node scripts/generate-assets.ts src/scenarios/$ARGUMENTS[0].json`
-// This will generate public/generated/hero-brain.png from the scenario's imageAssets
+<AnimatedImage
+  src="generated/hero-brain.png"   // chemin staticFile
+  delay={4}
+  width={300} height={300}
+  entrance="scale-rotate"
+  objectFit="contain"              // "contain" pour icônes, "cover" pour photos
+  borderRadius="16px"              // "50%" = cercle
+  shadow                           // ombre portée
+  tint="rgba(0,0,0,0.3)"          // overlay sombre sur les photos moody
+  colorize                         // transition grayscale → color
+  kenBurns={{ zoomFrom: 1.0, zoomTo: 1.15, panX: 30, panY: -20 }}  // pour ken-burns
+/>
 ```
+
+### 5. Placement sur les Z-layers
+
+| Layer | Types d'images adaptés | Parallax |
+|-------|----------------------|----------|
+| **Z0** | Photos moody full-bleed (ken-burns), textures | 0.15x, blur 4px |
+| **Z1** | Illustrations d'ambiance, éléments décoratifs | 0.3x, blur 1px |
+| **Z2** | **Icônes 3D, illustrations narratives, produits** | 0.55x, sharp |
+| **Z4** | Petits éléments bokeh, particules | -0.3x, blur 3px |
+
+### 6. Images dans le design template
+
+Si le scénario référence un `designTemplate`, LIS le fichier `.md` correspondant :
+- Il contient des **prompts AI exacts** pour les images de ce style
+- Utilise CES prompts dans les `imageAssets` du scénario — ils sont testés et calibrés
+- Adapte le sujet dans le prompt mais garde le style (glossy 3D, flat vector, moody photo, etc.)
 
 ## Étape D : Mapper les techniques texte du JSON
 

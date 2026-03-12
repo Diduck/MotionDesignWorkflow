@@ -69,11 +69,30 @@ Fichier : `src/scenarios/$ARGUMENTS[0].json`
   "imageAssets": [
     {
       "id": "hero-brain",
+      "category": "3d-icon",
       "prompt": "3D rendered brain icon, glossy plastic material, vibrant colors, isolated on transparent background, clean studio lighting, 512x512, PNG",
       "filename": "hero-brain.png",
       "width": 512,
       "height": 512,
       "usage": "Scene 1, Z2 layer, AnimatedImage entrance scale-rotate"
+    },
+    {
+      "id": "moody-desk",
+      "category": "photo-moody",
+      "prompt": "Dark moody photograph of a minimalist desk workspace at night, single warm lamp, shallow depth of field, cinematic lighting, 1080x720",
+      "filename": "moody-desk.jpg",
+      "width": 1080,
+      "height": 720,
+      "usage": "Scene 2, Z0 layer, ken-burns background with tint"
+    },
+    {
+      "id": "flat-businessman",
+      "category": "flat-illustration",
+      "prompt": "Flat vector illustration of a businessman silhouette, minimal geometric style, dark monochromatic purple palette, clean edges, transparent background, PNG",
+      "filename": "flat-businessman.png",
+      "width": 512,
+      "height": 768,
+      "usage": "Scene 2, Z2 layer, parallax-rise entrance"
     }
   ],
 
@@ -236,6 +255,72 @@ Exemples de combinaisons par type de scène :
 | Solution succès | `IconCheck` + `BarChart` ascendant + `StatBadge` |
 | Solution argent | `IconMoney` + `LineGraph` montant + `ProgressRing` vert |
 | CTA | `IconTarget` + `StarBurst` + `PulsingOrb` |
+
+## Phase 2b : Images AI — Définir les assets visuels
+
+Chaque scénario DOIT considérer si des images AI enrichiraient les scènes. Ce n'est PAS optionnel pour les vidéos avec des sujets concrets.
+
+### Quand ajouter des imageAssets
+
+| Le scénario parle de... | Image(s) à générer |
+|--------------------------|-------------------|
+| **Un concept abstrait** (liberté, stress, succès) | Illustration flat / silhouette + ambiance moody |
+| **Des objets concrets** (argent, maison, cerveau) | Icône 3D glossy + photo moody d'ambiance |
+| **Des personnes** (investisseur, entrepreneur) | Flat illustration de silhouettes / personnages |
+| **Un lieu** (bureau, ville, nature) | Photo moody cinématique en ken-burns |
+| **De la data/tech** (graphiques, code, crypto) | Chart 3D + texture tech |
+| **Un produit** (app, livre, service) | Product photography isolée |
+
+### Catégories d'images
+
+```json
+"imageAssets": [
+  // 🔴 3D ICON — Objet isolé, glossy, plastique
+  {
+    "category": "3d-icon",
+    "prompt": "3D rendered [OBJET], glossy plastic material, [COULEUR] tones, emoji-style, isolated on transparent background, clean studio lighting, no shadows, 512x512, PNG"
+  },
+  // 🔵 PHOTO MOODY — Ambiance cinématique, fond
+  {
+    "category": "photo-moody",
+    "prompt": "Dark moody photograph of [SUJET], cinematic lighting, shallow depth of field, [MOOD] atmosphere, film grain, 1080x720"
+  },
+  // 🟢 FLAT ILLUSTRATION — Personnages, scènes
+  {
+    "category": "flat-illustration",
+    "prompt": "Flat vector illustration, [SUJET], minimal geometric style, [PALETTE] color palette, clean edges, no face detail, transparent background, PNG"
+  },
+  // 🟡 PRODUCT — Objet réaliste, studio
+  {
+    "category": "product",
+    "prompt": "Product photography of [OBJET], studio lighting, soft shadows, clean white/transparent background, high detail, 512x512, PNG"
+  },
+  // 🟣 TEXTURE — Background, ambiance
+  {
+    "category": "texture",
+    "prompt": "Seamless [MATIÈRE] texture, [MOOD], high resolution, subtle grain, 1080x1080"
+  },
+  // ⚫ SCENE NARRATIVE — Scène illustrée complète
+  {
+    "category": "scene-narrative",
+    "prompt": "Flat vector illustration of [SCÈNE COMPLÈTE], [PALETTE], clean vector style, compositional balance, transparent background, 1024x768, PNG"
+  }
+]
+```
+
+### Règles de prompt pour chaque catégorie
+
+1. **3D Icon** : toujours "isolated on transparent background" + "glossy plastic" + "512x512"
+2. **Photo moody** : toujours "cinematic lighting" + "shallow DOF" + taille 1080x720 (format paysage)
+3. **Flat illustration** : toujours "minimal geometric" + "clean edges" + "transparent background"
+4. **Product** : toujours "studio lighting" + "clean background"
+5. **Texture** : toujours "seamless" + "high resolution" + taille carrée (1080x1080)
+6. **Scène narrative** : toujours palette du design template + "transparent background"
+
+### Si un design template existe
+
+Lis `src/designs/$ARGUMENTS[2].md` — il contient des **prompts AI testés** pour ce style visuel.
+Réutilise le style (glossy, flat vector, moody, etc.) mais adapte le sujet au contenu de la transcription.
 
 ## Phase 3 : Garantir la variété
 

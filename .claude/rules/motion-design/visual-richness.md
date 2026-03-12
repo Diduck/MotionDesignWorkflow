@@ -15,9 +15,17 @@ paths:
 4. **`camera`** — Comportement complet (enter, during, exit)
 5. **`postProcess`** — Stack d'effets (grain, vignette minimum)
 
+### Images AI — obligatoires quand le sujet le permet
+6. **`imageAssets`** — Au moins 1 image AI par vidéo qui traite d'un sujet concret
+   - 3D icons pour les objets (cerveau, cible, maison, etc.)
+   - Photos moody en Z0 ken-burns pour l'ambiance
+   - Flat illustrations pour les scènes humaines / narratives
+   - La génération est **automatique** dans le pipeline create-animation
+
 ### Anti-répétition sur le scénario entier
 - Aucun `textRevealTechnique` en double
 - Aucun `visualElement.type` principal en double entre scènes consécutives
+- Aucune `entrance` d'AnimatedImage identique entre 2 scènes consécutives
 - Layouts variés entre scènes
 - Backgrounds alternés (dark → light → dark)
 
@@ -36,8 +44,19 @@ Chaque fichier vidéo doit importer depuis :
 - `../lib/visuals` — Au moins 2 composants visuels différents
 - `../lib/toolkit` — Au moins 1 composant text reveal (si utilisé dans le JSON)
 
+### Images AI dans le TSX
+- Utilise `<AnimatedImage>` de `visuals.tsx` pour toutes les images générées
+- `objectFit="contain"` pour les icônes/illustrations, `"cover"` pour les photos/textures
+- Photos moody en Z0 avec `entrance="ken-burns"` + `tint` sombre
+- 3D icons en Z2 avec `entrance="scale-rotate"` ou `"arc-entrance"`
+- Flat illustrations en Z2 avec `entrance="parallax-rise"` ou `"mask-circle"`
+- Si l'image n'existe pas encore, le composant gèrera le fallback (staticFile absent)
+
 ### Interdit
 - ❌ Scène avec SEULEMENT du texte et des effets post-process
 - ❌ Même icône dans 2 scènes consécutives
+- ❌ Même entrance d'AnimatedImage dans 2 scènes consécutives
 - ❌ Plus de 5 textBlocks par scène (surcharge visuelle)
 - ❌ Texte sans élément visuel d'accompagnement dans Z2
+- ❌ Plus de 2 images AI par scène (mélanger avec composants SVG)
+- ❌ Vidéo sur un sujet concret sans aucune image AI (les SVG simples ne suffisent pas)

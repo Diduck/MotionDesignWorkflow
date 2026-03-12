@@ -42,6 +42,18 @@ Exécute mentalement `/create-scenario` avec le contenu extrait :
   - Techniques variées (aucun doublon)
   - Données → data-viz (stats → ProgressRing, tendances → LineGraph, etc.)
 
+### Étape 2b — Générer les images AI (si imageAssets dans le scénario)
+
+Si le scénario contient des `imageAssets`, **génère-les automatiquement** :
+
+```bash
+# Génère toutes les images du scénario vers public/generated/
+HF_TOKEN=$(grep HF_TOKEN .env | cut -d= -f2) npx ts-node scripts/generate-assets.ts src/scenarios/$ARGUMENTS[0].json --backend huggingface
+```
+
+Vérifie que les fichiers existent dans `public/generated/` avant de passer à l'étape suivante.
+Si la génération échoue, continue quand même — le TSX utilisera les composants SVG en fallback.
+
 ### Étape 3 — Créer l'animation
 
 Exécute mentalement `/create-animation` :
@@ -49,7 +61,8 @@ Exécute mentalement `/create-animation` :
 - Crée `src/videos/[NomPascalCase].tsx`
 - **5 Z-layers** avec parallax
 - **Camera wander** noise2D
-- **Composants visuels** de `visuals.tsx` dans Z2
+- **Composants visuels** de `visuals.tsx` dans Z2 (y compris `AnimatedImage` pour les images AI)
+- **Images AI** : utilise `<AnimatedImage src="generated/{id}.png" entrance="..." objectFit="..." />`
 - **Composants texte** de `toolkit.tsx` dans Z3
 - **Post-process** dans chaque scène
 - Enregistre dans `src/Root.tsx`
@@ -80,17 +93,30 @@ Résultat : "Saviez-vous que 90% des investisseurs immobiliers ne calculent pas 
 Transcription : "Saviez-vous que 90% des investisseurs immobiliers ne calculent pas leur cashflow avant d'acheter ?"
 
 Scène 1 (Hook) :
-  Texte : "L'erreur que" (setup) + "90%" (accent) + "des acheteurs" (support) + "FONT" (impact)
-  Visuels : ProgressRing(90%) + IconWarning + ExpandingRing
+  Texte : "L'erreur que" (setup) + "90%" (accent) + "des acheteurs" (support)
+  Visuels SVG : ProgressRing(90%) + IconWarning + ExpandingRing
+  Image AI : 3D rendered house icon, glossy red plastic → entrance scale-rotate, Z2
 
 Scène 2 (Problem) :
-  Texte : "investir sans" (setup) + "CASHFLOW" (accent) + "c'est perdre" (support) + "CHAQUE MOIS" (impact)
-  Visuels : LineGraph(descendant) + IconArrowTrend(down) + BarChart(décroissant)
+  Texte : "investir sans" (setup) + "CASHFLOW" (accent) + "c'est perdre" (support)
+  Visuels SVG : LineGraph(descendant) + IconArrowTrend(down)
+  Image AI : Dark moody photo of empty wallet on desk → entrance ken-burns, Z0 (background)
+  Image AI : Flat illustration of stressed businessman silhouette → entrance parallax-rise, Z2
 
 Scène 3 (Solution) :
-  Texte : "calcule avant" (setup) + "d'acheter" (support) + "LA RENTABILITÉ" (accent)
-  Visuels : IconCheck + IconTarget + StatBadge("ROI", "12%")
+  Texte : "calcule avant" (setup) + "LA RENTABILITÉ" (accent)
+  Visuels SVG : IconCheck + StatBadge("ROI", "12%")
+  Image AI : 3D rendered calculator icon, glossy green → entrance arc-entrance, Z2
 ```
+
+### Principes pour les images AI dans le scénario
+
+1. **Au moins 1 image AI par vidéo** — enrichit visuellement au-delà des SVG
+2. **Photo moody en Z0** — background cinématique en ken-burns, donne de la profondeur
+3. **Icône 3D en Z2** — plus riche visuellement que les icônes SVG simples
+4. **Illustration flat en Z2** — pour les concepts humains (personnages, scènes)
+5. **Pas plus de 2 images AI par scène** — sinon trop lourd, mélanger avec SVG
+6. **Le style des images doit coller au design template** — si le template est "glossy 3D", les images aussi
 
 ### Principes de condensation
 1. **Max 4 blocs de texte par scène** — chaque mot compte

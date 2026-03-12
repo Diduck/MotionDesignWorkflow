@@ -214,52 +214,106 @@ Le texte seul = amateur. Les vidéos premium combinent texte + éléments visuel
 
 ## Images générées — Pipeline AI
 
+### 6 catégories d'images AI
+
+| Catégorie | Quand | Prompt type | Entrance | objectFit | Layer |
+|-----------|-------|-------------|----------|-----------|-------|
+| **3D Icon** | Objet concret à illustrer (cerveau, cible, cadenas) | "3D rendered [objet], glossy plastic, isolated transparent bg, 512x512" | `scale-rotate`, `arc-entrance` | `contain` | Z2 |
+| **Photo moody** | Background cinématique, ambiance | "Dark moody photograph, [sujet], cinematic lighting, shallow DOF, 1080x720" | `ken-burns` | `cover` | Z0 |
+| **Flat illustration** | Personnages, scènes humaines, concepts | "Flat vector illustration, [sujet], minimal geometric, [palette], transparent bg" | `parallax-rise`, `fade-float` | `contain` | Z2 |
+| **Product** | Objet réaliste, studio shot | "Product photography, [objet], studio lighting, transparent bg, 512x512" | `scale-rotate`, `arc-entrance` | `contain` | Z2 |
+| **Texture** | Fond matière, ambiance tactile | "Seamless [matière] texture, [mood], 1080x1080" | `ken-burns` (lent) | `cover` | Z0 |
+| **Scène narrative** | Illustration complète d'une situation | "Flat vector [scène], [palette du design], clean edges, transparent bg, 1024x768" | `parallax-rise`, `mask-circle` | `contain` | Z2 |
+
 ### Quand utiliser des images AI vs des composants SVG
 
-| Besoin | Solution |
-|--------|----------|
-| Icône simple (check, warning, flèche) | Composant SVG de `visuals.tsx` |
-| Icône 3D réaliste (cerveau glossy, cible 3D) | Image AI générée |
-| Illustration plate (personnages, scènes) | Image AI générée |
-| Photo de fond / ambiance | Image AI générée |
-| Graphe / data-viz animé | Composant SVG de `visuals.tsx` |
-| Texture / pattern | CSS ou SVG en code |
+| Besoin | Solution | Pourquoi |
+|--------|----------|----------|
+| Icône simple (check, warning, flèche) | SVG de `visuals.tsx` | Animable finement, léger |
+| **Icône 3D réaliste** (cerveau glossy, cible 3D) | **Image AI** (`3d-icon`) | Impossible en SVG, richesse visuelle |
+| **Personnages / silhouettes** | **Image AI** (`flat-illustration`) | Trop complexe en SVG |
+| **Photo d'ambiance / fond** | **Image AI** (`photo-moody`) | Ken-burns cinématique, profondeur |
+| **Produit / objet réaliste** | **Image AI** (`product`) | Détail photo impossible en code |
+| **Texture de fond** | **Image AI** (`texture`) | Richesse matière |
+| Graphe / data-viz animé | SVG de `visuals.tsx` | Doit être animé frame par frame |
+| Pattern géométrique simple | CSS/SVG en code | Plus net, vectoriel |
 
-### Pipeline de génération
+### Pipeline de génération — AUTOMATIQUE
 
 ```
-1. Scénario JSON contient "imageAssets" avec les prompts
-2. `npm run generate src/scenarios/mon-scenario.json` → public/generated/*.png
-3. TSX utilise <AnimatedImage src="generated/brain.png" /> de visuals.tsx
-4. Remotion sert les images via staticFile()
+1. /create-scenario  →  JSON contient "imageAssets" avec prompts AI
+2. /create-animation →  Génère les images AUTOMATIQUEMENT (HF API)
+                         npx ts-node scripts/generate-assets.ts scenario.json --backend huggingface
+                         → public/generated/*.png
+3. TSX utilise        →  <AnimatedImage src="generated/brain.png" entrance="scale-rotate" />
+4. Remotion sert      →  staticFile("generated/brain.png")
 ```
+
+La génération d'images est **intégrée au pipeline create-animation** — pas un step séparé.
 
 ### 3 backends disponibles
 
 | Backend | Commande | Quand |
 |---------|----------|-------|
-| **Local** (FLUX Schnell, RTX 4070) | `npm run generate` | Défaut, rapide, gratuit |
-| **fal.ai** (cloud) | `npm run generate:fal` | Si pas de GPU |
-| **HuggingFace API** | `npm run generate:hf` | Fallback léger |
+| **HuggingFace API** | `--backend huggingface` | **Défaut** — rapide, fiable, token dans .env |
+| **Local** (FLUX Schnell, RTX 4070) | `--backend local` | Si modèle téléchargé (~12GB VRAM) |
+| **fal.ai** (cloud) | `--backend fal` | Si clé API fal.ai configurée |
 
-### AnimatedImage — le composant pour afficher les images
+### AnimatedImage — 13 entrances pour tous les styles
 
 ```tsx
-<AnimatedImage
-  src="generated/brain-icon.png"  // chemin dans public/
-  delay={4}                        // frames avant l'apparition
-  width={300} height={300}
-  entrance="scale-rotate"          // animation d'entrée
-  borderRadius="50%"               // forme circulaire
-  shadow                           // ombre portée
-/>
+// 3D Icon (Z2) — scale avec rotation et blur
+<AnimatedImage src="generated/brain-3d.png" entrance="scale-rotate"
+  width={300} height={300} delay={4} shadow />
+
+// Photo moody background (Z0) — ken-burns cinématique
+<AnimatedImage src="generated/moody-desk.jpg" entrance="ken-burns"
+  width={1080} height={1920} objectFit="cover" tint="rgba(0,0,0,0.3)"
+  kenBurns={{ zoomFrom: 1.0, zoomTo: 1.15, panX: 30, panY: -20 }} />
+
+// Flat illustration (Z2) — rise avec parallax
+<AnimatedImage src="generated/businessman.png" entrance="parallax-rise"
+  width={400} height={600} delay={6} />
+
+// Product (Z2) — arc dynamique
+<AnimatedImage src="generated/calculator.png" entrance="arc-entrance"
+  width={250} height={250} delay={8} shadow borderRadius="16px" />
+
+// Portrait (Z2) — reveal circulaire
+<AnimatedImage src="generated/avatar.png" entrance="mask-circle"
+  width={200} height={200} borderRadius="50%" />
+
+// Tech/crypto (Z2) — glitch
+<AnimatedImage src="generated/crypto-chart.png" entrance="glitch-in"
+  width={350} height={250} delay={4} />
+
+// Grayscale → color transition
+<AnimatedImage src="generated/success.png" entrance="scale-up"
+  width={300} height={300} colorize delay={6} />
 ```
 
-Entrées : `scale-rotate`, `scale-up`, `slide-up`, `mask-circle`, `mask-horizontal`, `fade-float`, `arc-entrance`
+| Entrance | Quand | Effet |
+|----------|-------|-------|
+| `scale-rotate` | 3D icons, produits | Scale + rotation + blur |
+| `scale-up` | Logos, badges | Scale 0→1 overshoot |
+| `slide-up` | Illustrations informatives | Glissement vertical |
+| `mask-circle` | Portraits, hero circulaires | Reveal circulaire |
+| `mask-diamond` | Éléments luxe, graphiques | Reveal en losange |
+| `mask-hexagon` | Tech, data, sci-fi | Reveal hexagonal |
+| `mask-horizontal` | Bannières, panoramas | Reveal horizontal |
+| `ken-burns` | **Photos moody, backgrounds** | Zoom cinématique lent |
+| `parallax-rise` | **Illustrations, personnages** | Rise + blur profondeur |
+| `fade-float` | Textures, ambiance légère | Fade + float organique |
+| `arc-entrance` | Produits, éléments dynamiques | Arc de cercle |
+| `glitch-in` | Crypto, tech, edgy | Glitch frames |
+| `split-doors` | Reveals dramatiques | Split vertical |
 
 ### Bonnes pratiques pour les prompts
 
-- **Fond transparent** : toujours ajouter "isolated on transparent background, PNG"
-- **Taille cohérente** : 512x512 pour les icônes, 1024x1024 pour les illustrations
-- **Style cohérent** : "glossy 3D plastic" OU "flat vector minimal" — pas de mélange
-- **Pas de texte** : les modèles génèrent mal le texte, utilise les composants texte
+- **3D Icons** : "glossy plastic material" + "isolated on transparent background" + "512x512, PNG"
+- **Photos moody** : "cinematic lighting" + "shallow depth of field" + "film grain" + "1080x720"
+- **Flat illustrations** : "minimal geometric style" + "clean edges" + "transparent background, PNG"
+- **Products** : "studio lighting" + "soft shadows" + "transparent background"
+- **JAMAIS de texte dans les prompts** — les modèles génèrent mal le texte, utilise les composants texte
+- **Style cohérent par vidéo** — si le design est "glossy 3D", TOUTES les images sont glossy 3D
+- **Si design template** — réutilise les prompts du template `.md`, adapte juste le sujet

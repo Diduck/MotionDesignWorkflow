@@ -732,6 +732,22 @@ export const StarBurst: React.FC<{
  *   entrance="mask-circle"
  * />
  */
+// ─── Image entrance types ───────────────────────────────────────────────
+type ImageEntrance =
+  | "scale-rotate"     // Scale 0.3→1 + rotation + blur (icônes 3D, produits)
+  | "scale-up"         // Scale 0→1 avec overshoot (logos, badges)
+  | "slide-up"         // Slide Y + fade (photos, illustrations)
+  | "mask-circle"      // Reveal circulaire (portraits, hero photos)
+  | "mask-horizontal"  // Reveal horizontal symétrique (panoramas, bannières)
+  | "mask-diamond"     // Reveal en losange (éléments graphiques, luxe)
+  | "mask-hexagon"     // Reveal hexagonal (tech, data, sci-fi)
+  | "fade-float"       // Fade + float organique (ambiance, textures)
+  | "arc-entrance"     // Trajectoire en arc (dynamique, produit landing)
+  | "ken-burns"        // Slow zoom + pan cinématique (photos moody, bg images)
+  | "parallax-rise"    // Rise from below + parallax depth (illustrations, scènes)
+  | "glitch-in"        // Glitch/offset reveal (tech, crypto, edgy)
+  | "split-doors";     // Split vertical reveal like doors opening (reveals, drama)
+
 export const AnimatedImage: React.FC<{
   /** Path relative to public/ (for staticFile) OR external URL if isExternal */
   src: string;
@@ -741,7 +757,7 @@ export const AnimatedImage: React.FC<{
   width: number;
   height: number;
   /** Entrance animation style */
-  entrance?: "scale-rotate" | "scale-up" | "slide-up" | "mask-circle" | "mask-horizontal" | "fade-float" | "arc-entrance";
+  entrance?: ImageEntrance;
   /** Spring config for entrance */
   springConfig?: SpringConfig;
   /** Continuous floating after entrance */
@@ -754,12 +770,21 @@ export const AnimatedImage: React.FC<{
   shadow?: boolean;
   /** Opacity at rest (after entrance) */
   restOpacity?: number;
+  /** How the image fills its container */
+  objectFit?: "contain" | "cover" | "fill";
+  /** Ken-Burns zoom direction and intensity */
+  kenBurns?: { zoomFrom?: number; zoomTo?: number; panX?: number; panY?: number };
+  /** Tint/overlay color on the image (useful for moody photos) */
+  tint?: string;
+  /** Grayscale → color transition (0-1, where 0 = grayscale, 1 = full color) */
+  colorize?: boolean;
   style?: React.CSSProperties;
 }> = ({
   src, isExternal = false, delay = 0, width, height,
   entrance = "scale-rotate", springConfig = { stiffness: 60, damping: 16, mass: 1.2 },
   float: doFloat = true, seed = "img", borderRadius = 0,
-  shadow = false, restOpacity = 1, style,
+  shadow = false, restOpacity = 1, objectFit = "contain",
+  kenBurns, tint, colorize = false, style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -770,11 +795,15 @@ export const AnimatedImage: React.FC<{
   const floatY = doFloat && p > 0.8 ? noise2D(`${seed}y`, frame * 0.005, 0.5) * 6 : 0;
   const floatRot = doFloat && p > 0.8 ? noise2D(`${seed}r`, frame * 0.004, 0.3) * 2 : 0;
 
+  // Colorize effect (grayscale → color transition)
+  const grayScale = colorize ? interpolate(p, [0, 0.6, 1], [1, 0.3, 0], { extrapolateRight: "clamp" }) : 0;
+
   // Entrance transforms
   let transform = "";
   let opacity = 1;
   let clipPath: string | undefined;
   let filter: string | undefined;
+  let imgTransform: string | undefined;  // separate transform for the <Img> itself (ken-burns)
 
   switch (entrance) {
     case "scale-rotate": {
@@ -812,6 +841,20 @@ export const AnimatedImage: React.FC<{
       transform = `translate(${floatX}px, ${floatY}px)`;
       break;
     }
+    case "mask-diamond": {
+      const r = interpolate(p, [0, 1], [0, 75], { extrapolateRight: "clamp" });
+      clipPath = `polygon(50% ${50 - r}%, ${50 + r}% 50%, 50% ${50 + r}%, ${50 - r}% 50%)`;
+      opacity = restOpacity;
+      transform = `translate(${floatX}px, ${floatY}px)`;
+      break;
+    }
+    case "mask-hexagon": {
+      const r = interpolate(p, [0, 1], [0, 52], { extrapolateRight: "clamp" });
+      clipPath = `polygon(50% ${50 - r}%, ${50 + r * 0.87}% ${50 - r * 0.5}%, ${50 + r * 0.87}% ${50 + r * 0.5}%, 50% ${50 + r}%, ${50 - r * 0.87}% ${50 + r * 0.5}%, ${50 - r * 0.87}% ${50 - r * 0.5}%)`;
+      opacity = restOpacity;
+      transform = `translate(${floatX}px, ${floatY}px)`;
+      break;
+    }
     case "fade-float": {
       opacity = interpolate(p, [0, 0.5], [0, restOpacity], { extrapolateRight: "clamp" });
       const y = interpolate(p, [0, 1], [30, 0], { extrapolateRight: "clamp" });
@@ -826,26 +869,92 @@ export const AnimatedImage: React.FC<{
       transform = `translate(${arcX + floatX}px, ${arcY + floatY}px) rotate(${floatRot}deg)`;
       break;
     }
+    case "ken-burns": {
+      const kb = kenBurns ?? { zoomFrom: 1.0, zoomTo: 1.15, panX: 30, panY: -20 };
+      const progress = Math.max(0, frame - delay) / fps;  // time in seconds
+      const zf = kb.zoomFrom ?? 1.0;
+      const zt = kb.zoomTo ?? 1.15;
+      // Continuous slow zoom (not spring-based, deliberately linear for cinematic feel)
+      const z = zf + (zt - zf) * Math.min(progress / 4, 1);  // 4s to reach target zoom
+      const px = (kb.panX ?? 30) * Math.min(progress / 4, 1);
+      const py = (kb.panY ?? -20) * Math.min(progress / 4, 1);
+      opacity = interpolate(p, [0, 0.3], [0, restOpacity], { extrapolateRight: "clamp" });
+      transform = `translate(${floatX}px, ${floatY}px)`;
+      imgTransform = `scale(${z}) translate(${px}px, ${py}px)`;
+      break;
+    }
+    case "parallax-rise": {
+      const rise = interpolate(p, [0, 1], [120, 0], { extrapolateRight: "clamp", easing: eOut });
+      const s = interpolate(p, [0, 1], [0.85, 1], { extrapolateRight: "clamp" });
+      opacity = interpolate(p, [0, 0.2], [0, restOpacity], { extrapolateRight: "clamp" });
+      const bl = interpolate(p, [0, 0.4, 1], [4, 1, 0], { extrapolateRight: "clamp" });
+      transform = `translateY(${rise + floatY}px) scale(${s}) translate(${floatX}px, 0)`;
+      filter = bl > 0.1 ? `blur(${bl}px)` : undefined;
+      break;
+    }
+    case "glitch-in": {
+      const fl = Math.max(0, frame - delay);
+      const glitchPhase = fl < 6;  // first 6 frames = glitch
+      if (glitchPhase) {
+        const offX = (random(`${seed}gx${fl}`) - 0.5) * 40;
+        const offY = (random(`${seed}gy${fl}`) - 0.5) * 20;
+        const sliceH = 20 + random(`${seed}gh${fl}`) * 60;
+        const sliceY = random(`${seed}gs${fl}`) * 100;
+        clipPath = `inset(${sliceY}% 0 ${100 - sliceY - sliceH}% 0)`;
+        transform = `translate(${offX}px, ${offY}px)`;
+        opacity = fl % 2 === 0 ? restOpacity : restOpacity * 0.6;
+      } else {
+        opacity = restOpacity;
+        transform = `translate(${floatX}px, ${floatY}px)`;
+        clipPath = undefined;
+      }
+      break;
+    }
+    case "split-doors": {
+      const reveal = interpolate(p, [0, 1], [50, 0], { extrapolateRight: "clamp", easing: eOut });
+      clipPath = `inset(${reveal}% 0 ${reveal}% 0)`;  // vertical split (top/bottom)
+      opacity = restOpacity;
+      transform = `translate(${floatX}px, ${floatY}px)`;
+      break;
+    }
   }
+
+  // Build filter string
+  const filters: string[] = [];
+  if (filter) filters.push(filter);
+  if (grayScale > 0.01) filters.push(`grayscale(${grayScale})`);
+  const finalFilter = filters.length > 0 ? filters.join(" ") : undefined;
 
   const imgSrc = isExternal ? src : staticFile(src);
 
   return (
     <div style={{
-      width, height, transform, opacity, clipPath, filter,
+      width, height, transform, opacity, clipPath, filter: finalFilter,
       transformOrigin: "center",
       borderRadius,
       overflow: "hidden",
       boxShadow: shadow ? "0 8px 32px rgba(0,0,0,0.4)" : undefined,
+      position: "relative",
       ...style,
     }}>
       <Img
         src={imgSrc}
         style={{
           width: "100%", height: "100%",
-          objectFit: "contain",
+          objectFit,
+          transform: imgTransform,
+          transformOrigin: "center",
         }}
       />
+      {/* Tint overlay for moody photos */}
+      {tint && (
+        <div style={{
+          position: "absolute", inset: 0,
+          background: tint,
+          mixBlendMode: "multiply",
+          pointerEvents: "none",
+        }} />
+      )}
     </div>
   );
 };
