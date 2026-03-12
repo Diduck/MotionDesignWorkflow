@@ -1,5 +1,7 @@
 # Dark Leather Iris — Design Template
 
+**Visual type:** `ai-image` — 3D faceless humanoid figure
+
 **Mood:** Conspiratorial → Empowering. Mystery that resolves into clarity. Like being let in on a secret.
 Dual-polarity kinetic typography alternating dark leather scenes (tension/mystery) with bright spotlight scenes (release/empowerment). The red eye icon is the structural spine — it opens as a transition, closes between beats, and emits a laser beam as the dramatic apex.
 

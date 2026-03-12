@@ -1,5 +1,7 @@
 # Editorial Grid Burst
 
+**Visual type:** `ai-image` — Full-bleed photos, product renders, flat illustrations
+
 **Mood:** Authoritative editorial meets social-media urgency. Magazine journalism typography with TikTok/Reels pacing. Red palette signals alert and importance. Warm, tactile, grid-based — a notebook page near a window.
 
 **Source analysis:** `references/pinterest/analyses/editorial-grid-burst.json`

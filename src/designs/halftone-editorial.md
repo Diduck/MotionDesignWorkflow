@@ -1,5 +1,7 @@
 # Brand Editorial Halftone
 
+**Visual type:** `ai-image` — Product photos, editorial cutouts
+
 **Mood:** Editorial magazine sophistication — cream paper, massive condensed type, risograph chromatic aberration, halftone print heritage, and warm narrative authority.
 
 ---

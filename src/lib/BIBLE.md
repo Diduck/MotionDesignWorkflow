@@ -14,10 +14,22 @@ Un design template NE PEUT JAMAIS overrider ces règles.
 7. **LightLeak + ScanLineFlash** — TOUJOURS
 8. **ChromaticAberration sur mot accent** — TOUJOURS
 9. **Safe zone texte** : left≥80px, right≥80px, top≥120px, bottom≥120px — TOUJOURS
-10. **IMAGE-FIRST** : 60-70% visuels, 30-40% texte, min 2 images AI — TOUJOURS
+10. **VISUAL-FIRST** : 60-70% visuels, 30-40% texte, min 3-5 visuels hero — TOUJOURS
 
-**Le template guide UNIQUEMENT** : palette, typo, style d'images AI.
+**Le template guide UNIQUEMENT** : palette, typo, style visuel (AI ou vectoriel).
 **Le template NE guide JAMAIS** : camera, parallax, effets, composition.
+
+### Visuels hero : IMAGES AI ou VECTORIEL selon le template
+
+Les visuels hero ne sont PAS toujours des images AI générées. Le type dépend du template :
+
+| Type de template | Visuels hero | Exemples |
+|-----------------|-------------|----------|
+| **Image AI** | Photos, 3D renders, illustrations générées | glass-shatter, minimal-brain, desk-grid, grid-burst |
+| **Vectoriel** | SVG codés, formes CSS, shapes complexes | crypto-narrator, olive-network, velvet-throne, mono-blob |
+| **Mixte** | Certaines images AI + certains SVG | agency-bold, golden-hustle, pitch-reel |
+
+**Règle** : chaque scène a 1-2 visuels hero (300-500px). Que ce soit une image AI (AnimatedImage) ou un SVG codé complexe (custom component), c'est le template qui décide le MEDIUM, pas la BIBLE.
 
 ---
 
@@ -114,24 +126,39 @@ En motion design, la réalité est ennuyeuse. Exagère tout.
 
 ---
 
-## IMAGE-FIRST — La vidéo raconte par les images
+## VISUAL-FIRST — La vidéo raconte par les visuels
 
-La vidéo motion design n'est PAS un karaoké de sous-titres. L'image est le véhicule principal.
+La vidéo motion design n'est PAS un karaoké de sous-titres. Le visuel est le véhicule principal.
 
 ### Ratio visuel obligatoire par scène
-- **60-70% de l'écran** = visuels (images AI hero, icônes, data-viz, shapes, particules)
+- **60-70% de l'écran** = visuels (images AI OU SVG complexes, icônes, data-viz, shapes, particules)
 - **30-40% de l'écran** = texte
 - **Maximum 3 blocs de texte** par scène (setup + accent + support)
 - **Maximum 8 mots** de texte visible à un instant T
-- **Minimum 2 images AI** dans l'animation totale
+- **Minimum 3-5 visuels hero** dans l'animation totale (images AI OU SVG selon le template)
 
-### Le spectateur comprend par l'IMAGE
-| ❌ Text-first (amateur) | ✅ Image-first (pro) |
-|-------------------------|---------------------|
-| Grand titre "INFINI" | Image AI de galaxie 3D hero + petit "infini" |
-| Grand "90%" scale-explode seul | ProgressRing qui se remplit + image AI + "90%" |
-| "CERVEAU" en TextScramble | Image 3D de cerveau glossy hero + "ton cerveau" en petit |
-| Plein de sous-titres | 1 image hero + 1 mot accent + effets visuels |
+### Le spectateur comprend par le VISUEL
+| ❌ Text-first (amateur) | ✅ Visual-first (pro) |
+|-------------------------|----------------------|
+| Grand titre "INFINI" | Galaxie 3D (AI) ou constellation SVG hero + petit "infini" |
+| Grand "90%" scale-explode seul | ProgressRing qui se remplit + visuel hero + "90%" |
+| "CERVEAU" en TextScramble | Cerveau 3D (AI) ou cerveau SVG animé hero + petit texte |
+| Plein de sous-titres | 1 visuel hero + 1 mot accent + effets visuels |
+
+### Images AI vs Vectoriel — quand utiliser quoi
+
+| Besoin | Image AI (AnimatedImage) | Vectoriel (SVG codé) |
+|--------|-------------------------|---------------------|
+| Objet 3D réaliste | ✅ "3D rendered brain, glossy..." | ❌ Trop complexe en SVG |
+| Photo d'ambiance | ✅ "Moody photo of desk..." | ❌ Impossible en code |
+| Personnage/silhouette | ✅ Illustration flat ou ❌ SVG simple | Selon la complexité |
+| Icône simple (check, warning) | ❌ Overkill | ✅ SVG de `visuals.tsx` |
+| Globe, mascotte, formes 3D | Possible AI | ✅ CSS gradients + SVG (crypto-narrator) |
+| Graphiques data-viz | ❌ Pas animable | ✅ SVG de `visuals.tsx` |
+| Formes organiques (blobs) | ❌ Pas nécessaire | ✅ SVG path (mono-blob) |
+| Pattern/texture | ✅ Si complexe | ✅ Si simple (grid, dots) |
+
+**Le template décide** : lis la section "Elements & Assets" du template `.md` pour savoir si les visuels sont des images AI (avec prompts) ou du vectoriel (avec descriptions SVG/CSS).
 
 ### Safe zone — texte jamais au bord
 ```

@@ -1,5 +1,7 @@
 # Olive Network — Design Template
 
+**Visual type:** `vector` — Grid lines, circles, connector lines, icon SVGs
+
 **Mood:** Corporate-approachable, growth-oriented, clean agency energy. Olive green as brand world, amber/orange as hierarchy signal, minimal effects for maximum readability on mobile.
 
 ---

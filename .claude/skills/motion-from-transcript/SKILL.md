@@ -29,18 +29,20 @@ Tu prends une transcription/sous-titres bruts et tu produis une vidéo motion de
 
 ## Pipeline
 
-### Étape 1 — Analyse IMAGE-FIRST du texte
+### Étape 1 — Analyse VISUAL-FIRST du texte
 
 1. **Lis le texte** fourni par l'utilisateur
 2. **Identifie le VISUEL d'abord** :
-   - Quel **objet/concept/lieu** peut-on MONTRER en image AI ?
-   - Quelles **2-4 images AI** raconteraient visuellement cette histoire ?
+   - Quel **objet/concept/lieu** peut-on MONTRER visuellement ?
+   - **Si template image AI** (glass-shatter, minimal-brain, etc.) → quelles **3-5 images** raconteraient l'histoire ?
+   - **Si template vectoriel** (crypto-narrator, olive-network, etc.) → quels **SVG complexes** créer ?
+   - **Si pas de template** → défaut = images AI
    - Quel **data-viz** illustre les données ? (stats → ProgressRing, tendances → LineGraph)
 3. **Ensuite les mots** :
-   - Le **hook** : 1 image hero + 1 mot accent. L'image STOPPE le scroll.
-   - Le **développement** : photo moody OU illustration + data-viz + 1-2 mots
-   - La **solution/CTA** : image positive + icône + 1 mot accent
-4. **Condense** : max 2-5 mots par scène. Le spectateur comprend par l'IMAGE, pas le texte.
+   - Le **hook** : 1 visuel hero + 1 mot accent. Le visuel STOPPE le scroll.
+   - Le **développement** : visuel d'ambiance + data-viz + 1-2 mots
+   - La **solution/CTA** : visuel positif + icône + 1 mot accent
+4. **Condense** : max 2-5 mots par scène. Le spectateur comprend par le VISUEL, pas le texte.
 5. **Safe zone** : tout texte à 80px min des bords gauche/droite, 120px min haut/bas
 
 ### Étape 2 — Créer le scénario
@@ -183,14 +185,14 @@ Scène 3 (Solution) — L'IMAGE raconte :
   → Le spectateur VOIT une calculatrice ✓, il comprend la solution
 ```
 
-### Principes IMAGE-FIRST pour le scénario
+### Principes VISUAL-FIRST pour le scénario
 
-1. **Minimum 2-3 images AI par vidéo** — elles sont le SUJET VISUEL, pas de la déco
-2. **Photo moody en Z0** — background cinématique en ken-burns, donne de la profondeur
-3. **Image AI 3D hero en Z2** — 300-500px, c'est ce que le spectateur regarde EN PREMIER
-4. **Illustration flat en Z2** — pour les concepts humains (personnages, scènes)
-5. **Max 2 images AI par scène** — mélanger avec SVG data-viz
-6. **Le style colle au template** — si "glossy 3D", les images aussi
+1. **Minimum 3-5 visuels hero** — images AI OU SVG complexes selon le template
+2. Si template image AI → générer 3-5 images (3D renders, photos moody, illustrations)
+3. Si template vectoriel → coder 3-5 SVG complexes (globe, formes animées, silhouettes)
+4. **Visuel hero en Z2** — 300-500px, c'est ce que le spectateur regarde EN PREMIER
+5. **Ambiance en Z0** — photo moody ken-burns OU gradient animé CSS selon le template
+6. **Le style colle au template** — si "glossy 3D" → images AI 3D ; si "flat vector SVG" → code SVG
 
 ### Principes de condensation
 1. **D'abord l'image** — quel visuel raconte ce concept ?

@@ -33,24 +33,30 @@ Le template **NE guide JAMAIS** :
 
 Si le template dit "No Grain", "No Bokeh", "Static camera" → **IGNORE**. Applique la BIBLE.
 
-## ⚠ RÈGLE FONDAMENTALE : IMAGE-FIRST, PAS TEXT-FIRST
+## ⚠ RÈGLE FONDAMENTALE : VISUAL-FIRST, PAS TEXT-FIRST
 
-La vidéo raconte par les **IMAGES**, pas par le texte. Le texte **accompagne** les visuels.
+La vidéo raconte par les **VISUELS**, pas par le texte. Le texte **accompagne** les visuels.
 
 ### Ratio obligatoire par scène :
-- **60-70% de l'écran** = visuels (images AI, icônes, data-viz, shapes, effets)
+- **60-70% de l'écran** = visuels (images AI OU SVG complexes, icônes, data-viz, shapes, effets)
 - **30-40% de l'écran** = texte
 - **Maximum 3 blocs de texte** par scène (setup + accent + support)
 - **Maximum 8 mots** de texte visible à un instant T
-- **Minimum 2 images AI** dans l'animation totale (pas juste des SVG)
+- **Minimum 3-5 visuels hero** dans l'animation totale
+
+### Images AI vs Vectoriel — LE TEMPLATE DÉCIDE
+- Lis la section "Elements & Assets" du template `.md`
+- "AI gen prompt" / "AI generation" → utilise `<AnimatedImage>` avec image générée
+- "Handled in create-animation" / "SVG" / "CSS" → code le visuel en JSX/SVG
+- Pas de template → défaut = images AI
 
 ### Ce qui doit raconter l'histoire :
-| Concept | Mauvais (text-first) | Bon (image-first) |
-|---------|---------------------|-------------------|
-| "L'espace est infini" | Grand titre "INFINI" avec cercles SVG | Image AI 3D de galaxie spirale en Z0 ken-burns + "INFINI" en accent |
-| "90% échouent" | Grand "90%" scale-explode | ProgressRing qui se remplit + image AI 3D de graphique brisé + "90%" |
-| "Le cerveau" | Titre "CERVEAU" scramble | Image AI 3D de cerveau glossy hero + petit texte "ton cerveau" |
-| "Investir" | Titre "INVESTIR" stagger | Image AI moody d'immeubles en ken-burns + icône money + "investis" |
+| Concept | Mauvais (text-first) | Bon (visual-first) |
+|---------|---------------------|---------------------|
+| "L'espace est infini" | Grand titre "INFINI" | Galaxie 3D (AI) OU constellation SVG hero + petit "infini" |
+| "90% échouent" | Grand "90%" seul | ProgressRing + visuel hero de graphique + "90%" |
+| "Le cerveau" | "CERVEAU" scramble | Cerveau 3D (AI) OU cerveau SVG animé + petit texte |
+| "Investir" | "INVESTIR" stagger | Photo moody (AI) OU buildings SVG + icône money + "investis" |
 
 ## SAFE ZONE — TEXTE JAMAIS AU BORD
 
@@ -257,7 +263,7 @@ Si UN SEUL de ces éléments manque, le résultat sera médiocre :
 | 14 | `<Vignette>` | post-process | Pas de focus central |
 | 15 | `<LightLeak>` + `<ScanLineFlash>` | sur entrée | Pas de punch cinéma |
 | 16 | Safe zone texte | left≥80, right≥80, top≥120 | Texte collé aux bords |
-| 17 | Images AI hero | AnimatedImage 300-500px en Z2 | Que du texte = pauvre |
+| 17 | Visuels hero | AnimatedImage OU SVG 300-500px en Z2 | Que du texte = pauvre |
 
 ### Par mot accent — les 4 non-négociables
 
@@ -268,12 +274,12 @@ Si UN SEUL de ces éléments manque, le résultat sera médiocre :
 | 3 | Screen shake decay | `Math.sin(fl*4.2) * 8 * skD` sur camX/camY |
 | 4 | Scale-explode ou technique forte | scale 4→1, blur 15→0, rotation |
 
-### Par animation — images et transitions
+### Par animation — visuels et transitions
 
 | # | Règle |
 |---|-------|
-| 1 | **Minimum 2 images AI** dans toute l'animation (pas juste des SVG) |
-| 2 | **1 image AI en Z0** (ken-burns background) OU **1 image AI hero en Z2** (300-500px) par scène |
+| 1 | **Minimum 3-5 visuels hero** dans toute l'animation (images AI OU SVG complexes selon le template) |
+| 2 | **1 visuel hero** par scène minimum (300-500px, Z2 ou Z0) |
 | 3 | Scene overlap 4-6 frames (pas de coupe sèche) |
 | 4 | Directions exit/enter VARIÉES entre scènes |
 | 5 | **Max 3 blocs texte par scène, max 8 mots visibles** |
@@ -326,9 +332,15 @@ const accentGlow = colorFlash >= 1 ? `0 0 80px ${ACCENT}60, 0 0 160px ${ACCENT}3
 </div>
 ```
 
-## IMAGES AI — LE CŒUR DE L'ANIMATION (3-5 PAR VIDÉO)
+## VISUELS HERO — LE CŒUR DE L'ANIMATION (3-5 PAR VIDÉO)
 
-Les images AI sont le **sujet visuel principal**. L'animation est construite AUTOUR des images, pas autour du texte.
+Les visuels hero (images AI OU SVG complexes) sont le **sujet visuel principal**. L'animation est construite AUTOUR des visuels, pas autour du texte.
+
+### Si le template utilise des IMAGES AI :
+Les images AI sont générées automatiquement et utilisées via `<AnimatedImage>`.
+
+### Si le template utilise du VECTORIEL :
+Les visuels sont codés directement en SVG/JSX — globe CSS avec gradients, blobs animés, formes géométriques complexes, personnages SVG, etc. Ils doivent être **aussi détaillés et imposants** que des images AI (300-500px, animés, hero de la scène).
 
 ### Placement des images selon la catégorie :
 

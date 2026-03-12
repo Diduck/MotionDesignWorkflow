@@ -1,5 +1,7 @@
 # Velvet Throne — Design Template
 
+**Visual type:** `vector` — SVG throne steps, clock face, arrow charts, all coded
+
 **Mood:** Corporate-premium · Nocturnal · Urgent · Film-noir editorial
 
 A monochromatic purple looping narrative with flat-vector silhouette illustrations, bold sans-serif captions, and aggressive zoom-pan dolly transitions. Premium SaaS / business ad aesthetic with slightly oppressive atmosphere — perfect for problem-agitation storytelling before a solution reveal.

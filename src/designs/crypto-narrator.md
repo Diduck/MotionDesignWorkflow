@@ -1,5 +1,7 @@
 # Dark Crypto Narrator
 
+**Visual type:** `vector` — CSS globe, SVG silhouette, mascot sphere, all coded
+
 **Mood:** Dark, mysterious, authoritative — premium crypto-documentary atmosphere. Deep navy-black with luminous blue glow and gold accents. Feels like a Bloomberg terminal crossed with a cinematic mystery short.
 
 ---

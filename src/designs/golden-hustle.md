@@ -1,5 +1,7 @@
 # Golden Hustle Cards — Design Template
 
+**Visual type:** `mixed` — Flat vector silhouettes (AI or SVG) + shapes (SVG)
+
 > Remotion 1080x1920 · 24fps · Vertical video
 
 ---

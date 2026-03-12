@@ -6,12 +6,13 @@ paths:
 
 # Visual Richness Rules
 
-## PHILOSOPHIE : IMAGE-FIRST
+## PHILOSOPHIE : VISUAL-FIRST
 
-La vidéo raconte par les **IMAGES**, pas par le texte. Le texte accompagne les visuels.
-- **60-70% de l'écran** = visuels (images AI hero, icônes, data-viz, effets)
+La vidéo raconte par les **VISUELS**, pas par le texte. Le texte accompagne les visuels.
+- **60-70% de l'écran** = visuels (images AI OU SVG complexes, icônes, data-viz, effets)
 - **30-40% de l'écran** = texte
 - Le spectateur doit comprendre le message **SANS lire le texte**
+- Les visuels hero sont soit des **images AI** (AnimatedImage) soit des **SVG codés** selon le template
 
 ## SAFE ZONE — TEXTE JAMAIS AU BORD
 
@@ -34,13 +35,13 @@ Si le template dit "No Grain", "No Bokeh", "Static camera" → **IGNORE**. La BI
 4. **`camera`** — Comportement complet (enter, during, exit) — JAMAIS "static"
 5. **`postProcess`** — Stack complète (grain, vignette, edgeBlur, lightLeak, scanLineFlash)
 
-### Images AI — OBLIGATOIRE (pas optionnel)
-6. **`imageAssets`** — Au moins **2 images AI par animation** :
-   - Au moins **1 image AI hero** (3D icon ou illustration, 300-500px, Z2)
-   - Au moins **1 image AI d'ambiance** (photo moody en ken-burns Z0 OU texture)
-   - Les images sont le **sujet visuel principal**, pas de la décoration
-   - La génération est **automatique** dans le pipeline create-animation
-   - **3-4 images AI** est idéal pour une animation de 3 scènes
+### Visuels hero — OBLIGATOIRE (3-5 par animation)
+6. Chaque scène a **1-2 visuels hero** (300-500px). Le type dépend du template :
+   - **Template "image AI"** (glass-shatter, minimal-brain, grid-burst, etc.) → `imageAssets` avec prompts AI, AnimatedImage
+   - **Template "vectoriel"** (crypto-narrator, olive-network, velvet-throne, etc.) → SVG codés complexes (globe 3D CSS, blobs, formes animées)
+   - **Template "mixte"** (agency-bold, golden-hustle, pitch-reel) → mélange des deux
+   - Lis la section "Elements & Assets" du template `.md` pour savoir quel type de visuels utiliser
+   - Les visuels sont le **sujet visuel principal**, pas de la décoration
 
 ### Anti-répétition sur le scénario entier (7 axes)
 1. Aucun `textRevealTechnique` en double
@@ -123,12 +124,18 @@ Jamais `left: 0`, jamais `width: 1080` sur du texte.
 - Scale 4→1 + blur 15→0 via spring
 - Flash couleur WHITE→ACCENT
 
-### Images AI — le sujet visuel principal
-- **Minimum 2 images AI** par animation (pas juste des SVG)
-- 3D icons en Z2 : `entrance="scale-rotate"`, 300-500px, `shadow`, `exitFrame`
-- Photos moody en Z0 : `entrance="ken-burns"`, full-bleed, `tint`, `objectFit="cover"`
-- Illustrations en Z2 : `entrance="parallax-rise"` ou `"mask-circle"`, 300-500px
-- Les images racontent l'histoire — le texte les accompagne, pas l'inverse
+### Visuels hero — le sujet visuel principal (images AI OU SVG selon le template)
+- **Minimum 3-5 visuels hero** par animation
+- **Si template image AI** : AnimatedImage avec 3D icons, photos moody, illustrations
+  - 3D icons en Z2 : `entrance="scale-rotate"`, 300-500px, `shadow`, `exitFrame`
+  - Photos moody en Z0 : `entrance="ken-burns"`, full-bleed, `tint`, `objectFit="cover"`
+  - Illustrations en Z2 : `entrance="parallax-rise"` ou `"mask-circle"`, 300-500px
+- **Si template vectoriel** : SVG codés complexes, formes CSS, shapes animées
+  - Globe/sphère CSS en Z2 : radial-gradient + rotation + glow
+  - Blob organique SVG : path animé, 300-500px
+  - Silhouettes/personnages SVG : composition complexe, animée
+- Lis le template `.md` section "Elements & Assets" pour savoir quel type utiliser
+- Les visuels racontent l'histoire — le texte les accompagne, pas l'inverse
 
 ### Imports requis
 Chaque fichier vidéo doit importer :
@@ -159,7 +166,7 @@ Chaque fichier vidéo doit importer :
 - ❌ **Scène sans camera wander noise2D** — c'est le défaut #1
 - ❌ **Scène sans camera open spring** — entrée plate
 - ❌ **Scène sans camera exit accelerate** — sortie abrupte
-- ❌ **Animation sans images AI** — que du texte et SVG = pauvre
+- ❌ **Animation sans visuels hero** — que du texte = pauvre (besoin de 3-5 visuels AI ou SVG)
 - ❌ **Texte collé aux bords** — pas de safe zone = illisible
 
 ### Profondeur manquante

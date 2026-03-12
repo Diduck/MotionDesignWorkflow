@@ -1,5 +1,7 @@
 # minimal-brain
 
+**Visual type:** `ai-image` — 3D brain renders (grey + coral)
+
 **Mood:** Ultra-minimal white educational explainer — clinical authority with warmth, where a single 3D hero object bridges typography and illustration.
 
 ---

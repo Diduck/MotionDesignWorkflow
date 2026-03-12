@@ -1,5 +1,7 @@
 # Dark Outreach HUD — Design Template
 
+**Visual type:** `vector` — Cursor icons, HUD elements, screen recording, all SVG/CSS
+
 **Mood:** Surveillance · Tech-noir · Confrontational · Editorial · Punchy
 
 A surveillance-HUD typographic opener with a dramatic mid-piece palette inversion. The dark phase

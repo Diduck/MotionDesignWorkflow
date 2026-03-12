@@ -1,5 +1,7 @@
 # Grid Desk Promo — Design Template
 
+**Visual type:** `ai-image` — Props (pen, paper, paperclip), 3D renders
+
 **Mood:** conspiracy-board tactile · editorial craft · typewriter rhythm · mixed-media collage · premium desk · red accent pop
 
 ---

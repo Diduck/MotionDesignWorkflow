@@ -1,5 +1,7 @@
 # Agency Promo Bold
 
+**Visual type:** `mixed` — 3D rendered icons (AI) + bold typography shapes (SVG)
+
 **Mood:** Corporate-confident, fast-paced sales pitch — bold uppercase slams and aggressive zoom transitions project agency authority in every 2-second card.
 
 ---

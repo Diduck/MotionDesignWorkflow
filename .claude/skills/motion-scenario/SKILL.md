@@ -18,21 +18,33 @@ Tu crées `src/scenarios/$ARGUMENTS[0].json` à partir du contenu fourni (transc
    - Sinon → design par défaut (`src/lib/design.ts`)
    - L'utilisateur peut voir les templates avec `/motion-list-designs`
 
-## ⚠ RÈGLE FONDAMENTALE : IMAGE-FIRST, PAS TEXT-FIRST
+## ⚠ RÈGLE FONDAMENTALE : VISUAL-FIRST, PAS TEXT-FIRST
 
-La vidéo motion design raconte par les **IMAGES**, pas par le texte.
+La vidéo motion design raconte par les **VISUELS**, pas par le texte.
 Le texte **accompagne** les visuels — il ne les remplace pas.
 
 ### Le ratio obligatoire :
-- **60-70% de l'écran** = visuels (images AI hero, icônes, data-viz)
+- **60-70% de l'écran** = visuels (images AI OU SVG complexes, icônes, data-viz)
 - **30-40% de l'écran** = texte
 - **Maximum 3 blocs de texte** par scène
 - **Maximum 8 mots** de texte visible à un instant T
-- **Minimum 2 images AI** dans toute l'animation
+- **Minimum 3-5 visuels hero** dans toute l'animation
+
+### Images AI vs Vectoriel — LE TEMPLATE DÉCIDE
+Le type de visuels hero dépend du design template :
+- **Template "image AI"** → `imageAssets` avec prompts AI (glass-shatter, minimal-brain, grid-burst, etc.)
+- **Template "vectoriel"** → SVG codés complexes en JSX (crypto-narrator, olive-network, velvet-throne, etc.)
+- **Template "mixte"** → certains AI + certains SVG (agency-bold, golden-hustle, pitch-reel)
+- **Pas de template** → défaut = images AI (plus riche visuellement)
+
+Lis la section "Elements & Assets" du template `.md` pour déterminer :
+- Si l'élément dit "AI gen prompt" / "AI generation" → image AI dans `imageAssets`
+- Si l'élément dit "Handled in create-animation" / "SVG" / "CSS" → vectoriel codé dans le TSX
+- Décris les visuels vectoriels dans `visualElements` avec `"type": "custom-svg"` et une description détaillée
 
 ### Comment penser chaque scène :
-1. D'abord le **VISUEL HERO** — quelle image raconte le concept ?
-2. Ensuite les **visuels secondaires** — quels SVG/data-viz renforcent ?
+1. D'abord le **VISUEL HERO** — quelle image ou quel SVG complexe raconte le concept ?
+2. Ensuite les **visuels secondaires** — quels icônes/data-viz renforcent ?
 3. **En dernier** le texte — max 3 mots setup + 1 mot accent + 2 mots support
 
 ## ⚠ SAFE ZONE — TEXTE JAMAIS AU BORD

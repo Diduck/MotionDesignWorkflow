@@ -1,5 +1,7 @@
 # Bold Pitch Reel — Design Template
 
+**Visual type:** `mixed` — 3D lightbulb (AI) + halftone businessman (AI) + note cards (SVG)
+
 **Mood:** Aggressive dual-tone sales pitch that alternates between warm cream and cinematic black, with a single red keyword slamming into focus per scene.
 
 ---

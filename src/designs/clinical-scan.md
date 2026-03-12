@@ -1,5 +1,7 @@
 # Clinical Brain Scan — Design Template
 
+**Visual type:** `ai-image` — 3D brain model renders
+
 **Mood:** Clinical / Scientific / Educational / Authoritative
 **Source analysis:** `references/pinterest/analyses/clinical-brain-scan.json`
 **Format:** 1080x1920 px · 24 fps · Vertical

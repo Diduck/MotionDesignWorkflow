@@ -1,5 +1,7 @@
 # Editorial Shatter
 
+**Visual type:** `ai-image` — Editorial photos (businessmen, profile, megaphone, magnifying glasses)
+
 **Mood:** Assertive · Editorial · Motivational · Sophisticated · Punchy
 
 > Motivational typographic reel using editorial magazine aesthetics: grayscale photos with bold green accent shapes and pink highlighted text on a vignetted warm-gray background. Features word-by-word text reveals, shape-as-metaphor design, and a signature glass-shatter explosion as the narrative climax. Built for looping short-form content.

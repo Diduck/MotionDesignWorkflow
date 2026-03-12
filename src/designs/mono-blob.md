@@ -1,4 +1,6 @@
 # Mono Blob Explainer
+
+**Visual type:** `vector` — Organic blob shapes (SVG), flat silhouettes, dot grids
 **Mood:** Clean · Professional · Authoritative · Educational — Swiss editorial minimalism with organic morphic softness. Corporate rigor dissolved into liquid form.
 
 ---

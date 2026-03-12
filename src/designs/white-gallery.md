@@ -1,4 +1,6 @@
 # White Gallery Loop
+
+**Visual type:** `ai-image` — 3D rendered objects (app icon, chess piece)
 **Mood:** Refined, aspirational, gallery-like. Minimalist luxury meets serif editorial. Each card is a museum label for an idea.
 
 ---
