@@ -1,0 +1,162 @@
+{
+  "id": "mondes-caches-v2",
+  "title": "Mondes Cachés — Pipeline Test V2",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "durationInFrames": 240 },
+  "designTemplate": "minimal-brain",
+
+  "palette": {
+    "dark": "#f5f5f5",
+    "light": "#ffffff",
+    "accent": "#d4382c",
+    "text": "#1a1a1a",
+    "textDark": "#1a1a1a",
+    "subtle": "#d5d5d5",
+    "hero": "#e8706a",
+    "heroShadow": "#c94f4a",
+    "heroHighlight": "#f0918b",
+    "gridDot": "#c8c8c8",
+    "pin": "#b0b0b0",
+    "zigzag": "#2a2a2a"
+  },
+
+  "typography": {
+    "primary": "Inter",
+    "primaryWeights": [400, 900],
+    "secondary": "PlayfairDisplay",
+    "secondaryWeights": [700]
+  },
+
+  "imageAssets": [
+    {
+      "id": "nebula-orb",
+      "category": "3d-icon",
+      "prompt": "Photorealistic 3D render of a glowing nebula sphere, smooth glossy surface, warm coral pink (#e8706a primary, #c94f4a shadows, #f0918b highlights), soft diffused studio lighting from upper-left, subtle ambient occlusion, very soft drop shadow, on pure white background, PNG with transparency, 512x512",
+      "filename": "nebula-orb.png",
+      "width": 512,
+      "height": 512,
+      "removeBackground": true,
+      "usage": "Scene 1 hero, Z2, entrance scale-rotate, center composition"
+    },
+    {
+      "id": "telescope-3d",
+      "category": "3d-icon",
+      "prompt": "Photorealistic 3D render of a retro brass telescope on a small tripod stand, warm coral pink material (#e8706a), soft diffused studio lighting, clean minimal, on pure white background, PNG with transparency, 512x512",
+      "filename": "telescope-3d.png",
+      "width": 512,
+      "height": 512,
+      "removeBackground": true,
+      "usage": "Scene 2 hero, Z2, entrance arc-entrance, right-side split"
+    },
+    {
+      "id": "planet-rings",
+      "category": "3d-icon",
+      "prompt": "Photorealistic 3D render of an alien planet with orbital rings, warm coral pink (#e8706a primary, #c94f4a shadows, #f0918b highlights), subtle subsurface scattering, soft studio lighting, on pure white background, PNG with transparency, 512x512",
+      "filename": "planet-rings.png",
+      "width": 512,
+      "height": 512,
+      "removeBackground": true,
+      "usage": "Scene 3 hero, Z2, entrance mask-circle, center composition"
+    }
+  ],
+
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "name": "Hook — L'Infini",
+      "startFrame": 0,
+      "endFrame": 80,
+      "background": "#f5f5f5",
+      "layout": "centered-hero",
+      "description": "Nebula orb hero centered (360px), pin-needle below, text below pin. Ghost 'infini' behind. Swoosh curve right. Zigzag corners.",
+
+      "camera": {
+        "enter": "zoom-out-reveal",
+        "enterFrom": { "scale": 1.12, "x": -60, "y": 0, "blur": 12 },
+        "exit": "accelerate-right-up",
+        "exitDirection": "right-up"
+      },
+
+      "textBlocks": [
+        { "id": "s1-setup", "text": "l'espace", "role": "setup", "textRevealTechnique": "fade-slide" },
+        { "id": "s1-accent", "text": "INFINI", "role": "accent", "textRevealTechnique": "TextScramble" },
+        { "id": "s1-support", "text": "sans fin", "role": "support", "textRevealTechnique": "fade-slide" }
+      ],
+
+      "visualElements": [
+        { "id": "nebula-hero", "type": "AnimatedImage", "layer": "Z2", "props": { "src": "generated/nebula-orb.png", "entrance": "scale-rotate", "width": 360, "height": 360 } },
+        { "id": "pin-needle", "type": "custom-svg", "layer": "Z1", "description": "Thin vertical line with inverted triangle, museum display style" },
+        { "id": "expanding-ring", "type": "ExpandingRing", "layer": "Z2" },
+        { "id": "dot-grid", "type": "custom-css", "layer": "Z1", "description": "Radial gradient dot grid 20px spacing" },
+        { "id": "swoosh-right", "type": "custom-svg", "layer": "Z1", "description": "Curved arc path right side" },
+        { "id": "zigzag-tl", "type": "custom-svg", "layer": "Z1", "description": "Zigzag chevron top-left corner" },
+        { "id": "zigzag-br", "type": "custom-svg", "layer": "Z1", "description": "Zigzag chevron bottom-right corner" }
+      ]
+    },
+    {
+      "id": "S2-development",
+      "name": "Development — Les Étoiles",
+      "startFrame": 76,
+      "endFrame": 156,
+      "background": "#f5f5f5",
+      "layout": "split-left-text-right-hero",
+      "description": "Telescope hero right-side (460px), text left. Ghost 'étoiles' top. Swoosh curve right. Connecting decorative line.",
+
+      "camera": {
+        "enter": "gentle-swing-right",
+        "enterFrom": { "scale": 1.08, "x": 40, "y": 0, "blur": 12 },
+        "exit": "accelerate-left-down",
+        "exitDirection": "left-down"
+      },
+
+      "textBlocks": [
+        { "id": "s2-setup", "text": "au-delà des", "role": "setup", "textRevealTechnique": "slide-from-left" },
+        { "id": "s2-accent", "text": "ÉTOILES", "role": "accent", "textRevealTechnique": "scale-explode" }
+      ],
+
+      "visualElements": [
+        { "id": "telescope-hero", "type": "AnimatedImage", "layer": "Z2", "props": { "src": "generated/telescope-3d.png", "entrance": "arc-entrance", "width": 460, "height": 550 } },
+        { "id": "expanding-ring-2", "type": "ExpandingRing", "layer": "Z2" },
+        { "id": "dot-grid-2", "type": "custom-css", "layer": "Z1" },
+        { "id": "swoosh-right-2", "type": "custom-svg", "layer": "Z1" },
+        { "id": "connect-line", "type": "custom-svg", "layer": "Z1", "description": "Horizontal decorative line text→hero" }
+      ]
+    },
+    {
+      "id": "S3-conclusion",
+      "name": "Conclusion — Mondes Inexplorés",
+      "startFrame": 152,
+      "endFrame": 240,
+      "background": "#f5f5f5",
+      "layout": "centered-hero",
+      "description": "Planet hero centered (460px), text below. Ghost 'mondes' behind. Swoosh curve left (mirrored). Zigzag corners. Rays on accent.",
+
+      "camera": {
+        "enter": "drop-in-bottom",
+        "enterFrom": { "scale": 1.14, "x": 0, "y": 140, "blur": 12 },
+        "exit": "fade-gentle",
+        "exitDirection": "fade"
+      },
+
+      "textBlocks": [
+        { "id": "s3-setup", "text": "se cachent des", "role": "setup", "textRevealTechnique": "fade-slide" },
+        { "id": "s3-accent", "text": "MONDES", "role": "accent", "textRevealTechnique": "SplitReveal" },
+        { "id": "s3-support", "text": "inexplorés", "role": "support", "textRevealTechnique": "Typewriter" }
+      ],
+
+      "visualElements": [
+        { "id": "planet-hero", "type": "AnimatedImage", "layer": "Z2", "props": { "src": "generated/planet-rings.png", "entrance": "mask-circle", "width": 460, "height": 460 } },
+        { "id": "dot-grid-3", "type": "custom-css", "layer": "Z1" },
+        { "id": "swoosh-left", "type": "custom-svg", "layer": "Z1", "description": "Swoosh curve left side (mirrored)" },
+        { "id": "zigzag-tr", "type": "custom-svg", "layer": "Z1" },
+        { "id": "zigzag-bl", "type": "custom-svg", "layer": "Z1" },
+        { "id": "rays", "type": "custom-svg", "layer": "Z1", "description": "8 radial rays from accent on impact" }
+      ]
+    }
+  ],
+
+  "divergenceMatrix": {
+    "S1": { "layout": "centered-hero", "camera": "zoom-out", "reveals": ["TextScramble", "fade-slide"], "images": ["nebula-orb (scale-rotate)"] },
+    "S2": { "layout": "split-right-hero", "camera": "swing-right", "reveals": ["scale-explode", "slide-left"], "images": ["telescope (arc-entrance)"] },
+    "S3": { "layout": "centered-hero", "camera": "drop-bottom", "reveals": ["SplitReveal", "Typewriter"], "images": ["planet (mask-circle)"] }
+  }
+}

@@ -3,7 +3,7 @@ import { Composition } from "remotion";
 import { EspaceInfini } from "./videos/EspaceInfini";
 import { CosmosInexplore } from "./videos/CosmosInexplore";
 import { AuDelaEtoiles } from "./videos/AuDelaEtoiles";
-// MondesCaches will be re-created by pipeline test
+import { MondesCachesV2 } from "./videos/MondesCachesV2";
 
 /**
  * Root — Registry des compositions Remotion.
@@ -42,7 +42,14 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
-      {/* MondesCaches will be re-added by pipeline test */}
+      <Composition
+        id="MondesCachesV2"
+        component={MondesCachesV2}
+        durationInFrames={240}
+        fps={24}
+        width={1080}
+        height={1920}
+      />
     </>
   );
 };
