@@ -4,6 +4,7 @@ import { EspaceInfini } from "./videos/EspaceInfini";
 import { CosmosInexplore } from "./videos/CosmosInexplore";
 import { AuDelaEtoiles } from "./videos/AuDelaEtoiles";
 import { MondesCachesV2 } from "./videos/MondesCachesV2";
+import { EspaceGoldenHustleV2 } from "./videos/EspaceGoldenHustleV2";
 
 /**
  * Root — Registry des compositions Remotion.
@@ -45,6 +46,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="MondesCachesV2"
         component={MondesCachesV2}
+        durationInFrames={240}
+        fps={24}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="EspaceGoldenHustleV2"
+        component={EspaceGoldenHustleV2}
         durationInFrames={240}
         fps={24}
         width={1080}
