@@ -394,11 +394,20 @@ Pour chaque vidéo, produis un JSON avec cette structure DÉTAILLÉE :
     ],
 
     "imageStyle": {
-      "description": "Comment reproduire le style visuel des images/illustrations utilisées dans la vidéo",
+      "description": "Comment reproduire le style visuel des images/illustrations utilisées dans la vidéo — TRÈS DÉTAILLÉ",
       "type": "photo-stock | flat-illustration | 3D-render | collage | abstract-shape | icon-set | hand-drawn | geometric",
       "treatment": "Traitement appliqué aux images — ex: 'duotone avec accent + dark, contrast élevé, coins arrondis 12px, ombre portée 0 8px 32px rgba(0,0,0,0.4)'",
       "composition": "Comment les images sont composées dans le layout — ex: 'Images en plein écran avec overlay gradient dark 60%, texte par-dessus en blanc'",
-      "promptHint": "Si les images semblent générées par IA, description du style pour les reproduire — ex: 'Corporate flat illustration, personnages géométriques sans visage, palette limitée 3 couleurs, style Notion/Stripe'"
+      "promptTemplates": [
+        {
+          "category": "Ce type d'image (hero, background, personnage, objet, etc.)",
+          "style": "Description DÉTAILLÉE du style visuel (matière, éclairage, palette, rendu)",
+          "promptTemplate": "Le prompt GÉNÉRIQUE (sans sujet spécifique) pour reproduire ce style — ex: 'Grayscale editorial portrait of [SUJET], studio lighting, high contrast, clean cutout white background, ultra sharp, monochrome --ar 2:3'. Le [SUJET] sera remplacé par le contenu de chaque scène.",
+          "placement": "Où et comment dans le layout — ex: 'Z2, centré, 400-500px, avec filter grayscale(100%)'"
+        }
+      ],
+      "promptHint": "Résumé du style pour les prompts AI — ex: 'Corporate flat illustration, personnages géométriques sans visage, palette limitée 3 couleurs, style Notion/Stripe'",
+      "nbImagesPerAnimation": "Combien d'images AI cette esthétique nécessite — typiquement 3-5 pour 3 scènes"
     },
 
     "moodKeywords": ["5-7 mots clés d'ambiance précis"],

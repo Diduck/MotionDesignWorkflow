@@ -1,124 +1,192 @@
 ---
 name: motion-design
-description: "Créer une Direction Artistique (palette, typo, ambiance) pour un projet vidéo"
-argument-hint: "[nom-du-design] [description de l'ambiance/marque]"
+description: "Créer une Direction Artistique (palette, typo, ambiance, style d'images AI) pour un projet vidéo"
+argument-hint: "[nom-du-design] [description de l'ambiance/marque OU nom d'un DA-template JSON]"
 ---
 
 # Créer une Direction Artistique
 
-Tu crées `src/designs/$ARGUMENTS[0].ts` — un fichier de design system complet prêt à être utilisé par les vidéos.
+Tu crées `src/designs/$ARGUMENTS[0].md` — un template de DA complet.
 
 ## AVANT TOUT — Lis
 
-1. `src/lib/design.ts` — le design par défaut (structure à reproduire)
-2. `src/lib/effects.tsx` — les effects existants qui utilisent le design
+1. `src/lib/BIBLE.md` — les règles absolues (camera, parallax, effets = JAMAIS overridé par un template)
+2. Si l'utilisateur référence un DA-template JSON → lis `references/pinterest/analyses/[nom].json`
+3. `src/lib/design.ts` — le design par défaut (pour la structure)
+4. Un template existant comme référence de format → `src/designs/glass-shatter.md` ou `src/designs/crypto-narrator.md`
 
 ## Ce que l'utilisateur fournit
 
-`$ARGUMENTS[1]` décrit l'ambiance, la marque, le style voulu. Exemples :
-- "luxe immobilier, noir et or, élégant"
-- "tech startup, néon bleu/violet, futuriste"
-- "bien-être, vert sauge et beige, doux"
-- "finance agressive, rouge et noir, bold"
+`$ARGUMENTS[1]` décrit SOIT :
+- L'ambiance, la marque, le style voulu ("luxe immobilier, noir et or, élégant")
+- Le nom d'un DA-template JSON analysé ("editorial-shatter", "clean-brain-modes")
 
-## Crée le fichier design
+## ⚠ RÈGLE CRITIQUE — Le template guide le STYLE, pas la technique
 
-Fichier : `src/designs/$ARGUMENTS[0].ts`
+Le template `.md` ne doit **JAMAIS** contenir :
+- ❌ "No Grain" / "No Vignette" / "No Bokeh"
+- ❌ "Static camera" / "No camera movement"
+- ❌ "No ChromaticAberration"
+- ❌ "No parallax"
 
-### Structure OBLIGATOIRE (même exports que `src/lib/design.ts`)
+Ces éléments techniques sont gérés par la BIBLE et sont TOUJOURS appliqués.
 
-```tsx
-/**
- * Design: $ARGUMENTS[0]
- * Ambiance: $ARGUMENTS[1]
- */
-import { Easing, spring } from "remotion";
-import { loadFont as loadPrimary } from "@remotion/google-fonts/[FontChoisie]";
-import { loadFont as loadSecondary } from "@remotion/google-fonts/[FontChoisie2]";
+Le template guide **UNIQUEMENT** :
+- ✅ Palette de couleurs
+- ✅ Typographie (fonts, weights, sizes)
+- ✅ Style d'images AI (prompts de STYLE, pas de sujet)
+- ✅ Éléments décoratifs spécifiques au style (formes, patterns)
+- ✅ Animation map (quelles techniques toolkit pour chaque type d'élément)
+- ✅ Mood et ambiance
 
-// ─── FONTS ──────────────────────────────────────────────────────────────
-const { fontFamily: _primary } = loadPrimary(...);
-const { fontFamily: _secondary } = loadSecondary(...);
-export const inter = _primary;       // même nom d'export pour compatibilité
-export const playfairIt = _secondary; // même nom d'export pour compatibilité
+## Structure du fichier `.md`
 
-// ─── PALETTE ────────────────────────────────────────────────────────────
-export const DARK = "...";
-export const LIGHT = "...";
-export const ACCENT = "...";
-export const WHITE = "#ffffff";
-export const TX_DARK = "...";
-export const SUBTLE = "...";
+Le template DOIT contenir TOUTES ces sections :
 
-// ─── SCALES (Golden Ratio) ──────────────────────────────────────────────
-export const PHI = 1.618;
-export const FONT = { xs: 18, sm: 29, md: 46, lg: 75, xl: 121, xxl: 196 } as const;
-export const SPACE = { xs: 13, sm: 21, md: 34, lg: 55, xl: 89, xxl: 144 } as const;
+### 1. Header + Mood
+```markdown
+# [Nom du design]
 
-// ─── EASINGS ────────────────────────────────────────────────────────────
-export const eOut = Easing.bezier(0.16, 1, 0.3, 1);
-export const eOutBack = Easing.bezier(0.34, 1.56, 0.64, 1);
-export const eAccel = Easing.bezier(0.4, 0, 1, 1);
-
-// ─── SPRING HELPER ──────────────────────────────────────────────────────
-export const sp = (
-  f: number, d: number, fps: number,
-  c = { stiffness: 200, damping: 20, mass: 1 },
-) => spring({ frame: Math.max(0, f - d), fps, config: c });
+**Mood:** [3-5 adjectifs] — [description en 2 phrases]
 ```
 
-## Règles de choix
+### 2. Palette (6 couleurs obligatoires)
+```markdown
+## Palette
 
-### Palette (6 couleurs obligatoires)
-- **DARK** : fond sombre principal — quasi-noir, légèrement teinté selon l'ambiance
-- **LIGHT** : fond clair pour alternance — jamais blanc pur, toujours une teinte
-- **ACCENT** : la couleur signature — saturée, impactante, utilisée sur les mots clés
-- **WHITE** : toujours `#ffffff` (texte sur fond sombre)
-- **TX_DARK** : texte sur fond clair — quasi-noir, légèrement teinté
-- **SUBTLE** : texte secondaire, décorations discrètes — désaturé, entre DARK et LIGHT
+| Role | Hex | Usage |
+|------|-----|-------|
+| Background | `#hex` | Description + CSS gradient si applicable |
+| Primary | `#hex` | Headlines, mots accent |
+| Accent | `#hex` | Éléments de highlight |
+| Text | `#hex` | Texte principal |
+| TextDark | `#hex` | Texte sur fond clair |
+| Subtle | `#hex` | Éléments secondaires, ghost |
+```
 
-### Typo (2 fonts obligatoires)
-- **Primary (export `inter`)** : titres, mots forts — bold, impact. Doit supporter weights 300, 400, 600, 900
-- **Secondary (export `playfairIt`)** : sous-titres, mots doux — contraste avec primary (serif vs sans-serif, italic, etc.)
+### 3. Typography (2 fonts + scale)
+```markdown
+## Typography
 
-Choix selon l'ambiance :
-| Ambiance | Primary | Secondary |
-|---|---|---|
-| Luxe/Premium | Playfair Display, Cormorant | Inter, Montserrat |
-| Tech/Startup | Inter, Space Grotesk | JetBrains Mono, Fira Code |
-| Finance/Bold | Inter, Oswald | Lora, Source Serif |
-| Bien-être/Doux | Quicksand, Nunito | Lora, Playfair Display |
-| Streetwear/Urban | Bebas Neue, Oswald | Inter, Roboto |
+### Font 1 — [Nom] (primary)
+- Weights: [liste]
+- Usage: [description]
 
-### Easings
-- Garde les mêmes easings par défaut sauf si l'ambiance l'exige :
-  - Ambiance douce → eOut plus doux : `Easing.bezier(0.25, 1, 0.5, 1)`
-  - Ambiance agressive → eOutBack plus prononcé : `Easing.bezier(0.34, 2.2, 0.64, 1)`
+### Font 2 — [Nom] (secondary)
+- Weights: [liste]
+- Usage: [description]
 
-### Scales
-- Garde le Golden Ratio par défaut. Ne change que si demandé explicitement.
+### Scale (1080×1920)
+| Role | Size | Weight | Color |
+|------|------|--------|-------|
+| Hero headline | XXpx | 900 | accent |
+| Title | XXpx | 700 | text |
+| Body | XXpx | 400 | subtle |
+| Caption | XXpx | 300 | subtle |
+```
+
+### 4. Elements & Assets (décorations + SVG)
+```markdown
+## Elements & Assets
+
+### Decorative
+- [Description de chaque élément décoratif spécifique au style]
+- → *Handled in create-animation*
+
+### Shapes
+- [Formes géométriques utilisées, couleurs, positions]
+```
+
+### 5. ⭐ Image Style — LA SECTION CRITIQUE
+```markdown
+## Image Style — AI Generation
+
+### Style général
+[Description DÉTAILLÉE du style visuel : matière, éclairage, palette, rendu]
+
+### Prompts par catégorie
+
+#### Hero objects (Z2, 300-500px)
+**Style template:** `[Description du style sans sujet spécifique]`
+**Prompt template:** `"3D rendered [SUJET], glossy plastic material, [PALETTE] tones, isolated transparent background, studio lighting, 512x512, PNG"`
+**Placement:** Centré en Z2, 400px, entrance scale-rotate ou arc-entrance
+**Treatment:** [filtre CSS si applicable — ex: grayscale(100%)]
+
+#### Background ambiance (Z0, fullbleed)
+**Style template:** `[Description]`
+**Prompt template:** `"Dark moody photograph of [SCÈNE], cinematic lighting, shallow DOF, [MOOD], 1080x720"`
+**Placement:** Z0 fullbleed, ken-burns, tint rgba(0,0,0,0.4)
+
+#### Illustrations / personnages (Z2, 300-600px)
+**Style template:** `[Description]`
+**Prompt template:** `"Flat vector illustration of [SUJET], minimal geometric, [PALETTE], clean edges, transparent bg, PNG"`
+**Placement:** Z2, parallax-rise ou mask-circle
+
+#### Textures (Z0, fullbleed)
+**Style template:** `[Description]`
+**Prompt template:** `"Seamless [MATIÈRE] texture, [MOOD], 1080x1080"`
+
+### Nombre d'images recommandé
+- **Minimum 3 images** par animation de 3 scènes
+- **Idéal 4-5 images** pour une richesse visuelle complète
+- Chaque scène a AU MOINS 1 image AI hero
+```
+
+### 6. Animation Map (techniques par type d'élément)
+```markdown
+## Animation Map
+
+| Element type | Toolkit | Spring | Duration | Notes |
+|-------------|---------|--------|----------|-------|
+| Hero text | CharStagger/TextScramble | snappy | 8f | [détails] |
+| Support text | SplitReveal | gentle | 10f | [détails] |
+| Shape entrance | MaskExpand | elastic | 6f | [détails] |
+| Image entrance | AnimatedImage | - | auto | [entrance type] |
+```
+
+### 7. Scene Structure (timing type)
+```markdown
+## Scene Structure (24fps, 1080x1920)
+
+### Timing type d'une scène
+[Description du rythme : rapide/lent, staccato/fluide]
+
+### Mood keywords
+[5-7 mots-clés d'ambiance]
+
+### Best for
+[Types de contenu adaptés]
+```
+
+## Choix selon l'ambiance
+
+| Ambiance | Primary font | Secondary font | Image style |
+|---|---|---|---|
+| Luxe/Premium | Playfair Display | Inter | Moody photos, glossy 3D gold |
+| Tech/Startup | Inter, Space Grotesk | JetBrains Mono | Dark neon, 3D renders, glitch |
+| Finance/Bold | Inter, Oswald | Lora | Grayscale editorial, glossy 3D |
+| Bien-être/Doux | Quicksand, Nunito | Lora | Soft illustrations, pastel photos |
+| Streetwear/Urban | Bebas Neue, Oswald | Inter | High-contrast B&W, bold shapes |
+| Éducation/Clean | Inter | Playfair Display | White bg, flat illustrations, 3D icons |
+| Crypto/Dark | Inter | Fira Code | Dark blue glows, 3D coins, holographic |
 
 ## Vérification
 
-1. Lance `npx tsc --noEmit` — corrige toute erreur
-2. Vérifie que les fonts existent dans `@remotion/google-fonts` : `ls node_modules/@remotion/google-fonts/ | grep [FontName]`
-
-## Output
-
-Montre au user :
-- La palette avec les 6 couleurs (en hex)
-- Les 2 fonts choisies et pourquoi
-- Un résumé de l'ambiance créée
+1. Vérifie que les fonts existent dans `@remotion/google-fonts`
+2. Vérifie que la section Image Style contient des **prompts templates** détaillés
+3. Vérifie que le template ne contient PAS "No Grain", "No Bokeh", "Static camera"
 
 ## TOUJOURS terminer par
 
 ```
-✓ Design "$ARGUMENTS[0]" créé : src/designs/$ARGUMENTS[0].ts
+✓ Design "$ARGUMENTS[0]" créé : src/designs/$ARGUMENTS[0].md
 
-Pour l'utiliser dans une vidéo, change l'import dans ton composant :
-  import { ... } from "../designs/$ARGUMENTS[0]";
-  (au lieu de "../lib/design")
+Sections :
+  ■ Palette : [6 couleurs]
+  ■ Typo : [font1] + [font2]
+  ■ Image style : [type] — [nb] prompts templates
+  ■ Animation map : [nb] techniques
+  ■ Mood : [keywords]
 
-Pour créer une vidéo avec ce design :
-→ /motion-scenario [nom] [sujet]
+→ /motion-from-transcript [nom] [texte] $ARGUMENTS[0]
 ```

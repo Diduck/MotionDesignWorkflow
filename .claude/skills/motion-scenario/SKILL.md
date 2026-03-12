@@ -297,11 +297,23 @@ Exemples de combinaisons par type de scène :
 | Solution argent | `IconMoney` + `LineGraph` montant + `ProgressRing` vert |
 | CTA | `IconTarget` + `StarBurst` + `PulsingOrb` |
 
-## Phase 2b : Images AI — Définir les assets visuels
+## Phase 2b : Images AI — LE CŒUR VISUEL DE L'ANIMATION
 
-Chaque scénario DOIT considérer si des images AI enrichiraient les scènes. Ce n'est PAS optionnel pour les vidéos avec des sujets concrets.
+Les images AI sont le **sujet principal** de chaque scène. Sans elles, c'est juste du texte animé = amateur.
 
-### Quand ajouter des imageAssets
+### Règle : 3-5 images AI par animation de 3 scènes
+
+| Animation 3 scènes | Minimum images | Répartition |
+|---------------------|---------------|-------------|
+| Standard | **3 images** | 1 par scène |
+| Riche | **4-5 images** | 1-2 par scène |
+| Maximum | **6 images** | 2 par scène |
+
+Chaque scène a AU MOINS 1 image AI hero.
+
+### Comment choisir les images — PENSE VISUEL D'ABORD
+
+Pour chaque scène, pose-toi la question : **"Quelle IMAGE raconte cette idée ?"**
 
 | Le scénario parle de... | Image(s) à générer |
 |--------------------------|-------------------|
@@ -358,10 +370,26 @@ Chaque scénario DOIT considérer si des images AI enrichiraient les scènes. Ce
 5. **Texture** : toujours "seamless" + "high resolution" + taille carrée (1080x1080)
 6. **Scène narrative** : toujours palette du design template + "transparent background"
 
-### Si un design template existe
+### Si un design template existe — CRUCIAL
 
-Lis `src/designs/$ARGUMENTS[2].md` — il contient des **prompts AI testés** pour ce style visuel.
-Réutilise le style (glossy, flat vector, moody, etc.) mais adapte le sujet au contenu de la transcription.
+Lis `src/designs/$ARGUMENTS[2].md`. La section **"Photos (AI Generation Prompts)"** ou **"Elements & Assets"** contient des **prompts AI testés et des descriptions visuelles détaillées** pour ce style.
+
+**TU DOIS :**
+1. Identifier le **style visuel** du template (grayscale editorial, glossy 3D, moody dark, etc.)
+2. **Reprendre le même style** dans tes prompts mais avec le **sujet de ta scène**
+3. Si le template montre des "businessmen in black suits, grayscale" → ton prompt est "grayscale [SUJET] in [MEME STYLE], high contrast, monochrome"
+4. Si le template montre des "glossy 3D plastic icons" → ton prompt est "3D rendered [OBJET DE TA SCÈNE], glossy plastic material, [MEME PALETTE]"
+5. **Ne copie PAS le sujet du template** (pas son cerveau, pas ses hommes d'affaires) — copie le **STYLE** et change le **SUJET**
+6. **Minimum 3 images, idéal 4-5** — pas 1 seule image pour toute l'animation
+
+### Si PAS de design template
+
+Utilise un style par défaut cohérent avec le sujet :
+- Finance/business → moody dark + glossy 3D icons
+- Santé/bien-être → flat illustrations + soft pastel photos
+- Tech/crypto → dark moody + neon glows + 3D renders
+- Éducation → clean white + flat illustrations
+- Motivation → editorial grayscale photos + bold shapes
 
 ## Phase 3 : Garantir la variété — LE SYSTÈME DE DIVERGENCE
 

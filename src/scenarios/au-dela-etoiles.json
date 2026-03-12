@@ -1,0 +1,79 @@
+{
+  "name": "au-dela-etoiles",
+  "designTemplate": "minimal-brain",
+  "durationInFrames": 240,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "sourceTranscription": "L'espace est infini. Il s'étend sans fin. Au-delà des étoiles se cachent des mondes que nul n'a explorés.",
+  "scenes": [
+    {
+      "id": "hook",
+      "startFrame": 0,
+      "endFrame": 84,
+      "text": {
+        "setup": "l'espace est",
+        "accent": "INFINI",
+        "support": "s'étend sans fin"
+      },
+      "mood": "clinical wonder",
+      "layout": "diagonal-weighted (hero top-right, text bottom-left)",
+      "visualElements": [
+        "CelestialRing hero (small grey, Z2, top-right, pin-needle)",
+        "Ghost 'VIDE' (Z0, INTER 900, SUBTLE)",
+        "PulsingOrb coral glow (Z0)",
+        "Dot-grid left half (Z1)",
+        "Swoosh curve right (Z1)",
+        "Zigzag corners (Z2)",
+        "Dots particles (Z2, GRID_DOT)"
+      ],
+      "textReveal": "scale-explode + ChromaticAberration",
+      "cameraEnter": "zoom-out reveal from LEFT (-150, 80)",
+      "cameraExit": "accelerate RIGHT-UP (600, -400)"
+    },
+    {
+      "id": "development",
+      "startFrame": 80,
+      "endFrame": 164,
+      "text": {
+        "setup": "au-delà des",
+        "accent": "ÉTOILES",
+        "bullets": ["Cachées", "Brillantes", "Éternelles"]
+      },
+      "mood": "clinical awe",
+      "layout": "split-horizontal (hero left large coral, text right)",
+      "visualElements": [
+        "CelestialRing hero (large coral, Z2, left, cropped)",
+        "Ghost 'LOIN' (Z0, INTER 900, SUBTLE)",
+        "Dot-grid right half (Z1)",
+        "Swoosh curve left (Z1)",
+        "Dots particles (Z2, GRID_DOT)"
+      ],
+      "textReveal": "CharStagger from rotate (toolkit)",
+      "cameraEnter": "swing-in from RIGHT (500, 350)",
+      "cameraExit": "accelerate LEFT-UP (-550, -420)"
+    },
+    {
+      "id": "resolution",
+      "startFrame": 160,
+      "endFrame": 240,
+      "text": {
+        "setup": "des mondes",
+        "accent": "INEXPLORÉS",
+        "support": "que nul n'a vus"
+      },
+      "mood": "clinical resolution wonder",
+      "layout": "centered-monument (hero centered, text framed)",
+      "visualElements": [
+        "CelestialRing hero (medium, centered, Z2)",
+        "Ghost 'RÊVE' (Z0, INTER 900, SUBTLE)",
+        "Frame rectangle (Z2, ACCENT draw-on)",
+        "ExpandingRing on accent (Z2)",
+        "Dots particles (Z2, GRID_DOT)"
+      ],
+      "textReveal": "clip-reveal vertical",
+      "cameraEnter": "drop-in from TOP (50, -250)",
+      "cameraExit": "gentle fade (scale 0.95, blur 6)"
+    }
+  ]
+}

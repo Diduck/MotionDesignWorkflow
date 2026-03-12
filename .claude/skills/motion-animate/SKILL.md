@@ -326,28 +326,71 @@ const accentGlow = colorFlash >= 1 ? `0 0 80px ${ACCENT}60, 0 0 160px ${ACCENT}3
 </div>
 ```
 
-## IMAGES AI — L'ÉLÉMENT HERO
+## IMAGES AI — LE CŒUR DE L'ANIMATION (3-5 PAR VIDÉO)
 
-Les images AI ne sont PAS décoratives — elles sont le **sujet visuel principal**.
+Les images AI sont le **sujet visuel principal**. L'animation est construite AUTOUR des images, pas autour du texte.
 
-### Par scène, un visuel hero :
+### Placement des images selon la catégorie :
+
 ```tsx
-// Scène 1 — Image 3D icon hero en Z2 (300-500px, centre)
-<div style={{ position: "absolute", left: 540 - 200, top: 500 }}>
-  <AnimatedImage src="generated/galaxy-3d.png" entrance="scale-rotate"
+// ═══ Z0 — Photo moody FULLBLEED en background (ken-burns) ═══
+// Occupe tout l'écran, tint sombre, le texte par-dessus
+<AnimatedImage src="generated/moody-scene.jpg" entrance="ken-burns"
+  width={1320} height={2160} objectFit="cover" tint="rgba(0,0,0,0.5)"
+  kenBurns={{ zoomFrom: 1.0, zoomTo: 1.15, panX: 30, panY: -20 }} />
+
+// ═══ Z2 — Image 3D HERO au centre (300-500px) ═══
+// C'est LE sujet visuel. Grande, visible, animée.
+<div style={{ position: "absolute", left: 540 - 200, top: 450 }}>
+  <AnimatedImage src="generated/object-3d.png" entrance="scale-rotate"
     width={400} height={400} delay={2} shadow exitFrame={END - 10} />
 </div>
 
-// Scène 2 — Photo moody en Z0 background (full-screen ken-burns)
-<AnimatedImage src="generated/space-moody.jpg" entrance="ken-burns"
-  width={1320} height={2160} objectFit="cover" tint="rgba(0,0,0,0.4)"
-  kenBurns={{ zoomFrom: 1.0, zoomTo: 1.15, panX: 30, panY: -20 }} />
-
-// Scène 3 — Flat illustration en Z2
-<div style={{ position: "absolute", left: 100, top: 400 }}>
-  <AnimatedImage src="generated/astronaut-flat.png" entrance="parallax-rise"
-    width={350} height={500} delay={4} exitFrame={END - 8} />
+// ═══ Z2 — Illustration narrative (300-600px, positionnée) ═══
+// Personnages, silhouettes, scènes — occupe une large zone
+<div style={{ position: "absolute", left: 80, top: 350 }}>
+  <AnimatedImage src="generated/illustration.png" entrance="parallax-rise"
+    width={500} height={600} delay={4} exitFrame={END - 8} />
 </div>
+
+// ═══ Z2 — Deux images côte à côte (comparaison) ═══
+<div style={{ position: "absolute", left: 80, top: 500 }}>
+  <AnimatedImage src="generated/before.png" entrance="slide-up"
+    width={420} height={350} delay={2} exitFrame={END - 10} />
+</div>
+<div style={{ position: "absolute", left: 580, top: 500 }}>
+  <AnimatedImage src="generated/after.png" entrance="slide-up"
+    width={420} height={350} delay={6} exitFrame={END - 10} />
+</div>
+
+// ═══ Z2 — Grayscale editorial photo + filtre ═══
+<div style={{ position: "absolute", left: 100, top: 300,
+  filter: "grayscale(100%) contrast(1.1)" }}>
+  <AnimatedImage src="generated/person.png" entrance="mask-circle"
+    width={450} height={600} delay={3} exitFrame={END - 8} />
+</div>
+```
+
+### Composition type — image + texte :
+```
+┌──────────────────────┐        ┌──────────────────────┐
+│                      │        │  ┌────────────────┐  │
+│   ┌──────────┐       │        │  │                │  │
+│   │  IMAGE   │       │        │  │  IMAGE HERO    │  │
+│   │  HERO    │       │        │  │  400-500px     │  │
+│   │  400px   │       │        │  │                │  │
+│   └──────────┘       │        │  └────────────────┘  │
+│                      │        │                      │
+│   petit texte        │        │     MOT ACCENT       │
+│   MOT ACCENT         │        │     petit texte      │
+│   petit texte        │        │                      │
+│                      │        │  ┌──────┐  ┌──────┐  │
+│   ┌───┐  ┌───┐      │        │  │icône │  │data  │  │
+│   │svg│  │svg│       │        │  └──────┘  └──────┘  │
+│   └───┘  └───┘       │        │                      │
+└──────────────────────┘        └──────────────────────┘
+   Layout: image top               Layout: image center
+   + texte bas                     + texte overlay
 ```
 
 ### Pipeline de génération — AUTOMATIQUE
