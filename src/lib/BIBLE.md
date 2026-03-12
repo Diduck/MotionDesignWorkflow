@@ -151,3 +151,61 @@ Z4 (foreground) : Bokeh circles, light particles      | Bouge -0.3x camera | blu
 
 Le texte (Z3) est FIXE. C'est le monde qui bouge autour, pas le texte.
 Le foreground (Z4) bouge en INVERSE — ça crée l'illusion de profondeur.
+
+---
+
+## Éléments visuels — PAS QUE DU TEXTE
+
+### Règle d'or : chaque scène doit avoir AU MINIMUM 2 éléments visuels non-textuels
+
+Le texte seul = amateur. Les vidéos premium combinent texte + éléments visuels riches.
+
+### Catalogue d'éléments visuels par Z-layer
+
+#### Z0 — Deep background
+- **PulsingOrb** : glow radial avec couleur accent, pulse lent
+- **Ghost** : mot énorme flou en arrière-plan (déjà présent)
+- **Gradient mesh** : dégradé radial/linéaire animé
+
+#### Z1 — Grille & décoratif
+- **GridPattern** : grille de lignes fines qui se dessinent (draw-on)
+- **DiagonalLines** : lignes obliques décoratives (accent, stroke 1-2px)
+- **Arcs SVG** : quarts de cercle décoratifs aux coins
+- **StarBurst** : étoile décorative dans les coins (40% hors écran)
+- **FloatingShape** : formes géométriques flottantes (triangle, diamond, hexagon)
+
+#### Z2 — Mid (éléments visuels principaux)
+- **Icônes animées** : `IconWarning`, `IconCheck`, `IconCross`, `IconArrowTrend`, `IconLock`, `IconHeart`, `IconTarget`, `IconFlame`, `IconClock`, `IconMoney`
+- **Data viz** : `ProgressRing`, `BarChart`, `LineGraph`, `StatBadge`
+- **ExpandingRing** : onde de choc post-impact
+- **Dots/Particles** : particules flottantes (déjà présent)
+- **SVG custom** : tout élément dessiné manuellement (maison, voiture, graphe, etc.)
+
+#### Z3 — Texte (pas d'éléments visuels ici, SEULEMENT du texte)
+
+#### Z4 — Foreground
+- **Bokeh** : cercles flous en avant-plan (déjà présent)
+- **FloatingShape** : petites formes géométriques floues en inverse parallax
+
+### Quand utiliser quel élément visuel — par SUJET
+
+| Sujet | Éléments visuels recommandés |
+|-------|------------------------------|
+| **Erreur / danger** | `IconWarning`, `IconCross`, `LineGraph` descendant, `ExpandingRing` rouge |
+| **Finance / argent** | `IconMoney`, `BarChart`, `ProgressRing`, `LineGraph`, calculatrice SVG |
+| **Santé / corps** | `IconHeart`, `IconFlame`, `ProgressRing` (fréquence cardiaque) |
+| **Temps / urgence** | `IconClock`, `ProgressRing` (countdown), `StarBurst` |
+| **Succès / solution** | `IconCheck`, `IconTarget`, `BarChart` ascendant, `LineGraph` montant |
+| **Sécurité / protection** | `IconLock`, `IconCheck`, formes de bouclier SVG |
+| **Croissance / tendance** | `IconArrowTrend` up, `BarChart` croissant, `LineGraph` montant |
+| **Data / stats** | `ProgressRing`, `BarChart`, `StatBadge`, `LineGraph` |
+
+### Règle anti-monotonie : VARIER les éléments entre scènes
+
+| Scène 1 (Hook) | Scène 2 (Problem) | Scène 3 (Solution) |
+|---|---|---|
+| ProgressRing + IconWarning | LineGraph + BarChart | IconCheck + IconTarget |
+| BarChart + ExpandingRing | IconCross + IconArrowTrend↓ | ProgressRing + IconMoney |
+| IconFlame + StarBurst | LineGraph↓ + FloatingShape | IconCheck + BarChart↑ |
+
+**Jamais** le même élément visuel principal dans 2 scènes consécutives.

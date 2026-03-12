@@ -1,0 +1,355 @@
+{
+  "id": "test-workflow-v1",
+  "title": "Test workflow — Les femmes de +40 ans et le cardio",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "durationFrames": 144 },
+  "designTemplate": null,
+
+  "palette": {
+    "dark": "#0a0a0a",
+    "light": "#f4f0ea",
+    "accent": "#d4382c",
+    "text": "#ffffff",
+    "textDark": "#1a1915",
+    "subtle": "#b8b2a8"
+  },
+
+  "typography": {
+    "primary": "Inter",
+    "primaryWeights": [300, 400, 600, 900],
+    "secondary": "PlayfairDisplay",
+    "secondaryWeights": [400]
+  },
+
+  "scenes": [
+    {
+      "id": "hook",
+      "startFrame": 0,
+      "endFrame": 42,
+      "background": "dark",
+      "layout": "centered-hero",
+      "description": "Hook choc — statistique alarmante sur les femmes de +40 ans qui font trop de cardio. Grand anneau de progression au centre avec le chiffre 73%, icône de flamme pour l'énergie gaspillée.",
+
+      "camera": {
+        "enter": "zoom-out-reveal",
+        "enterConfig": { "stiffness": 55, "damping": 20, "mass": 1.4 },
+        "enterFrom": { "scale": 1.5, "x": -100, "y": 60, "rotation": 2, "blur": 18 },
+        "during": "wander",
+        "exit": "accelerate-out",
+        "exitDirection": "right-up",
+        "exitFrames": 8,
+        "shake": { "triggerFrame": 8, "intensity": 9, "decay": 10 }
+      },
+
+      "transition": {
+        "enter": { "type": "cut" },
+        "exit": { "type": "motion-blur-wipe", "direction": "right", "durationFrames": 6 }
+      },
+
+      "textBlocks": [
+        {
+          "id": "hook-setup",
+          "text": "Toutes les",
+          "role": "setup",
+          "fontSize": 38,
+          "fontWeight": 300,
+          "fontStyle": "secondary",
+          "color": "subtle",
+          "position": { "x": "center", "y": 480 },
+          "textRevealTechnique": "fade-slide",
+          "entrance": { "delay": 3, "from": { "y": -30, "opacity": 0 }, "springConfig": { "stiffness": 100, "damping": 24, "mass": 1 } }
+        },
+        {
+          "id": "hook-accent",
+          "text": "73%",
+          "role": "accent",
+          "fontSize": 196,
+          "fontWeight": 900,
+          "fontStyle": "primary",
+          "color": "accent",
+          "position": { "x": "center", "y": 700 },
+          "textRevealTechnique": "scale-explode",
+          "entrance": {
+            "delay": 7,
+            "from": { "scale": 4, "blur": 15, "rotation": -8 },
+            "springConfig": { "stiffness": 300, "damping": 10, "mass": 1.3 },
+            "motionBlur": true,
+            "chromaticAberration": true
+          },
+          "impact": {
+            "screenShake": { "intensity": 9, "decay": 10 },
+            "expandingRing": { "delay": 2, "maxRadius": 280 },
+            "accentGlow": true
+          }
+        },
+        {
+          "id": "hook-support",
+          "text": "font cette erreur",
+          "role": "support",
+          "fontSize": 42,
+          "fontWeight": 400,
+          "fontStyle": "secondary",
+          "color": "text",
+          "position": { "x": "center", "y": 960 },
+          "textRevealTechnique": "CharStagger",
+          "entrance": { "delay": 14, "from": "bottom", "springConfig": { "stiffness": 180, "damping": 12, "mass": 0.6 } }
+        }
+      ],
+
+      "visualElements": [
+        {
+          "id": "progress-ring",
+          "type": "ProgressRing",
+          "layer": "Z2",
+          "position": { "x": 540, "y": 740 },
+          "props": { "percent": 73, "size": 380, "color": "accent", "showValue": false, "trackColor": "rgba(255,255,255,0.08)" },
+          "entrance": { "delay": 0, "technique": "draw-on" },
+          "description": "Grand anneau de progression 73% derrière le chiffre texte"
+        },
+        {
+          "id": "flame-icon",
+          "type": "IconFlame",
+          "layer": "Z2",
+          "position": { "x": 140, "y": 400 },
+          "props": { "size": 70, "color": "#f59e0b" },
+          "entrance": { "delay": 2, "technique": "scale-in" },
+          "description": "Flamme animée représentant l'énergie gaspillée en cardio"
+        },
+        {
+          "id": "trend-down",
+          "type": "IconArrowTrend",
+          "layer": "Z2",
+          "position": { "x": 880, "y": 460 },
+          "props": { "size": 60, "color": "accent", "direction": "down" },
+          "entrance": { "delay": 4, "technique": "draw-on" },
+          "description": "Flèche de tendance descendante — performance qui chute"
+        }
+      ],
+
+      "decorativeElements": [
+        { "type": "grid", "layer": "Z1", "style": "standard-grid", "color": "rgba(255,255,255,0.04)" },
+        { "type": "floating-shapes", "layer": "Z1", "shapes": ["diamond", "triangle"], "count": 3, "color": "rgba(255,255,255,0.06)" }
+      ],
+
+      "postProcess": ["grain", "vignette(0.7)", "edgeBlur", "lightLeak(accent)", "scanLineFlash"]
+    },
+
+    {
+      "id": "problem",
+      "startFrame": 38,
+      "endFrame": 86,
+      "background": "light",
+      "layout": "split-diagonal",
+      "description": "Le problème expliqué — le cardio excessif détruit les hormones après 40 ans. Graphe descendant des hormones, icône cœur qui bat trop vite.",
+
+      "camera": {
+        "enter": "swing-in-lateral",
+        "enterConfig": { "stiffness": 50, "damping": 20, "mass": 1.4 },
+        "enterFrom": { "scale": 1.25, "x": -500, "y": 300, "rotation": -5, "blur": 20 },
+        "during": "wander",
+        "exit": "accelerate-out",
+        "exitDirection": "left-up",
+        "exitFrames": 8,
+        "shake": { "triggerFrame": 12, "intensity": 6, "decay": 8 }
+      },
+
+      "transition": {
+        "enter": { "type": "wipe" },
+        "exit": { "type": "zoom-punch", "durationFrames": 6 }
+      },
+
+      "textBlocks": [
+        {
+          "id": "prob-setup",
+          "text": "trop de",
+          "role": "setup",
+          "fontSize": 32,
+          "fontWeight": 300,
+          "fontStyle": "secondary",
+          "color": "subtle",
+          "position": { "x": 89, "y": 500 },
+          "textRevealTechnique": "Typewriter",
+          "entrance": { "delay": 4, "springConfig": { "stiffness": 80, "damping": 24, "mass": 1 } }
+        },
+        {
+          "id": "prob-accent",
+          "text": "CARDIO",
+          "role": "accent",
+          "fontSize": 130,
+          "fontWeight": 900,
+          "fontStyle": "primary",
+          "color": "accent",
+          "position": { "x": "center", "y": 680 },
+          "textRevealTechnique": "TextScramble",
+          "entrance": { "delay": 9, "springConfig": { "stiffness": 280, "damping": 11, "mass": 1.1 } },
+          "impact": { "screenShake": { "intensity": 6, "decay": 8 } }
+        },
+        {
+          "id": "prob-support",
+          "text": "détruit tes",
+          "role": "support",
+          "fontSize": 44,
+          "fontWeight": 400,
+          "fontStyle": "secondary",
+          "color": "textDark",
+          "position": { "x": 620, "y": 880 },
+          "textRevealTechnique": "SplitReveal",
+          "entrance": { "delay": 16, "springConfig": { "stiffness": 180, "damping": 20, "mass": 0.9 } }
+        },
+        {
+          "id": "prob-impact",
+          "text": "HORMONES",
+          "role": "support",
+          "fontSize": 75,
+          "fontWeight": 900,
+          "fontStyle": "primary",
+          "color": "textDark",
+          "position": { "x": 500, "y": 980 },
+          "textRevealTechnique": "slide-rotate",
+          "entrance": { "delay": 20, "from": { "x": 400, "rotation": 6 }, "springConfig": { "stiffness": 260, "damping": 12, "mass": 1 } }
+        }
+      ],
+
+      "visualElements": [
+        {
+          "id": "hormone-graph",
+          "type": "LineGraph",
+          "layer": "Z2",
+          "position": { "x": 780, "y": 380 },
+          "props": { "points": [0.85, 0.75, 0.55, 0.35, 0.2, 0.12], "width": 200, "height": 120, "color": "accent", "strokeWidth": 3 },
+          "entrance": { "delay": 3, "technique": "draw-on" },
+          "description": "Graphe descendant montrant la chute des hormones"
+        },
+        {
+          "id": "heart-icon",
+          "type": "IconHeart",
+          "layer": "Z2",
+          "position": { "x": 160, "y": 720 },
+          "props": { "size": 55, "color": "accent", "breathe": true },
+          "entrance": { "delay": 6, "technique": "scale-in" },
+          "description": "Cœur qui bat — cardio excessif"
+        },
+        {
+          "id": "cross-icon",
+          "type": "IconCross",
+          "layer": "Z2",
+          "position": { "x": 900, "y": 600 },
+          "props": { "size": 50, "color": "accent", "circled": true },
+          "entrance": { "delay": 10, "technique": "scale-in" },
+          "description": "Croix d'erreur — ce qu'il ne faut pas faire"
+        }
+      ],
+
+      "decorativeElements": [
+        { "type": "grid", "layer": "Z1", "style": "standard-grid", "color": "rgba(0,0,0,0.06)" },
+        { "type": "floating-shapes", "layer": "Z1", "shapes": ["circle", "hexagon"], "count": 2, "color": "rgba(0,0,0,0.05)" }
+      ],
+
+      "postProcess": ["grain", "vignette(0.15)", "edgeBlur", "lightLeak", "scanLineFlash"]
+    },
+
+    {
+      "id": "solution",
+      "startFrame": 82,
+      "endFrame": 144,
+      "background": "dark",
+      "layout": "framed-monument",
+      "description": "La solution — musculation + rééquilibrage hormonal. Cadre rectangulaire avec barres de stats montantes, icône check de validation.",
+
+      "camera": {
+        "enter": "drop-in-vertical",
+        "enterConfig": { "stiffness": 45, "damping": 18, "mass": 1.5 },
+        "enterFrom": { "scale": 1.4, "x": 50, "y": -250, "rotation": 4, "blur": 18 },
+        "during": "wander",
+        "exit": "fade",
+        "exitDirection": null,
+        "exitFrames": 12,
+        "shake": { "triggerFrame": 18, "intensity": 5, "decay": 12 }
+      },
+
+      "transition": {
+        "enter": { "type": "zoom-punch" },
+        "exit": { "type": "fade", "durationFrames": 12 }
+      },
+
+      "textBlocks": [
+        {
+          "id": "sol-setup",
+          "text": "remplace par",
+          "role": "setup",
+          "fontSize": 42,
+          "fontWeight": 400,
+          "fontStyle": "secondary",
+          "color": "subtle",
+          "position": { "x": "center", "y": 700 },
+          "textRevealTechnique": "fade-slide",
+          "entrance": { "delay": 6, "from": { "y": 25, "opacity": 0 }, "springConfig": { "stiffness": 80, "damping": 24, "mass": 1 } }
+        },
+        {
+          "id": "sol-accent",
+          "text": "MUSCULATION",
+          "role": "accent",
+          "fontSize": 95,
+          "fontWeight": 900,
+          "fontStyle": "primary",
+          "color": "accent",
+          "position": { "x": "center", "y": 830 },
+          "textRevealTechnique": "CounterRoll",
+          "entrance": { "delay": 12, "springConfig": { "stiffness": 100, "damping": 16, "mass": 1.2 } },
+          "impact": {
+            "screenShake": { "intensity": 5, "decay": 12 },
+            "accentGlow": true
+          }
+        },
+        {
+          "id": "sol-tag",
+          "text": "HORMONES · FORCE · SANTÉ",
+          "role": "tag",
+          "fontSize": 18,
+          "fontWeight": 600,
+          "fontStyle": "primary",
+          "color": "subtle",
+          "position": { "x": "center", "y": 1150 },
+          "textRevealTechnique": "fade-slide",
+          "entrance": { "delay": 28, "from": { "opacity": 0 }, "springConfig": { "stiffness": 120, "damping": 22, "mass": 1 } }
+        }
+      ],
+
+      "visualElements": [
+        {
+          "id": "bar-chart",
+          "type": "BarChart",
+          "layer": "Z2",
+          "position": { "x": 540, "y": 450 },
+          "props": { "values": [30, 50, 70, 85, 95], "width": 280, "height": 180, "color": "rgba(255,255,255,0.25)", "highlightIndex": 4, "highlightColor": "accent" },
+          "entrance": { "delay": 4, "technique": "stagger" },
+          "description": "Barres ascendantes montrant la progression avec la musculation"
+        },
+        {
+          "id": "check-icon",
+          "type": "IconCheck",
+          "layer": "Z2",
+          "position": { "x": 160, "y": 520 },
+          "props": { "size": 75, "color": "#22c55e", "circled": true },
+          "entrance": { "delay": 14, "technique": "draw-on" },
+          "description": "Checkmark vert de validation — la bonne approche"
+        },
+        {
+          "id": "target-icon",
+          "type": "IconTarget",
+          "layer": "Z2",
+          "position": { "x": 890, "y": 380 },
+          "props": { "size": 60, "color": "accent" },
+          "entrance": { "delay": 8, "technique": "draw-on" },
+          "description": "Cible atteinte — objectif hormonal"
+        }
+      ],
+
+      "decorativeElements": [
+        { "type": "grid", "layer": "Z1", "style": "standard-grid", "color": "rgba(255,255,255,0.04)" },
+        { "type": "floating-shapes", "layer": "Z1", "shapes": ["diamond", "hexagon"], "count": 3, "color": "rgba(255,255,255,0.07)" }
+      ],
+
+      "postProcess": ["grain", "vignette(0.7)", "edgeBlur", "lightLeak(accent)", "scanLineFlash"]
+    }
+  ]
+}

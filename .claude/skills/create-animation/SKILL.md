@@ -1,6 +1,6 @@
 ---
 name: create-animation
-description: "Étape 2/3 — Transformer un scénario JSON en composant TSX animé"
+description: "Étape 2/3 — Transformer un scénario JSON en composant TSX animé avec des visuels riches"
 argument-hint: "[nom-scenario] [NomComposant]"
 ---
 
@@ -10,37 +10,28 @@ Tu transformes `src/scenarios/$ARGUMENTS[0].json` en `src/videos/$ARGUMENTS[1].t
 
 ## AVANT TOUT — Lis ces fichiers dans cet ordre
 
-1. `src/lib/BIBLE.md` — les principes (OBLIGATOIRE — relis les sections Camera, Z-layers, Cadence)
+1. `src/lib/BIBLE.md` — les principes + le catalogue d'éléments visuels (OBLIGATOIRE — relis les sections Camera, Z-layers, Cadence, ET la nouvelle section "Éléments visuels")
 2. `src/scenarios/$ARGUMENTS[0].json` — le plan de cette vidéo
-3. **Si le JSON contient `"designTemplate"`** : lis `src/designs/[designTemplate].md` — le template de direction artistique complet. Ce fichier est ta **source de vérité** pour palette, typo, éléments, effects, caméra et timing.
-4. `src/videos/CashflowErreurV6.tsx` — LE FRAMEWORK. Tu ne pars PAS de zéro. Tu COPIES la structure de ce fichier et tu remplaces le contenu.
-5. `src/lib/toolkit.tsx` — les composants à importer selon le scénario
+3. **Si le JSON contient `"designTemplate"`** : lis `src/designs/[designTemplate].md` — la DA complète
+4. `src/videos/CashflowErreurV6.tsx` — LE FRAMEWORK. Tu COPIES la structure et tu remplaces le contenu.
+5. `src/lib/toolkit.tsx` — les composants texte à importer
+6. `src/lib/visuals.tsx` — **NOUVEAU** : les composants visuels (icônes, data-viz, shapes). Lis les exports et comprends chaque composant.
+7. `src/lib/effects.tsx` — les effets post-process
 
-## Comment construire — PAS de zéro, DEPUIS le framework
+## Étape A : Imports — Design + Toolkit + Visuals
 
-### Étape A : Design — imports ou inline
-
-**Si le scénario a un `designTemplate`** (template `.md`) :
-- NE PAS importer depuis `../lib/design` — le template .md remplace le design par défaut
-- Déclare les constantes de design **inline en haut du fichier**, en copiant les valeurs exactes du template .md :
+### Si le scénario a un `designTemplate` (remplace le design par défaut) :
 
 ```tsx
-// ─── DESIGN (from template: [nom-du-template]) ──────────────────────
+// ─── DESIGN (from template: [nom]) ──────────────────────────
 const DARK = "#...";    // valeurs du template .md
 const LIGHT = "#...";
 const ACCENT = "#...";
-const WHITE = "#ffffff";
-const TX_DARK = "#...";
-const SUBTLE = "#...";
+// ... (inline palette + fonts du template)
 
-// Fonts — utilise les Google Fonts spécifiées dans le template
-import { loadFont as loadPrimary } from "@remotion/google-fonts/[FontDuTemplate]";
-import { loadFont as loadSecondary } from "@remotion/google-fonts/[FontDuTemplate2]";
-const { fontFamily: inter } = loadPrimary("normal", { weights: [...], subsets: ["latin"] });
-const { fontFamily: playfairIt } = loadSecondary("italic", { weights: [...], subsets: ["latin"] });
+import { Easing, spring, interpolate, useCurrentFrame, useVideoConfig, random, AbsoluteFill } from "remotion";
+import { noise2D } from "@remotion/noise";
 
-// Easings & springs — du template ou par défaut
-import { Easing, spring, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
 const eOut = Easing.bezier(0.16, 1, 0.3, 1);
 const eOutBack = Easing.bezier(0.34, 1.56, 0.64, 1);
 const eAccel = Easing.bezier(0.4, 0, 1, 1);
@@ -48,32 +39,30 @@ const sp = (f: number, d: number, fps: number, c = { stiffness: 200, damping: 20
   spring({ frame: Math.max(0, f - d), fps, config: c });
 ```
 
-- Les effects (`Grain`, `Vignette`, etc.) restent importés depuis `../lib/effects` — ils sont indépendants du design
-- Consulte la section **Effects Stack** du template pour savoir lesquels utiliser et lesquels **exclure**
-- Consulte la section **Animation Map** pour les spring presets et timing spécifiques
-- Consulte la section **Camera** pour les comportements caméra par scène
-- Si le template a des **imageAssets** avec des prompts AI, ajoute un commentaire `// TODO: generate image` avec le prompt pour chaque asset
-
-**Si PAS de designTemplate** (design par défaut) :
+### Si PAS de designTemplate (design par défaut) :
 ```tsx
 import { inter, playfairIt, DARK, LIGHT, ACCENT, WHITE, TX_DARK, SUBTLE, FONT, SPACE, eOut, eOutBack, eAccel, sp } from "../lib/design";
 ```
 
-Dans les deux cas, importe les effects :
+### TOUJOURS importer les effects :
 ```tsx
 import { Grain, Vignette, EdgeBlur, Ghost, Dots, Bokeh, LightLeak, ChromaticAberration, ScanLineFlash } from "../lib/effects";
 ```
 
-### Étape B : Ajoute les imports du toolkit
-
-Selon les `textRevealTechnique` trouvés dans le JSON du scénario, ajoute :
+### TOUJOURS importer les visuels nécessaires depuis le scénario :
 ```tsx
-import { CharStagger, TextScramble, ... } from "../lib/toolkit";
+// Importe SEULEMENT les composants visuels utilisés dans le JSON
+import { ProgressRing, BarChart, LineGraph, StatBadge, IconWarning, IconCheck, IconCross, IconArrowTrend, IconLock, IconHeart, IconTarget, IconFlame, IconClock, IconMoney, FloatingShape, PulsingOrb, ExpandingRing, StarBurst } from "../lib/visuals";
 ```
 
-### Étape C : Crée chaque scène EN SUIVANT le pattern de CashflowErreurV6
+### Importer les techniques texte nécessaires :
+```tsx
+import { CharStagger, TextScramble, SplitReveal, CounterRoll, Typewriter } from "../lib/toolkit";
+```
 
-Chaque scène dans CashflowErreurV6 suit CE pattern exact. Reproduis-le :
+## Étape B : Construire chaque scène — FRAMEWORK COMPLET
+
+Chaque scène suit CE pattern exact (copié de CashflowErreurV6, enrichi avec les visuels) :
 
 ```tsx
 const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
@@ -81,21 +70,24 @@ const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
   if (frame < START - 1 || frame > END) return null;
   const fl = Math.max(0, frame - START);
 
-  // ── CAMERA (copié de CashflowErreurV6, adapté selon BIBLE) ──
-  // Wander organique
+  // ════════════════════════════════════════════════════════════════
+  // CAMERA (identique au pattern CashflowErreurV6)
+  // ════════════════════════════════════════════════════════════════
+  // Wander organique (TOUJOURS — seeds uniques par scène "cNx")
   const wX = noise2D("cNx", fl * 0.012, 0) * 10;
   const wY = noise2D("cNy", fl * 0.01, 0.5) * 7;
   const wR = noise2D("cNr", fl * 0.008, 0.2) * 0.35;
   const wZ = 1 + Math.sin(fl * 0.05) * 0.003;
-  // Open (spring) — direction selon la BIBLE
-  const openP = sp(fl, 0, fps, { stiffness: 50, damping: 20, mass: 1.4 });
-  // Exit (accélération)
+  // Open (spring) — selon scénario JSON camera.enter
+  const openP = sp(fl, 0, fps, { ...camera.enterConfig });
+  // Exit (accélération) — selon scénario JSON camera.exitDirection
   const eP = interpolate(frame, [END - 8, END], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: eAccel });
-  // Shake sur impact
-  const skD = Math.max(0, 1 - (fl - IMPACT_FRAME) / 10);
-  const skX = fl >= IMPACT_FRAME ? Math.sin(fl * 4) * INTENSITY * skD : 0;
-  // Combine
-  const camX = wX + ... + openX + eX + skX;
+  // Shake (si scénario le demande) — triggerFrame + intensity + decay
+  const skD = Math.max(0, 1 - (fl - IMPACT_FRAME) / DECAY);
+  const skX = fl >= IMPACT_FRAME ? Math.sin(fl * 4.2) * INTENSITY * skD : 0;
+  // Combine TOUT
+  const camX = wX + fl * DRIFT + openX + eX + skX;
+  // ... camY, camR, camZ, camB
 
   return (
     <AbsoluteFill style={{ backgroundColor: BG, overflow: "hidden" }}>
@@ -105,84 +97,196 @@ const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
         transformOrigin: "540px 960px"
       }}>
 
-        {/* Z0 — Deep background */}
-        <div style={{ position: "absolute", inset: 0, transform: `translate(${camX*0.15}px, ${camY*0.15}px)`, filter: "blur(4px)" }}>
-          <Ghost ... />
-          {/* Glow radial */}
+        {/* ═══════════════════════════════════════════════════════ */}
+        {/* Z0 — Deep background (parallax 0.15x, blur 4px)       */}
+        {/* Ghost text + PulsingOrb / glow radial                  */}
+        {/* ═══════════════════════════════════════════════════════ */}
+        <div style={{ position: "absolute", inset: 0,
+          transform: `translate(${camX * 0.15}px, ${camY * 0.15}px)`, filter: "blur(4px)" }}>
+          <Ghost t="MOT" f={fl} s="gN" fs={400} x={-80} y={200} r={-4} />
+          <PulsingOrb x={540} y={800} size={800} color={ACCENT} intensity={0.25} />
         </div>
 
-        {/* Z1 — Grid & decorative */}
-        <div style={{ position: "absolute", inset: 0, transform: `translate(${camX*0.3}px, ${camY*0.3}px)`, filter: "blur(1px)" }}>
-          {/* Grid SVG, lignes, arcs */}
+        {/* ═══════════════════════════════════════════════════════ */}
+        {/* Z1 — Grid & decorative (parallax 0.3x, blur 1px)      */}
+        {/* Grille, lignes, arcs, FloatingShape, StarBurst         */}
+        {/* ═══════════════════════════════════════════════════════ */}
+        <div style={{ position: "absolute", inset: 0,
+          transform: `translate(${camX * 0.3}px, ${camY * 0.3}px)`, filter: "blur(1px)" }}>
+          {/* Grid SVG (pattern standard) */}
+          <svg width={1080} height={1920} style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+            {Array.from({ length: 13 }, (_, i) => (
+              <line key={`v${i}`} x1={i * 89} y1={0} x2={i * 89} y2={1920}
+                stroke={gridColor} strokeWidth={0.5} opacity={0.04} />
+            ))}
+            {Array.from({ length: 22 }, (_, i) => (
+              <line key={`h${i}`} x1={0} y1={i * 89} x2={1080} y2={i * 89}
+                stroke={gridColor} strokeWidth={0.5} opacity={0.04} />
+            ))}
+          </svg>
+          {/* Decorative lines from scénario */}
+          {/* FloatingShape / StarBurst si dans decorativeElements */}
+          <FloatingShape shape="triangle" x={200} y={300} size={35}
+            color="rgba(255,255,255,0.08)" delay={2} seed="s1t" />
+          <FloatingShape shape="diamond" x={850} y={1200} size={28}
+            color="rgba(255,255,255,0.06)" delay={5} seed="s1d" />
         </div>
 
-        {/* Z2 — Icons, particles */}
-        <div style={{ position: "absolute", inset: 0, transform: `translate(${camX*0.55}px, ${camY*0.55}px)` }}>
-          <Dots ... />
-          {/* Icônes SVG animées */}
+        {/* ═══════════════════════════════════════════════════════ */}
+        {/* Z2 — Mid: VISUELS PRINCIPAUX (parallax 0.55x, sharp)  */}
+        {/* Icônes, data-viz, particles, ExpandingRing             */}
+        {/* C'EST ICI QUE VIT LA RICHESSE VISUELLE                 */}
+        {/* ═══════════════════════════════════════════════════════ */}
+        <div style={{ position: "absolute", inset: 0,
+          transform: `translate(${camX * 0.55}px, ${camY * 0.55}px)` }}>
+          <Dots f={fl} n={15} c={WHITE} sp={0.3} sd="sNd" />
+
+          {/* VISUELS DU SCÉNARIO — place chaque visualElement ici */}
+          {/* Exemple: ProgressRing */}
+          <div style={{ position: "absolute", left: 540 - 180, top: 780 - 180 }}>
+            <ProgressRing percent={90} delay={0} size={360} color={ACCENT}
+              showValue={false} />
+          </div>
+
+          {/* Exemple: IconWarning */}
+          <div style={{ position: "absolute", left: 120, top: 420 }}>
+            <IconWarning delay={1} size={65} color={ACCENT} />
+          </div>
+
+          {/* Exemple: LineGraph descendant */}
+          <div style={{ position: "absolute", left: 750, top: 350 }}>
+            <LineGraph points={[0.8, 0.7, 0.5, 0.35, 0.15]} delay={3}
+              width={180} height={100} color={ACCENT} />
+          </div>
+
+          {/* Exemple: ExpandingRing sur impact */}
+          <ExpandingRing x={540} y={780} triggerFrame={8}
+            maxRadius={250} color={ACCENT} />
         </div>
 
-        {/* Z3 — TEXT (ancré, sharp) */}
+        {/* ═══════════════════════════════════════════════════════ */}
+        {/* Z3 — TEXT (ancré, sharp, PAS de parallax)              */}
+        {/* Utilise les composants toolkit pour les text reveals    */}
+        {/* ═══════════════════════════════════════════════════════ */}
         <div style={{ position: "absolute", inset: 0 }}>
-          {/* Utilise les composants du toolkit ici */}
-          {/* Ex: <CharStagger text="MOT" ... /> */}
-          {/* Ex: <TextScramble text="REVEAL" ... /> */}
+          {/* Mappe chaque textBlock du JSON vers son composant */}
+
+          {/* role: setup → fade-slide */}
+          <div style={{ position: "absolute", top: 520, width: 1080, textAlign: "center",
+            transform: `translateY(${t1y}px)`, opacity: t1op }}>
+            <span style={{ fontSize: FONT.md, fontFamily: playfairIt, fontStyle: "italic",
+              fontWeight: 400, color: SUBTLE }}>L'erreur que</span>
+          </div>
+
+          {/* role: accent → technique du JSON (ex: scale-explode) */}
+          {/* TOUJOURS avec ChromaticAberration sur l'entrée */}
+          <ChromaticAberration intensity={chromaIntensity}>
+            <div style={{ ... }}>
+              <span style={{ fontSize: FONT.xxl, fontFamily: inter, fontWeight: 900,
+                color: ACCENT, textShadow: accentGlow }}>90%</span>
+            </div>
+          </ChromaticAberration>
+
+          {/* role: support → technique variée */}
+          {/* role: tag → fade discret, petit, uppercase tracking */}
         </div>
 
-        {/* Z4 — Bokeh foreground */}
-        <div style={{ position: "absolute", inset: 0, transform: `translate(${camX*-0.3}px, ${camY*-0.3}px)`, filter: "blur(3px)" }}>
-          <Bokeh ... />
+        {/* ═══════════════════════════════════════════════════════ */}
+        {/* Z4 — Foreground bokeh (parallax -0.3x INVERSE, blur)  */}
+        {/* ═══════════════════════════════════════════════════════ */}
+        <div style={{ position: "absolute", inset: 0,
+          transform: `translate(${camX * -0.3}px, ${camY * -0.3}px)`, filter: "blur(3px)" }}>
+          <Bokeh f={fl} n={6} c={WHITE} sd="bkN" />
         </div>
 
       </div>
 
-      {/* Post-process (hors camera) */}
-      <LightLeak ... />
-      <ScanLineFlash ... />
+      {/* Post-process (HORS camera transform) */}
+      <LightLeak progress={llP} color={ACCENT} />
+      <ScanLineFlash progress={llP} />
       <EdgeBlur />
       <Grain />
-      <Vignette ... />
+      <Vignette i={0.7} />
     </AbsoluteFill>
   );
 };
 ```
 
-### Étape D : Mappe les techniques du scénario
+## Étape C : Mapper les composants visuels du JSON
 
-Pour chaque textBlock dans le JSON, selon `textRevealTechnique` :
+Pour chaque élément dans `visualElements` du JSON :
 
-| Technique JSON | Composant à utiliser | Où dans le Z-layer |
-|---|---|---|
-| `CharStagger` | `<CharStagger>` du toolkit | Z3 |
-| `TextScramble` | `<TextScramble>` du toolkit | Z3 |
-| `SplitReveal` | `<SplitReveal>` du toolkit | Z3 |
-| `CounterRoll` | `<CounterRoll>` du toolkit | Z3 |
-| `Typewriter` | `<Typewriter>` du toolkit | Z3 |
-| `slide-rotate` | Code manuel (spring + interpolate), COPIE le pattern de CashflowErreurV6 | Z3 |
-| `scale-explode` | Code manuel, COPIE le pattern `t2` de Scene1 dans CashflowErreurV6 | Z3 |
-| `clip-reveal` | Code manuel, COPIE le pattern `t1` de Scene1 dans CashflowErreurV6 | Z3 |
+| Type dans le JSON | Composant à utiliser | Layer typique | Props clés |
+|---|---|---|---|
+| `ProgressRing` | `<ProgressRing>` de visuals.tsx | Z2 | percent, size, color, showValue |
+| `BarChart` | `<BarChart>` de visuals.tsx | Z2 | values[], highlightIndex, color |
+| `LineGraph` | `<LineGraph>` de visuals.tsx | Z2 | points[], width, height, color |
+| `StatBadge` | `<StatBadge>` de visuals.tsx | Z2 | value, label, color |
+| `IconWarning` | `<IconWarning>` de visuals.tsx | Z2 | size, color, delay |
+| `IconCheck` | `<IconCheck>` de visuals.tsx | Z2 | size, color, circled |
+| `IconCross` | `<IconCross>` de visuals.tsx | Z2 | size, color, circled |
+| `IconArrowTrend` | `<IconArrowTrend>` de visuals.tsx | Z2 | direction: "up"/"down" |
+| `IconLock` | `<IconLock>` de visuals.tsx | Z2 | unlocking |
+| `IconHeart` | `<IconHeart>` de visuals.tsx | Z2 | breathe |
+| `IconTarget` | `<IconTarget>` de visuals.tsx | Z2 | size, color |
+| `IconFlame` | `<IconFlame>` de visuals.tsx | Z2 | size, color |
+| `IconClock` | `<IconClock>` de visuals.tsx | Z2 | speed |
+| `IconMoney` | `<IconMoney>` de visuals.tsx | Z2 | symbol: "€"/"$" |
+| `FloatingShape` | `<FloatingShape>` de visuals.tsx | Z1/Z4 | shape, filled |
+| `PulsingOrb` | `<PulsingOrb>` de visuals.tsx | Z0 | intensity, speed |
+| `ExpandingRing` | `<ExpandingRing>` de visuals.tsx | Z2 | triggerFrame, maxRadius |
+| `StarBurst` | `<StarBurst>` de visuals.tsx | Z1 | points, rotate |
+| `custom-svg` | Code SVG manuel | Z2 | Suivre la description du JSON |
 
-Pour les effects de scène :
-| Effect JSON | Action |
+### Positionnement des visuels
+
+Chaque `visualElement` du JSON a une `position` { x, y }. Enveloppe-le dans un div positionné :
+
+```tsx
+<div style={{ position: "absolute", left: pos.x - size/2, top: pos.y - size/2 }}>
+  <ComponentVisuel delay={entrance.delay} {...props} />
+</div>
+```
+
+### Résolution des couleurs
+
+Quand le JSON dit `"color": "accent"`, résous vers la constante :
+- `"accent"` → `ACCENT`
+- `"text"` → `WHITE` (ou `TX_DARK` selon le bg)
+- `"subtle"` → `SUBTLE`
+- `"textDark"` → `TX_DARK`
+- `"#hex"` → utilise tel quel
+
+## Étape D : Mapper les techniques texte du JSON
+
+Pour chaque `textBlock` du JSON, selon `textRevealTechnique` :
+
+| Technique JSON | Composant/Pattern |
 |---|---|
-| `GlitchSlice` | Wrap Z3 text avec `<GlitchSlice intensity={...}>` |
-| `PerspectiveTilt` | Wrap le bloc texte avec `<PerspectiveTilt>` |
-| `MaskExpand` | Wrap toute la scène avec `<MaskExpand>` |
-| `ArcEntrance` | Wrap l'icône/élément avec `<ArcEntrance>` |
-| `screenShake` | Ajouté dans le camera system (skX, skY) |
-| `chromaticAberration` | Wrap Z3 text avec `<ChromaticAberration>` (de CashflowErreurV6) |
-| `expandingRing` | SVG circle animé dans Z2 (COPIE le pattern de CashflowErreurV6 Scene1) |
+| `CharStagger` | `<CharStagger text={...} delay={...} from="bottom" ... />` |
+| `TextScramble` | `<TextScramble text={...} delay={...} ... />` |
+| `SplitReveal` | `<SplitReveal text={...} delay={...} ... />` |
+| `CounterRoll` | `<CounterRoll to={N} delay={...} ... />` |
+| `Typewriter` | `<Typewriter text={...} delay={...} ... />` |
+| `scale-explode` | Code manuel (copie pattern `t2` de CashflowErreurV6 Scene1) |
+| `slide-rotate` | Code manuel (copie pattern `t2` de CashflowErreurV6 Scene2) |
+| `fade-slide` | Code manuel (spring + translateY + opacity, pattern `t1` de Scene1) |
+| `clip-reveal` | Code manuel (clipPath animé) |
 
-### Étape E : Applique les principes de la BIBLE
+## Étape E : Vérification BIBLE compliance
 
-Vérifie que tu respectes :
-- [ ] **Anticipation** : le mot accent a un shrink avant le scale-up
-- [ ] **Follow-through** : underline/particles arrivent 2-3 frames APRÈS l'impact
-- [ ] **Staging** : un seul élément bouge à la fois, jamais 2 textes simultanés
-- [ ] **Easing** : chaque interpolate a un easing (jamais linéaire)
-- [ ] **Secondary action** : Z0/Z1/Z4 ont du mouvement subtil continu
+Avant de sauvegarder, vérifie chaque scène :
 
-### Étape F : Export + Enregistrement Root.tsx
+- [ ] **5 Z-layers** avec parallax correct (0.15, 0.3, 0.55, 0, -0.3)
+- [ ] **Camera wander** noise2D avec seeds uniques par scène
+- [ ] **Camera open + exit** avec spring/easing
+- [ ] **Au moins 2 composants visuels** dans Z2 (PAS juste du texte)
+- [ ] **Staging** : un seul élément capte l'attention à la fois
+- [ ] **Follow-through** : éléments secondaires arrivent 2-4 frames après le principal
+- [ ] **Easing** sur CHAQUE interpolate (jamais linéaire)
+- [ ] **Post-process** : Grain + Vignette + EdgeBlur au minimum
+
+## Étape F : Export + Root.tsx
 
 ```tsx
 export const $ARGUMENTS[1]: React.FC = () => {
@@ -204,12 +308,24 @@ Dans `src/Root.tsx` :
 
 Crée le dossier : `mkdir -p out/$ARGUMENTS[0]`
 
-### Étape G : Vérification
+## Étape G : Vérification technique
 
-Lance `npx tsc --noEmit` — corrige toute erreur.
+Lance `npx tsc --noEmit` — corrige TOUTE erreur avant de terminer.
 
 ## TOUJOURS terminer par
 
 ```
+✓ Animation "$ARGUMENTS[1]" créée : src/videos/$ARGUMENTS[1].tsx
+
+Visuels utilisés :
+  Scène 1 : [liste des composants visuels]
+  Scène 2 : [liste des composants visuels]
+  Scène 3 : [liste des composants visuels]
+
+Techniques texte :
+  [liste des textRevealTechniques utilisées]
+
+BIBLE compliance : ✓ (5 Z-layers, camera wander, staging, follow-through, easing)
+
 Prochaine étape → /render $ARGUMENTS[1]
 ```

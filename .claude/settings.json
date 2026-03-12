@@ -11,8 +11,9 @@
       "WebSearch(*)",
       "Agent(*)",
       "NotebookEdit(*)",
-      "TodoWrite(*)",
-      "mcp__claude_ai_Notion__*"
-    ]
+      "mcp__claude_ai_Notion__*",
+      "mcp__claude_ai_Vibe_Prospecting__*"
+    ],
+    "deny": []
   }
 }

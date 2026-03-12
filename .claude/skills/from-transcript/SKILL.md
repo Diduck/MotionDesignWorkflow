@@ -1,0 +1,124 @@
+---
+name: from-transcript
+description: "Pipeline complet : transcription/sous-titres → scénario JSON → animation TSX → vérification. One-shot."
+argument-hint: "[nom] [transcription ou sous-titres collés ici]"
+---
+
+# From Transcript — Pipeline complet
+
+Tu prends une transcription/sous-titres bruts et tu produis une vidéo motion design complète.
+
+## Arguments
+
+- `$ARGUMENTS[0]` — nom de la vidéo (kebab-case, ex: `immo-erreur-v1`)
+- `$ARGUMENTS[1...]` — la transcription, les sous-titres, ou le texte brut
+
+## Pipeline
+
+### Étape 1 — Analyse du texte
+
+1. **Lis le texte** fourni par l'utilisateur
+2. **Extrais** :
+   - Le **hook** (stat choc, question, affirmation forte) → Scène 1
+   - Le **développement** (explication, problème, why) → Scène 2
+   - La **solution/CTA** (réponse, action, conclusion) → Scène 3
+3. **Identifie** :
+   - Les **mots-clés d'impact** (stats, chiffres, mots émotionnels)
+   - Les **données quantifiables** (pourcentages, montants, durées)
+   - Le **sujet/thème** principal (finance, santé, tech, etc.)
+4. **Condense** : transforme chaque partie en 3-8 mots maximum par scène
+
+### Étape 2 — Créer le scénario
+
+Exécute mentalement `/create-scenario` avec le contenu extrait :
+- Lis `src/lib/BIBLE.md`
+- Lis `src/lib/visuals.tsx` (pour connaître les composants visuels disponibles)
+- Lis `src/lib/toolkit.tsx` (pour les text reveals)
+- Propose un template design adapté au sujet (ou utilise le défaut)
+- Crée `src/scenarios/$ARGUMENTS[0].json` avec :
+  - 3 scènes minimum
+  - Texte condensé (PAS la transcription mot-à-mot)
+  - **2+ visualElements par scène** (OBLIGATOIRE)
+  - Techniques variées (aucun doublon)
+  - Données → data-viz (stats → ProgressRing, tendances → LineGraph, etc.)
+
+### Étape 3 — Créer l'animation
+
+Exécute mentalement `/create-animation` :
+- Lis `src/videos/CashflowErreurV6.tsx` comme framework
+- Crée `src/videos/[NomPascalCase].tsx`
+- **5 Z-layers** avec parallax
+- **Camera wander** noise2D
+- **Composants visuels** de `visuals.tsx` dans Z2
+- **Composants texte** de `toolkit.tsx` dans Z3
+- **Post-process** dans chaque scène
+- Enregistre dans `src/Root.tsx`
+
+### Étape 4 — Vérifier
+
+1. `npx tsc --noEmit` — 0 erreur
+2. Vérifie Root.tsx — Composition enregistrée
+3. Vérifie BIBLE compliance :
+   - 5 Z-layers ✓
+   - Camera wander ✓
+   - Staging ✓
+   - Follow-through ✓
+   - Easing ✓
+   - 2+ visuels par scène ✓
+
+## Règles de condensation du texte
+
+### ❌ Ce qu'il NE FAUT PAS faire
+```
+Transcription : "Saviez-vous que 90% des investisseurs immobiliers ne calculent pas leur cashflow avant d'acheter ?"
+Résultat : "Saviez-vous que 90% des investisseurs immobiliers ne calculent pas leur cashflow avant d'acheter ?"
+```
+→ C'est un karaoké, pas du motion design.
+
+### ✅ Ce qu'il FAUT faire
+```
+Transcription : "Saviez-vous que 90% des investisseurs immobiliers ne calculent pas leur cashflow avant d'acheter ?"
+
+Scène 1 (Hook) :
+  Texte : "L'erreur que" (setup) + "90%" (accent) + "des acheteurs" (support) + "FONT" (impact)
+  Visuels : ProgressRing(90%) + IconWarning + ExpandingRing
+
+Scène 2 (Problem) :
+  Texte : "investir sans" (setup) + "CASHFLOW" (accent) + "c'est perdre" (support) + "CHAQUE MOIS" (impact)
+  Visuels : LineGraph(descendant) + IconArrowTrend(down) + BarChart(décroissant)
+
+Scène 3 (Solution) :
+  Texte : "calcule avant" (setup) + "d'acheter" (support) + "LA RENTABILITÉ" (accent)
+  Visuels : IconCheck + IconTarget + StatBadge("ROI", "12%")
+```
+
+### Principes de condensation
+1. **Max 4 blocs de texte par scène** — chaque mot compte
+2. **Les chiffres deviennent des visuels** — 90% → ProgressRing, pas juste du texte
+3. **Les tendances deviennent des graphes** — "ça baisse" → LineGraph descendant
+4. **Les concepts deviennent des icônes** — "danger" → IconWarning, "succès" → IconCheck
+5. **Un seul mot accent par scène** — le reste est setup/support
+
+## Output
+
+```
+✓ Pipeline complet terminé pour "$ARGUMENTS[0]"
+
+Texte d'entrée condensé :
+  Hook    : [3-8 mots condensés] | Visuels : [liste]
+  Problem : [3-8 mots condensés] | Visuels : [liste]  
+  Solution: [3-8 mots condensés] | Visuels : [liste]
+
+Fichiers créés :
+  📋 src/scenarios/$ARGUMENTS[0].json
+  🎬 src/videos/[NomPascalCase].tsx
+  📦 Root.tsx mis à jour
+
+Vérification :
+  TypeScript : ✅ 0 erreurs
+  Root.tsx   : ✅ Composition enregistrée
+  BIBLE      : ✅ 5 Z-layers, camera, staging, visuels
+
+→ Pour prévisualiser : npm run dev
+→ Pour rendre en MP4 : /render [NomPascalCase]
+```

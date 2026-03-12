@@ -1,0 +1,39 @@
+{
+  "hooks": [
+    {
+      "event": "PostToolUse",
+      "matcher": {
+        "tool_name": "Edit",
+        "file_pattern": "**/*.{ts,tsx}"
+      },
+      "command": "npx tsc --noEmit --pretty 2>&1 | head -20",
+      "description": "TypeScript check after editing .ts/.tsx files",
+      "timeout_ms": 15000
+    },
+    {
+      "event": "PostToolUse",
+      "matcher": {
+        "tool_name": "Write",
+        "file_pattern": "**/*.{ts,tsx}"
+      },
+      "command": "npx tsc --noEmit --pretty 2>&1 | head -20",
+      "description": "TypeScript check after writing .ts/.tsx files",
+      "timeout_ms": 15000
+    },
+    {
+      "event": "PreToolUse",
+      "matcher": {
+        "tool_name": "Write",
+        "file_pattern": "**/*.md"
+      },
+      "command": "echo '⚠️ About to create/overwrite a .md file. Make sure this is intentional.'",
+      "description": "Warn before creating markdown files"
+    },
+    {
+      "event": "Stop",
+      "matcher": {},
+      "command": "echo '--- Session Summary ---' && git diff --stat 2>/dev/null && echo '---' && echo 'Remember: /verify before committing, /learn to extract patterns'",
+      "description": "Show session summary and reminders on stop"
+    }
+  ]
+}

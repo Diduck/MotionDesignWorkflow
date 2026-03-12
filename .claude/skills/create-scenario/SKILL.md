@@ -1,110 +1,313 @@
 ---
 name: create-scenario
-description: "Étape 1/3 — Créer le scénario JSON d'une nouvelle vidéo à partir d'un sujet"
-argument-hint: "[nom] [sujet/hook] [template-design (optionnel)]"
+description: "Étape 1/3 — Créer le scénario JSON d'une nouvelle vidéo à partir d'une transcription, de sous-titres, ou d'un sujet"
+argument-hint: "[nom] [transcription/sujet] [template-design (optionnel)]"
 ---
 
 # Étape 1/3 — Créer le scénario
 
-Tu crées `src/scenarios/$ARGUMENTS[0].json` à partir du sujet donné.
+Tu crées `src/scenarios/$ARGUMENTS[0].json` à partir du contenu fourni (transcription, sous-titres, sujet).
 
 ## AVANT TOUT — Lis ces fichiers dans cet ordre
 
-1. `src/lib/BIBLE.md` — les principes de motion design (OBLIGATOIRE, lis TOUT)
-2. `src/scenarios/cashflow-erreur-v1.json` — le format JSON de référence
-3. `src/lib/toolkit.tsx` — les techniques disponibles (lis les exports)
-4. **Si un template design est spécifié** (`$ARGUMENTS[2]`) : lis `src/designs/$ARGUMENTS[2].md` — le template de direction artistique. Ce fichier contient palette, typo, éléments, animations, effects, caméra, structure de scènes. **TOUT le scénario doit s'aligner sur ce template.**
-   - Si aucun template n'est spécifié, liste les templates disponibles avec `ls src/designs/*.md` et demande à l'utilisateur d'en choisir un, OU utilise le design par défaut (`src/lib/design.ts`).
+1. `src/lib/BIBLE.md` — les principes de motion design (OBLIGATOIRE, lis TOUT, surtout les nouvelles sections "Éléments visuels" et "Catalogue d'éléments")
+2. `src/scenarios/cashflow-erreur-v2.json` — le format JSON de référence
+3. `src/lib/toolkit.tsx` — les techniques de texte disponibles (lis les exports)
+4. `src/lib/visuals.tsx` — les composants visuels disponibles (icônes, data-viz, shapes — lis les exports et comprends chaque composant)
+5. `src/lib/effects.tsx` — les effets post-process disponibles
+6. **Si un template design est spécifié** (`$ARGUMENTS[2]`) : lis `src/designs/$ARGUMENTS[2].md`
+   - Sinon, liste les templates avec `ls src/designs/*.md` et propose un choix, OU utilise le design par défaut.
 
-## Template Design — Comment l'utiliser
+## Phase 1 : Analyser le contenu d'entrée
 
-Quand un template `.md` est fourni, il REMPLACE le design par défaut :
+Le user peut fournir :
+- **Transcription brute** — texte de voix-off, podcast, vidéo YouTube
+- **Sous-titres** — lignes de sous-titres avec ou sans timecodes
+- **Sujet simple** — juste un thème ("l'erreur des investisseurs immobiliers")
 
-- **Palette** : utilise les 6 couleurs du template (DARK, LIGHT, ACCENT, WHITE, TX_DARK, SUBTLE) dans le JSON
-- **Typography** : les fonts du template dictent le style typographique (tailles, weights, rôles)
-- **Elements & Assets** : le template liste les éléments visuels attendus — intègre-les dans les scènes (shapes, textures, 3D objets, photos). Si le template fournit des **prompts de génération d'image AI**, inclus-les dans le JSON sous `"imageAssets"` pour que `/create-animation` puisse les utiliser
-- **Animation Map** : le template mappe chaque type de motion à un composant toolkit + spring preset — suis ce mapping pour les `textRevealTechnique` et les entrées d'éléments
-- **Effects Stack** : utilise les effects recommandés par le template (et respecte ceux qu'il exclut)
-- **Camera** : suis les comportements caméra par type de scène définis dans le template
-- **Scene Structure** : respecte le flow de scènes et les durées suggérées par le template
+### Transformation transcription → scénario
 
-## Crée le JSON
+1. **Extraire les idées-clés** — Identifie 3-5 messages principaux dans le texte
+2. **Identifier le hook** — Quelle stat, question ou affirmation choquante ouvre la vidéo ?
+3. **Structurer en 3 actes** :
+   - **Hook** (1-1.5s) — Choc, stat, question rhétorique. L'élément qui STOPPE le scroll.
+   - **Problem/Development** (1.5-2s) — L'explication, le développement, le "pourquoi"
+   - **Solution/CTA** (1.5-2.5s) — La réponse, la solution, l'appel à l'action
+4. **Extraire les mots-clés d'impact** — Les mots qui méritent un traitement visuel fort
+5. **Identifier les données** — Chiffres, pourcentages, stats → data-viz components
+
+### IMPORTANT : Ne pas reproduire la transcription mot-à-mot
+
+La vidéo motion design n'est PAS un karaoké. Tu dois :
+- **Condenser** : 3-8 mots par scène, pas des phrases entières
+- **Amplifier** : les stats deviennent des éléments visuels (ProgressRing, BarChart)
+- **Visualiser** : chaque concept abstrait devient un élément visuel concret
+
+## Phase 2 : Construire le JSON
 
 Fichier : `src/scenarios/$ARGUMENTS[0].json`
 
-Structure :
+### Structure COMPLÈTE (champs obligatoires ★)
+
 ```json
 {
-  "id": "...",
-  "title": "...",
-  "format": { "width": 1080, "height": 1920, "fps": 24, "durationFrames": 144 },
+  "id": "nom-en-kebab-case", ★
+  "title": "Titre descriptif", ★
+  "format": { "width": 1080, "height": 1920, "fps": 24, "durationFrames": 144 }, ★
   "designTemplate": "nom-du-template-ou-null",
-  "palette": {
+  
+  "palette": { ★
     "dark": "#0a0a0a", "light": "#f4f0ea", "accent": "#d4382c",
     "text": "#ffffff", "textDark": "#1a1915", "subtle": "#b8b2a8"
   },
+  
   "typography": {
     "primary": "Inter", "primaryWeights": [300, 400, 600, 900],
     "secondary": "PlayfairDisplay", "secondaryWeights": [400]
   },
-  "imageAssets": [
+
+  "scenes": [ ★
     {
-      "id": "hero-object",
-      "type": "ai-generated",
-      "prompt": "le prompt de génération AI du template",
-      "usage": "scene 2, Z2 layer, entrée ArcEntrance"
+      "id": "hook", ★
+      "startFrame": 0, ★
+      "endFrame": 36, ★
+      "background": "dark", ★
+      "layout": "centered-hero | split-diagonal | data-grid | fullscreen-stat | radial-composition",
+      "description": "Description narrative de la scène", ★
+
+      "camera": { ★
+        "enter": "zoom-out-reveal | swing-in-lateral | drop-in-vertical",
+        "enterConfig": { "stiffness": 60, "damping": 22, "mass": 1.3 },
+        "enterFrom": { "scale": 1.6, "x": -150, "y": 80, "rotation": 3, "blur": 15 },
+        "during": "wander",
+        "exit": "accelerate-out",
+        "exitDirection": "right-up | left-up | right-down | left-down",
+        "exitFrames": 8,
+        "shake": { "triggerFrame": 8, "intensity": 8, "decay": 10 }
+      },
+
+      "transition": {
+        "enter": { "type": "cut | crossfade | wipe | zoom-punch" },
+        "exit": { "type": "motion-blur-wipe | zoom-punch | fade", "direction": "left | right | up | down", "durationFrames": 6 }
+      },
+
+      "textBlocks": [ ★
+        {
+          "id": "hook-setup", ★
+          "text": "L'erreur que", ★
+          "role": "setup | accent | support | tag", ★
+          "fontSize": 46,
+          "fontWeight": 400,
+          "fontStyle": "primary | secondary",
+          "color": "subtle | text | accent | textDark",
+          "position": { "x": "center", "y": 520 },
+          "textRevealTechnique": "fade-slide | CharStagger | TextScramble | SplitReveal | CounterRoll | Typewriter | scale-explode | slide-rotate | clip-reveal", ★
+          "entrance": {
+            "delay": 2,
+            "from": { "y": -40, "opacity": 0 },
+            "springConfig": { "stiffness": 100, "damping": 24, "mass": 1 }
+          },
+          "impact": null
+        },
+        {
+          "id": "hook-accent",
+          "text": "90%",
+          "role": "accent",
+          "fontSize": 196,
+          "fontWeight": 900,
+          "fontStyle": "primary",
+          "color": "accent",
+          "position": { "x": "center", "y": 740 },
+          "textRevealTechnique": "scale-explode",
+          "entrance": {
+            "delay": 6,
+            "from": { "scale": 4, "blur": 15, "rotation": -8 },
+            "springConfig": { "stiffness": 300, "damping": 10, "mass": 1.3 },
+            "motionBlur": true,
+            "chromaticAberration": true
+          },
+          "impact": {
+            "screenShake": { "intensity": 8, "decay": 10 },
+            "expandingRing": { "delay": 2, "maxRadius": 250 },
+            "accentGlow": true
+          }
+        }
+      ],
+
+      "visualElements": [ ★★★ OBLIGATOIRE — AU MOINS 2 PAR SCÈNE
+        {
+          "id": "progress-ring", ★
+          "type": "ProgressRing | BarChart | LineGraph | StatBadge | IconWarning | IconCheck | IconCross | IconArrowTrend | IconLock | IconHeart | IconTarget | IconFlame | IconClock | IconMoney | FloatingShape | PulsingOrb | ExpandingRing | StarBurst | custom-svg", ★
+          "layer": "Z0 | Z1 | Z2 | Z4", ★
+          "position": { "x": 540, "y": 780 },
+          "props": {
+            "percent": 90,
+            "size": 360,
+            "color": "accent",
+            "showValue": false
+          },
+          "entrance": {
+            "delay": 0,
+            "technique": "draw-on | scale-in | arc-entrance | fade-float | slide-in",
+            "springConfig": { "stiffness": 40, "damping": 18, "mass": 1.2 }
+          },
+          "description": "Grand anneau de progression qui montre 90%, dessine progressivement autour du texte central"
+        },
+        {
+          "id": "warning-icon",
+          "type": "IconWarning",
+          "layer": "Z2",
+          "position": { "x": 120, "y": 420 },
+          "props": {
+            "size": 65,
+            "color": "accent"
+          },
+          "entrance": {
+            "delay": 1,
+            "technique": "draw-on"
+          },
+          "description": "Icône d'alerte triangulaire qui se dessine pour renforcer le message de danger"
+        },
+        {
+          "id": "trend-chart",
+          "type": "LineGraph",
+          "layer": "Z2",
+          "position": { "x": 750, "y": 350 },
+          "props": {
+            "points": [0.8, 0.7, 0.5, 0.35, 0.15],
+            "width": 180,
+            "height": 100,
+            "color": "accent"
+          },
+          "entrance": {
+            "delay": 3,
+            "technique": "draw-on"
+          },
+          "description": "Petit graphe descendant qui illustre la perte financière"
+        }
+      ],
+
+      "decorativeElements": [
+        {
+          "type": "grid",
+          "layer": "Z1",
+          "style": "standard-grid | diagonal-lines | dots-grid",
+          "color": "rgba(255,255,255,0.04)"
+        },
+        {
+          "type": "floating-shapes",
+          "layer": "Z1",
+          "shapes": ["triangle", "diamond"],
+          "count": 3,
+          "color": "rgba(255,255,255,0.08)"
+        }
+      ],
+
+      "postProcess": ["grain", "vignette(0.7)", "edgeBlur", "lightLeak(accent)", "scanLineFlash"]
     }
-  ],
-  "scenes": [...]
+  ]
 }
 ```
 
-## Choix des techniques — SUIS LA BIBLE
+### ★★★ RÈGLE CRITIQUE : `visualElements` est OBLIGATOIRE
 
-Ne choisis PAS les techniques au hasard. Réfère-toi à la section **"Quand utiliser quelle technique"** de la BIBLE :
+**Chaque scène DOIT avoir AU MINIMUM 2 éléments visuels non-textuels dans `visualElements`.**
 
-- L'émotion du mot dicte le text reveal (choc → scale-explode, mystère → TextScramble, etc.)
-- Le contexte de la scène dicte l'effect (erreur → GlitchSlice, premium → PerspectiveTilt, etc.)
-- Le flow entre scènes dicte les transitions (hook→problem = wipe+zoom-in, etc.)
+Exemples de combinaisons par type de scène :
 
-**Règle : aucune technique text reveal ne doit apparaître 2 fois dans le même scénario.**
+| Type de scène | Combo visuelle recommandée |
+|---|---|
+| Hook stat (chiffre choc) | `ProgressRing` + `IconWarning` + `ExpandingRing` (sur impact) |
+| Hook question | `IconTarget` + `FloatingShape` multiples + `PulsingOrb` |
+| Problem financier | `LineGraph` descendant + `BarChart` + `IconCross` |
+| Problem santé | `IconHeart` + `ProgressRing` + `IconFlame` |
+| Problem temps | `IconClock` + `LineGraph` + `FloatingShape` |
+| Solution succès | `IconCheck` + `BarChart` ascendant + `StatBadge` |
+| Solution argent | `IconMoney` + `LineGraph` montant + `ProgressRing` vert |
+| CTA | `IconTarget` + `StarBurst` + `PulsingOrb` |
 
-## Structure des 3 scènes — SUIS LA BIBLE section "Cadence"
+## Phase 3 : Garantir la variété
 
-Respecte le tableau de la BIBLE pour :
-- Background alternating (dark → light → dark)
-- Camera enter/exit par type de scène
-- Layout par type de scène
-- Timing des éléments (frame 0-3 camera, 4-8 setup text, 8-16 accent, etc.)
+### Anti-répétition — 4 axes de vérification
 
-## Pour chaque textBlock, spécifie
+1. **Text reveals** — Aucune technique text reveal en double dans le scénario entier
+2. **Visual elements** — Pas le même composant visuel principal dans 2 scènes consécutives
+3. **Layouts** — Alterner les layouts (centré → diagonal → grid → etc.)
+4. **Backgrounds** — Alterner dark/light/dark
 
-```json
-{
-  "text": "LE MOT",
-  "fontSize": 130,
-  "fontWeight": 900,
-  "color": "accent",
-  "position": { "x": 0, "y": 900 },
-  "textRevealTechnique": "scale-explode",
-  "entrance": { "type": "scale-explode", "startScale": 4, "delay": 8, "motionBlur": true },
-  "impact": { "screenShake": { "intensity": 10, "decay": 8, "delay": 8 } }
-}
+### Checklist de variété
+
+```
+Scène 1: [textReveal1, textReveal2] | [visual1, visual2] | layout: X | bg: dark
+Scène 2: [textReveal3, textReveal4] | [visual3, visual4] | layout: Y | bg: light  
+Scène 3: [textReveal5, textReveal6] | [visual5, visual6] | layout: Z | bg: dark
+→ Aucun doublon ? ✓
+→ Visuels variés entre scènes ? ✓
+→ Layouts différents ? ✓
 ```
 
-Le champ `textRevealTechnique` est CE QUE `/create-animation` utilisera pour choisir le bon composant.
+## Phase 4 : Choix des techniques — SUIS LA BIBLE
+
+### Text reveals — choisis par ÉMOTION du mot
+
+| Émotion du mot | Technique | Exemple |
+|---|---|---|
+| **Choc / impact** | `scale-explode` | "90%", "ERREUR", prix |
+| **Mystère / révélation** | `TextScramble` | Solution, mot-clé décodé |
+| **Urgence / rapidité** | `CharStagger` from="bottom" | Hook rapide, chiffres |
+| **Élégance / premium** | `SplitReveal` | Nom de marque, CTA |
+| **Données / stats** | `CounterRoll` | Pourcentages, montants |
+| **Narration / story** | `Typewriter` | Explications |
+| **Puissance / force** | `slide-rotate` + motionBlur | Mots d'action |
+| **Progression / reveal** | `clip-reveal` | Dévoilement progressif |
+
+### Visual elements — choisis par SUJET de la scène
+
+Réfère-toi au tableau "Quand utiliser quel élément visuel" dans BIBLE.md.
+
+### Transitions — choisis par FLOW narratif
+
+| Flow | Sortie | Entrée suivante |
+|---|---|---|
+| Hook → Problem | `motion-blur-wipe` | swing-in |
+| Problem → Solution | `zoom-punch` | drop-in majestueux |
+| Calm → Impact | `cut` | scale-explode |
+
+## Phase 5 : Validation finale
+
+Avant de sauvegarder, vérifie :
+
+- [ ] **3 scènes minimum** avec des backgrounds alternés (dark → light → dark)
+- [ ] **Aucun text reveal en double** dans tout le scénario
+- [ ] **Au moins 2 `visualElements` par scène** (composants visuels, pas du texte)
+- [ ] **Les visuels sont variés** entre scènes (pas la même icône 2 fois de suite)
+- [ ] **Chaque textBlock a un `role`** (setup, accent, support, tag)
+- [ ] **Un seul `role: accent`** par scène (staging)
+- [ ] **Le timing respecte la cadence** de la BIBLE (camera 0-3, setup 4-8, accent 8-16, etc.)
+- [ ] **Les données du texte d'entrée** sont transformées en visuels (stats → ProgressRing/BarChart, tendances → LineGraph)
+- [ ] **La durée totale** est cohérente (120-180 frames typique pour 3 scènes @ 24fps)
+- [ ] **Le champ `description`** de chaque scène et `visualElement` est rempli clairement
 
 ## Output
 
 Confirme au user :
-- Résumé de chaque scène (texte + technique + émotion visée)
+- Résumé de chaque scène :
+  - Texte condensé + techniques
+  - Éléments visuels choisis + justification
+  - Émotion/atmosphère visée
 - Durée totale
-- Justification des choix basée sur la BIBLE
+- Checklist de variété validée
 
 ## TOUJOURS terminer par
 
 ```
+✓ Scénario "$ARGUMENTS[0]" créé : src/scenarios/$ARGUMENTS[0].json
+
+Checklist variété :
+  Text reveals : [liste] — aucun doublon ✓
+  Visuels : [liste] — variés entre scènes ✓
+  Layouts : [liste] — alternés ✓
+  Backgrounds : dark → light → dark ✓
+
 Prochaine étape → /create-animation $ARGUMENTS[0] NomDuComposant
 ```
-
-(Remplace NomDuComposant par un PascalCase du sujet)
