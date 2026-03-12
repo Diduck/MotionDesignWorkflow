@@ -48,6 +48,7 @@ if (scenario.imageAssets) {
       filename: asset.filename || `${asset.id}.png`,
       width: asset.width ?? 512,
       height: asset.height ?? 512,
+      ...(asset.removeBackground !== undefined ? { removeBackground: asset.removeBackground } : {}),
     });
   }
 }

@@ -383,12 +383,39 @@ La génération d'images est **intégrée au pipeline create-animation** — pas
 | `glitch-in` | Crypto, tech, edgy | Glitch frames |
 | `split-doors` | Reveals dramatiques | Split vertical |
 
+### Fond transparent vs fond plein — AUTOMATIQUE
+
+Le pipeline gère ça automatiquement via `rembg` (U2Net) :
+
+| Catégorie | Fond | Format final | Détection auto |
+|-----------|------|-------------|----------------|
+| **3D Icon** | ✅ Transparent (RGBA) | PNG | prompt contient "transparent", "isolated", "3d render", "icon", "glossy" |
+| **Flat illustration** | ✅ Transparent (RGBA) | PNG | prompt contient "illustration", "vector", "transparent" |
+| **Product** | ✅ Transparent (RGBA) | PNG | prompt contient "product photography", "studio lighting" |
+| **Photo moody** | ❌ Fond conservé (RGB) | JPEG | prompt contient "photograph", "moody", "cinematic" |
+| **Texture** | ❌ Fond conservé (RGB) | JPEG | prompt contient "texture", "seamless" |
+| **Scène narrative** | ✅ Transparent (RGBA) | PNG | prompt contient "illustration", "transparent" |
+
+**Comment ça marche :**
+1. Le modèle AI (FLUX Schnell) génère toujours en RGB (pas de canal alpha natif)
+2. Si l'image a besoin de transparence → `rembg` supprime le fond automatiquement → PNG RGBA
+3. Si l'image est une photo/texture → pas de traitement → JPEG RGB conservé
+
+**Forcer le comportement :**
+```json
+// Dans le scénario JSON, ajouter "removeBackground" dans imageAssets :
+{ "id": "x", "prompt": "...", "filename": "x.png", "removeBackground": true }   // forcer la transparence
+{ "id": "y", "prompt": "...", "filename": "y.jpg", "removeBackground": false }   // forcer le fond plein
+// Sans "removeBackground" → détection auto par le prompt et le nom de fichier
+```
+
 ### Bonnes pratiques pour les prompts
 
-- **3D Icons** : "glossy plastic material" + "isolated on transparent background" + "512x512, PNG"
-- **Photos moody** : "cinematic lighting" + "shallow depth of field" + "film grain" + "1080x720"
-- **Flat illustrations** : "minimal geometric style" + "clean edges" + "transparent background, PNG"
-- **Products** : "studio lighting" + "soft shadows" + "transparent background"
+- **3D Icons** : "glossy plastic material" + "isolated on transparent background" + "512x512, PNG" → fond auto-retiré
+- **Photos moody** : "cinematic lighting" + "shallow depth of field" + "film grain" + "1080x720" → fond conservé
+- **Flat illustrations** : "minimal geometric style" + "clean edges" + "transparent background, PNG" → fond auto-retiré
+- **Products** : "studio lighting" + "soft shadows" + "transparent background" → fond auto-retiré
+- **Textures** : "seamless [matière] texture" + "1080x1080" → fond conservé (c'est le fond lui-même)
 - **JAMAIS de texte dans les prompts** — les modèles génèrent mal le texte, utilise les composants texte
 - **Style cohérent par vidéo** — si le design est "glossy 3D", TOUTES les images sont glossy 3D
-- **Si design template** — réutilise les prompts du template `.md`, adapte juste le sujet
+- **Si design template** — prends le STYLE du template, adapte le SUJET à ta scène

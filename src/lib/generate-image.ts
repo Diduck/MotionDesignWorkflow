@@ -37,6 +37,14 @@ export interface ImageGenOptions {
   force?: boolean;
   /** Backend preference: 'local' (GPU), 'fal', 'huggingface' */
   backend?: "local" | "fal" | "huggingface";
+  /**
+   * Remove background after generation (transparent PNG).
+   * - "auto" (default): remove bg if filename ends in .png AND prompt mentions
+   *   "transparent" or "isolated" — keeps bg for photos/textures
+   * - true: always remove background
+   * - false: never remove background
+   */
+  removeBackground?: boolean | "auto";
 }
 
 export interface ImageGenResult {
@@ -77,7 +85,7 @@ export function generateImage(
 ): ImageGenResult {
   const outPath = path.join(OUT_DIR, filename);
   const staticPath = `generated/${filename}`;
-  const { width = 512, height = 512, force = false, backend = "local" } = opts;
+  const { width = 512, height = 512, force = false, backend = "local", removeBackground = "auto" } = opts;
 
   // Cache check
   if (!force && fs.existsSync(outPath)) {
@@ -87,35 +95,110 @@ export function generateImage(
 
   console.log(`[gen] generating: ${filename} (${backend})...`);
 
+  // Step 1: Generate the raw image (may be JPEG without transparency)
+  const rawPath = outPath + ".raw.tmp";
   switch (backend) {
     case "local":
-      generateLocal(prompt, outPath, width, height);
+      generateLocal(prompt, rawPath, width, height);
       break;
     case "fal":
-      generateFal(prompt, outPath, width, height);
+      generateFal(prompt, rawPath, width, height);
       break;
     case "huggingface":
-      generateHuggingFace(prompt, outPath, width, height);
+      generateHuggingFace(prompt, rawPath, width, height);
       break;
+  }
+
+  // If backend wrote directly to rawPath
+  if (!fs.existsSync(rawPath)) {
+    // Backend may have written to outPath directly (local backend)
+    if (fs.existsSync(outPath)) {
+      console.log(`[gen] ✓ saved: ${filename} (${Math.round(fs.statSync(outPath).size / 1024)}KB)`);
+      return { staticPath, absolutePath: outPath, cached: false };
+    }
+    throw new Error(`[gen] FAILED: ${filename} was not generated`);
+  }
+
+  // Step 2: Background removal if needed
+  const shouldRemoveBg = removeBackground === true
+    || (removeBackground === "auto" && needsBackgroundRemoval(prompt, filename));
+
+  if (shouldRemoveBg) {
+    console.log(`[gen] removing background: ${filename}...`);
+    try {
+      const rembgScript = path.join(PROJECT_ROOT, "scripts/remove-bg.py");
+      execSync(
+        `python3 "${rembgScript}" "${rawPath.replace(/\\/g, "/")}" "${outPath.replace(/\\/g, "/")}"`,
+        { stdio: "inherit", timeout: 60_000 },
+      );
+      // Clean up raw temp
+      if (fs.existsSync(rawPath)) fs.unlinkSync(rawPath);
+    } catch (err) {
+      console.warn(`[gen] ⚠ background removal failed, using original image`);
+      // Fallback: just rename raw → out
+      fs.renameSync(rawPath, outPath);
+    }
+  } else {
+    // No bg removal needed — rename raw to final
+    fs.renameSync(rawPath, outPath);
   }
 
   if (!fs.existsSync(outPath)) {
     throw new Error(`[gen] FAILED: ${filename} was not generated`);
   }
 
-  console.log(`[gen] ✓ saved: ${filename} (${Math.round(fs.statSync(outPath).size / 1024)}KB)`);
+  const sizeKb = Math.round(fs.statSync(outPath).size / 1024);
+  const hasAlpha = shouldRemoveBg ? " (RGBA)" : "";
+  console.log(`[gen] ✓ saved: ${filename} (${sizeKb}KB${hasAlpha})`);
   return { staticPath, absolutePath: outPath, cached: false };
+}
+
+/**
+ * Determine if an image needs background removal based on prompt and filename.
+ *
+ * Remove bg for: 3D icons, illustrations, products (need transparent bg)
+ * Keep bg for: photos, textures, full backgrounds (need their bg)
+ */
+function needsBackgroundRemoval(prompt: string, filename: string): boolean {
+  const p = prompt.toLowerCase();
+  const f = filename.toLowerCase();
+
+  // Explicit transparent request in prompt → yes
+  if (p.includes("transparent background") || p.includes("transparent bg")
+    || p.includes("isolated on") || p.includes("no background")) {
+    return true;
+  }
+
+  // Photos and textures → never remove
+  if (p.includes("photograph") || p.includes("photo ") || p.includes("moody")
+    || p.includes("texture") || p.includes("seamless") || p.includes("cinematic lighting")
+    || f.includes("photo") || f.includes("moody") || f.includes("texture")
+    || f.includes("bg-") || f.includes("background")) {
+    return false;
+  }
+
+  // 3D renders, icons, illustrations → yes by default
+  if (p.includes("3d render") || p.includes("icon") || p.includes("glossy")
+    || p.includes("illustration") || p.includes("vector") || p.includes("emoji")
+    || p.includes("product photography") || p.includes("studio lighting")
+    || f.includes("icon") || f.includes("3d") || f.includes("illust")) {
+    return true;
+  }
+
+  // JPEG → likely a photo, keep bg. PNG → likely wants transparency
+  if (f.endsWith(".jpg") || f.endsWith(".jpeg")) return false;
+
+  return false;
 }
 
 // ─── BACKEND: LOCAL (FLUX Schnell via Python/CUDA) ──────────────────────
 
-function generateLocal(prompt: string, outPath: string, w: number, h: number): void {
-  // Escape quotes in prompt for shell safety
+function generateLocal(prompt: string, rawPath: string, w: number, h: number): void {
   const safePrompt = prompt.replace(/"/g, '\\"');
-  const safePath = outPath.replace(/\\/g, "/");
+  const safePath = rawPath.replace(/\\/g, "/");
 
   execSync(
-    `python3 "${SCRIPT}" "${safePrompt}" "${path.basename(outPath)}" --width ${w} --height ${h} --outdir "${path.dirname(safePath)}"`,
+    `python3 "${SCRIPT}" "${safePrompt}" "${path.basename(rawPath)}" --width ${w} --height ${h} --outdir "${path.dirname(safePath)}"`,
     { stdio: "inherit", timeout: 120_000 },
   );
 }
@@ -230,6 +313,8 @@ export interface ImageAsset {
   filename: string;
   width?: number;
   height?: number;
+  /** Override auto-detection for background removal */
+  removeBackground?: boolean;
 }
 
 /**
@@ -257,6 +342,7 @@ export function generateBatch(
         ...opts,
         width: asset.width ?? 512,
         height: asset.height ?? 512,
+        ...(asset.removeBackground !== undefined ? { removeBackground: asset.removeBackground } : {}),
       });
       results.set(asset.id, result);
     } catch (err) {
