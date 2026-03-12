@@ -4,19 +4,56 @@ description: "Étape 2/2 — Scénario JSON → images AI → composant TSX → 
 argument-hint: "[nom-scenario] [NomComposant]"
 ---
 
-# Étape 2/2 — Créer l'animation
+# Étape 2/2 — Storyboard JSON → TSX animé
 
 Tu transformes `src/scenarios/$ARGUMENTS[0].json` en `src/videos/$ARGUMENTS[1].tsx`.
 
+**Le scénario N'EST PAS un inventaire** — c'est un **storyboard** avec une chorégraphie frame-by-frame. Tu dois le **SUIVRE fidèlement**, pas l'interpréter librement.
+
 ## AVANT TOUT — Lis ces fichiers dans cet ordre
 
-1. `src/lib/BIBLE.md` — principes obligatoires
-2. `src/scenarios/$ARGUMENTS[0].json` — le plan
-3. **Si `"designTemplate"` dans le JSON** : lis `src/designs/[nom].md` — **UNIQUEMENT** pour palette, typo, et style d'images. IGNORE les sections "Effects Stack", "Camera", "What to avoid" du template. La BIBLE a TOUJOURS priorité.
-4. `src/videos/CashflowErreurV6.tsx` — LA RÉFÉRENCE. Lis-le en entier. Ton code doit avoir le même niveau de complexité.
-5. **L'analyse de la vidéo de référence du template** : cherche dans `references/pinterest/analyses/` un JSON qui correspond au template (le nom est similaire, ex: `editorial-shatter.json` → `glass-shatter`). LIS-LE. Compare les **tailles exactes**, les **positions**, les **éléments signature**. Si la référence dit "silhouette fills 60-80% of frame" → ton SVG doit faire ≥ 1056px de haut, PAS 500px.
+1. `src/lib/BIBLE.md` — principes obligatoires (camera, parallax, effects, safe zone)
+2. `src/scenarios/$ARGUMENTS[0].json` — le storyboard. **LIS-LE EN ENTIER.**
+3. **Si `"designTemplate"` dans le JSON** : lis `src/designs/[nom].md` — **UNIQUEMENT** palette, typo, style d'images. IGNORE "Effects Stack", "Camera", "What to avoid" du template. La BIBLE prime.
+4. `src/videos/CashflowErreurV6.tsx` — LA RÉFÉRENCE de qualité de code.
+5. **L'analyse de référence du template** : `references/pinterest/analyses/*.json` qui correspond au template. Compare les **tailles, positions, éléments signature**.
 6. `src/lib/visuals.tsx` — composants visuels disponibles
 7. `src/lib/effects.tsx` — effets post-process
+
+## ⚠ COMMENT LIRE LE STORYBOARD JSON
+
+Le scénario contient 3 sources de vérité pour chaque scène :
+
+### 1. `scene.storyboard[]` — LA TIMELINE
+
+C'est la séquence chronologique des événements. Chaque entrée dit **quoi se passe à quel frame**. Tu dois les traduire en code dans l'ordre :
+
+```json
+{ "frame": 4, "description": "Hero image starts scale-rotate entrance from center. Size: 400×400px at x=340, y=450." }
+{ "frame": 14, "description": "ACCENT 'INFINI' explodes in. Scale 2.2→1 spring (220/13/1.1). ChromaticAberration." }
+```
+
+→ Code : crée un spring qui démarre à `fl=4` pour l'image, un autre à `fl=14` pour le texte.
+
+### 2. `scene.elements[]` — LES ÉLÉMENTS ET LEURS MOUVEMENTS
+
+Chaque élément a :
+- **position** : pixels exacts (pas "center")
+- **size** : dimensions exactes
+- **motion.enter** : description textuelle du mouvement d'entrée → traduis en `sp()` + `interpolate()`
+- **motion.during** : animation continue → traduis en `Math.sin(fl * speed) * amplitude`
+- **motion.exit** : → traduis en `interpolate(frame, [exitFrame, exitFrame + dur], ...)`
+
+**SUIS LES VALEURS DU JSON.** Si le JSON dit `x=340, y=450, width=400` → ton code doit dire `left: 340, top: 450` avec un élément de 400px. Pas 300, pas 500.
+
+### 3. `scene.camera` — LA CAMÉRA
+
+Le JSON spécifie les paramètres exacts de la caméra. Utilise-les directement :
+- `enter.from.scale` → `openScale`
+- `enter.from.x` → `openX`
+- `enter.spring.stiffness/damping/mass` → paramètres du `sp()`
+- `exit.direction` → direction du `eX`/`eY`
+- `shake.triggerFrame` → `IMPACT`
 
 ## ⚠ RÈGLE FONDAMENTALE : TEMPLATE ≠ BIBLE
 

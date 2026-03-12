@@ -1,528 +1,387 @@
 ---
 name: motion-scenario
-description: "Étape 1/2 — Créer le scénario JSON d'une vidéo à partir d'une transcription, sous-titres, ou sujet"
+description: "Étape 1/2 — Créer le scénario-storyboard JSON d'une vidéo. Contient la chorégraphie complète frame-by-frame."
 argument-hint: "[nom] [transcription/sujet] [template-design (optionnel)]"
 ---
 
-# Étape 1/3 — Créer le scénario
+# Étape 1/2 — Créer le scénario-storyboard
 
-Tu crées `src/scenarios/$ARGUMENTS[0].json` à partir du contenu fourni (transcription, sous-titres, sujet).
+Tu crées `src/scenarios/$ARGUMENTS[0].json` — un **vrai storyboard** avec la chorégraphie complète de chaque élément.
 
 ## AVANT TOUT — Lis ces fichiers dans cet ordre
 
-1. `src/lib/BIBLE.md` — les principes de motion design (OBLIGATOIRE, lis TOUT y compris "Éléments visuels", "Transitions", "spring() overshoot", "Effets API")
-2. `src/lib/toolkit.tsx` — les techniques de texte disponibles (lis les exports)
-3. `src/lib/visuals.tsx` — les composants visuels disponibles (icônes, data-viz, shapes — lis les exports)
-4. `src/lib/effects.tsx` — les effets post-process disponibles
-5. **Si un template design est spécifié** (`$ARGUMENTS[2]`) : lis `src/designs/$ARGUMENTS[2].md`
-   - Sinon → design par défaut (`src/lib/design.ts`)
-   - L'utilisateur peut voir les templates avec `/motion-list-designs`
+1. `src/lib/BIBLE.md` — principes de motion design (TOUT lire)
+2. `src/lib/toolkit.tsx` — techniques de texte (exports)
+3. `src/lib/visuals.tsx` — composants visuels (exports)
+4. `src/lib/effects.tsx` — effets post-process
+5. **Si template spécifié** : `src/designs/$ARGUMENTS[2].md` → palette, typo, style d'images
+6. **L'analyse de référence** : cherche dans `references/pinterest/analyses/` un JSON qui correspond au template. **LIS-LE EN ENTIER.** C'est la source de vérité pour les proportions, positions, tailles, et patterns visuels.
 
-## ⚠ RÈGLE FONDAMENTALE : VISUAL-FIRST, PAS TEXT-FIRST
+## ⚠ CE QU'UN SCÉNARIO N'EST PAS
 
-La vidéo motion design raconte par les **VISUELS**, pas par le texte.
-Le texte **accompagne** les visuels — il ne les remplace pas.
+❌ Un inventaire d'éléments ("il y a un cercle, une image, du texte")
+❌ Une description vague ("le personnage apparaît au centre")
+❌ Une liste de props sans timing ("AnimatedImage width=400 Z2")
 
-### Le ratio obligatoire :
-- **60-70% de l'écran** = visuels (images AI OU SVG complexes, icônes, data-viz)
-- **30-40% de l'écran** = texte
-- **Maximum 3 blocs de texte** par scène
-- **Maximum 8 mots** de texte visible à un instant T
-- **Minimum 3-5 visuels hero** dans toute l'animation
+## ⚠ CE QU'UN SCÉNARIO EST
 
-### Images AI vs Vectoriel — LE TEMPLATE DÉCIDE
-Le type de visuels hero dépend du design template :
-- **Template "image AI"** → `imageAssets` avec prompts AI (glass-shatter, minimal-brain, grid-burst, etc.)
-- **Template "vectoriel"** → SVG codés complexes en JSX (crypto-narrator, olive-network, velvet-throne, etc.)
-- **Template "mixte"** → certains AI + certains SVG (agency-bold, golden-hustle, pitch-reel)
-- **Pas de template** → défaut = images AI (plus riche visuellement)
+✅ Un **storyboard temporel** — chaque élément a un moment d'entrée, de vie, de sortie
+✅ Une **chorégraphie de mouvements** — "entre par la droite en 8 frames, ralentit, s'arrête à x=540"
+✅ Des **interactions entre éléments** — "le texte apparaît QUAND l'image atteint sa position finale"
+✅ Des **directions visuelles précises** — positions en pixels, tailles exactes, couleurs hex
 
-Lis la section "Elements & Assets" du template `.md` pour déterminer :
-- Si l'élément dit "AI gen prompt" / "AI generation" → image AI dans `imageAssets`
-- Si l'élément dit "Handled in create-animation" / "SVG" / "CSS" → vectoriel codé dans le TSX
-- Décris les visuels vectoriels dans `visualElements` avec `"type": "custom-svg"` et une description détaillée
+## RÈGLE FONDAMENTALE : VISUAL-FIRST
 
-### Comment penser chaque scène :
-1. D'abord le **VISUEL HERO** — quelle image ou quel SVG complexe raconte le concept ?
-2. Ensuite les **visuels secondaires** — quels icônes/data-viz renforcent ?
-3. **En dernier** le texte — max 3 mots setup + 1 mot accent + 2 mots support
+- **60-70%** de l'écran = visuels (images AI, SVG, shapes, data-viz)
+- **30-40%** = texte
+- Max 3 blocs texte, max 8 mots visibles simultanément
+- **3-5 images AI** ou visuels hero par animation
+- L'image STOPPE le scroll. Le texte l'accompagne.
 
-## ⚠ SAFE ZONE — TEXTE JAMAIS AU BORD
+## Phase 1 : Analyser le contenu
 
-Tout élément textuel doit respecter un padding minimum :
-- **Gauche** : 80px minimum
-- **Droite** : 80px minimum  
-- **Haut** : 120px minimum
-- **Bas** : 120px minimum
+Le user fournit : transcription, sous-titres, ou sujet.
 
-Dans les positions du JSON, ne jamais mettre :
-- `"x": 0` ou `"x": 1080` pour du texte
-- `"y": 0` ou `"y": 1920` pour du texte
-- Minimum `"x": 80` et maximum `"x": 1000` pour du texte
+**Transformation → storyboard VISUAL-FIRST :**
+1. Quel **objet/concept/lieu** peut-on MONTRER ? → Hero visuel
+2. Quels **mots-clés** condensent le message ? → 2-5 mots par scène max
+3. Quel **arc narratif** ? → Hook (stopper) → Développement → Conclusion
+4. Quelles **données** ? → chiffres → data-viz (ProgressRing, BarChart)
 
-## ⚠ TEMPLATE ≠ BIBLE
-
-Le design template guide **3 choses seulement** :
-1. **Palette** (couleurs)
-2. **Typographie** (fonts, weights, sizes)
-3. **Style d'images AI** (glossy 3D, flat vector, moody photo)
-
-Le template **NE guide JAMAIS** : camera, parallax, effets, composition.
-Si le template dit "No Grain", "Static camera" → **IGNORE**. La BIBLE prime toujours.
-
-## Phase 1 : Analyser le contenu d'entrée
-
-Le user peut fournir :
-- **Transcription brute** — texte de voix-off, podcast, vidéo YouTube
-- **Sous-titres** — lignes de sous-titres avec ou sans timecodes
-- **Sujet simple** — juste un thème ("l'erreur des investisseurs immobiliers")
-
-### Transformation transcription → scénario IMAGE-FIRST
-
-1. **Identifier le sujet visuel** — Quel objet/concept/lieu peut-on MONTRER ?
-2. **Choisir les images AI** — 2-4 images qui racontent visuellement l'histoire
-3. **Structurer en 3 actes visuels** :
-   - **Hook** (1-1.5s) — Image AI hero frappante + 1 mot accent. L'image STOPPE le scroll.
-   - **Problem/Development** (1.5-2s) — Photo moody d'ambiance OU illustration narrative + data-viz
-   - **Solution/CTA** (1.5-2.5s) — Image AI positive + icône de validation + mot accent
-4. **Extraire les mots-clés d'impact** — Max 1-2 mots forts PAR SCÈNE
-5. **Identifier les données** — Chiffres → data-viz visuels (ProgressRing, BarChart)
-
-### IMPORTANT : Ne pas reproduire la transcription mot-à-mot
-
-La vidéo motion design n'est PAS un karaoké. Tu dois :
-- **Condenser** : 2-5 mots par scène, pas des phrases entières
-- **Amplifier** : les stats deviennent des éléments visuels (ProgressRing, BarChart)
-- **Visualiser** : chaque concept → image AI ou composant visuel AVANT d'être du texte
-- **L'image raconte** : le spectateur comprend le message SANS lire le texte
-
-## Phase 2 : Construire le JSON
-
-Fichier : `src/scenarios/$ARGUMENTS[0].json`
-
-### Structure COMPLÈTE (champs obligatoires ★)
+## Phase 2 : Format du storyboard JSON
 
 ```json
 {
-  "id": "nom-en-kebab-case", ★
-  "title": "Titre descriptif", ★
-  "format": { "width": 1080, "height": 1920, "fps": 24, "durationFrames": 144 }, ★
-  "designTemplate": "nom-du-template-ou-null",
+  "id": "nom-kebab",
+  "title": "Titre descriptif",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "durationInFrames": 240 },
+  "designTemplate": "nom-du-template|null",
   
-  "palette": { ★
-    "dark": "#0a0a0a", "light": "#f4f0ea", "accent": "#d4382c",
-    "text": "#ffffff", "textDark": "#1a1915", "subtle": "#b8b2a8"
+  "palette": {
+    "bg": "#0a0a0a",
+    "bgAlt": "#f5f5f5",
+    "accent": "#d4382c",
+    "text": "#ffffff",
+    "textAlt": "#1a1a1a",
+    "subtle": "#888888"
   },
   
   "typography": {
-    "primary": "Inter", "primaryWeights": [300, 400, 600, 900],
-    "secondary": "PlayfairDisplay", "secondaryWeights": [400]
+    "primary": "Inter",
+    "primaryWeights": [300, 400, 900],
+    "secondary": "PlayfairDisplay",
+    "secondaryWeights": [700]
   },
 
   "imageAssets": [
     {
-      "id": "hero-brain",
-      "category": "3d-icon",
-      "prompt": "3D rendered brain icon, glossy plastic material, vibrant colors, isolated on transparent background, clean studio lighting, 512x512, PNG",
-      "filename": "hero-brain.png",
-      "width": 512,
-      "height": 512,
-      "usage": "Scene 1, Z2 layer, AnimatedImage entrance scale-rotate"
-    },
-    {
-      "id": "moody-desk",
-      "category": "photo-moody",
-      "prompt": "Dark moody photograph of a minimalist desk workspace at night, single warm lamp, shallow depth of field, cinematic lighting, 1080x720",
-      "filename": "moody-desk.jpg",
-      "width": 1080,
-      "height": 720,
-      "usage": "Scene 2, Z0 layer, ken-burns background with tint"
-    },
-    {
-      "id": "flat-businessman",
-      "category": "flat-illustration",
-      "prompt": "Flat vector illustration of a businessman silhouette, minimal geometric style, dark monochromatic purple palette, clean edges, transparent background, PNG",
-      "filename": "flat-businessman.png",
-      "width": 512,
-      "height": 768,
-      "usage": "Scene 2, Z2 layer, parallax-rise entrance"
+      "id": "hero-nebula",
+      "category": "3d-icon|photo-moody|flat-illustration|product|texture|scene-narrative",
+      "prompt": "...",
+      "filename": "hero-nebula.png",
+      "removeBackground": true,
+      "usage": "Scene 1 hero — occupies 35-50% of frame, center-right"
     }
   ],
 
-  "scenes": [ ★
+  "scenes": [
     {
-      "id": "hook", ★
-      "startFrame": 0, ★
-      "endFrame": 36, ★
-      "background": "dark", ★
-      "layout": "centered-hero | split-diagonal | data-grid | fullscreen-stat | radial-composition",
-      "description": "Description narrative de la scène", ★
-
-      "camera": { ★
-        "enter": "zoom-out-reveal | swing-in-lateral | drop-in-vertical",
-        "enterConfig": { "stiffness": 60, "damping": 22, "mass": 1.3 },
-        "enterFrom": { "scale": 1.6, "x": -150, "y": 80, "rotation": 3, "blur": 15 },
-        "during": "wander",
-        "exit": "accelerate-out",
-        "exitDirection": "right-up | left-up | right-down | left-down",
-        "exitFrames": 8,
-        "shake": { "triggerFrame": 8, "intensity": 8, "decay": 10 }
+      "id": "S1-hook",
+      "startFrame": 0,
+      "endFrame": 80,
+      "background": { "type": "gradient", "from": "#0a0a0a", "to": "#1a1a1a" },
+      
+      "camera": {
+        "enter": {
+          "from": { "scale": 1.15, "x": -60, "y": 30, "rotation": 1.5, "blur": 12 },
+          "to": { "scale": 1, "x": 0, "y": 0, "rotation": 0, "blur": 0 },
+          "spring": { "stiffness": 50, "damping": 20, "mass": 1.3 }
+        },
+        "wander": { "intensity": 12, "speed": 0.015, "rotation": 0.5 },
+        "exit": {
+          "direction": "right-up",
+          "translate": 350,
+          "scale": 1.15,
+          "blur": 20,
+          "frames": 8
+        },
+        "shake": { "triggerFrame": 14, "intensity": 8, "decay": 10 }
       },
-
-      "transition": {
-        "enter": { "type": "cut | crossfade | wipe | zoom-punch" },
-        "exit": { "type": "motion-blur-wipe | zoom-punch | fade", "direction": "left | right | up | down", "durationFrames": 6 }
-      },
-
-      "textBlocks": [ ★
+      
+      "storyboard": [
         {
-          "id": "hook-setup", ★
-          "text": "L'erreur que", ★
-          "role": "setup | accent | support | tag", ★
-          "fontSize": 46,
-          "fontWeight": 400,
-          "fontStyle": "primary | secondary",
-          "color": "subtle | text | accent | textDark",
-          "position": { "x": "center", "y": 520 },
-          "textRevealTechnique": "fade-slide | CharStagger | TextScramble | SplitReveal | CounterRoll | Typewriter | scale-explode | slide-rotate | clip-reveal", ★
-          "entrance": {
-            "delay": 2,
-            "from": { "y": -40, "opacity": 0 },
-            "springConfig": { "stiffness": 100, "damping": 24, "mass": 1 }
-          },
-          "impact": null
+          "frame": 0,
+          "description": "Scene opens. Camera zooms out from 1.15x, blurred. Background gradient fades in."
         },
         {
-          "id": "hook-accent",
-          "text": "90%",
+          "frame": 2,
+          "description": "Ghost text 'INFINI' appears deep in Z0, very blurred, scrolling slowly right. Dot grid Z1 fades in at 4% opacity."
+        },
+        {
+          "frame": 4,
+          "description": "Hero image (nebula-orb) starts scale-rotate entrance from center. Size: 400×400px at x=340, y=450. Spring: stiffness 80, damping 18. Shadow enabled."
+        },
+        {
+          "frame": 8,
+          "description": "Setup text 'l'espace' fades in at y=980 (below hero). Inter 300, 32px, white, letterSpacing 0.08em. Slides up 30px over 6 frames."
+        },
+        {
+          "frame": 12,
+          "description": "Small decorative line draws from left (x=200) to right (x=880) at y=1020. Stroke white 0.5px, opacity 0.15. Duration: 8 frames."
+        },
+        {
+          "frame": 14,
+          "description": "ACCENT 'INFINI' explodes in at y=1060. Bebas Neue 130px, gold (#F5D442). Scale 2.2→1 spring (stiffness 220, damping 13). ChromaticAberration 0.7→0. Screen shake 8px decay over 10 frames. textShadow glow: '0 0 60px accent50, 0 0 120px accent25'."
+        },
+        {
+          "frame": 16,
+          "description": "ExpandingRing burst from accent word center (x=540, y=1060). Max radius 250px, 4 frames, opacity 0.3→0."
+        },
+        {
+          "frame": 20,
+          "description": "Support text 'sans fin' types in (Typewriter) at y=1140. Inter 300, 24px, subtle gray. Cursor color=accent."
+        },
+        {
+          "frame": 30,
+          "description": "Secondary visual: IconTarget at x=820, y=520, size=120px. Draw-on entrance over 10 frames. Sits next to hero image."
+        },
+        {
+          "frame": 72,
+          "description": "Exit begins. Camera accelerates right-up (350px, -200px) over 8 frames. Blur increases to 20px. All elements drift with parallax speeds."
+        }
+      ],
+      
+      "elements": [
+        {
+          "id": "hero-nebula",
+          "type": "AnimatedImage",
+          "layer": "Z2",
+          "position": { "x": 340, "y": 450 },
+          "size": { "width": 400, "height": 400 },
+          "entrance": "scale-rotate",
+          "entranceDelay": 4,
+          "exitFrame": 70,
+          "exitDuration": 8,
+          "props": { "shadow": true },
+          "motion": {
+            "during": "Gentle floating: translateY oscillates ±8px via sine(fl*0.04). Subtle rotation ±1° via noise2D."
+          }
+        },
+        {
+          "id": "setup-text",
+          "type": "text",
+          "content": "l'espace",
+          "role": "setup",
+          "position": { "x": "center", "y": 980 },
+          "style": { "fontFamily": "primary", "fontWeight": 300, "fontSize": 32, "color": "text", "letterSpacing": "0.08em" },
+          "reveal": "fade-slide",
+          "revealDelay": 8,
+          "motion": {
+            "enter": "Slides up 30px over 6 frames with eOut easing, opacity 0→1"
+          }
+        },
+        {
+          "id": "accent-text",
+          "type": "text",
+          "content": "INFINI",
           "role": "accent",
-          "fontSize": 196,
-          "fontWeight": 900,
-          "fontStyle": "primary",
-          "color": "accent",
-          "position": { "x": "center", "y": 740 },
-          "textRevealTechnique": "scale-explode",
-          "entrance": {
-            "delay": 6,
-            "from": { "scale": 4, "blur": 15, "rotation": -8 },
-            "springConfig": { "stiffness": 300, "damping": 10, "mass": 1.3 },
-            "motionBlur": true,
-            "chromaticAberration": true
+          "position": { "x": "center", "y": 1060 },
+          "style": { "fontFamily": "secondary", "fontWeight": 700, "fontSize": 130, "color": "accent" },
+          "reveal": "scale-explode",
+          "revealDelay": 14,
+          "motion": {
+            "enter": "Scale 2.2→1 spring (220/13/1.1). Blur 12→0. ChromaticAberration 0.7→0. Color flash white→accent at frame 16. textShadow glow activates at flash."
           },
           "impact": {
             "screenShake": { "intensity": 8, "decay": 10 },
             "expandingRing": { "delay": 2, "maxRadius": 250 },
-            "accentGlow": true
+            "chromaticAberration": { "peak": 0.7, "decay": "0.12→0.4→0" }
           }
-        }
-      ],
-
-      "visualElements": [ ★★★ OBLIGATOIRE — AU MOINS 2 PAR SCÈNE
-        {
-          "id": "progress-ring", ★
-          "type": "ProgressRing | BarChart | LineGraph | StatBadge | IconWarning | IconCheck | IconCross | IconArrowTrend | IconLock | IconHeart | IconTarget | IconFlame | IconClock | IconMoney | FloatingShape | PulsingOrb | ExpandingRing | StarBurst | AnimatedImage | ai-image | custom-svg", ★
-          "layer": "Z0 | Z1 | Z2 | Z4", ★
-          "position": { "x": 540, "y": 780 },
-          "props": {
-            "percent": 90,
-            "size": 360,
-            "color": "accent",
-            "showValue": false
-          },
-          "entrance": {
-            "delay": 0,
-            "technique": "draw-on | scale-in | arc-entrance | fade-float | slide-in",
-            "springConfig": { "stiffness": 40, "damping": 18, "mass": 1.2 }
-          },
-          "description": "Grand anneau de progression qui montre 90%, dessine progressivement autour du texte central"
         },
         {
-          "id": "warning-icon",
-          "type": "IconWarning",
+          "id": "support-text",
+          "type": "text",
+          "content": "sans fin",
+          "role": "support",
+          "position": { "x": "center", "y": 1140 },
+          "style": { "fontFamily": "primary", "fontWeight": 300, "fontSize": 24, "color": "subtle" },
+          "reveal": "Typewriter",
+          "revealDelay": 20
+        },
+        {
+          "id": "decorative-line",
+          "type": "svg-line",
           "layer": "Z2",
-          "position": { "x": 120, "y": 420 },
-          "props": {
-            "size": 65,
-            "color": "accent"
-          },
-          "entrance": {
-            "delay": 1,
-            "technique": "draw-on"
-          },
-          "description": "Icône d'alerte triangulaire qui se dessine pour renforcer le message de danger"
+          "from": { "x": 200, "y": 1020 },
+          "to": { "x": 880, "y": 1020 },
+          "style": { "stroke": "text", "strokeWidth": 0.5, "opacity": 0.15 },
+          "drawDelay": 12,
+          "drawDuration": 8
         },
         {
-          "id": "trend-chart",
-          "type": "LineGraph",
+          "id": "icon-target",
+          "type": "IconTarget",
           "layer": "Z2",
-          "position": { "x": 750, "y": 350 },
-          "props": {
-            "points": [0.8, 0.7, 0.5, 0.35, 0.15],
-            "width": 180,
-            "height": 100,
-            "color": "accent"
-          },
-          "entrance": {
-            "delay": 3,
-            "technique": "draw-on"
-          },
-          "description": "Petit graphe descendant qui illustre la perte financière"
+          "position": { "x": 820, "y": 520 },
+          "size": 120,
+          "entrance": "draw-on",
+          "entranceDelay": 30,
+          "exitFrame": 70
         }
       ],
-
-      "decorativeElements": [
-        {
-          "type": "grid",
-          "layer": "Z1",
-          "style": "standard-grid | diagonal-lines | dots-grid",
-          "color": "rgba(255,255,255,0.04)"
-        },
-        {
-          "type": "floating-shapes",
-          "layer": "Z1",
-          "shapes": ["triangle", "diamond"],
-          "count": 3,
-          "color": "rgba(255,255,255,0.08)"
-        }
-      ],
-
-      "postProcess": ["grain", "vignette(0.7)", "edgeBlur", "lightLeak(accent)", "scanLineFlash"]
+      
+      "decorative": {
+        "ghost": { "text": "INFINI", "fontSize": 400, "x": -80, "y": 200, "rotation": -4 },
+        "grid": { "type": "standard", "opacity": 0.04 },
+        "dots": { "count": 18, "speed": 0.3 },
+        "bokeh": { "count": 6 }
+      },
+      
+      "postProcess": ["grain(0.04)", "vignette(0.7)", "edgeBlur", "lightLeak(accent)", "scanLineFlash"]
     }
   ]
 }
 ```
 
-### ★★★ RÈGLE CRITIQUE : `visualElements` est OBLIGATOIRE
+### ★ LE CHAMP `storyboard` EST OBLIGATOIRE
 
-**Chaque scène DOIT avoir AU MINIMUM 2 éléments visuels non-textuels dans `visualElements`.**
+C'est la **timeline narrative** de la scène. Il décrit frame par frame ce qui se passe visuellement. C'est ce qui transforme un inventaire d'éléments en une **chorégraphie**.
 
-Exemples de combinaisons par type de scène :
+Règles du storyboard :
+- **8-12 entrées** par scène (pas 3, pas 30)
+- Chaque entrée = un **moment clé** (un élément entre, un mouvement commence, un impact se produit)
+- Inclure les frames de début ET de fin (camera open, exit)
+- **Décrire les interactions** : "le texte apparaît QUAND l'image atteint sa position"
+- **Donner les valeurs** : "400×400px à x=340, y=450", pas "image au centre"
+- **Décrire les mouvements** : "glisse de droite (x=1200) vers x=540 en 8 frames, spring elastic"
 
-| Type de scène | Combo visuelle recommandée |
-|---|---|
-| Hook stat (chiffre choc) | `ProgressRing` + `IconWarning` + `ExpandingRing` (sur impact) |
-| Hook question | `IconTarget` + `FloatingShape` multiples + `PulsingOrb` |
-| Problem financier | `LineGraph` descendant + `BarChart` + `IconCross` |
-| Problem santé | `IconHeart` + `ProgressRing` + `IconFlame` |
-| Problem temps | `IconClock` + `LineGraph` + `FloatingShape` |
-| Solution succès | `IconCheck` + `BarChart` ascendant + `StatBadge` |
-| Solution argent | `IconMoney` + `LineGraph` montant + `ProgressRing` vert |
-| CTA | `IconTarget` + `StarBurst` + `PulsingOrb` |
+### ★ CHAQUE ELEMENT A UN CHAMP `motion`
 
-## Phase 2b : Images AI — LE CŒUR VISUEL DE L'ANIMATION
-
-Les images AI sont le **sujet principal** de chaque scène. Sans elles, c'est juste du texte animé = amateur.
-
-### Règle : 3-5 images AI par animation de 3 scènes
-
-| Animation 3 scènes | Minimum images | Répartition |
-|---------------------|---------------|-------------|
-| Standard | **3 images** | 1 par scène |
-| Riche | **4-5 images** | 1-2 par scène |
-| Maximum | **6 images** | 2 par scène |
-
-Chaque scène a AU MOINS 1 image AI hero.
-
-### Comment choisir les images — PENSE VISUEL D'ABORD
-
-Pour chaque scène, pose-toi la question : **"Quelle IMAGE raconte cette idée ?"**
-
-| Le scénario parle de... | Image(s) à générer |
-|--------------------------|-------------------|
-| **Un concept abstrait** (liberté, stress, succès) | Illustration flat / silhouette + ambiance moody |
-| **Des objets concrets** (argent, maison, cerveau) | Icône 3D glossy + photo moody d'ambiance |
-| **Des personnes** (investisseur, entrepreneur) | Flat illustration de silhouettes / personnages |
-| **Un lieu** (bureau, ville, nature) | Photo moody cinématique en ken-burns |
-| **De la data/tech** (graphiques, code, crypto) | Chart 3D + texture tech |
-| **Un produit** (app, livre, service) | Product photography isolée |
-
-### Catégories d'images
+Le champ `motion` décrit **comment** l'élément bouge, pas juste **où** il est. Trois phases :
 
 ```json
-"imageAssets": [
-  // 🔴 3D ICON — Objet isolé, glossy, plastique
-  {
-    "category": "3d-icon",
-    "prompt": "3D rendered [OBJET], glossy plastic material, [COULEUR] tones, emoji-style, isolated on transparent background, clean studio lighting, no shadows, 512x512, PNG"
-  },
-  // 🔵 PHOTO MOODY — Ambiance cinématique, fond
-  {
-    "category": "photo-moody",
-    "prompt": "Dark moody photograph of [SUJET], cinematic lighting, shallow depth of field, [MOOD] atmosphere, film grain, 1080x720"
-  },
-  // 🟢 FLAT ILLUSTRATION — Personnages, scènes
-  {
-    "category": "flat-illustration",
-    "prompt": "Flat vector illustration, [SUJET], minimal geometric style, [PALETTE] color palette, clean edges, no face detail, transparent background, PNG"
-  },
-  // 🟡 PRODUCT — Objet réaliste, studio
-  {
-    "category": "product",
-    "prompt": "Product photography of [OBJET], studio lighting, soft shadows, clean white/transparent background, high detail, 512x512, PNG"
-  },
-  // 🟣 TEXTURE — Background, ambiance
-  {
-    "category": "texture",
-    "prompt": "Seamless [MATIÈRE] texture, [MOOD], high resolution, subtle grain, 1080x1080"
-  },
-  // ⚫ SCENE NARRATIVE — Scène illustrée complète
-  {
-    "category": "scene-narrative",
-    "prompt": "Flat vector illustration of [SCÈNE COMPLÈTE], [PALETTE], clean vector style, compositional balance, transparent background, 1024x768, PNG"
-  }
-]
+"motion": {
+  "enter": "Scale 0.5→1 over 8 frames, spring stiffness 80 damping 18. Comes from x=1200 (right edge), slides to x=540. Rotation -15°→0°.",
+  "during": "Gentle sine oscillation: y ±8px at 0.04 speed. Subtle rotation ±1° via noise2D. Shadow pulse via sine.",
+  "exit": "Scales down 1→0.8 over 6 frames. Opacity 1→0. Slides left 100px."
+}
 ```
 
-### Règles de prompt pour chaque catégorie
-
-1. **3D Icon** : toujours "isolated on transparent background" + "glossy plastic" + "512x512"
-2. **Photo moody** : toujours "cinematic lighting" + "shallow DOF" + taille 1080x720 (format paysage)
-3. **Flat illustration** : toujours "minimal geometric" + "clean edges" + "transparent background"
-4. **Product** : toujours "studio lighting" + "clean background"
-5. **Texture** : toujours "seamless" + "high resolution" + taille carrée (1080x1080)
-6. **Scène narrative** : toujours palette du design template + "transparent background"
-
-### Si un design template existe — CRUCIAL
-
-Lis `src/designs/$ARGUMENTS[2].md`. La section **"Photos (AI Generation Prompts)"** ou **"Elements & Assets"** contient des **prompts AI testés et des descriptions visuelles détaillées** pour ce style.
-
-**TU DOIS :**
-1. Identifier le **style visuel** du template (grayscale editorial, glossy 3D, moody dark, etc.)
-2. **Reprendre le même style** dans tes prompts mais avec le **sujet de ta scène**
-3. Si le template montre des "businessmen in black suits, grayscale" → ton prompt est "grayscale [SUJET] in [MEME STYLE], high contrast, monochrome"
-4. Si le template montre des "glossy 3D plastic icons" → ton prompt est "3D rendered [OBJET DE TA SCÈNE], glossy plastic material, [MEME PALETTE]"
-5. **Ne copie PAS le sujet du template** (pas son cerveau, pas ses hommes d'affaires) — copie le **STYLE** et change le **SUJET**
-6. **Minimum 3 images, idéal 4-5** — pas 1 seule image pour toute l'animation
-
-### Si PAS de design template
-
-Utilise un style par défaut cohérent avec le sujet :
-- Finance/business → moody dark + glossy 3D icons
-- Santé/bien-être → flat illustrations + soft pastel photos
-- Tech/crypto → dark moody + neon glows + 3D renders
-- Éducation → clean white + flat illustrations
-- Motivation → editorial grayscale photos + bold shapes
-
-## Phase 3 : Garantir la variété — LE SYSTÈME DE DIVERGENCE
-
-### Principe fondamental : le template GUIDE, il ne DICTE pas
-
-Le design template donne un **style** (palette, fonts, style d'image). Chaque scénario et chaque scène doit avoir sa **propre créativité** dans ce cadre.
-
-- ❌ NE COPIE JAMAIS un prompt AI mot-à-mot du template
-- ✅ PRENDS le style ("glossy 3D plastic") et ADAPTE le sujet à ta scène
-- ❌ NE RÉUTILISE JAMAIS le même layout/camera/entrance d'une autre animation du même projet
-- ✅ INVENTE une composition originale qui sert le message de CETTE scène
-
-### Anti-répétition — 7 axes de vérification
-
-1. **Text reveals** — Aucune technique en double dans le scénario entier
-2. **Visual elements SVG** — Pas le même composant principal dans 2 scènes consécutives
-3. **Images AI : sujet** — Chaque image a un sujet/objet unique (pas 2x "brain", pas 2x "wallet")
-4. **Images AI : entrance** — Pas la même entrance sur 2 images consécutives
-5. **Layouts** — Alterner les compositions (centré → diagonal → grid → etc.)
-6. **Backgrounds** — Alterner dark/light/dark
-7. **Camera enter** — Varier les entrées caméra (zoom-out → swing-in → drop-in)
-
-### Si c'est une animation dans une SÉRIE (plusieurs animations pour le même sujet)
-
-**AVANT de créer, lis les scénarios existants dans `src/scenarios/`** qui partagent le même sujet/préfixe.
-
-Exemple : si tu crées `immo-erreur-v3.json`, lis d'abord `immo-erreur-v1.json` et `immo-erreur-v2.json`.
-
-Puis remplis cette matrice de divergence :
-
-```
-Déjà utilisé dans v1 : layout=centered | camera=zoom-out | reveals=[CharStagger, scale-explode] 
-                        images=[3D house, moody-city] | SVG=[ProgressRing, IconWarning]
-                        entrances=[scale-rotate, ken-burns]
-
-Déjà utilisé dans v2 : layout=split-diagonal | camera=swing-in | reveals=[TextScramble, slide-rotate]
-                        images=[3D wallet, flat-businessman] | SVG=[LineGraph, IconCross]
-                        entrances=[arc-entrance, parallax-rise]
-
-→ Pour v3 : JE DOIS utiliser des éléments QUI NE SONT PAS dans les listes ci-dessus
-  layout=data-grid | camera=drop-in | reveals=[SplitReveal, CounterRoll]
-  images=[3D calculator, moody-desk] | SVG=[BarChart, IconCheck]
-  entrances=[mask-diamond, fade-float]
+**BAD** (vague) :
+```json
+"motion": { "enter": "appears", "during": "floats" }
 ```
 
-### Checklist de variété
-
-```
-Scène 1: [textReveal1, textReveal2] | [visual1, visual2] | [imgEntrance1] | layout: X | bg: dark  | camera: A
-Scène 2: [textReveal3, textReveal4] | [visual3, visual4] | [imgEntrance2] | layout: Y | bg: light | camera: B
-Scène 3: [textReveal5, textReveal6] | [visual5, visual6] | [imgEntrance3] | layout: Z | bg: dark  | camera: C
-→ Aucun doublon text reveals ? ✓
-→ Visuels SVG variés entre scènes ? ✓
-→ Images AI : sujets tous différents ? ✓
-→ Images AI : entrances toutes différentes ? ✓
-→ Layouts différents ? ✓
-→ Cameras différentes ? ✓
+**GOOD** (précis) :
+```json
+"motion": {
+  "enter": "Scale-rotate from 0.3x with 15° CCW rotation. Spring: stiffness 80, damping 18, mass 1.2. Starts at frame START+4. Takes ~12 frames to settle.",
+  "during": "translateY: sine(fl * 0.04) * 8px. Rotation: noise2D('hero-rot', fl*0.01, 0) * 1.5°. Shadow opacity pulses: 0.3 + sin(fl*0.08)*0.1.",
+  "exit": "Begins at frame END-10. Scale 1→0.85 over 8 frames (eAccel). Opacity 1→0 clamped. Blur 0→6px."
+}
 ```
 
-## Phase 4 : Choix des techniques — SUIS LA BIBLE
+## Phase 3 : Positions et tailles — PROPORTIONNELLES À LA RÉFÉRENCE
 
-### Text reveals — choisis par ÉMOTION du mot
+### Lire la référence d'abord
 
-| Émotion du mot | Technique | Exemple |
-|---|---|---|
-| **Choc / impact** | `scale-explode` | "90%", "ERREUR", prix |
-| **Mystère / révélation** | `TextScramble` | Solution, mot-clé décodé |
-| **Urgence / rapidité** | `CharStagger` from="bottom" | Hook rapide, chiffres |
-| **Élégance / premium** | `SplitReveal` | Nom de marque, CTA |
-| **Données / stats** | `CounterRoll` | Pourcentages, montants |
-| **Narration / story** | `Typewriter` | Explications |
-| **Puissance / force** | `slide-rotate` + motionBlur | Mots d'action |
-| **Progression / reveal** | `clip-reveal` | Dévoilement progressif |
+Si le template a une référence dans `references/pinterest/analyses/`, **LIS-LA** et respecte :
+- Les **proportions** : si la référence a un personnage à 70% de la frame height → ton personnage = 1920 × 0.7 = 1344px
+- Les **positions** : si la référence met les cards en zigzag odd=left, even=right → fais pareil
+- Les **éléments signature** : body filler text, mirror reflection, registration marks, etc.
 
-### Visual elements — choisis par SUJET de la scène
+### Tailles minimales absolues (BIBLE)
 
-Réfère-toi au tableau "Quand utiliser quel élément visuel" dans BIBLE.md.
+```
+Personnage plein pied : height ≥ 1056px (55% de 1920)
+Hero centré (image/shape) : width ≥ 594px (55% de 1080)
+Numbered cards : 180-270px
+DataCard : width ≥ 756px (70% de 1080)
+Globe/cercle : diamètre ≥ 400px
+Photo plein cadre : couvre 40-80% de la frame
+```
 
-### Transitions — choisis par FLOW narratif
+### Positions — pas de "center", donne des PIXELS
 
-| Flow | Sortie | Entrée suivante |
-|---|---|---|
-| Hook → Problem | `motion-blur-wipe` | swing-in |
-| Problem → Solution | `zoom-punch` | drop-in majestueux |
-| Calm → Impact | `cut` | scale-explode |
+❌ `"position": { "x": "center", "y": "middle" }`
+✅ `"position": { "x": 340, "y": 450 }` avec `"size": { "width": 400, "height": 400 }`
 
-## Phase 5 : Validation finale
+Le centre du cadre est (540, 960). Pour centrer un élément de 400px :
+- `x = 540 - 200 = 340`
+- `y = 960 - 200 = 760` (mais souvent plus haut pour laisser le texte en bas)
 
-Avant de sauvegarder, vérifie :
+### Formule de placement hero + texte :
 
-- [ ] **3 scènes minimum** avec des backgrounds alternés (dark → light → dark)
-- [ ] **Aucun text reveal en double** dans tout le scénario
-- [ ] **Au moins 2 `visualElements` par scène** (composants visuels, pas du texte)
-- [ ] **Les visuels sont variés** entre scènes (pas la même icône 2 fois de suite)
-- [ ] **Chaque textBlock a un `role`** (setup, accent, support, tag)
-- [ ] **Un seul `role: accent`** par scène (staging)
-- [ ] **Le timing respecte la cadence** de la BIBLE (camera 0-3, setup 4-8, accent 8-16, etc.)
-- [ ] **Les données du texte d'entrée** sont transformées en visuels (stats → ProgressRing/BarChart, tendances → LineGraph)
-- [ ] **La durée totale** est cohérente (120-180 frames typique pour 3 scènes @ 24fps)
-- [ ] **Le champ `description`** de chaque scène et `visualElement` est rempli clairement
+```
+┌─ 1080 ──────────────────────────────────┐
+│                                          │ y=0
+│  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  │ y=120 (safe top)
+│                                          │
+│         ┌──────────────────┐             │ y=300-500
+│         │   HERO VISUAL    │             │ (hero starts here)
+│         │   400-600px      │             │
+│         │                  │             │
+│         └──────────────────┘             │ y=700-900
+│                                          │
+│         setup text 32px                  │ y=950-1000
+│         ─────────────────                │ y=1020 (line)
+│         ACCENT 120-140px                 │ y=1050-1100
+│         support 24px                     │ y=1150-1200
+│                                          │
+│  ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  │ y=1800 (safe bottom)
+│                                          │ y=1920
+└──────────────────────────────────────────┘
+```
+
+## Phase 4 : Anti-répétition — matrice de divergence
+
+### Dans une même animation (3 scènes)
+
+| Axe | S1 | S2 | S3 | Règle |
+|-----|----|----|----|----|
+| Text reveal | CharStagger | SplitReveal | TextScramble | AUCUN doublon |
+| Hero visuel | image 3D | SVG globe | image photo | Pas 2x le même type |
+| Hero entrance | scale-rotate | arc-entrance | mask-circle | Pas 2x la même |
+| Layout | centered | split-right | fullscreen | Alterner |
+| Background | dark | light | dark | Alterner |
+| Camera enter | zoom-out | swing-right | drop-bottom | Varier direction |
+| Camera exit | right-up | left-down | fade | Varier direction |
+
+### Entre animations de la même série
+
+Avant de créer, lis `src/scenarios/` pour tout scénario du même sujet/préfixe. Remplis :
+```
+V1 utilise: layout=[centered,split,centered] camera=[zoom-out,swing,drop]
+             reveals=[CharStagger,TextScramble,SplitReveal] images=[brain,desk,man]
+→ V2 DOIT utiliser des choix DIFFÉRENTS sur au moins 5/7 axes
+```
+
+## Phase 5 : Validation
+
+- [ ] Chaque scène a un `storyboard` de 8-12 entrées
+- [ ] Chaque élément a un `motion` avec enter/during/exit détaillé
+- [ ] Positions en pixels, pas en mots vagues
+- [ ] Tailles respectent les minimums BIBLE
+- [ ] 3-5 images AI ou visuels hero (1 par scène minimum)
+- [ ] Aucun text reveal en double
+- [ ] Backgrounds alternés dark/light/dark
+- [ ] Cameras variées entre scènes
+- [ ] Hero entrances variées entre scènes
+- [ ] Safe zone respectée (left≥80, right≥80, top≥120, bottom≥120)
+- [ ] Max 3 blocs texte, max 8 mots par scène
+- [ ] Un seul rôle "accent" par scène
 
 ## Output
 
-Confirme au user :
-- Résumé de chaque scène :
-  - Texte condensé + techniques
-  - Éléments visuels choisis + justification
-  - Émotion/atmosphère visée
-- Durée totale
-- Checklist de variété validée
-
-## TOUJOURS terminer par
-
 ```
-✓ Scénario "$ARGUMENTS[0]" créé : src/scenarios/$ARGUMENTS[0].json
+✓ Storyboard "$ARGUMENTS[0]" créé : src/scenarios/$ARGUMENTS[0].json
 
-Checklist variété :
-  Text reveals : [liste] — aucun doublon ✓
-  Visuels : [liste] — variés entre scènes ✓
-  Layouts : [liste] — alternés ✓
-  Backgrounds : dark → light → dark ✓
+Résumé chorégraphie :
+  S1 (0-80): [hero] nebula 400px scale-rotate → [texte] "INFINI" scale-explode f14 → [icon] target draw-on f30
+  S2 (76-156): [hero] telescope arc-entrance → [texte] "ÉTOILES" SplitReveal f18 → [ring] expanding f22
+  S3 (152-240): [hero] planet mask-circle → [texte] "MONDES" Typewriter f20 → [bars] stagger f24
 
-Prochaine étape → /motion-animate $ARGUMENTS[0] NomDuComposant
+Divergence ✓ : reveals=[scale-explode, SplitReveal, Typewriter] entrances=[scale-rotate, arc, mask-circle]
+
+→ /motion-animate $ARGUMENTS[0] NomDuComposant
 ```
