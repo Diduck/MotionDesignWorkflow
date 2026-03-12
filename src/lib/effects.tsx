@@ -2,22 +2,46 @@
  * Shared Effects — composants visuels réutilisables
  * Grain, Vignette, EdgeBlur, Ghost, Dots, Bokeh, LightLeak,
  * ChromaticAberration, ScanLineFlash
+ *
+ * ⚠ Ghost + Dots + Bokeh acceptent fontFamily/color en props
+ *   pour supporter les design templates custom (pas de hard-code inter/WHITE).
  */
 import React from "react";
-import { interpolate, random } from "remotion";
+import { interpolate, random, useCurrentFrame } from "remotion";
 import { noise2D } from "@remotion/noise";
-import { inter, WHITE } from "./design";
 
-// ─── GRAIN ──────────────────────────────────────────────────────────────────
-export const Grain: React.FC = () => (
-  <div
-    style={{
-      position: "absolute", inset: 0, pointerEvents: "none",
-      mixBlendMode: "overlay", opacity: 0.05,
-      background: `url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-    }}
-  />
-);
+// Default fallbacks — overridden by props when using a custom design template
+const DEFAULT_FONT = "Inter, sans-serif";
+const DEFAULT_FG = "#ffffff";
+
+// ─── GRAIN (animated seed per frame = real film grain) ──────────────────────
+export const Grain: React.FC<{ opacity?: number }> = ({ opacity = 0.05 }) => {
+  const frame = useCurrentFrame();
+  // Change seed every frame → grain moves like real film
+  const seed = frame % 1000;
+  return (
+    <div style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
+      <svg width="100%" height="100%" style={{ position: "absolute", inset: 0 }}>
+        <filter id={`grain-${seed}`}>
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency={0.75}
+            numOctaves={4}
+            seed={seed}
+            stitchTiles="stitch"
+          />
+        </filter>
+        <rect
+          width="100%"
+          height="100%"
+          filter={`url(#grain-${seed})`}
+          opacity={opacity}
+          style={{ mixBlendMode: "overlay" }}
+        />
+      </svg>
+    </div>
+  );
+};
 
 // ─── VIGNETTE ───────────────────────────────────────────────────────────────
 export const Vignette: React.FC<{ i?: number }> = ({ i = 0.7 }) => (
@@ -29,14 +53,14 @@ export const Vignette: React.FC<{ i?: number }> = ({ i = 0.7 }) => (
   />
 );
 
-// ─── EDGE BLUR ──────────────────────────────────────────────────────────────
-export const EdgeBlur: React.FC = () => (
+// ─── EDGE BLUR (uses box-shadow for reliable Remotion render) ───────────────
+export const EdgeBlur: React.FC<{ intensity?: number; color?: string }> = ({
+  intensity = 40, color = "rgba(0,0,0,0.6)",
+}) => (
   <div
     style={{
-      position: "absolute", inset: -20, pointerEvents: "none",
-      backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)",
-      maskImage: "radial-gradient(ellipse 55% 50% at 50% 50%, transparent 70%, black 100%)",
-      WebkitMaskImage: "radial-gradient(ellipse 55% 50% at 50% 50%, transparent 70%, black 100%)",
+      position: "absolute", inset: 0, pointerEvents: "none",
+      boxShadow: `inset 0 0 ${intensity}px ${Math.round(intensity * 0.6)}px ${color}`,
     }}
   />
 );
@@ -45,13 +69,15 @@ export const EdgeBlur: React.FC = () => (
 export const Ghost: React.FC<{
   t: string; f: number; s: string;
   fs?: number; x?: number; y?: number; r?: number; c?: string;
-}> = ({ t, f, s, fs = 300, x = -80, y = 400, r = -3, c = "rgba(255,255,255,0.06)" }) => (
+  /** Override fontFamily for custom design templates (default: Inter) */
+  fontFamily?: string;
+}> = ({ t, f, s, fs = 300, x = -80, y = 400, r = -3, c = "rgba(255,255,255,0.06)", fontFamily = DEFAULT_FONT }) => (
   <div
     style={{
       position: "absolute",
       left: x + f * 0.15 + noise2D(s, f * 0.004, 0) * 4,
       top: y + f * 0.08,
-      fontSize: fs, fontFamily: inter, fontWeight: 900, color: c,
+      fontSize: fs, fontFamily, fontWeight: 900, color: c,
       transform: `rotate(${r}deg) scale(${1 + Math.sin(f * 0.03) * 0.008})`,
       whiteSpace: "nowrap", pointerEvents: "none", lineHeight: 0.85,
     }}
@@ -63,7 +89,7 @@ export const Ghost: React.FC<{
 // ─── FLOATING DOTS (particles) ──────────────────────────────────────────────
 export const Dots: React.FC<{
   f: number; n?: number; c?: string; sp?: number; sd?: string;
-}> = ({ f, n = 15, c = WHITE, sp: speed = 0.5, sd = "fp" }) => (
+}> = ({ f, n = 15, c = DEFAULT_FG, sp: speed = 0.5, sd = "fp" }) => (
   <>
     {Array.from({ length: n }, (_, i) => {
       const px = random(`${sd}x${i}`) * 1080;
@@ -85,7 +111,7 @@ export const Dots: React.FC<{
 // ─── BOKEH (foreground blur circles) ────────────────────────────────────────
 export const Bokeh: React.FC<{
   f: number; n?: number; c?: string; sd?: string;
-}> = ({ f, n = 6, c = WHITE, sd = "bk" }) => (
+}> = ({ f, n = 6, c = DEFAULT_FG, sd = "bk" }) => (
   <>
     {Array.from({ length: n }, (_, i) => {
       const px = random(`${sd}x${i}`) * 1200 - 60;
@@ -107,7 +133,7 @@ export const Bokeh: React.FC<{
 
 // ─── LIGHT LEAK ─────────────────────────────────────────────────────────────
 export const LightLeak: React.FC<{ progress: number; color?: string }> = ({
-  progress, color = WHITE,
+  progress, color = DEFAULT_FG,
 }) => {
   const op = interpolate(progress, [0, 0.3, 1], [0, 0.7, 0], {
     extrapolateLeft: "clamp", extrapolateRight: "clamp",

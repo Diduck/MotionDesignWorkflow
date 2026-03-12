@@ -43,24 +43,17 @@ import {
   interpolate,
   spring,
   random,
-  Easing,
   Img,
   staticFile,
+  continueRender,
+  delayRender,
 } from "remotion";
 import { noise2D } from "@remotion/noise";
+import { sp, eOut, eOutBack } from "./design";
+import type { SpringConfig } from "./design";
 
-// ─── SHARED ─────────────────────────────────────────────────────────────
-type SpringConfig = { stiffness: number; damping: number; mass: number };
-
-const sp = (
-  frame: number,
-  delay: number,
-  fps: number,
-  config: SpringConfig = { stiffness: 200, damping: 18, mass: 0.6 },
-) => spring({ frame: Math.max(0, frame - delay), fps, config });
-
-const eOut = Easing.bezier(0.16, 1, 0.3, 1);
-const eOutBack = Easing.bezier(0.34, 1.56, 0.64, 1);
+// Re-export for backwards compat
+export type { SpringConfig };
 
 
 // ═════════════════════════════════════════════════════════════════════════
@@ -69,18 +62,41 @@ const eOutBack = Easing.bezier(0.34, 1.56, 0.64, 1);
 
 interface IconBaseProps {
   delay?: number;
+  /** Icon size in px (default 200 — ~18.5% of 1080px width, visible at a glance) */
   size?: number;
   color?: string;
   style?: React.CSSProperties;
   /** Breathing animation after draw */
   breathe?: boolean;
+  /** Frame at which exit animation starts (omit = no exit) */
+  exitFrame?: number;
+  /** Duration of exit animation in frames (default 8) */
+  exitDuration?: number;
+}
+
+/**
+ * useExit — shared exit animation for all visual components.
+ * Returns { opacity, scale, filter } to multiply onto the component.
+ * If exitFrame is undefined, returns identity (no exit).
+ */
+function useExit(exitFrame?: number, exitDuration = 8) {
+  const frame = useCurrentFrame();
+  if (exitFrame === undefined) return { opacity: 1, scale: 1, blur: 0 };
+  const t = interpolate(frame, [exitFrame, exitFrame + exitDuration], [0, 1], {
+    extrapolateLeft: "clamp", extrapolateRight: "clamp",
+  });
+  return {
+    opacity: interpolate(t, [0, 1], [1, 0]),
+    scale: interpolate(t, [0, 1], [1, 0.7]),
+    blur: interpolate(t, [0, 1], [0, 8]),
+  };
 }
 
 /**
  * IconWarning — Triangle d'alerte qui se dessine
  */
 export const IconWarning: React.FC<IconBaseProps> = ({
-  delay = 0, size = 80, color = "#d4382c", breathe = true, style,
+  delay = 0, size = 200, color = "#d4382c", breathe = true, exitFrame, exitDuration, style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -89,10 +105,11 @@ export const IconWarning: React.FC<IconBaseProps> = ({
   const scale = interpolate(p, [0, 1], [0.3, 1], { extrapolateRight: "clamp", easing: eOutBack });
   const rot = interpolate(p, [0, 1], [-15, 0], { extrapolateRight: "clamp" });
   const br = breathe && p > 0.9 ? 1 + Math.sin(frame * 0.04) * 0.02 : 1;
+  const exit = useExit(exitFrame, exitDuration);
 
   return (
     <svg width={size} height={size} viewBox="0 0 100 100"
-      style={{ transform: `scale(${scale * br}) rotate(${rot}deg)`, transformOrigin: "center", ...style }}>
+      style={{ transform: `scale(${scale * br * exit.scale}) rotate(${rot}deg)`, transformOrigin: "center", opacity: exit.opacity, filter: exit.blur > 0.1 ? `blur(${exit.blur}px)` : undefined, ...style }}>
       <path d="M50 15 L90 85 L10 85 Z" fill="none" stroke={color} strokeWidth={4}
         strokeLinejoin="round" strokeLinecap="round"
         strokeDasharray={240} strokeDashoffset={240 * (1 - draw)} />
@@ -108,7 +125,7 @@ export const IconWarning: React.FC<IconBaseProps> = ({
  * IconCheck — Checkmark qui se dessine avec satisfaction
  */
 export const IconCheck: React.FC<IconBaseProps & { circled?: boolean }> = ({
-  delay = 0, size = 80, color = "#22c55e", circled = true, breathe = true, style,
+  delay = 0, size = 200, color = "#22c55e", circled = true, breathe = true, exitFrame, exitDuration, style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -117,10 +134,11 @@ export const IconCheck: React.FC<IconBaseProps & { circled?: boolean }> = ({
   const checkDraw = interpolate(p, [0.3, 0.8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const scale = interpolate(p, [0, 1], [0.5, 1], { extrapolateRight: "clamp", easing: eOutBack });
   const br = breathe && p > 0.9 ? 1 + Math.sin(frame * 0.05) * 0.015 : 1;
+  const exit = useExit(exitFrame, exitDuration);
 
   return (
     <svg width={size} height={size} viewBox="0 0 100 100"
-      style={{ transform: `scale(${scale * br})`, transformOrigin: "center", ...style }}>
+      style={{ transform: `scale(${scale * br * exit.scale})`, transformOrigin: "center", opacity: exit.opacity, filter: exit.blur > 0.1 ? `blur(${exit.blur}px)` : undefined, ...style }}>
       {circled && (
         <circle cx={50} cy={50} r={42} fill="none" stroke={color} strokeWidth={3}
           strokeDasharray={264} strokeDashoffset={264 * (1 - circleDraw)} />
@@ -136,7 +154,7 @@ export const IconCheck: React.FC<IconBaseProps & { circled?: boolean }> = ({
  * IconCross — X animé pour erreur/refus
  */
 export const IconCross: React.FC<IconBaseProps & { circled?: boolean }> = ({
-  delay = 0, size = 80, color = "#d4382c", circled = true, breathe = false, style,
+  delay = 0, size = 200, color = "#d4382c", circled = true, breathe = false, exitFrame, exitDuration, style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -145,10 +163,11 @@ export const IconCross: React.FC<IconBaseProps & { circled?: boolean }> = ({
   const line1 = interpolate(p, [0.2, 0.6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const line2 = interpolate(p, [0.35, 0.75], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const scale = interpolate(p, [0, 1], [0.3, 1], { extrapolateRight: "clamp", easing: eOutBack });
+  const exit = useExit(exitFrame, exitDuration);
 
   return (
     <svg width={size} height={size} viewBox="0 0 100 100"
-      style={{ transform: `scale(${scale})`, transformOrigin: "center", ...style }}>
+      style={{ transform: `scale(${scale * exit.scale})`, transformOrigin: "center", opacity: exit.opacity, filter: exit.blur > 0.1 ? `blur(${exit.blur}px)` : undefined, ...style }}>
       {circled && (
         <circle cx={50} cy={50} r={42} fill="none" stroke={color} strokeWidth={3}
           strokeDasharray={264} strokeDashoffset={264 * (1 - circleDraw)} />
@@ -165,13 +184,14 @@ export const IconCross: React.FC<IconBaseProps & { circled?: boolean }> = ({
  * IconArrowTrend — Flèche de tendance up ou down
  */
 export const IconArrowTrend: React.FC<IconBaseProps & { direction?: "up" | "down" }> = ({
-  delay = 0, size = 80, color = "#d4382c", direction = "down", style,
+  delay = 0, size = 200, color = "#d4382c", direction = "down", exitFrame, exitDuration, style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = sp(frame, delay, fps, { stiffness: 60, damping: 16, mass: 1 });
   const draw = interpolate(p, [0, 0.7], [0, 1], { extrapolateRight: "clamp" });
   const scale = interpolate(p, [0, 1], [0.4, 1], { extrapolateRight: "clamp", easing: eOutBack });
+  const exit = useExit(exitFrame, exitDuration);
   const pathD = direction === "down"
     ? "M15 25 Q40 20 55 45 Q65 60 85 75"
     : "M15 75 Q40 80 55 55 Q65 40 85 25";
@@ -181,7 +201,7 @@ export const IconArrowTrend: React.FC<IconBaseProps & { direction?: "up" | "down
 
   return (
     <svg width={size} height={size} viewBox="0 0 100 100"
-      style={{ transform: `scale(${scale})`, transformOrigin: "center", ...style }}>
+      style={{ transform: `scale(${scale * exit.scale})`, transformOrigin: "center", opacity: exit.opacity, filter: exit.blur > 0.1 ? `blur(${exit.blur}px)` : undefined, ...style }}>
       <path d={pathD} fill="none" stroke={color} strokeWidth={4} strokeLinecap="round"
         strokeDasharray={120} strokeDashoffset={120 * (1 - draw)} />
       <path d={arrowD} fill="none" stroke={color} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round"
@@ -194,11 +214,12 @@ export const IconArrowTrend: React.FC<IconBaseProps & { direction?: "up" | "down
  * IconLock — Cadenas animé (fermé puis optionnellement ouvert)
  */
 export const IconLock: React.FC<IconBaseProps & { unlocking?: boolean }> = ({
-  delay = 0, size = 80, color = "#ffffff", unlocking = false, style,
+  delay = 0, size = 200, color = "#ffffff", unlocking = false, exitFrame, exitDuration, style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = sp(frame, delay, fps, { stiffness: 50, damping: 18, mass: 1.2 });
+  const exit = useExit(exitFrame, exitDuration);
   const bodyDraw = interpolate(p, [0, 0.5], [0, 1], { extrapolateRight: "clamp" });
   const shackleDraw = interpolate(p, [0.3, 0.8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const unlockRot = unlocking ? interpolate(p, [0.7, 1], [0, -25], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
@@ -206,7 +227,7 @@ export const IconLock: React.FC<IconBaseProps & { unlocking?: boolean }> = ({
 
   return (
     <svg width={size} height={size} viewBox="0 0 100 100"
-      style={{ transform: `scale(${scale})`, transformOrigin: "center", ...style }}>
+      style={{ transform: `scale(${scale * exit.scale})`, transformOrigin: "center", opacity: exit.opacity, filter: exit.blur > 0.1 ? `blur(${exit.blur}px)` : undefined, ...style }}>
       <rect x={25} y={48} width={50} height={40} rx={6} fill="none" stroke={color} strokeWidth={4}
         strokeDasharray={180} strokeDashoffset={180 * (1 - bodyDraw)} />
       <path d={`M35 48 V35 A15 15 0 0 1 65 35 V48`} fill="none" stroke={color} strokeWidth={4}
@@ -222,7 +243,7 @@ export const IconLock: React.FC<IconBaseProps & { unlocking?: boolean }> = ({
  * IconHeart — Cœur avec pulse organique
  */
 export const IconHeart: React.FC<IconBaseProps> = ({
-  delay = 0, size = 80, color = "#d4382c", breathe = true, style,
+  delay = 0, size = 200, color = "#d4382c", breathe = true, exitFrame, exitDuration, style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -234,9 +255,10 @@ export const IconHeart: React.FC<IconBaseProps> = ({
     ? 1 + (Math.sin(elapsed * 0.15) > 0.7 ? 0.08 : Math.sin(elapsed * 0.15) > 0.3 ? 0.03 : 0)
     : 1;
 
+  const exit = useExit(exitFrame, exitDuration);
   return (
     <svg width={size} height={size} viewBox="0 0 100 100"
-      style={{ transform: `scale(${scale * heartbeat})`, transformOrigin: "center", ...style }}>
+      style={{ transform: `scale(${scale * heartbeat * exit.scale})`, transformOrigin: "center", opacity: exit.opacity, filter: exit.blur > 0.1 ? `blur(${exit.blur}px)` : undefined, ...style }}>
       <path d="M50 85 C25 65 5 50 5 30 A20 20 0 0 1 50 25 A20 20 0 0 1 95 30 C95 50 75 65 50 85 Z"
         fill={color} opacity={interpolate(p, [0, 0.3], [0, 0.9], { extrapolateRight: "clamp" })} />
     </svg>
@@ -247,7 +269,7 @@ export const IconHeart: React.FC<IconBaseProps> = ({
  * IconTarget — Cible avec cercles concentriques qui se dessinent
  */
 export const IconTarget: React.FC<IconBaseProps> = ({
-  delay = 0, size = 80, color = "#d4382c", style,
+  delay = 0, size = 200, color = "#d4382c", exitFrame, exitDuration, style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -258,9 +280,10 @@ export const IconTarget: React.FC<IconBaseProps> = ({
   const center = interpolate(p, [0.5, 0.9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const scale = interpolate(p, [0, 1], [0.4, 1], { extrapolateRight: "clamp", easing: eOutBack });
 
+  const exit = useExit(exitFrame, exitDuration);
   return (
     <svg width={size} height={size} viewBox="0 0 100 100"
-      style={{ transform: `scale(${scale})`, transformOrigin: "center", ...style }}>
+      style={{ transform: `scale(${scale * exit.scale})`, transformOrigin: "center", opacity: exit.opacity, filter: exit.blur > 0.1 ? `blur(${exit.blur}px)` : undefined, ...style }}>
       <circle cx={50} cy={50} r={42} fill="none" stroke={color} strokeWidth={2.5}
         strokeDasharray={264} strokeDashoffset={264 * (1 - ring1)} opacity={0.4} />
       <circle cx={50} cy={50} r={28} fill="none" stroke={color} strokeWidth={2.5}
@@ -276,7 +299,7 @@ export const IconTarget: React.FC<IconBaseProps> = ({
  * IconFlame — Flamme animée avec flicker
  */
 export const IconFlame: React.FC<IconBaseProps> = ({
-  delay = 0, size = 80, color = "#f59e0b", style,
+  delay = 0, size = 200, color = "#f59e0b", exitFrame, exitDuration, style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -286,9 +309,10 @@ export const IconFlame: React.FC<IconBaseProps> = ({
   const flicker = p > 0.8 ? 1 + noise2D("flame", frame * 0.1, 0) * 0.06 : 1;
   const scaleY = p > 0.8 ? 1 + noise2D("flamey", frame * 0.08, 0.5) * 0.04 : 1;
 
+  const exit = useExit(exitFrame, exitDuration);
   return (
     <svg width={size} height={size} viewBox="0 0 100 100"
-      style={{ transform: `scale(${scale * flicker}, ${scale * scaleY})`, transformOrigin: "50% 90%", ...style }}>
+      style={{ transform: `scale(${scale * flicker * exit.scale}, ${scale * scaleY * exit.scale})`, transformOrigin: "50% 90%", opacity: exit.opacity, filter: exit.blur > 0.1 ? `blur(${exit.blur}px)` : undefined, ...style }}>
       <path d="M50 10 C55 30 75 40 75 60 C75 80 62 90 50 90 C38 90 25 80 25 60 C25 40 45 30 50 10 Z"
         fill={color} opacity={interpolate(p, [0, 0.3], [0, 0.85], { extrapolateRight: "clamp" })} />
       <path d="M50 35 C53 45 62 50 62 62 C62 74 56 80 50 80 C44 80 38 74 38 62 C38 50 47 45 50 35 Z"
@@ -301,7 +325,7 @@ export const IconFlame: React.FC<IconBaseProps> = ({
  * IconClock — Horloge avec aiguille qui tourne
  */
 export const IconClock: React.FC<IconBaseProps & { speed?: number }> = ({
-  delay = 0, size = 80, color = "#ffffff", speed = 3, style,
+  delay = 0, size = 200, color = "#ffffff", speed = 3, exitFrame, exitDuration, style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -310,9 +334,10 @@ export const IconClock: React.FC<IconBaseProps & { speed?: number }> = ({
   const scale = interpolate(p, [0, 1], [0.3, 1], { extrapolateRight: "clamp", easing: eOutBack });
   const handAngle = p > 0.5 ? (frame - delay) * speed : 0;
 
+  const exit = useExit(exitFrame, exitDuration);
   return (
     <svg width={size} height={size} viewBox="0 0 100 100"
-      style={{ transform: `scale(${scale})`, transformOrigin: "center", ...style }}>
+      style={{ transform: `scale(${scale * exit.scale})`, transformOrigin: "center", opacity: exit.opacity, filter: exit.blur > 0.1 ? `blur(${exit.blur}px)` : undefined, ...style }}>
       <circle cx={50} cy={50} r={42} fill="none" stroke={color} strokeWidth={3}
         strokeDasharray={264} strokeDashoffset={264 * (1 - draw)} />
       {/* Hour marks */}
@@ -343,7 +368,7 @@ export const IconClock: React.FC<IconBaseProps & { speed?: number }> = ({
  * IconMoney — Signe monétaire animé avec orbite
  */
 export const IconMoney: React.FC<IconBaseProps & { symbol?: string }> = ({
-  delay = 0, size = 80, color = "#22c55e", symbol = "€", style,
+  delay = 0, size = 200, color = "#22c55e", symbol = "€", exitFrame, exitDuration, style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -351,15 +376,87 @@ export const IconMoney: React.FC<IconBaseProps & { symbol?: string }> = ({
   const scale = interpolate(p, [0, 1], [0, 1], { extrapolateRight: "clamp", easing: eOutBack });
   const float = p > 0.9 ? Math.sin(frame * 0.06) * 3 : 0;
 
+  const exit = useExit(exitFrame, exitDuration);
   return (
     <div style={{
       width: size, height: size, display: "flex", alignItems: "center", justifyContent: "center",
-      transform: `scale(${scale}) translateY(${float}px)`, transformOrigin: "center",
+      transform: `scale(${scale * exit.scale}) translateY(${float}px)`, transformOrigin: "center",
       border: `3px solid ${color}`, borderRadius: "50%",
-      fontSize: size * 0.5, fontWeight: 900, color, ...style,
+      fontSize: size * 0.5, fontWeight: 900, color,
+      opacity: exit.opacity, filter: exit.blur > 0.1 ? `blur(${exit.blur}px)` : undefined,
+      ...style,
     }}>
       {symbol}
     </div>
+  );
+};
+
+/**
+ * IconBrain — Cerveau schématique (nouveauté — manquait au catalogue)
+ */
+export const IconBrain: React.FC<IconBaseProps> = ({
+  delay = 0, size = 200, color = "#d4382c", breathe = true, exitFrame, exitDuration, style,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = sp(frame, delay, fps, { stiffness: 40, damping: 16, mass: 1.3 });
+  const draw = interpolate(p, [0, 0.7], [0, 1], { extrapolateRight: "clamp" });
+  const scale = interpolate(p, [0, 1], [0.3, 1], { extrapolateRight: "clamp", easing: eOutBack });
+  const br = breathe && p > 0.9 ? 1 + Math.sin(frame * 0.035) * 0.02 : 1;
+  const exit = useExit(exitFrame, exitDuration);
+
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100"
+      style={{ transform: `scale(${scale * br * exit.scale})`, transformOrigin: "center", opacity: exit.opacity, filter: exit.blur > 0.1 ? `blur(${exit.blur}px)` : undefined, ...style }}>
+      {/* Left hemisphere */}
+      <path d="M50 20 C35 20 22 30 22 45 C22 55 28 60 28 65 C28 75 35 82 45 82 L50 82"
+        fill="none" stroke={color} strokeWidth={3} strokeLinecap="round"
+        strokeDasharray={180} strokeDashoffset={180 * (1 - draw)} />
+      {/* Right hemisphere */}
+      <path d="M50 20 C65 20 78 30 78 45 C78 55 72 60 72 65 C72 75 65 82 55 82 L50 82"
+        fill="none" stroke={color} strokeWidth={3} strokeLinecap="round"
+        strokeDasharray={180} strokeDashoffset={180 * (1 - draw)} />
+      {/* Center line */}
+      <line x1={50} y1={20} x2={50} y2={82} stroke={color} strokeWidth={2} strokeLinecap="round"
+        strokeDasharray={62} strokeDashoffset={62 * (1 - interpolate(p, [0.3, 0.8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }))} />
+      {/* Neural bumps left */}
+      <path d="M28 42 C18 42 18 52 28 52" fill="none" stroke={color} strokeWidth={2.5}
+        strokeDasharray={30} strokeDashoffset={30 * (1 - interpolate(p, [0.4, 0.8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }))} />
+      {/* Neural bumps right */}
+      <path d="M72 42 C82 42 82 52 72 52" fill="none" stroke={color} strokeWidth={2.5}
+        strokeDasharray={30} strokeDashoffset={30 * (1 - interpolate(p, [0.5, 0.9], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }))} />
+    </svg>
+  );
+};
+
+/**
+ * IconCalculator — Calculatrice schématique (était inline dans CashflowErreurV6)
+ */
+export const IconCalculator: React.FC<IconBaseProps> = ({
+  delay = 0, size = 200, color = "#d4382c", exitFrame, exitDuration, style,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = sp(frame, delay, fps, { stiffness: 35, damping: 16, mass: 1.3 });
+  const bodyDraw = interpolate(p, [0, 0.6], [0, 1], { extrapolateRight: "clamp" });
+  const screenDraw = interpolate(p, [0.3, 0.7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const scale = interpolate(p, [0, 1], [0.3, 1], { extrapolateRight: "clamp", easing: eOutBack });
+  const exit = useExit(exitFrame, exitDuration);
+
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100"
+      style={{ transform: `scale(${scale * exit.scale})`, transformOrigin: "center", opacity: exit.opacity, filter: exit.blur > 0.1 ? `blur(${exit.blur}px)` : undefined, ...style }}>
+      <rect x={18} y={8} width={64} height={84} rx={7} fill="none" stroke={color} strokeWidth={3}
+        strokeDasharray={296} strokeDashoffset={296 * (1 - bodyDraw)} />
+      <rect x={28} y={18} width={44} height={20} rx={3} fill="none" stroke={color} strokeWidth={2}
+        strokeDasharray={128} strokeDashoffset={128 * (1 - screenDraw)} />
+      {[{ x: 36, y: 52 }, { x: 50, y: 52 }, { x: 64, y: 52 },
+        { x: 36, y: 66 }, { x: 50, y: 66 }, { x: 64, y: 66 },
+        { x: 36, y: 80 }, { x: 50, y: 80 }, { x: 64, y: 80 }].map((b, i) => (
+        <circle key={i} cx={b.x} cy={b.y} r={4} fill={color}
+          opacity={interpolate(p, [0.4 + i * 0.04, 0.5 + i * 0.04], [0, 0.7], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })} />
+      ))}
+    </svg>
   );
 };
 
@@ -778,13 +875,17 @@ export const AnimatedImage: React.FC<{
   tint?: string;
   /** Grayscale → color transition (0-1, where 0 = grayscale, 1 = full color) */
   colorize?: boolean;
+  /** Frame at which exit animation starts (omit = no exit) */
+  exitFrame?: number;
+  /** Duration of exit animation in frames (default 8) */
+  exitDuration?: number;
   style?: React.CSSProperties;
 }> = ({
   src, isExternal = false, delay = 0, width, height,
   entrance = "scale-rotate", springConfig = { stiffness: 60, damping: 16, mass: 1.2 },
   float: doFloat = true, seed = "img", borderRadius = 0,
   shadow = false, restOpacity = 1, objectFit = "contain",
-  kenBurns, tint, colorize = false, style,
+  kenBurns, tint, colorize = false, exitFrame, exitDuration, style,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -919,17 +1020,24 @@ export const AnimatedImage: React.FC<{
     }
   }
 
+  // Exit animation
+  const exit = useExit(exitFrame, exitDuration);
+
   // Build filter string
   const filters: string[] = [];
   if (filter) filters.push(filter);
   if (grayScale > 0.01) filters.push(`grayscale(${grayScale})`);
+  if (exit.blur > 0.1) filters.push(`blur(${exit.blur}px)`);
   const finalFilter = filters.length > 0 ? filters.join(" ") : undefined;
+
+  const finalOpacity = opacity * exit.opacity;
+  const finalTransform = `${transform} scale(${exit.scale})`;
 
   const imgSrc = isExternal ? src : staticFile(src);
 
   return (
     <div style={{
-      width, height, transform, opacity, clipPath, filter: finalFilter,
+      width, height, transform: finalTransform, opacity: finalOpacity, clipPath, filter: finalFilter,
       transformOrigin: "center",
       borderRadius,
       overflow: "hidden",
@@ -939,6 +1047,7 @@ export const AnimatedImage: React.FC<{
     }}>
       <Img
         src={imgSrc}
+        onError={undefined}
         style={{
           width: "100%", height: "100%",
           objectFit,

@@ -33,10 +33,13 @@ export const eOutBack = Easing.bezier(0.34, 1.56, 0.64, 1);
 /** Accelerate — for exits */
 export const eAccel = Easing.bezier(0.4, 0, 1, 1);
 
+// ─── SPRING TYPES ───────────────────────────────────────────────────────────
+export type SpringConfig = { stiffness: number; damping: number; mass: number };
+
 // ─── SPRING HELPER ──────────────────────────────────────────────────────────
 export const sp = (
   f: number,
   d: number,
   fps: number,
-  c = { stiffness: 200, damping: 20, mass: 1 },
+  c: SpringConfig = { stiffness: 200, damping: 20, mass: 1 },
 ) => spring({ frame: Math.max(0, f - d), fps, config: c });

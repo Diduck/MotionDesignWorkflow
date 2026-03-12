@@ -56,6 +56,11 @@ Si la génération échoue, continue quand même — le TSX utilisera les compos
 
 ### Étape 3 — Créer l'animation
 
+Conversion du nom : `$ARGUMENTS[0]` (kebab-case) → PascalCase pour le composant :
+- `immo-erreur-v1` → `ImmoErreurV1`
+- `cashflow-erreur` → `CashflowErreur`
+- Règle : supprime les `-`, capitalize chaque segment, garde les chiffres
+
 Exécute mentalement `/create-animation` :
 - Lis `src/videos/CashflowErreurV6.tsx` comme framework
 - Crée `src/videos/[NomPascalCase].tsx`

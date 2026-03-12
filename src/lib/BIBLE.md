@@ -137,6 +137,64 @@ noise2D("seed", frame * 0.008, 0.2) * 0.35  // Rotation: ±0.35°
 
 ---
 
+## Transitions entre scènes — OVERLAP obligatoire
+
+Les scènes ne font JAMAIS de coupe sèche. Elles se chevauchent toujours :
+
+```
+Scene1: frame 0 ────────── 36
+Scene2:              frame 32 ────────── 68
+                     ↑ overlap 4 frames
+```
+
+- L'exit de Scene1 (accelerate blur + translate) s'anime pendant frames 28-36
+- L'open de Scene2 (spring zoom-in) commence à frame 32
+- Le résultat : transition fluide, pas de "cut" visible
+- Minimum 4 frames d'overlap, idéal 6
+
+### Pattern dans le code
+```tsx
+// Scene1
+const START = 0; const END = 36;
+// Scene2
+const START = 32; const END = 68; // commence 4 frames AVANT la fin de Scene1
+```
+
+---
+
+## spring() — overshoot et clamping
+
+### Règle : laisse l'overshoot libre sur les transforms
+```tsx
+// ✅ Scale avec rebond naturel (spring dépasse 1.0 puis revient)
+const s = interpolate(p, [0, 1], [0.3, 1]); // PAS de clamp → bounce visible
+
+// ❌ Bounce tué par le clamp
+const s = interpolate(p, [0, 1], [0.3, 1], { extrapolateRight: "clamp" });
+```
+
+### Quand clamp, quand ne pas clamp
+
+| Propriété | Clamp ? | Pourquoi |
+|-----------|---------|----------|
+| **opacity** | ✅ Oui | Valeurs > 1 invalides en CSS |
+| **draw-on** (strokeDashoffset) | ✅ Oui | > 1 redessinerait en arrière |
+| **blur** | ✅ Oui | Valeurs négatives invalides |
+| **scale** | ❌ Non | L'overshoot crée le rebond |
+| **translateX/Y** | ❌ Non | L'overshoot crée le dépassement |
+| **rotation** | ❌ Non | L'overshoot crée le balancement |
+
+### Spring configs et leur overshoot
+
+| Config | Overshoot | Usage |
+|--------|-----------|-------|
+| `stiffness: 200, damping: 20` | Très faible (~1.02) | Entrées subtiles |
+| `stiffness: 300, damping: 10` | Fort (~1.15) | Impact / accent |
+| `stiffness: 180, damping: 6` | Très fort (~1.3) | Wobbly / fun |
+| `stiffness: 60, damping: 14` | Modéré (~1.08) | Heavy / dramatique |
+
+---
+
 ## Z-layers — pourquoi 5 couches
 
 La profondeur vient du PARALLAX. Sans parallax = flat = amateur.
@@ -274,6 +332,8 @@ Le texte seul = amateur. Les vidéos premium combinent texte + éléments visuel
 | **Sécurité / protection** | `IconLock`, `IconCheck`, formes de bouclier SVG |
 | **Croissance / tendance** | `IconArrowTrend` up, `BarChart` croissant, `LineGraph` montant |
 | **Data / stats** | `ProgressRing`, `BarChart`, `StatBadge`, `LineGraph` |
+| **Intelligence / réflexion** | `IconBrain`, `IconTarget`, `IconCalculator` |
+| **Calcul / chiffres** | `IconCalculator`, `CounterRoll`, `ProgressRing` |
 
 ### Règle anti-monotonie : VARIER les éléments entre scènes
 
@@ -419,3 +479,103 @@ Le pipeline gère ça automatiquement via `rembg` (U2Net) :
 - **JAMAIS de texte dans les prompts** — les modèles génèrent mal le texte, utilise les composants texte
 - **Style cohérent par vidéo** — si le design est "glossy 3D", TOUTES les images sont glossy 3D
 - **Si design template** — prends le STYLE du template, adapte le SUJET à ta scène
+
+---
+
+## Effets post-process — API
+
+### Grain (animé par frame)
+```tsx
+<Grain />           // opacité par défaut 0.05
+<Grain opacity={0.08} />  // plus visible
+```
+Le grain change de seed à chaque frame — PAS statique.
+
+### Vignette
+```tsx
+<Vignette i={0.7} />  // fond sombre → intensité 0.6-0.8
+<Vignette i={0.15} /> // fond clair → intensité 0.1-0.2
+```
+
+### EdgeBlur (box-shadow, pas backdropFilter)
+```tsx
+<EdgeBlur />  // défaut : rgba(0,0,0,0.6), 40px
+<EdgeBlur intensity={50} color="rgba(240,236,230,0.6)" />  // pour fonds clairs
+```
+⚠ Utilise `box-shadow` inset au lieu de `backdropFilter` → rendu fiable dans Remotion.
+
+### Ghost (fontFamily configurable)
+```tsx
+<Ghost t="MOT" f={fl} s="g1" fs={400} />  // défaut : Inter, blanc 0.06
+<Ghost t="MOT" f={fl} s="g1" fontFamily={oswald} c="rgba(0,0,0,0.05)" />  // custom
+```
+⚠ Passe TOUJOURS `fontFamily` si tu utilises un design template custom.
+
+### Dots et Bokeh (couleur configurable)
+```tsx
+<Dots f={fl} n={15} c={WHITE} sd="s1d" />    // fond sombre
+<Dots f={fl} n={12} c={TX_DARK} sd="s2d" />  // fond clair
+<Bokeh f={fl} n={6} c={SUBTLE} sd="bk2" />
+```
+⚠ Passe TOUJOURS un `sd` UNIQUE par composant/scène (seed). Même seed = mêmes positions.
+
+### Icons — Taille et exits
+```tsx
+// Taille par défaut = 200px. Ajuste TOUJOURS explicitement.
+<IconWarning size={300} delay={2} color={ACCENT} exitFrame={28} exitDuration={8} />
+// size={300-400} = hero, size={120-200} = secondaire, size={60-100} = décoratif
+
+// exitFrame déclenche un fade+shrink+blur automatique
+// Utilise exitFrame = END_SCENE - 8 à -10 pour que l'icône sorte avant le cut
+```
+
+### AnimatedImage — exits et fallback
+```tsx
+<AnimatedImage src="generated/brain.png" entrance="scale-rotate"
+  width={300} height={300} delay={4}
+  exitFrame={28} exitDuration={8} />
+```
+exitFrame est optionnel — si absent, l'image reste visible.
+
+---
+
+## Composants disponibles — Catalogue complet
+
+### visuals.tsx (import depuis `../lib/visuals`)
+**Icônes SVG animées :**
+`IconWarning`, `IconCheck`, `IconCross`, `IconArrowTrend`, `IconLock`,
+`IconHeart`, `IconTarget`, `IconFlame`, `IconClock`, `IconMoney`,
+`IconBrain`, `IconCalculator`
+
+**Data Viz :**
+`ProgressRing`, `BarChart`, `LineGraph`, `StatBadge`
+
+**Shapes décoratives :**
+`FloatingShape`, `PulsingOrb`, `ExpandingRing`, `StarBurst`
+
+**Images :**
+`AnimatedImage` (13 entrances : scale-rotate, scale-up, slide-up, mask-circle,
+mask-diamond, mask-hexagon, mask-horizontal, ken-burns, parallax-rise,
+fade-float, arc-entrance, glitch-in, split-doors)
+
+### toolkit.tsx (import depuis `../lib/toolkit`)
+**Text Reveals :**
+`CharStagger`, `TextScramble`, `Typewriter`, `SplitReveal`, `KineticLine`, `CounterRoll`
+
+**Motion Paths :**
+`PathFollower`, `ArcEntrance`, `OrbitMotion`
+
+**Effects :**
+`GlitchSlice`, `PerspectiveTilt`, `StaggerGrid`, `MaskExpand`, `WaveDistort`
+
+### effects.tsx (import depuis `../lib/effects`)
+`Grain`, `Vignette`, `EdgeBlur`, `Ghost`, `Dots`, `Bokeh`,
+`LightLeak`, `ChromaticAberration`, `ScanLineFlash`
+
+### design.ts (import depuis `../lib/design`)
+**Palette :** `DARK`, `LIGHT`, `ACCENT`, `WHITE`, `TX_DARK`, `SUBTLE`
+**Fonts :** `inter`, `playfairIt`
+**Scales :** `FONT` (xs→xxl), `SPACE` (xs→xxl)
+**Easings :** `eOut`, `eOutBack`, `eAccel`
+**Spring :** `sp(frame, delay, fps, config)` — source unique de vérité
+**Type :** `SpringConfig`

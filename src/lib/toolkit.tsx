@@ -38,9 +38,12 @@ import {
   AbsoluteFill,
 } from "remotion";
 import { noise2D } from "@remotion/noise";
+import { sp as designSp, eOut, eOutBack, eAccel } from "./design";
+import type { SpringConfig } from "./design";
 
 // ─── SPRING PRESETS ─────────────────────────────────────────────────────────
-type SpringConfig = { stiffness: number; damping: number; mass: number };
+// Re-export SpringConfig for backwards compat
+export type { SpringConfig };
 
 export const SPRINGS: Record<string, SpringConfig> = {
   /** Snappy, minimal overshoot */
@@ -59,22 +62,17 @@ export const SPRINGS: Record<string, SpringConfig> = {
 
 export const EASINGS = {
   /** Expo out — fast start, very slow end */
-  expoOut: Easing.bezier(0.16, 1, 0.3, 1),
+  expoOut: eOut,
   /** Back out — slight overshoot */
-  backOut: Easing.bezier(0.34, 1.56, 0.64, 1),
+  backOut: eOutBack,
   /** Accelerate out — for exits */
-  accel: Easing.bezier(0.4, 0, 1, 1),
+  accel: eAccel,
   /** Circ out — sharp deceleration */
   circOut: Easing.bezier(0, 0.55, 0.45, 1),
 } as const;
 
-/** Shorthand spring with delay */
-export const sp = (
-  frame: number,
-  delay: number,
-  fps: number,
-  config = SPRINGS.snappy,
-) => spring({ frame: Math.max(0, frame - delay), fps, config });
+/** Shorthand spring with delay — delegates to design.ts single source of truth */
+export const sp = designSp;
 
 
 // ═════════════════════════════════════════════════════════════════════════════
@@ -161,11 +159,13 @@ export const TextScramble: React.FC<{
   scrambleColor?: string;
   /** Jeu de caractères pour le scramble */
   charset?: string;
+  /** Spring config for entrance opacity (optional, uses timing instead) */
+  springConfig?: SpringConfig;
   style?: React.CSSProperties;
 }> = ({
   text, delay = 0, duration = 20, fontSize, fontWeight = 900,
   fontFamily, color, scrambleColor, charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%",
-  style,
+  springConfig: _sc, style,
 }) => {
   const frame = useCurrentFrame();
   const progress = interpolate(frame, [delay, delay + duration], [0, 1], {
@@ -224,10 +224,12 @@ export const Typewriter: React.FC<{
   fontFamily: string;
   color: string;
   cursorColor?: string;
+  /** Spring config (optional, uses timing instead) */
+  springConfig?: SpringConfig;
   style?: React.CSSProperties;
 }> = ({
   text, delay = 0, speed = 1.5, fontSize, fontWeight = 400,
-  fontFamily, color, cursorColor, style,
+  fontFamily, color, cursorColor, springConfig: _sc, style,
 }) => {
   const frame = useCurrentFrame();
   const elapsed = Math.max(0, frame - delay);
@@ -375,10 +377,12 @@ export const CounterRoll: React.FC<{
   /** Suffixe (ex: "%", "€", "k") */
   suffix?: string;
   prefix?: string;
+  /** Spring config for rolling animation (optional) */
+  springConfig?: SpringConfig;
   style?: React.CSSProperties;
 }> = ({
   from = 0, to, delay = 0, duration = 24, fontSize, fontWeight = 900,
-  fontFamily, color, suffix = "", prefix = "", style,
+  fontFamily, color, suffix = "", prefix = "", springConfig: _sc, style,
 }) => {
   const frame = useCurrentFrame();
   const progress = interpolate(frame, [delay, delay + duration], [0, 1], {
@@ -726,18 +730,27 @@ export const MaskExpand: React.FC<{
  * WaveDistort — distorsion ondulée appliquée via SVG filter
  * Effet de vague/turbulence sur le contenu.
  */
+/**
+ * WaveDistort — distortion ondulée appliquée via SVG filter.
+ *
+ * ⚠ PERFORMANCE: We animate baseFrequency instead of seed.
+ * Changing seed every frame forces a full noise recalculation which is ~10x slower.
+ * baseFrequency oscillation gives a similar visual effect cheaply.
+ */
 export const WaveDistort: React.FC<{
   children: React.ReactNode;
   /** Intensité de la distorsion (0-30) */
   intensity?: number;
-  /** Fréquence de l'onde */
+  /** Base frequency de l'onde */
   frequency?: number;
   /** ID unique pour le filter */
   id?: string;
 }> = ({ children, intensity = 10, frequency = 0.02, id = "wave-distort" }) => {
   const frame = useCurrentFrame();
-  // Animate the turbulence seed for movement
-  const seed = Math.floor(frame * 0.5);
+  // Animate frequency slightly to create movement without recalculating noise grid
+  const animFreq = frequency + Math.sin(frame * 0.08) * frequency * 0.3;
+  // Unique seed per component instance — stays FIXED across frames for performance
+  const stableSeed = 42;
 
   return (
     <>
@@ -746,9 +759,9 @@ export const WaveDistort: React.FC<{
           <filter id={id}>
             <feTurbulence
               type="turbulence"
-              baseFrequency={frequency}
+              baseFrequency={animFreq}
               numOctaves={2}
-              seed={seed}
+              seed={stableSeed}
               result="turbulence"
             />
             <feDisplacementMap

@@ -52,13 +52,61 @@ import { Grain, Vignette, EdgeBlur, Ghost, Dots, Bokeh, LightLeak, ChromaticAber
 ### TOUJOURS importer les visuels nécessaires depuis le scénario :
 ```tsx
 // Importe SEULEMENT les composants visuels utilisés dans le JSON
-import { ProgressRing, BarChart, LineGraph, StatBadge, IconWarning, IconCheck, IconCross, IconArrowTrend, IconLock, IconHeart, IconTarget, IconFlame, IconClock, IconMoney, FloatingShape, PulsingOrb, ExpandingRing, StarBurst } from "../lib/visuals";
+import { ProgressRing, BarChart, LineGraph, StatBadge, IconWarning, IconCheck, IconCross, IconArrowTrend, IconLock, IconHeart, IconTarget, IconFlame, IconClock, IconMoney, IconBrain, IconCalculator, FloatingShape, PulsingOrb, ExpandingRing, StarBurst, AnimatedImage } from "../lib/visuals";
 ```
 
 ### Importer les techniques texte nécessaires :
 ```tsx
 import { CharStagger, TextScramble, SplitReveal, CounterRoll, Typewriter } from "../lib/toolkit";
 ```
+
+## ⚠ CRITICAL FIXES — Lis AVANT de coder
+
+### Scene transitions — Overlap obligatoire
+Les scènes ne font PAS de coupe sèche. Elles se CHEVAUCHENT de 4-6 frames :
+- Scene1 END = 36, Scene2 START = 32 → overlap de 4 frames
+- L'exit de Scene1 (eP) s'anime PENDANT que l'open de Scene2 commence
+- Le START doit être à `END_precedent - 4` minimum
+
+### Icon sizes — 200px par défaut
+Les composants Icons de `visuals.tsx` ont un défaut de `size=200`.
+Pour le format 1080×1920, les tailles recommandées sont :
+- **Icône hero** (centre de la scène) : `size={300}` à `size={400}`
+- **Icône secondaire** (coin, accompagnement) : `size={120}` à `size={200}`
+- **Icône décorative** (Z1) : `size={60}` à `size={100}`
+Passe TOUJOURS un `size` explicite.
+
+### Animations de sortie — exitFrame
+Tous les Icons et AnimatedImage acceptent `exitFrame` et `exitDuration` :
+```tsx
+<IconWarning delay={2} size={200} color={ACCENT} exitFrame={END - 10} exitDuration={8} />
+<AnimatedImage src="generated/brain.png" entrance="scale-rotate" exitFrame={END - 8} />
+```
+Utilise `exitFrame` = `END - 8` (ou END - 10) pour que les visuels sortent AVANT le cut.
+
+### Ghost + Effects avec custom design template
+Si tu utilises un design template custom (pas le défaut), passe la font au Ghost :
+```tsx
+<Ghost t="MOT" f={fl} s="g1" fontFamily={FONT_PRIMARY} c="rgba(255,255,255,0.06)" />
+```
+Et passe la couleur de fond à EdgeBlur si fond clair :
+```tsx
+<EdgeBlur intensity={40} color="rgba(240,236,230,0.6)" />
+```
+
+### Grain — il est animé par frame
+Le `<Grain />` change de seed à chaque frame automatiquement. Pas besoin de passer le frame.
+
+### spring() overshoot — NE PAS clamp
+Quand tu veux l'overshoot du spring (bounce naturel), utilise `extrapolateRight: "extend"` ou ne mets pas d'option :
+```tsx
+// ✅ Overshoot conservé (bounce naturel)
+const s = interpolate(p, [0, 1], [0.3, 1]); // pas de clamp = overshoot libre
+// ❌ Overshoot tué
+const s = interpolate(p, [0, 1], [0.3, 1], { extrapolateRight: "clamp" });
+```
+Reserve `extrapolateRight: "clamp"` pour les opacités (0→1) et les progressions draw-on (0→1).
+Pour les SCALES et TRANSLATIONS, laisse l'overshoot libre.
 
 ## Étape B : Construire chaque scène — FRAMEWORK COMPLET
 
@@ -232,6 +280,8 @@ Pour chaque élément dans `visualElements` du JSON :
 | `IconFlame` | `<IconFlame>` de visuals.tsx | Z2 | size, color |
 | `IconClock` | `<IconClock>` de visuals.tsx | Z2 | speed |
 | `IconMoney` | `<IconMoney>` de visuals.tsx | Z2 | symbol: "€"/"$" |
+| `IconBrain` | `<IconBrain>` de visuals.tsx | Z2 | size, color |
+| `IconCalculator` | `<IconCalculator>` de visuals.tsx | Z2 | size, color |
 | `FloatingShape` | `<FloatingShape>` de visuals.tsx | Z1/Z4 | shape, filled |
 | `PulsingOrb` | `<PulsingOrb>` de visuals.tsx | Z0 | intensity, speed |
 | `ExpandingRing` | `<ExpandingRing>` de visuals.tsx | Z2 | triggerFrame, maxRadius |
