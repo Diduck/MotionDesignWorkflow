@@ -3,6 +3,7 @@ import { Composition } from "remotion";
 import { EspaceInfini } from "./videos/EspaceInfini";
 import { CosmosInexplore } from "./videos/CosmosInexplore";
 import { AuDelaEtoiles } from "./videos/AuDelaEtoiles";
+import { MondesCaches } from "./videos/MondesCaches";
 
 /**
  * Root — Registry des compositions Remotion.
@@ -36,6 +37,14 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="AuDelaEtoiles"
         component={AuDelaEtoiles}
+        durationInFrames={240}
+        fps={24}
+        width={1080}
+        height={1920}
+      />
+      <Composition
+        id="MondesCaches"
+        component={MondesCaches}
         durationInFrames={240}
         fps={24}
         width={1080}

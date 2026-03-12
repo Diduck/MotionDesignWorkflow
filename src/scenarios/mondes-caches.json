@@ -1,0 +1,113 @@
+{
+  "name": "mondes-caches",
+  "compositionName": "MondesCaches",
+  "designTemplate": "minimal-brain",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 240,
+  "transcript": [
+    "00:00 | L'espace est infini.",
+    "00:02 | Il s'étend sans fin.",
+    "00:04 | Au-delà des étoiles",
+    "00:06 | se cachent des mondes",
+    "00:08 | que nul n'a explorés."
+  ],
+  "condensation": {
+    "hook": "l'espace → INFINI",
+    "development": "au-delà des → ÉTOILES",
+    "conclusion": "se cachent des → MONDES → inexplorés"
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "name": "Hook — L'Infini",
+      "startFrame": 0,
+      "endFrame": 80,
+      "durationFrames": 80,
+      "background": "#f5f5f5",
+      "text": {
+        "setup": "l'espace",
+        "accent": "INFINI",
+        "support": "sans fin"
+      },
+      "textReveal": "TextScramble (mystery decode)",
+      "visualElements": ["nebula-orb-3d", "pin-needle", "ghost-watermark", "dot-grid", "zigzag-corners"],
+      "camera": "zoom-out-reveal-LEFT"
+    },
+    {
+      "id": "S2",
+      "name": "Development — Les Étoiles",
+      "startFrame": 76,
+      "endFrame": 156,
+      "durationFrames": 80,
+      "background": "#f5f5f5",
+      "text": {
+        "setup": "au-delà des",
+        "accent": "ÉTOILES"
+      },
+      "textReveal": "KineticLine + scale-explode",
+      "visualElements": ["telescope-3d", "swoosh-curve", "ghost-watermark", "dot-grid"],
+      "camera": "swing-in-RIGHT"
+    },
+    {
+      "id": "S3",
+      "name": "Conclusion — Mondes Inexplorés",
+      "startFrame": 152,
+      "endFrame": 240,
+      "durationFrames": 88,
+      "background": "#f5f5f5",
+      "text": {
+        "setup": "se cachent des",
+        "accent": "MONDES",
+        "support": "inexplorés"
+      },
+      "textReveal": "Typewriter + SplitReveal",
+      "visualElements": ["planet-rings-3d", "swoosh-curve-mirror", "ghost-watermark", "dot-grid", "zigzag-corners"],
+      "camera": "drop-in-BOTTOM"
+    }
+  ],
+  "imageAssets": [
+    {
+      "id": "nebula-orb",
+      "prompt": "Photorealistic 3D render of a glowing nebula sphere, smooth glossy surface, warm coral pink (#e8706a primary, #c94f4a shadows, #f0918b highlights), soft diffused studio lighting from upper-left, subtle ambient occlusion, very soft drop shadow, on pure white background, PNG with transparency, 512x512",
+      "filename": "nebula-orb.png",
+      "removeBackground": true
+    },
+    {
+      "id": "telescope-3d",
+      "prompt": "Photorealistic 3D render of a retro brass telescope on a small tripod stand, warm coral pink material (#e8706a), soft diffused studio lighting, clean minimal, on pure white background, PNG with transparency, 512x512",
+      "filename": "telescope-3d.png",
+      "removeBackground": true
+    },
+    {
+      "id": "planet-rings",
+      "prompt": "Photorealistic 3D render of an alien planet with orbital rings, warm coral pink (#e8706a primary, #c94f4a shadows, #f0918b highlights), subtle subsurface scattering, soft studio lighting, on pure white background, PNG with transparency, 512x512",
+      "filename": "planet-rings.png",
+      "removeBackground": true
+    }
+  ],
+  "divergenceMatrix": {
+    "S1": {
+      "layout": "hero-top-centered",
+      "camera": "zoom-out-LEFT",
+      "reveals": ["TextScramble"],
+      "images": ["nebula-orb (scale-rotate)"],
+      "mood": "mystery-infinite"
+    },
+    "S2": {
+      "layout": "split-right-image",
+      "camera": "swing-in-RIGHT",
+      "reveals": ["KineticLine", "scale-explode"],
+      "images": ["telescope-3d (arc-entrance)"],
+      "mood": "discovery-wonder"
+    },
+    "S3": {
+      "layout": "center-overlay-hero",
+      "camera": "drop-in-BOTTOM",
+      "reveals": ["Typewriter", "SplitReveal"],
+      "images": ["planet-rings (mask-circle)"],
+      "mood": "revelation-epic"
+    }
+  }
+}
