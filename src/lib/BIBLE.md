@@ -1,5 +1,26 @@
 # Motion Design Bible — Principes Senior
 
+## ⚠ RÈGLES ABSOLUES — AUCUNE EXCEPTION
+
+Ces règles s'appliquent à TOUTES les animations, quel que soit le design template.
+Un design template NE PEUT JAMAIS overrider ces règles.
+
+1. **Camera wander noise2D** — TOUJOURS (même si le template dit "static camera")
+2. **Camera open spring** (blur+scale+translate) — TOUJOURS
+3. **Camera exit accelerate** — TOUJOURS
+4. **5 Z-layers avec parallax** (0.15, 0.3, 0.55, 0, -0.3) — TOUJOURS
+5. **Grain + Vignette + EdgeBlur** — TOUJOURS (même si le template dit "No Grain")
+6. **Ghost + Dots + Bokeh** — TOUJOURS (même si le template dit "No Bokeh")
+7. **LightLeak + ScanLineFlash** — TOUJOURS
+8. **ChromaticAberration sur mot accent** — TOUJOURS
+9. **Safe zone texte** : left≥80px, right≥80px, top≥120px, bottom≥120px — TOUJOURS
+10. **IMAGE-FIRST** : 60-70% visuels, 30-40% texte, min 2 images AI — TOUJOURS
+
+**Le template guide UNIQUEMENT** : palette, typo, style d'images AI.
+**Le template NE guide JAMAIS** : camera, parallax, effets, composition.
+
+---
+
 ## Les 7 principes fondamentaux
 
 ### 1. ANTICIPATION
@@ -93,6 +114,40 @@ En motion design, la réalité est ennuyeuse. Exagère tout.
 
 ---
 
+## IMAGE-FIRST — La vidéo raconte par les images
+
+La vidéo motion design n'est PAS un karaoké de sous-titres. L'image est le véhicule principal.
+
+### Ratio visuel obligatoire par scène
+- **60-70% de l'écran** = visuels (images AI hero, icônes, data-viz, shapes, particules)
+- **30-40% de l'écran** = texte
+- **Maximum 3 blocs de texte** par scène (setup + accent + support)
+- **Maximum 8 mots** de texte visible à un instant T
+- **Minimum 2 images AI** dans l'animation totale
+
+### Le spectateur comprend par l'IMAGE
+| ❌ Text-first (amateur) | ✅ Image-first (pro) |
+|-------------------------|---------------------|
+| Grand titre "INFINI" | Image AI de galaxie 3D hero + petit "infini" |
+| Grand "90%" scale-explode seul | ProgressRing qui se remplit + image AI + "90%" |
+| "CERVEAU" en TextScramble | Image 3D de cerveau glossy hero + "ton cerveau" en petit |
+| Plein de sous-titres | 1 image hero + 1 mot accent + effets visuels |
+
+### Safe zone — texte jamais au bord
+```
+┌──────────────────────────┐
+│ 80px ┌────────────┐ 80px │
+│      │            │      │
+│120px │  SAFE ZONE │      │
+│      │            │      │
+│      └────────────┘      │
+│               120px      │
+└──────────────────────────┘
+```
+Tout texte : `left ≥ 80`, `right ≥ 80`, `top ≥ 120`, `bottom ≥ 120`.
+
+---
+
 ## Cadence et rythme
 
 ### Structure d'une scène de 36 frames (1.5s @ 24fps)
@@ -100,11 +155,11 @@ En motion design, la réalité est ennuyeuse. Exagère tout.
 ```
 Frame 0-3   : Camera open (blur → sharp, zoom/translate)
 Frame 2-4   : Z0/Z1 décor commence (grid, ghost, glow)
-Frame 4-8   : Premier texte (petit, subtle, setup)
-Frame 8-16  : MOT ACCENT (gros, impact, shake)
-Frame 16-18 : Secondary actions (underline, particles, ring)
-Frame 20-24 : Texte complémentaire (moyen)
-Frame 24-28 : Tag / sous-texte (petit, subtle)
+Frame 3-6   : Image AI hero commence (entrée visuelle)
+Frame 6-10  : Premier texte (petit, subtle, setup)
+Frame 10-18 : MOT ACCENT (gros, impact, shake) — SEUL
+Frame 18-20 : Secondary actions (underline, particles, ring)
+Frame 22-26 : Texte complémentaire (moyen)
 Frame 28-36 : Camera exit (blur, translate, scale)
 ```
 

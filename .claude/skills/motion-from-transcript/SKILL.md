@@ -29,18 +29,19 @@ Tu prends une transcription/sous-titres bruts et tu produis une vidéo motion de
 
 ## Pipeline
 
-### Étape 1 — Analyse du texte
+### Étape 1 — Analyse IMAGE-FIRST du texte
 
 1. **Lis le texte** fourni par l'utilisateur
-2. **Extrais** :
-   - Le **hook** (stat choc, question, affirmation forte) → Scène 1
-   - Le **développement** (explication, problème, why) → Scène 2
-   - La **solution/CTA** (réponse, action, conclusion) → Scène 3
-3. **Identifie** :
-   - Les **mots-clés d'impact** (stats, chiffres, mots émotionnels)
-   - Les **données quantifiables** (pourcentages, montants, durées)
-   - Le **sujet/thème** principal (finance, santé, tech, etc.)
-4. **Condense** : transforme chaque partie en 3-8 mots maximum par scène
+2. **Identifie le VISUEL d'abord** :
+   - Quel **objet/concept/lieu** peut-on MONTRER en image AI ?
+   - Quelles **2-4 images AI** raconteraient visuellement cette histoire ?
+   - Quel **data-viz** illustre les données ? (stats → ProgressRing, tendances → LineGraph)
+3. **Ensuite les mots** :
+   - Le **hook** : 1 image hero + 1 mot accent. L'image STOPPE le scroll.
+   - Le **développement** : photo moody OU illustration + data-viz + 1-2 mots
+   - La **solution/CTA** : image positive + icône + 1 mot accent
+4. **Condense** : max 2-5 mots par scène. Le spectateur comprend par l'IMAGE, pas le texte.
+5. **Safe zone** : tout texte à 80px min des bords gauche/droite, 120px min haut/bas
 
 ### Étape 2 — Créer le scénario
 
@@ -148,49 +149,57 @@ npx remotion render src/index.ts [NomComposant] out/$ARGUMENTS[0]/v[N].mp4 --cod
 
 ## Règles de condensation du texte
 
-### ❌ Ce qu'il NE FAUT PAS faire
-```
-Transcription : "Saviez-vous que 90% des investisseurs immobiliers ne calculent pas leur cashflow avant d'acheter ?"
-Résultat : "Saviez-vous que 90% des investisseurs immobiliers ne calculent pas leur cashflow avant d'acheter ?"
-```
-→ C'est un karaoké, pas du motion design.
-
-### ✅ Ce qu'il FAUT faire
+### ❌ Ce qu'il NE FAUT PAS faire — TEXTE-FIRST (amateur)
 ```
 Transcription : "Saviez-vous que 90% des investisseurs immobiliers ne calculent pas leur cashflow avant d'acheter ?"
 
-Scène 1 (Hook) :
-  Texte : "L'erreur que" (setup) + "90%" (accent) + "des acheteurs" (support)
-  Visuels SVG : ProgressRing(90%) + IconWarning + ExpandingRing
-  Image AI : 3D rendered house icon, glossy red plastic → entrance scale-rotate, Z2
-
-Scène 2 (Problem) :
-  Texte : "investir sans" (setup) + "CASHFLOW" (accent) + "c'est perdre" (support)
-  Visuels SVG : LineGraph(descendant) + IconArrowTrend(down)
-  Image AI : Dark moody photo of empty wallet on desk → entrance ken-burns, Z0 (background)
-  Image AI : Flat illustration of stressed businessman silhouette → entrance parallax-rise, Z2
-
-Scène 3 (Solution) :
-  Texte : "calcule avant" (setup) + "LA RENTABILITÉ" (accent)
-  Visuels SVG : IconCheck + StatBadge("ROI", "12%")
-  Image AI : 3D rendered calculator icon, glossy green → entrance arc-entrance, Z2
+MAUVAIS (karaoké de sous-titres) :
+  Scène 1 : "L'erreur que" + "90%" + "des acheteurs" + "font"  ← trop de mots, pas d'image
+  Scène 2 : "investir sans" + "CASHFLOW" + "c'est perdre"      ← que du texte, rien de visuel
+  Scène 3 : "calcule avant" + "LA RENTABILITÉ"                  ← encore du texte
 ```
 
-### Principes pour les images AI dans le scénario
+### ✅ Ce qu'il FAUT faire — IMAGE-FIRST (pro)
+```
+Transcription : "Saviez-vous que 90% des investisseurs immobiliers ne calculent pas leur cashflow avant d'acheter ?"
 
-1. **Au moins 1 image AI par vidéo** — enrichit visuellement au-delà des SVG
+Scène 1 (Hook) — L'IMAGE raconte, le texte accompagne :
+  HERO VISUEL : Image AI 3D maison brisée (glossy red plastic, 400px, Z2, scale-rotate)
+  Visuels SVG : ProgressRing(90%) + ExpandingRing sur impact
+  Texte : "90%" (accent seul) + "des acheteurs" (support petit)
+  → Le spectateur VOIT une maison cassée + 90%, il comprend SANS lire
+
+Scène 2 (Problem) — L'IMAGE raconte :
+  BACKGROUND : Photo moody de bureau sombre (Z0, ken-burns, tint dark)
+  HERO VISUEL : LineGraph descendant animé (Z2, 300px)
+  Visuels SVG : IconArrowTrend(down) + IconCross
+  Texte : "CASHFLOW" (accent seul)
+  → Le spectateur VOIT un graphique qui chute, il comprend le problème
+
+Scène 3 (Solution) — L'IMAGE raconte :
+  HERO VISUEL : Image AI 3D calculatrice verte (glossy, 350px, Z2, arc-entrance)
+  Visuels SVG : IconCheck + StatBadge("ROI", "+12%")
+  Texte : "calcule" (accent)
+  → Le spectateur VOIT une calculatrice ✓, il comprend la solution
+```
+
+### Principes IMAGE-FIRST pour le scénario
+
+1. **Minimum 2-3 images AI par vidéo** — elles sont le SUJET VISUEL, pas de la déco
 2. **Photo moody en Z0** — background cinématique en ken-burns, donne de la profondeur
-3. **Icône 3D en Z2** — plus riche visuellement que les icônes SVG simples
+3. **Image AI 3D hero en Z2** — 300-500px, c'est ce que le spectateur regarde EN PREMIER
 4. **Illustration flat en Z2** — pour les concepts humains (personnages, scènes)
-5. **Pas plus de 2 images AI par scène** — sinon trop lourd, mélanger avec SVG
-6. **Le style des images doit coller au design template** — si le template est "glossy 3D", les images aussi
+5. **Max 2 images AI par scène** — mélanger avec SVG data-viz
+6. **Le style colle au template** — si "glossy 3D", les images aussi
 
 ### Principes de condensation
-1. **Max 4 blocs de texte par scène** — chaque mot compte
-2. **Les chiffres deviennent des visuels** — 90% → ProgressRing, pas juste du texte
-3. **Les tendances deviennent des graphes** — "ça baisse" → LineGraph descendant
-4. **Les concepts deviennent des icônes** — "danger" → IconWarning, "succès" → IconCheck
-5. **Un seul mot accent par scène** — le reste est setup/support
+1. **D'abord l'image** — quel visuel raconte ce concept ?
+2. **Max 3 blocs de texte par scène** — max 8 mots visibles
+3. **Les chiffres → data-viz visuels** — 90% → ProgressRing (pas juste du texte géant)
+4. **Les tendances → graphes** — "ça baisse" → LineGraph descendant
+5. **Les concepts → images AI** — "cerveau" → image 3D de cerveau, pas le mot "CERVEAU"
+6. **Un seul mot accent par scène** — court, 1-2 mots maximum
+7. **Safe zone** — texte à 80px min des bords gauche/droite, 120px haut/bas
 
 ## Output
 

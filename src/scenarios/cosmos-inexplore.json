@@ -1,0 +1,87 @@
+{
+  "title": "cosmos-inexplore",
+  "designTemplate": "minimal-brain",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "totalFrames": 240,
+  "scenes": [
+    {
+      "id": 1,
+      "label": "hook-title",
+      "start": 0,
+      "end": 72,
+      "background": "#f5f5f5",
+      "text": {
+        "setup": "l'espace est",
+        "accent": "INFINI",
+        "support": "il s'étend sans fin"
+      },
+      "textReveals": {
+        "setup": "fade-slide",
+        "accent": "spring-scale",
+        "support": "Typewriter"
+      },
+      "visualElements": [
+        "hero-planet-small-grey-on-pin",
+        "ghost-watermark-cosmos",
+        "zigzag-corners"
+      ],
+      "camera": "static-float"
+    },
+    {
+      "id": 2,
+      "label": "development",
+      "start": 68,
+      "end": 156,
+      "background": "#f5f5f5",
+      "text": {
+        "setup": "au-delà des",
+        "accent": "ÉTOILES",
+        "bullets": ["Lointaines", "Mystérieuses", "Infinies"]
+      },
+      "textReveals": {
+        "setup": "SplitReveal",
+        "accent": "spring-pop",
+        "bullets": "stagger-fade-slide"
+      },
+      "visualElements": [
+        "hero-planet-large-coral-right",
+        "dot-grid-left",
+        "swoosh-curve-right"
+      ],
+      "camera": "push-in-scale"
+    },
+    {
+      "id": 3,
+      "label": "resolution",
+      "start": 152,
+      "end": 240,
+      "background": "#f5f5f5",
+      "text": {
+        "setup": "que nul",
+        "accent": "N'A EXPLORÉ",
+        "bullets": ["Cachés", "Inconnus", "Vierges"]
+      },
+      "textReveals": {
+        "setup": "TextScramble",
+        "accent": "scale-majestic",
+        "bullets": "stagger-fade-slide"
+      },
+      "visualElements": [
+        "hero-planet-large-coral-left",
+        "dot-grid-right",
+        "swoosh-curve-left"
+      ],
+      "camera": "pan-horizontal"
+    }
+  ],
+  "imageAssets": [
+    {
+      "id": "planet-3d",
+      "prompt": "Photorealistic 3D render of a stylized planet Earth seen from space, studio product photography style, soft diffused lighting from upper-left, subtle ambient occlusion, very soft drop shadow 10px blur 5 percent opacity, on pure white background, no outline strokes, smooth surfaces, warm coral pink e8706a primary c94f4a shadows f0918b highlights, realistic subsurface scattering, PNG with transparency, scientific illustration meets product photography, 512x512",
+      "filename": "planet-3d.png",
+      "removeBackground": true
+    }
+  ]
+}

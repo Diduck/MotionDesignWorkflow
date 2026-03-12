@@ -12,10 +12,69 @@ Tu transformes `src/scenarios/$ARGUMENTS[0].json` en `src/videos/$ARGUMENTS[1].t
 
 1. `src/lib/BIBLE.md` — principes obligatoires
 2. `src/scenarios/$ARGUMENTS[0].json` — le plan
-3. **Si `"designTemplate"` dans le JSON** : lis `src/designs/[nom].md`
+3. **Si `"designTemplate"` dans le JSON** : lis `src/designs/[nom].md` — **UNIQUEMENT** pour palette, typo, et style d'images. IGNORE les sections "Effects Stack", "Camera", "What to avoid" du template. La BIBLE a TOUJOURS priorité.
 4. `src/videos/CashflowErreurV6.tsx` — LA RÉFÉRENCE. Lis-le en entier. Ton code doit avoir le même niveau de complexité.
 5. `src/lib/visuals.tsx` — composants visuels disponibles
 6. `src/lib/effects.tsx` — effets post-process
+
+## ⚠ RÈGLE FONDAMENTALE : TEMPLATE ≠ BIBLE
+
+Le design template guide **3 choses seulement** :
+1. **Palette** (couleurs)
+2. **Typographie** (fonts, weights, sizes)
+3. **Style d'images AI** (glossy 3D, flat vector, moody photo)
+
+Le template **NE guide JAMAIS** :
+- ❌ Camera (wander, open, exit, shake) → **TOUJOURS la BIBLE**
+- ❌ Parallax 5 Z-layers → **TOUJOURS la BIBLE**
+- ❌ Effects (Grain, Vignette, Bokeh, LightLeak) → **TOUJOURS la BIBLE**
+- ❌ ChromaticAberration sur mot accent → **TOUJOURS la BIBLE**
+- ❌ Ghost, Dots, ExpandingRing → **TOUJOURS la BIBLE**
+
+Si le template dit "No Grain", "No Bokeh", "Static camera" → **IGNORE**. Applique la BIBLE.
+
+## ⚠ RÈGLE FONDAMENTALE : IMAGE-FIRST, PAS TEXT-FIRST
+
+La vidéo raconte par les **IMAGES**, pas par le texte. Le texte **accompagne** les visuels.
+
+### Ratio obligatoire par scène :
+- **60-70% de l'écran** = visuels (images AI, icônes, data-viz, shapes, effets)
+- **30-40% de l'écran** = texte
+- **Maximum 3 blocs de texte** par scène (setup + accent + support)
+- **Maximum 8 mots** de texte visible à un instant T
+- **Minimum 2 images AI** dans l'animation totale (pas juste des SVG)
+
+### Ce qui doit raconter l'histoire :
+| Concept | Mauvais (text-first) | Bon (image-first) |
+|---------|---------------------|-------------------|
+| "L'espace est infini" | Grand titre "INFINI" avec cercles SVG | Image AI 3D de galaxie spirale en Z0 ken-burns + "INFINI" en accent |
+| "90% échouent" | Grand "90%" scale-explode | ProgressRing qui se remplit + image AI 3D de graphique brisé + "90%" |
+| "Le cerveau" | Titre "CERVEAU" scramble | Image AI 3D de cerveau glossy hero + petit texte "ton cerveau" |
+| "Investir" | Titre "INVESTIR" stagger | Image AI moody d'immeubles en ken-burns + icône money + "investis" |
+
+## SAFE ZONE — TEXTE JAMAIS AU BORD
+
+```
+┌─────────────────────────┐
+│  80px  ┌───────────┐    │
+│  marge │           │80px│
+│  gauche│  SAFE     │marge│
+│        │  ZONE     │droite│
+│        │           │    │
+│  80px  └───────────┘    │
+│  haut                   │
+│               80px bas  │
+└─────────────────────────┘
+```
+
+**Tout texte** doit respecter :
+- `left: 80` minimum (ou `paddingLeft: 80` sur le conteneur)
+- `right: 80` minimum (ou `paddingRight: 80` ou `width: 1080 - 160` centré)
+- `top: 120` minimum
+- `bottom: 120` minimum
+
+Pour du texte centré : `width: 920, marginLeft: 80` (pas `width: 1080`).
+Pour du texte aligné gauche : `left: 100, right: 100`.
 
 ## LE SQUELETTE OBLIGATOIRE — COPIE CE CODE
 
@@ -104,16 +163,17 @@ const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
       }}>
 
         {/* Z0 — Deep background (parallax 0.15x, blur 4px) */}
+        {/* IMAGE AI moody/texture en ken-burns ici si applicable */}
         <div style={{
           position: "absolute", inset: 0,
           transform: `translate(${camX * 0.15}px, ${camY * 0.15}px)`,
           filter: "blur(4px)",
         }}>
           <Ghost t="MOT" f={fl} s="g1" fs={400} x={-80} y={200} r={-4} />
-          {/* TODO: PulsingOrb ou glow radial */}
+          {/* TODO: PulsingOrb ou glow radial + AnimatedImage ken-burns background */}
         </div>
 
-        {/* Z1 — Grid & décoratif (parallax 0.3x, blur 1px) */}
+        {/* Z1 — Grid & décoratif (parallax 0.3x, blur 1.5px) */}
         <div style={{
           position: "absolute", inset: 0,
           transform: `translate(${camX * 0.3}px, ${camY * 0.3}px)`,
@@ -133,17 +193,21 @@ const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
         </div>
 
         {/* Z2 — Visuels principaux (parallax 0.55x, sharp) */}
+        {/* C'EST ICI QUE VIVENT LES IMAGES AI et les composants visuels */}
         <div style={{
           position: "absolute", inset: 0,
           transform: `translate(${camX * 0.55}px, ${camY * 0.55}px)`,
         }}>
           <Dots f={fl} n={18} c={WHITE} sp={0.3} sd="s1d" />
-          {/* TODO: composants visuels du scénario (Icons, DataViz, AnimatedImage) */}
+          {/* TODO: AnimatedImage 3D icons, illustrations, produits */}
+          {/* TODO: ProgressRing, BarChart, LineGraph, Icons */}
+          {/* Les images AI doivent occuper 300-500px de large, être le HERO visuel */}
         </div>
 
         {/* Z3 — Texte (PAS de parallax, sharp) */}
+        {/* SAFE ZONE: left≥80, right≥80, top≥120, bottom≥120 */}
         <div style={{ position: "absolute", inset: 0 }}>
-          {/* TODO: textes animés avec springs */}
+          {/* TODO: textes animés — MAXIMUM 3 blocs, MAXIMUM 8 mots visibles */}
           {/* Le mot accent DOIT avoir ChromaticAberration + textShadow glow */}
         </div>
 
@@ -158,7 +222,7 @@ const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
 
       </div>
 
-      {/* POST-PROCESS — hors du conteneur caméra */}
+      {/* POST-PROCESS — hors du conteneur caméra, TOUJOURS PRÉSENT */}
       <LightLeak progress={llP} color={ACCENT} />
       <ScanLineFlash progress={llP} />
       <EdgeBlur />
@@ -173,7 +237,7 @@ const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
 
 Si UN SEUL de ces éléments manque, le résultat sera médiocre :
 
-### Par scène — les 15 non-négociables
+### Par scène — les 17 non-négociables
 
 | # | Élément | Code | Manque = |
 |---|---------|------|----------|
@@ -192,6 +256,8 @@ Si UN SEUL de ces éléments manque, le résultat sera médiocre :
 | 13 | `<Grain />` | post-process | Image lisse numérique |
 | 14 | `<Vignette>` | post-process | Pas de focus central |
 | 15 | `<LightLeak>` + `<ScanLineFlash>` | sur entrée | Pas de punch cinéma |
+| 16 | Safe zone texte | left≥80, right≥80, top≥120 | Texte collé aux bords |
+| 17 | Images AI hero | AnimatedImage 300-500px en Z2 | Que du texte = pauvre |
 
 ### Par mot accent — les 4 non-négociables
 
@@ -202,13 +268,15 @@ Si UN SEUL de ces éléments manque, le résultat sera médiocre :
 | 3 | Screen shake decay | `Math.sin(fl*4.2) * 8 * skD` sur camX/camY |
 | 4 | Scale-explode ou technique forte | scale 4→1, blur 15→0, rotation |
 
-### Par animation — overlap et transitions
+### Par animation — images et transitions
 
 | # | Règle |
 |---|-------|
-| 1 | Scene1 END et Scene2 START se chevauchent de 4-6 frames |
-| 2 | Directions exit/enter VARIÉES entre scènes (right-up, left-down, etc.) |
-| 3 | Fonds alternés dark→light→dark |
+| 1 | **Minimum 2 images AI** dans toute l'animation (pas juste des SVG) |
+| 2 | **1 image AI en Z0** (ken-burns background) OU **1 image AI hero en Z2** (300-500px) par scène |
+| 3 | Scene overlap 4-6 frames (pas de coupe sèche) |
+| 4 | Directions exit/enter VARIÉES entre scènes |
+| 5 | **Max 3 blocs texte par scène, max 8 mots visibles** |
 
 ## COMMENT VARIER LE CAMERA ENTER/EXIT ENTRE SCÈNES
 
@@ -237,28 +305,54 @@ const accentChroma = interpolate(accentP, [0, 0.15, 0.5, 1], [1, 0.6, 0, 0], { e
 const colorFlash = interpolate(fl, [DELAY+2, DELAY+5], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 const accentGlow = colorFlash >= 1 ? `0 0 80px ${ACCENT}60, 0 0 160px ${ACCENT}30, 0 0 240px ${ACCENT}15` : "none";
 
-<ChromaticAberration intensity={accentChroma}>
-  <div style={{
-    transform: `scale(${accentScale})`,
-    opacity: accentOp,
-    filter: accentBlur > 0.1 ? `blur(${accentBlur}px)` : undefined,
-  }}>
-    <span style={{
-      fontSize: FONT_XXL,
-      fontWeight: 900,
-      color: colorFlash < 1 ? WHITE : ACCENT,
-      textShadow: accentGlow,
+// SAFE ZONE — texte centré avec marges
+<div style={{ position: "absolute", top: 900, left: 80, right: 80, textAlign: "center" }}>
+  <ChromaticAberration intensity={accentChroma}>
+    <div style={{
+      transform: `scale(${accentScale})`,
+      opacity: accentOp,
+      filter: accentBlur > 0.1 ? `blur(${accentBlur}px)` : undefined,
     }}>
-      MOT_ACCENT
-    </span>
-  </div>
-</ChromaticAberration>
+      <span style={{
+        fontSize: FONT_XXL,
+        fontWeight: 900,
+        color: colorFlash < 1 ? WHITE : ACCENT,
+        textShadow: accentGlow,
+      }}>
+        MOT_ACCENT
+      </span>
+    </div>
+  </ChromaticAberration>
+</div>
 ```
 
-## IMAGES AI — AUTOMATIQUE
+## IMAGES AI — L'ÉLÉMENT HERO
+
+Les images AI ne sont PAS décoratives — elles sont le **sujet visuel principal**.
+
+### Par scène, un visuel hero :
+```tsx
+// Scène 1 — Image 3D icon hero en Z2 (300-500px, centre)
+<div style={{ position: "absolute", left: 540 - 200, top: 500 }}>
+  <AnimatedImage src="generated/galaxy-3d.png" entrance="scale-rotate"
+    width={400} height={400} delay={2} shadow exitFrame={END - 10} />
+</div>
+
+// Scène 2 — Photo moody en Z0 background (full-screen ken-burns)
+<AnimatedImage src="generated/space-moody.jpg" entrance="ken-burns"
+  width={1320} height={2160} objectFit="cover" tint="rgba(0,0,0,0.4)"
+  kenBurns={{ zoomFrom: 1.0, zoomTo: 1.15, panX: 30, panY: -20 }} />
+
+// Scène 3 — Flat illustration en Z2
+<div style={{ position: "absolute", left: 100, top: 400 }}>
+  <AnimatedImage src="generated/astronaut-flat.png" entrance="parallax-rise"
+    width={350} height={500} delay={4} exitFrame={END - 8} />
+</div>
+```
+
+### Pipeline de génération — AUTOMATIQUE
 
 Si `imageAssets` existe dans le JSON :
-
 ```bash
 HF_TOKEN=$(grep HF_TOKEN .env | cut -d= -f2) npx ts-node scripts/generate-assets.ts src/scenarios/$ARGUMENTS[0].json --backend huggingface
 ```
@@ -273,6 +367,6 @@ HF_TOKEN=$(grep HF_TOKEN .env | cut -d= -f2) npx ts-node scripts/generate-assets
 
 ```
 ✓ Animation terminée
-BIBLE compliance : ✓ camera wander ✓ 5 Z-layers ✓ parallax ✓ Ghost ✓ Dots ✓ Bokeh ✓ Grain ✓ Vignette ✓ LightLeak ✓ ChromaticAberration
+BIBLE compliance : ✓ camera wander ✓ 5 Z-layers ✓ parallax ✓ Ghost ✓ Dots ✓ Bokeh ✓ Grain ✓ Vignette ✓ LightLeak ✓ ChromaticAberration ✓ safe zone ✓ images AI hero
 → /motion-render $ARGUMENTS[1] pour re-rendre
 ```

@@ -18,6 +18,46 @@ Tu crées `src/scenarios/$ARGUMENTS[0].json` à partir du contenu fourni (transc
    - Sinon → design par défaut (`src/lib/design.ts`)
    - L'utilisateur peut voir les templates avec `/motion-list-designs`
 
+## ⚠ RÈGLE FONDAMENTALE : IMAGE-FIRST, PAS TEXT-FIRST
+
+La vidéo motion design raconte par les **IMAGES**, pas par le texte.
+Le texte **accompagne** les visuels — il ne les remplace pas.
+
+### Le ratio obligatoire :
+- **60-70% de l'écran** = visuels (images AI hero, icônes, data-viz)
+- **30-40% de l'écran** = texte
+- **Maximum 3 blocs de texte** par scène
+- **Maximum 8 mots** de texte visible à un instant T
+- **Minimum 2 images AI** dans toute l'animation
+
+### Comment penser chaque scène :
+1. D'abord le **VISUEL HERO** — quelle image raconte le concept ?
+2. Ensuite les **visuels secondaires** — quels SVG/data-viz renforcent ?
+3. **En dernier** le texte — max 3 mots setup + 1 mot accent + 2 mots support
+
+## ⚠ SAFE ZONE — TEXTE JAMAIS AU BORD
+
+Tout élément textuel doit respecter un padding minimum :
+- **Gauche** : 80px minimum
+- **Droite** : 80px minimum  
+- **Haut** : 120px minimum
+- **Bas** : 120px minimum
+
+Dans les positions du JSON, ne jamais mettre :
+- `"x": 0` ou `"x": 1080` pour du texte
+- `"y": 0` ou `"y": 1920` pour du texte
+- Minimum `"x": 80` et maximum `"x": 1000` pour du texte
+
+## ⚠ TEMPLATE ≠ BIBLE
+
+Le design template guide **3 choses seulement** :
+1. **Palette** (couleurs)
+2. **Typographie** (fonts, weights, sizes)
+3. **Style d'images AI** (glossy 3D, flat vector, moody photo)
+
+Le template **NE guide JAMAIS** : camera, parallax, effets, composition.
+Si le template dit "No Grain", "Static camera" → **IGNORE**. La BIBLE prime toujours.
+
 ## Phase 1 : Analyser le contenu d'entrée
 
 Le user peut fournir :
@@ -25,23 +65,24 @@ Le user peut fournir :
 - **Sous-titres** — lignes de sous-titres avec ou sans timecodes
 - **Sujet simple** — juste un thème ("l'erreur des investisseurs immobiliers")
 
-### Transformation transcription → scénario
+### Transformation transcription → scénario IMAGE-FIRST
 
-1. **Extraire les idées-clés** — Identifie 3-5 messages principaux dans le texte
-2. **Identifier le hook** — Quelle stat, question ou affirmation choquante ouvre la vidéo ?
-3. **Structurer en 3 actes** :
-   - **Hook** (1-1.5s) — Choc, stat, question rhétorique. L'élément qui STOPPE le scroll.
-   - **Problem/Development** (1.5-2s) — L'explication, le développement, le "pourquoi"
-   - **Solution/CTA** (1.5-2.5s) — La réponse, la solution, l'appel à l'action
-4. **Extraire les mots-clés d'impact** — Les mots qui méritent un traitement visuel fort
-5. **Identifier les données** — Chiffres, pourcentages, stats → data-viz components
+1. **Identifier le sujet visuel** — Quel objet/concept/lieu peut-on MONTRER ?
+2. **Choisir les images AI** — 2-4 images qui racontent visuellement l'histoire
+3. **Structurer en 3 actes visuels** :
+   - **Hook** (1-1.5s) — Image AI hero frappante + 1 mot accent. L'image STOPPE le scroll.
+   - **Problem/Development** (1.5-2s) — Photo moody d'ambiance OU illustration narrative + data-viz
+   - **Solution/CTA** (1.5-2.5s) — Image AI positive + icône de validation + mot accent
+4. **Extraire les mots-clés d'impact** — Max 1-2 mots forts PAR SCÈNE
+5. **Identifier les données** — Chiffres → data-viz visuels (ProgressRing, BarChart)
 
 ### IMPORTANT : Ne pas reproduire la transcription mot-à-mot
 
 La vidéo motion design n'est PAS un karaoké. Tu dois :
-- **Condenser** : 3-8 mots par scène, pas des phrases entières
+- **Condenser** : 2-5 mots par scène, pas des phrases entières
 - **Amplifier** : les stats deviennent des éléments visuels (ProgressRing, BarChart)
-- **Visualiser** : chaque concept abstrait devient un élément visuel concret
+- **Visualiser** : chaque concept → image AI ou composant visuel AVANT d'être du texte
+- **L'image raconte** : le spectateur comprend le message SANS lire le texte
 
 ## Phase 2 : Construire le JSON
 
