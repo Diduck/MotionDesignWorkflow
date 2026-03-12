@@ -1,0 +1,94 @@
+{
+  "name": "espace-infini",
+  "compositionName": "EspaceInfini",
+  "designTemplate": "olive-network",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 264,
+  "transcript": [
+    "00:00 | L'espace est infini.",
+    "00:02 | Il s'étend sans fin.",
+    "00:04 | Au-delà des étoiles",
+    "00:06 | se cachent des mondes",
+    "00:08 | que nul n'a explorés."
+  ],
+  "condensation": {
+    "hook": "L'espace est → INFINI → s'étend sans fin",
+    "development": "Au-delà des → ÉTOILES",
+    "conclusion": "se cachent des → MONDES → inexplorés"
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "name": "Hook — L'Infini",
+      "startFrame": 0,
+      "endFrame": 96,
+      "durationFrames": 96,
+      "background": "olive-gradient",
+      "text": {
+        "setup": "L'espace est",
+        "accent": "INFINI",
+        "support": "s'étend sans fin"
+      },
+      "textReveal": "SplitReveal (slide from right)",
+      "visualElements": ["concentricCircles", "expandingRing", "starBurst", "underlineWipe"],
+      "camera": "static"
+    },
+    {
+      "id": "S2",
+      "name": "Development — Les étoiles",
+      "startFrame": 96,
+      "endFrame": 184,
+      "durationFrames": 88,
+      "background": "olive-gradient",
+      "text": {
+        "setup": "Au-delà des",
+        "accent": "ÉTOILES"
+      },
+      "textReveal": "TextScramble (terminal decode)",
+      "visualElements": ["verticalAccentLine", "constellationLines", "starDots", "underlineWipe"],
+      "camera": "static"
+    },
+    {
+      "id": "S3",
+      "name": "Conclusion — Mondes inexplorés",
+      "startFrame": 184,
+      "endFrame": 264,
+      "durationFrames": 80,
+      "background": "olive-gradient",
+      "text": {
+        "setup": "se cachent des",
+        "accent": "MONDES",
+        "support": "inexplorés"
+      },
+      "textReveal": "CharStagger-style (scale pop)",
+      "visualElements": ["networkHub", "planetBurst", "connectorLines"],
+      "camera": "slow-zoom-in (1.0→1.12)"
+    }
+  ],
+  "imageAssets": [],
+  "divergenceMatrix": {
+    "S1": {
+      "layout": "centered-hero",
+      "camera": "static",
+      "reveals": ["slide-right", "scale-pop"],
+      "svg": ["concentricCircles", "expandingRing", "starBurst"],
+      "mood": "wonder-infinite"
+    },
+    "S2": {
+      "layout": "left-aligned",
+      "camera": "static",
+      "reveals": ["TextScramble"],
+      "svg": ["constellationLines", "starDots", "verticalLine"],
+      "mood": "mystery-decode"
+    },
+    "S3": {
+      "layout": "network-hub",
+      "camera": "slow-zoom",
+      "reveals": ["scale-pop", "fade-float"],
+      "svg": ["hub", "planetBurst", "connectorLines"],
+      "mood": "revelation-epic"
+    }
+  }
+}

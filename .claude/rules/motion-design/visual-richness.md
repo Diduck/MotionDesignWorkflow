@@ -40,12 +40,55 @@ Si d'autres scénarios/TSX du même sujet existent dans `src/scenarios/` et `src
 
 ## Vidéos TSX — règles strictes
 
+### CAMERA — La base de toute animation (NE JAMAIS OMETTRE)
+Chaque scène DOIT avoir ces 4 composantes camera :
+
+1. **Wander organique** — `noise2D` de `@remotion/noise` :
+   ```tsx
+   const wX = noise2D("c1x", fl * 0.015, 0) * 12;
+   const wY = noise2D("c1y", fl * 0.012, 0.5) * 8;
+   const wR = noise2D("c1r", fl * 0.01, 0.3) * 0.5;
+   const wZ = 1 + Math.sin(fl * 0.06) * 0.004;
+   ```
+
+2. **Open spring** — entrée avec blur/scale/translate/rotation :
+   ```tsx
+   const openP = sp(fl, 0, fps, { stiffness: 60, damping: 22, mass: 1.3 });
+   const openScale = interpolate(openP, [0, 1], [1.6, 1], { extrapolateRight: "clamp" });
+   const openBlur = interpolate(openP, [0, 0.3, 1], [15, 3, 0], { extrapolateRight: "clamp" });
+   ```
+
+3. **Exit accelerate** — sortie rapide avec blur :
+   ```tsx
+   const eP = interpolate(frame, [END-8, END], [0, 1], { ...clamp, easing: eAccel });
+   const eX = eP * 600; const eB = eP * 25;
+   ```
+
+4. **Screen shake** — sur le mot accent (decay sur 10 frames)
+
+Le conteneur camera = `inset: -120` + `transformOrigin: "540px 960px"` + combine wander+open+exit+shake.
+
 ### Chaque scène TSX DOIT contenir
 - **Z0** : Ghost text + PulsingOrb/glow (parallax 0.15x, blur 4px)
-- **Z1** : Grid + 2+ éléments décoratifs (FloatingShape, StarBurst, lignes) (parallax 0.3x, blur 1px)
+- **Z1** : Grid + 2+ éléments décoratifs (FloatingShape, StarBurst, lignes) (parallax 0.3x, blur 1.5px)
 - **Z2** : Dots + 2+ composants visuels de `visuals.tsx` (parallax 0.55x, sharp)
 - **Z3** : Texte uniquement, sharp, ancré (0x parallax)
 - **Z4** : Bokeh + optionnel shapes flottantes (parallax -0.3x, blur 3px)
+
+### Post-process OBLIGATOIRE (hors conteneur camera, dans chaque scène)
+```tsx
+<LightLeak progress={llP} color={ACCENT} />
+<ScanLineFlash progress={llP} />
+<EdgeBlur />
+<Grain />
+<Vignette i={0.7} />
+```
+
+### Mot accent — traitement obligatoire
+- `<ChromaticAberration>` autour du mot accent
+- `textShadow: "0 0 80px ${ACCENT}60, 0 0 160px ${ACCENT}30"`
+- Scale 4→1 + blur 15→0 via spring
+- Flash couleur WHITE→ACCENT
 
 ### Imports requis
 Chaque fichier vidéo doit importer depuis :
@@ -87,6 +130,17 @@ Chaque fichier vidéo doit importer depuis :
 - Passer `exitFrame` pour que les images sortent avant le cut
 
 ### Interdit
+- ❌ **Scène sans camera wander noise2D** — c'est le défaut #1 qui rend une vidéo morte
+- ❌ **Scène sans camera open spring** (blur+scale+translate) — entrée plate
+- ❌ **Scène sans camera exit accelerate** — sortie abrupte
+- ❌ **Scène sans `inset: -120`** sur le conteneur camera — parallax coupé
+- ❌ **Scène sans Ghost en Z0** — fond plat sans profondeur
+- ❌ **Scène sans Dots en Z2** — pas de particules, image morte
+- ❌ **Scène sans Bokeh en Z4** — pas de foreground, flat
+- ❌ **Scène sans Grain + Vignette** — look numérique cheap
+- ❌ **Scène sans LightLeak** — pas de punch cinéma à l'entrée
+- ❌ **Mot accent sans ChromaticAberration** — pas d'impact
+- ❌ **Mot accent sans textShadow glow** — pas de lumière
 - ❌ Scène avec SEULEMENT du texte et des effets post-process
 - ❌ Même icône dans 2 scènes consécutives
 - ❌ Même entrance d'AnimatedImage dans 2 scènes consécutives
@@ -98,3 +152,5 @@ Chaque fichier vidéo doit importer depuis :
 - ❌ `extrapolateRight: "clamp"` sur les scales/translations (tue le rebond du spring)
 - ❌ Ghost sans `fontFamily` quand on utilise un design template custom
 - ❌ Même `sd` seed sur deux composants Dots/Bokeh différents
+- ❌ Opacity fade simple en guise de transition (c'est `interpolate(fl, [end-8, end], [1, 0])` = pauvre)
+- ❌ `import { noise2D }` manquant = 100% des animations seront mortes

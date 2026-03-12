@@ -1,5 +1,6 @@
 import React from "react";
 import { Composition } from "remotion";
+import { EspaceInfini } from "./videos/EspaceInfini";
 
 /**
  * Root — Registry des compositions Remotion.
@@ -14,7 +15,14 @@ import { Composition } from "remotion";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      {/* Les compositions sont ajoutées ici par le pipeline */}
+      <Composition
+        id="EspaceInfini"
+        component={EspaceInfini}
+        durationInFrames={264}
+        fps={24}
+        width={1080}
+        height={1920}
+      />
     </>
   );
 };

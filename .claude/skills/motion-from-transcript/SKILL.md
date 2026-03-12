@@ -70,23 +70,44 @@ HF_TOKEN=$(grep HF_TOKEN .env | cut -d= -f2) npx ts-node scripts/generate-assets
 Vérifie que les fichiers existent dans `public/generated/` avant de passer à l'étape suivante.
 Si la génération échoue, continue quand même — le TSX utilisera les composants SVG en fallback.
 
-### Étape 3 — Créer l'animation
+### Étape 3 — Créer l'animation (CRITIQUE — lis attentivement)
 
 Conversion du nom : `$ARGUMENTS[0]` (kebab-case) → PascalCase pour le composant :
 - `immo-erreur-v1` → `ImmoErreurV1`
 - `crypto-crash` → `CryptoCrash`
 - Règle : supprime les `-`, capitalize chaque segment, garde les chiffres
 
-Exécute mentalement `/motion-animate` :
-- Lis `src/videos/CashflowErreurV6.tsx` comme RÉFÉRENCE de structure
-- Crée `src/videos/[NomPascalCase].tsx`
-- **5 Z-layers** avec parallax
-- **Camera wander** noise2D
-- **Composants visuels** de `visuals.tsx` dans Z2 (y compris `AnimatedImage` pour les images AI)
-- **Images AI** : utilise `<AnimatedImage src="generated/{id}.png" entrance="..." objectFit="..." />`
-- **Composants texte** de `toolkit.tsx` dans Z3
-- **Post-process** dans chaque scène
-- Enregistre dans `src/Root.tsx`
+**LIS le skill `/motion-animate`** (`.claude/skills/motion-animate/SKILL.md`) INTÉGRALEMENT.
+Il contient le squelette de code obligatoire que chaque scène doit suivre.
+
+**LIS `src/videos/CashflowErreurV6.tsx`** INTÉGRALEMENT — c'est la référence.
+Ton code doit avoir le **même niveau de complexité** (500+ lignes pour 3 scènes).
+
+**Les 15 non-négociables PAR SCÈNE** (si un seul manque → vidéo médiocre) :
+
+1. `noise2D` wander X, Y, rotation (import `@remotion/noise`)
+2. `wZ` micro-breathe (sin)
+3. Camera open spring: blur 15→0, scale 1.6→1, translate, rotation
+4. Camera exit accelerate: translate large, blur, scale, rotation
+5. `inset: -120` sur le conteneur camera
+6. Z0: `<Ghost>` text + glow radial (parallax 0.15x, blur 4px)
+7. Z1: grille SVG 13×22 lignes (parallax 0.3x, blur 1.5px)
+8. Z2: `<Dots>` particules + visuels du scénario (parallax 0.55x)
+9. Z3: texte sans parallax, mot accent avec `<ChromaticAberration>` + textShadow glow
+10. Z4: `<Bokeh>` foreground (parallax -0.3x inverse, blur 3px)
+11. Screen shake sur le mot accent (decay 10 frames)
+12. `<Grain />` post-process
+13. `<Vignette />` post-process
+14. `<LightLeak>` + `<ScanLineFlash>` sur entrée
+15. `<EdgeBlur />` post-process
+
+**Mot accent** toujours traité avec :
+- Scale 4→1 + blur 15→0 spring
+- `<ChromaticAberration intensity={chroma}>`
+- `textShadow: "0 0 80px ${ACCENT}60, 0 0 160px ${ACCENT}30"`
+- Flash couleur WHITE→ACCENT sur 3 frames
+
+Crée `src/videos/[NomPascalCase].tsx` et enregistre dans `src/Root.tsx`.
 
 ### Étape 4 — Vérifier
 
