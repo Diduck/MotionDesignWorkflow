@@ -154,6 +154,81 @@ Le foreground (Z4) bouge en INVERSE — ça crée l'illusion de profondeur.
 
 ---
 
+## Cohérence + Créativité — Le système de direction artistique
+
+### Le template guide, il ne dicte pas
+
+Un design template (`.md` dans `src/designs/`) définit :
+- ✅ La **palette** de couleurs (partagée entre toutes les animations)
+- ✅ La **typographie** (mêmes fonts, mêmes poids)
+- ✅ Le **style visuel** des images AI ("glossy 3D" ou "flat vector" ou "moody photo")
+- ✅ Les **effets post-process** recommandés
+- ❌ PAS les compositions exactes de chaque scène
+- ❌ PAS les animations/entrances spécifiques
+- ❌ PAS les prompts AI mot-à-mot (ils sont des exemples de style, pas des copier-coller)
+
+### Quand tu fais PLUSIEURS animations pour la même vidéo / série
+
+Exemple : 3 parties d'une même vidéo sur "l'investissement immobilier"
+
+#### CE QUI RESTE IDENTIQUE (cohérence visuelle)
+| Élément | Pourquoi |
+|---------|----------|
+| Palette de couleurs | Unité de marque, on reconnaît la série |
+| Fonts + poids typo | Cohérence typographique |
+| Style d'image AI | Toutes "glossy 3D" OU toutes "flat vector" — jamais un mix |
+| Grain + Vignette | Même traitement photo global |
+| Format 1080×1920 @ 24fps | Technique |
+
+#### CE QUI DOIT ÊTRE UNIQUE À CHAQUE ANIMATION (créativité)
+| Élément | Comment varier | Exemple |
+|---------|---------------|---------|
+| **Layout / composition** | Chaque scène a un layout différent | centré-hero → split-diagonal → data-grid |
+| **Camera enter** | Jamais la même entrée de caméra 2x de suite | zoom-out → swing-in → drop-in |
+| **Text reveals** | Aucune technique en double sur l'ensemble | CharStagger → TextScramble → SplitReveal |
+| **Image AI : SUJET** | Même style MAIS sujet/objet complètement différent | 3D house → 3D wallet → 3D graph |
+| **Image AI : entrance** | Varier l'animation d'apparition | scale-rotate → parallax-rise → mask-diamond |
+| **Image AI : composition** | Position, taille, recadrage différents | plein écran → petit coin → centré avec texte autour |
+| **Éléments SVG** | Composants visuels différents à chaque scène | ProgressRing → LineGraph → BarChart |
+| **Timing / rythme** | Le tempo interne de chaque scène varie | rapide-impact → lent-tension → modéré-résolution |
+| **Fond / ambiance** | Alterner dark/light + nuances | noir pur → gris chaud → bleu nuit |
+| **Émotion camera** | L'intention émotionnelle diffère | agressif → contemplatif → triomphal |
+
+### Matrice de divergence : checklist pour N animations
+
+Avant de créer l'animation N+1, vérifie ce qui a déjà été utilisé :
+
+```
+Animation 1 :
+  Layout: centered-hero | Camera: zoom-out | Reveals: [CharStagger, scale-explode]
+  Images: [3D house (scale-rotate), moody-city (ken-burns)]
+  SVG: [ProgressRing, IconWarning] | Mood: agressif-urgent
+
+Animation 2 : ← TOUT doit diverger
+  Layout: split-diagonal | Camera: swing-in | Reveals: [TextScramble, slide-rotate]
+  Images: [3D wallet (arc-entrance), flat-businessman (parallax-rise)]
+  SVG: [LineGraph, IconCross] | Mood: sombre-analytique
+
+Animation 3 : ← TOUT doit encore diverger
+  Layout: data-grid | Camera: drop-in | Reveals: [SplitReveal, CounterRoll]
+  Images: [3D calculator (mask-diamond), moody-desk (ken-burns panX inversé)]
+  SVG: [BarChart, IconCheck] | Mood: lumineux-résolution
+```
+
+### Adapter un prompt AI du template
+
+Le template dit :
+> "3D rendered bullseye target icon, glossy plastic material, vibrant red and white rings..."
+
+Tu NE copies PAS ce prompt. Tu prends le **style** et tu l'adaptes au **sujet** :
+- Sujet "cashflow" → "3D rendered calculator icon, glossy plastic material, vibrant green and white keys..."
+- Sujet "erreur" → "3D rendered broken piggy bank, glossy plastic material, cracks with red glow..."
+- Sujet "succès" → "3D rendered golden trophy, glossy plastic material, warm studio lighting..."
+
+Le motif est : `[style du template] + [sujet spécifique de cette scène]`
+
+---
+
 ## Éléments visuels — PAS QUE DU TEXTE
 
 ### Règle d'or : chaque scène doit avoir AU MINIMUM 2 éléments visuels non-textuels

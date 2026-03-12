@@ -22,12 +22,21 @@ paths:
    - Flat illustrations pour les scènes humaines / narratives
    - La génération est **automatique** dans le pipeline create-animation
 
-### Anti-répétition sur le scénario entier
-- Aucun `textRevealTechnique` en double
-- Aucun `visualElement.type` principal en double entre scènes consécutives
-- Aucune `entrance` d'AnimatedImage identique entre 2 scènes consécutives
-- Layouts variés entre scènes
-- Backgrounds alternés (dark → light → dark)
+### Anti-répétition sur le scénario entier (7 axes)
+1. Aucun `textRevealTechnique` en double
+2. Aucun `visualElement.type` principal en double entre scènes consécutives
+3. Aucune `entrance` d'AnimatedImage identique entre 2 scènes consécutives
+4. Aucune image AI avec le même sujet/objet (pas 2x "brain", 2x "house")
+5. Layouts tous différents entre scènes
+6. Camera enter tous différents entre scènes
+7. Backgrounds alternés (dark → light → dark)
+
+### Anti-répétition entre animations d'une même série
+Si d'autres scénarios/TSX du même sujet existent dans `src/scenarios/` et `src/videos/` :
+- LIRE les existants avant de créer
+- NE PAS réutiliser les mêmes layouts, reveals, entrances, SVG hero, ou sujets d'images
+- Le design template donne le STYLE (palette, fonts, type d'images) — la COMPOSITION est toujours originale
+- Chaque animation doit pouvoir se distinguer visuellement des autres en 1 seconde
 
 ## Vidéos TSX — règles strictes
 

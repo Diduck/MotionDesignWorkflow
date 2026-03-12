@@ -78,6 +78,15 @@ Exécute mentalement `/create-animation` :
    - Follow-through ✓
    - Easing ✓
    - 2+ visuels par scène ✓
+4. **Vérifie divergence créative** :
+   - Aucun text reveal en double ✓
+   - Aucune entrance d'image identique entre scènes consécutives ✓
+   - Layouts tous différents ✓
+   - Camera enter variés ✓
+   - Images AI : sujets tous uniques ✓
+5. **Si animation d'une série** — lis les TSX existants du même sujet :
+   - Vérifie qu'aucun layout/reveal/entrance/SVG n'est réutilisé
+   - Le template donne le STYLE, pas la composition
 
 ## Règles de condensation du texte
 

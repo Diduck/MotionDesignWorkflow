@@ -322,24 +322,62 @@ Chaque scénario DOIT considérer si des images AI enrichiraient les scènes. Ce
 Lis `src/designs/$ARGUMENTS[2].md` — il contient des **prompts AI testés** pour ce style visuel.
 Réutilise le style (glossy, flat vector, moody, etc.) mais adapte le sujet au contenu de la transcription.
 
-## Phase 3 : Garantir la variété
+## Phase 3 : Garantir la variété — LE SYSTÈME DE DIVERGENCE
 
-### Anti-répétition — 4 axes de vérification
+### Principe fondamental : le template GUIDE, il ne DICTE pas
 
-1. **Text reveals** — Aucune technique text reveal en double dans le scénario entier
-2. **Visual elements** — Pas le même composant visuel principal dans 2 scènes consécutives
-3. **Layouts** — Alterner les layouts (centré → diagonal → grid → etc.)
-4. **Backgrounds** — Alterner dark/light/dark
+Le design template donne un **style** (palette, fonts, style d'image). Chaque scénario et chaque scène doit avoir sa **propre créativité** dans ce cadre.
+
+- ❌ NE COPIE JAMAIS un prompt AI mot-à-mot du template
+- ✅ PRENDS le style ("glossy 3D plastic") et ADAPTE le sujet à ta scène
+- ❌ NE RÉUTILISE JAMAIS le même layout/camera/entrance d'une autre animation du même projet
+- ✅ INVENTE une composition originale qui sert le message de CETTE scène
+
+### Anti-répétition — 7 axes de vérification
+
+1. **Text reveals** — Aucune technique en double dans le scénario entier
+2. **Visual elements SVG** — Pas le même composant principal dans 2 scènes consécutives
+3. **Images AI : sujet** — Chaque image a un sujet/objet unique (pas 2x "brain", pas 2x "wallet")
+4. **Images AI : entrance** — Pas la même entrance sur 2 images consécutives
+5. **Layouts** — Alterner les compositions (centré → diagonal → grid → etc.)
+6. **Backgrounds** — Alterner dark/light/dark
+7. **Camera enter** — Varier les entrées caméra (zoom-out → swing-in → drop-in)
+
+### Si c'est une animation dans une SÉRIE (plusieurs animations pour le même sujet)
+
+**AVANT de créer, lis les scénarios existants dans `src/scenarios/`** qui partagent le même sujet/préfixe.
+
+Exemple : si tu crées `immo-erreur-v3.json`, lis d'abord `immo-erreur-v1.json` et `immo-erreur-v2.json`.
+
+Puis remplis cette matrice de divergence :
+
+```
+Déjà utilisé dans v1 : layout=centered | camera=zoom-out | reveals=[CharStagger, scale-explode] 
+                        images=[3D house, moody-city] | SVG=[ProgressRing, IconWarning]
+                        entrances=[scale-rotate, ken-burns]
+
+Déjà utilisé dans v2 : layout=split-diagonal | camera=swing-in | reveals=[TextScramble, slide-rotate]
+                        images=[3D wallet, flat-businessman] | SVG=[LineGraph, IconCross]
+                        entrances=[arc-entrance, parallax-rise]
+
+→ Pour v3 : JE DOIS utiliser des éléments QUI NE SONT PAS dans les listes ci-dessus
+  layout=data-grid | camera=drop-in | reveals=[SplitReveal, CounterRoll]
+  images=[3D calculator, moody-desk] | SVG=[BarChart, IconCheck]
+  entrances=[mask-diamond, fade-float]
+```
 
 ### Checklist de variété
 
 ```
-Scène 1: [textReveal1, textReveal2] | [visual1, visual2] | layout: X | bg: dark
-Scène 2: [textReveal3, textReveal4] | [visual3, visual4] | layout: Y | bg: light  
-Scène 3: [textReveal5, textReveal6] | [visual5, visual6] | layout: Z | bg: dark
-→ Aucun doublon ? ✓
-→ Visuels variés entre scènes ? ✓
+Scène 1: [textReveal1, textReveal2] | [visual1, visual2] | [imgEntrance1] | layout: X | bg: dark  | camera: A
+Scène 2: [textReveal3, textReveal4] | [visual3, visual4] | [imgEntrance2] | layout: Y | bg: light | camera: B
+Scène 3: [textReveal5, textReveal6] | [visual5, visual6] | [imgEntrance3] | layout: Z | bg: dark  | camera: C
+→ Aucun doublon text reveals ? ✓
+→ Visuels SVG variés entre scènes ? ✓
+→ Images AI : sujets tous différents ? ✓
+→ Images AI : entrances toutes différentes ? ✓
 → Layouts différents ? ✓
+→ Cameras différentes ? ✓
 ```
 
 ## Phase 4 : Choix des techniques — SUIS LA BIBLE

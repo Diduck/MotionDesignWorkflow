@@ -354,9 +354,9 @@ Pour chaque `textBlock` du JSON, selon `textRevealTechnique` :
 | `fade-slide` | Code manuel (spring + translateY + opacity, pattern `t1` de Scene1) |
 | `clip-reveal` | Code manuel (clipPath animé) |
 
-## Étape E : Vérification BIBLE compliance
+## Étape E : Vérification BIBLE compliance + divergence créative
 
-Avant de sauvegarder, vérifie chaque scène :
+### Compliance technique — chaque scène :
 
 - [ ] **5 Z-layers** avec parallax correct (0.15, 0.3, 0.55, 0, -0.3)
 - [ ] **Camera wander** noise2D avec seeds uniques par scène
@@ -366,6 +366,26 @@ Avant de sauvegarder, vérifie chaque scène :
 - [ ] **Follow-through** : éléments secondaires arrivent 2-4 frames après le principal
 - [ ] **Easing** sur CHAQUE interpolate (jamais linéaire)
 - [ ] **Post-process** : Grain + Vignette + EdgeBlur au minimum
+
+### Divergence créative — vérifie sur l'ensemble de l'animation :
+
+- [ ] **Aucun text reveal en double** sur toutes les scènes
+- [ ] **Aucune entrance d'image identique** entre 2 scènes consécutives
+- [ ] **Aucun composant SVG principal identique** entre 2 scènes consécutives
+- [ ] **Layouts tous différents** entre les scènes
+- [ ] **Camera enter/exit variés** entre les scènes
+- [ ] **Les images AI ont des sujets uniques** (pas le même objet 2 fois)
+
+### Si c'est une animation d'une SÉRIE — vérifie contre les animations existantes :
+
+Lis les autres fichiers TSX du même sujet dans `src/videos/` :
+- Quels layouts ont été utilisés ? → N'utilise PAS les mêmes
+- Quels text reveals ? → N'utilise PAS les mêmes
+- Quels composants SVG en hero ? → N'utilise PAS les mêmes
+- Quelles entrances d'image ? → N'utilise PAS les mêmes
+- Quelles entrées caméra ? → N'utilise PAS les mêmes
+
+Le template donne le STYLE (palette, fonts, type d'images). La COMPOSITION est toujours originale.
 
 ## Étape F : Export + Root.tsx
 
