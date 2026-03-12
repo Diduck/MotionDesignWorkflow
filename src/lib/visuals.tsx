@@ -44,6 +44,8 @@ import {
   spring,
   random,
   Easing,
+  Img,
+  staticFile,
 } from "remotion";
 import { noise2D } from "@remotion/noise";
 
@@ -696,5 +698,154 @@ export const StarBurst: React.FC<{
       <polygon points={pts} fill={color}
         opacity={interpolate(p, [0, 0.3], [0, 0.8], { extrapolateRight: "clamp" })} />
     </svg>
+  );
+};
+
+
+// ═════════════════════════════════════════════════════════════════════════
+//  ANIMATED IMAGE — For AI-generated or static images with motion
+// ═════════════════════════════════════════════════════════════════════════
+
+/**
+ * AnimatedImage — Image avec animation d'entrée motion design
+ *
+ * Utilise staticFile() de Remotion pour charger les images depuis public/
+ * Combine : scale, rotation, blur, parallax float, mask reveal
+ *
+ * @example
+ * // Image générée par AI dans public/generated/brain-icon.png
+ * <AnimatedImage
+ *   src="generated/brain-icon.png"
+ *   delay={4}
+ *   width={300}
+ *   height={300}
+ *   entrance="scale-rotate"
+ * />
+ *
+ * // Image avec URL externe
+ * <AnimatedImage
+ *   src="https://example.com/photo.jpg"
+ *   isExternal
+ *   delay={2}
+ *   width={500}
+ *   height={400}
+ *   entrance="mask-circle"
+ * />
+ */
+export const AnimatedImage: React.FC<{
+  /** Path relative to public/ (for staticFile) OR external URL if isExternal */
+  src: string;
+  /** If true, src is treated as an external URL, not staticFile() */
+  isExternal?: boolean;
+  delay?: number;
+  width: number;
+  height: number;
+  /** Entrance animation style */
+  entrance?: "scale-rotate" | "scale-up" | "slide-up" | "mask-circle" | "mask-horizontal" | "fade-float" | "arc-entrance";
+  /** Spring config for entrance */
+  springConfig?: SpringConfig;
+  /** Continuous floating after entrance */
+  float?: boolean;
+  /** Seed for noise-based float */
+  seed?: string;
+  /** Border radius (e.g. "50%" for circle, "16px" for rounded) */
+  borderRadius?: string | number;
+  /** Drop shadow */
+  shadow?: boolean;
+  /** Opacity at rest (after entrance) */
+  restOpacity?: number;
+  style?: React.CSSProperties;
+}> = ({
+  src, isExternal = false, delay = 0, width, height,
+  entrance = "scale-rotate", springConfig = { stiffness: 60, damping: 16, mass: 1.2 },
+  float: doFloat = true, seed = "img", borderRadius = 0,
+  shadow = false, restOpacity = 1, style,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = sp(frame, delay, fps, springConfig);
+
+  // Float after entrance
+  const floatX = doFloat && p > 0.8 ? noise2D(`${seed}x`, frame * 0.006, 0) * 8 : 0;
+  const floatY = doFloat && p > 0.8 ? noise2D(`${seed}y`, frame * 0.005, 0.5) * 6 : 0;
+  const floatRot = doFloat && p > 0.8 ? noise2D(`${seed}r`, frame * 0.004, 0.3) * 2 : 0;
+
+  // Entrance transforms
+  let transform = "";
+  let opacity = 1;
+  let clipPath: string | undefined;
+  let filter: string | undefined;
+
+  switch (entrance) {
+    case "scale-rotate": {
+      const s = interpolate(p, [0, 1], [0.3, 1], { extrapolateRight: "clamp", easing: eOutBack });
+      const r = interpolate(p, [0, 1], [-15, 0], { extrapolateRight: "clamp" });
+      opacity = interpolate(p, [0, 0.2], [0, restOpacity], { extrapolateRight: "clamp" });
+      const bl = interpolate(p, [0, 0.3, 1], [8, 2, 0], { extrapolateRight: "clamp" });
+      transform = `scale(${s}) rotate(${r + floatRot}deg) translate(${floatX}px, ${floatY}px)`;
+      filter = bl > 0.1 ? `blur(${bl}px)` : undefined;
+      break;
+    }
+    case "scale-up": {
+      const s = interpolate(p, [0, 1], [0, 1], { extrapolateRight: "clamp", easing: eOutBack });
+      opacity = interpolate(p, [0, 0.15], [0, restOpacity], { extrapolateRight: "clamp" });
+      transform = `scale(${s}) translate(${floatX}px, ${floatY}px)`;
+      break;
+    }
+    case "slide-up": {
+      const y = interpolate(p, [0, 1], [80, 0], { extrapolateRight: "clamp", easing: eOut });
+      opacity = interpolate(p, [0, 0.3], [0, restOpacity], { extrapolateRight: "clamp" });
+      transform = `translateY(${y + floatY}px) translateX(${floatX}px)`;
+      break;
+    }
+    case "mask-circle": {
+      const radius = interpolate(p, [0, 1], [0, 75], { extrapolateRight: "clamp" });
+      clipPath = `circle(${radius}% at 50% 50%)`;
+      opacity = restOpacity;
+      transform = `translate(${floatX}px, ${floatY}px)`;
+      break;
+    }
+    case "mask-horizontal": {
+      const reveal = interpolate(p, [0, 1], [50, 0], { extrapolateRight: "clamp" });
+      clipPath = `inset(0 ${reveal}% 0 ${reveal}%)`;
+      opacity = restOpacity;
+      transform = `translate(${floatX}px, ${floatY}px)`;
+      break;
+    }
+    case "fade-float": {
+      opacity = interpolate(p, [0, 0.5], [0, restOpacity], { extrapolateRight: "clamp" });
+      const y = interpolate(p, [0, 1], [30, 0], { extrapolateRight: "clamp" });
+      transform = `translateY(${y + floatY}px) translateX(${floatX}px) rotate(${floatRot}deg)`;
+      break;
+    }
+    case "arc-entrance": {
+      const t = interpolate(p, [0, 1], [0, 1], { extrapolateRight: "clamp" });
+      const arcX = interpolate(t, [0, 1], [-150, 0]);
+      const arcY = interpolate(t, [0, 1], [80, 0]) - 0.5 * 200 * Math.sin(t * Math.PI);
+      opacity = interpolate(p, [0, 0.15], [0, restOpacity], { extrapolateRight: "clamp" });
+      transform = `translate(${arcX + floatX}px, ${arcY + floatY}px) rotate(${floatRot}deg)`;
+      break;
+    }
+  }
+
+  const imgSrc = isExternal ? src : staticFile(src);
+
+  return (
+    <div style={{
+      width, height, transform, opacity, clipPath, filter,
+      transformOrigin: "center",
+      borderRadius,
+      overflow: "hidden",
+      boxShadow: shadow ? "0 8px 32px rgba(0,0,0,0.4)" : undefined,
+      ...style,
+    }}>
+      <Img
+        src={imgSrc}
+        style={{
+          width: "100%", height: "100%",
+          objectFit: "contain",
+        }}
+      />
+    </div>
   );
 };

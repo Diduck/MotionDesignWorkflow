@@ -236,6 +236,8 @@ Pour chaque élément dans `visualElements` du JSON :
 | `PulsingOrb` | `<PulsingOrb>` de visuals.tsx | Z0 | intensity, speed |
 | `ExpandingRing` | `<ExpandingRing>` de visuals.tsx | Z2 | triggerFrame, maxRadius |
 | `StarBurst` | `<StarBurst>` de visuals.tsx | Z1 | points, rotate |
+| `AnimatedImage` | `<AnimatedImage>` de visuals.tsx | Z2 | src (staticFile path), entrance, width, height |
+| `ai-image` | `<AnimatedImage>` de visuals.tsx | Z2 | src = `"generated/{id}.png"`, run `generate-assets` first |
 | `custom-svg` | Code SVG manuel | Z2 | Suivre la description du JSON |
 
 ### Positionnement des visuels
@@ -256,6 +258,63 @@ Quand le JSON dit `"color": "accent"`, résous vers la constante :
 - `"subtle"` → `SUBTLE`
 - `"textDark"` → `TX_DARK`
 - `"#hex"` → utilise tel quel
+
+## Étape C-bis : Images AI — Générer et utiliser
+
+Si le scénario contient des `imageAssets` ou des `visualElements` de type `ai-image` :
+
+### 1. Générer les images AVANT le rendu
+
+```bash
+# Générer avec GPU local (FLUX Schnell, RTX 4070)
+npx ts-node scripts/generate-assets.ts src/scenarios/$ARGUMENTS[0].json
+
+# Ou avec fal.ai (cloud, si pas de GPU)
+npx ts-node scripts/generate-assets.ts src/scenarios/$ARGUMENTS[0].json --backend fal
+
+# Ou avec HuggingFace (fallback)
+npx ts-node scripts/generate-assets.ts src/scenarios/$ARGUMENTS[0].json --backend huggingface
+```
+
+### 2. Utiliser dans le composant TSX
+
+```tsx
+import { AnimatedImage } from "../lib/visuals";
+
+// Dans Z2 d'une scène :
+<div style={{ position: "absolute", left: 300, top: 400 }}>
+  <AnimatedImage
+    src="generated/hero-brain.png"   // → staticFile("generated/hero-brain.png")
+    delay={4}
+    width={300}
+    height={300}
+    entrance="scale-rotate"          // ou: "mask-circle", "arc-entrance", "fade-float"
+    borderRadius="16px"              // ou "50%" pour cercle
+    shadow
+  />
+</div>
+```
+
+### 3. Entrées disponibles pour AnimatedImage
+
+| Entrance | Effet | Usage |
+|---|---|---|
+| `scale-rotate` | Scale 0.3→1 + rotation -15→0° + blur | Icône 3D, produit |
+| `scale-up` | Scale 0→1 avec overshoot | Logo, badge |
+| `slide-up` | Slide Y +80→0 + fade | Photo, illustration |
+| `mask-circle` | Reveal circulaire depuis le centre | Portrait, photo hero |
+| `mask-horizontal` | Reveal horizontal symétrique | Image panoramique |
+| `fade-float` | Fade + léger float organique | Élément d'ambiance |
+| `arc-entrance` | Trajectoire en arc de cercle | Élément dynamique |
+
+### 4. Si l'image n'existe pas encore
+
+Ajoute un commentaire TODO dans le code pour que le user sache qu'il faut générer :
+
+```tsx
+// TODO: run `npx ts-node scripts/generate-assets.ts src/scenarios/$ARGUMENTS[0].json`
+// This will generate public/generated/hero-brain.png from the scenario's imageAssets
+```
 
 ## Étape D : Mapper les techniques texte du JSON
 

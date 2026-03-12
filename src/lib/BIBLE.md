@@ -209,3 +209,57 @@ Le texte seul = amateur. Les vidéos premium combinent texte + éléments visuel
 | IconFlame + StarBurst | LineGraph↓ + FloatingShape | IconCheck + BarChart↑ |
 
 **Jamais** le même élément visuel principal dans 2 scènes consécutives.
+
+---
+
+## Images générées — Pipeline AI
+
+### Quand utiliser des images AI vs des composants SVG
+
+| Besoin | Solution |
+|--------|----------|
+| Icône simple (check, warning, flèche) | Composant SVG de `visuals.tsx` |
+| Icône 3D réaliste (cerveau glossy, cible 3D) | Image AI générée |
+| Illustration plate (personnages, scènes) | Image AI générée |
+| Photo de fond / ambiance | Image AI générée |
+| Graphe / data-viz animé | Composant SVG de `visuals.tsx` |
+| Texture / pattern | CSS ou SVG en code |
+
+### Pipeline de génération
+
+```
+1. Scénario JSON contient "imageAssets" avec les prompts
+2. `npm run generate src/scenarios/mon-scenario.json` → public/generated/*.png
+3. TSX utilise <AnimatedImage src="generated/brain.png" /> de visuals.tsx
+4. Remotion sert les images via staticFile()
+```
+
+### 3 backends disponibles
+
+| Backend | Commande | Quand |
+|---------|----------|-------|
+| **Local** (FLUX Schnell, RTX 4070) | `npm run generate` | Défaut, rapide, gratuit |
+| **fal.ai** (cloud) | `npm run generate:fal` | Si pas de GPU |
+| **HuggingFace API** | `npm run generate:hf` | Fallback léger |
+
+### AnimatedImage — le composant pour afficher les images
+
+```tsx
+<AnimatedImage
+  src="generated/brain-icon.png"  // chemin dans public/
+  delay={4}                        // frames avant l'apparition
+  width={300} height={300}
+  entrance="scale-rotate"          // animation d'entrée
+  borderRadius="50%"               // forme circulaire
+  shadow                           // ombre portée
+/>
+```
+
+Entrées : `scale-rotate`, `scale-up`, `slide-up`, `mask-circle`, `mask-horizontal`, `fade-float`, `arc-entrance`
+
+### Bonnes pratiques pour les prompts
+
+- **Fond transparent** : toujours ajouter "isolated on transparent background, PNG"
+- **Taille cohérente** : 512x512 pour les icônes, 1024x1024 pour les illustrations
+- **Style cohérent** : "glossy 3D plastic" OU "flat vector minimal" — pas de mélange
+- **Pas de texte** : les modèles génèrent mal le texte, utilise les composants texte

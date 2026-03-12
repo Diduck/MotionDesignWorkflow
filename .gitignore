@@ -1,6 +1,9 @@
+.DS_Store
 .env
 node_modules/
 out/
-.DS_Store
-references/pinterest/cookies.*
+public/generated/*.png
+public/generated/*.jpg
 references/pinterest/*.mp4
+references/pinterest/cookies.*
+.gen-*-tmp.mjs

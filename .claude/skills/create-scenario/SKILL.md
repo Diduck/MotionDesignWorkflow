@@ -66,6 +66,17 @@ Fichier : `src/scenarios/$ARGUMENTS[0].json`
     "secondary": "PlayfairDisplay", "secondaryWeights": [400]
   },
 
+  "imageAssets": [
+    {
+      "id": "hero-brain",
+      "prompt": "3D rendered brain icon, glossy plastic material, vibrant colors, isolated on transparent background, clean studio lighting, 512x512, PNG",
+      "filename": "hero-brain.png",
+      "width": 512,
+      "height": 512,
+      "usage": "Scene 1, Z2 layer, AnimatedImage entrance scale-rotate"
+    }
+  ],
+
   "scenes": [ ★
     {
       "id": "hook", ★
@@ -137,7 +148,7 @@ Fichier : `src/scenarios/$ARGUMENTS[0].json`
       "visualElements": [ ★★★ OBLIGATOIRE — AU MOINS 2 PAR SCÈNE
         {
           "id": "progress-ring", ★
-          "type": "ProgressRing | BarChart | LineGraph | StatBadge | IconWarning | IconCheck | IconCross | IconArrowTrend | IconLock | IconHeart | IconTarget | IconFlame | IconClock | IconMoney | FloatingShape | PulsingOrb | ExpandingRing | StarBurst | custom-svg", ★
+          "type": "ProgressRing | BarChart | LineGraph | StatBadge | IconWarning | IconCheck | IconCross | IconArrowTrend | IconLock | IconHeart | IconTarget | IconFlame | IconClock | IconMoney | FloatingShape | PulsingOrb | ExpandingRing | StarBurst | AnimatedImage | ai-image | custom-svg", ★
           "layer": "Z0 | Z1 | Z2 | Z4", ★
           "position": { "x": 540, "y": 780 },
           "props": {

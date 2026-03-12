@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "npx remotion studio src/index.ts",
     "render": "npx remotion render src/index.ts ScaleReveal out/video.mp4 --codec=h264",
-    "build": "npx remotion render src/index.ts ScaleReveal out/video.mp4 --codec=h264 --crf=18"
+    "build": "npx remotion render src/index.ts ScaleReveal out/video.mp4 --codec=h264 --crf=18",
+    "generate": "npx ts-node scripts/generate-assets.ts",
+    "generate:fal": "npx ts-node scripts/generate-assets.ts --backend fal",
+    "generate:hf": "npx ts-node scripts/generate-assets.ts --backend huggingface"
   },
   "keywords": [],
   "author": "",
@@ -26,5 +29,8 @@
     "react-dom": "^19.2.4",
     "remotion": "^4.0.434",
     "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "ts-node": "^10.9.2"
   }
 }
