@@ -1,0 +1,90 @@
+{
+  "id": "VtIter5Decisions",
+  "design": "velvet-throne",
+  "fps": 24,
+  "durationFrames": 144,
+  "durationSec": 6,
+  "hook": "You make 35,000 decisions a day. Most of them are draining you.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Crossroads",
+      "frames": [0, 47],
+      "composition": "vue-plongeante",
+      "caption": {
+        "text": "35,000 decisions a day",
+        "position": { "x": 86, "y": 260 },
+        "enterFrame": 0,
+        "enterType": "opacity-fade",
+        "charGap": 0
+      },
+      "illustration": {
+        "subject": "Figure standing at center of a massive compass rose / crossroads pattern, seen from slightly above. Multiple arrow paths radiate outward in all directions.",
+        "prop": "Giant compass rose (diameter 800px) embedded in a stone platform, figure stands at center node",
+        "enterType": "scale-fade",
+        "enterFrames": [0, 12]
+      },
+      "background": {
+        "gradient": "radial-gradient(ellipse at 50% 55%, #4a1a6b, #2a0845, #0d0520)"
+      },
+      "grounding": "Compass rose IS the floor — platform extends to bottom of frame",
+      "transition": { "type": "zoom-pan-dolly", "scaleTo": 2.5, "panX": -400, "frames": [38, 47] }
+    },
+    {
+      "id": "S2",
+      "label": "Scales",
+      "frames": [48, 95],
+      "composition": "tiers-droit",
+      "caption": {
+        "text": "Your brain is fried\nbefore noon",
+        "position": { "x": 86, "y": 320 },
+        "enterFrame": 52,
+        "enterType": "opacity-fade",
+        "charGap": 0
+      },
+      "illustration": {
+        "subject": "Figure slumped against a giant tilted balance scale. One pan overflowing with question marks, the other empty. Figure leans on the pillar exhausted.",
+        "prop": "Giant balance scale (height 900px), dramatically tilted, figure leaning on its central pillar",
+        "enterType": "scale-fade",
+        "enterFrames": [48, 60]
+      },
+      "background": {
+        "gradient": "radial-gradient(ellipse at 60% 50%, #3d1566, #1a0a3d, #0d0520)"
+      },
+      "grounding": "Scale base plate provides the floor plane",
+      "transition": { "type": "zoom-pan-dolly", "scaleTo": 2.2, "panX": -300, "frames": [86, 95] }
+    },
+    {
+      "id": "S3",
+      "label": "Clarity",
+      "frames": [96, 143],
+      "composition": "interaction",
+      "caption": {
+        "text": "Simplify.\nOr be simplified.",
+        "position": { "x": 580, "y": 280 },
+        "enterFrame": 102,
+        "enterType": "opacity-fade",
+        "charGap": 0
+      },
+      "illustration": {
+        "subject": "Figure seated in a giant hourglass, sand falling around them. They sit calmly as sand pours. The hourglass is the dominant object.",
+        "prop": "Giant hourglass (height 1100px), figure seated cross-legged in the lower bulb, sand particles falling from upper bulb through narrow neck",
+        "enterType": "slide-up-fade",
+        "enterFrames": [96, 110]
+      },
+      "background": {
+        "gradient": "radial-gradient(ellipse at 45% 50%, #4a1a6b, #2a0845, #1a0530)"
+      },
+      "grounding": "Hourglass base provides floor contact",
+      "transition": { "type": "zoom-pan-dolly", "scaleTo": 2.0, "panX": -200, "frames": [134, 143] }
+    }
+  ],
+  "threadElement": {
+    "name": "question-marks",
+    "description": "S1: many question marks floating around compass arrows. S2: question marks overflowing one scale pan. S3: question marks transforming into sand particles falling through hourglass."
+  },
+  "effects": {
+    "vignette": { "i": 0.6 },
+    "grain": { "opacity": 0.15 }
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "id": "IterAB7Education",
+  "title": "Online Education Platform",
+  "design": "agency-bold",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "iterationNotes": "AB7 — Online education. All AB1-AB6 learnings: S1+S2 dark bg, S3 accent. Hook delay=0. Stroke-only icons. Pill CTA. Arc decorator. Tags 22px. Scene overlap guard.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Learn Faster",
+      "start": 0,
+      "end": 48,
+      "bg": "#0d1117",
+      "mode": "A",
+      "notes": "Dark bg. Graduation cap SVG hero (400px) stroke-only with arc decorator. Mode A lower-third. Headline delay=0.",
+      "elements": [
+        {
+          "type": "svg-icon",
+          "description": "Graduation cap with tassel, stroke-only (strokeWidth 2.5, fill none), gold/white, hero 400px, arc decorator 270° around it",
+          "position": { "x": 540, "y": 450 },
+          "size": { "w": 400, "h": 350 },
+          "zLayer": 2,
+          "role": "hero",
+          "style": "stroke-only"
+        },
+        {
+          "type": "text",
+          "content": "LEARN",
+          "style": "headline-slam",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#ffffff",
+          "position": { "x": 180, "y": 1300 },
+          "animation": { "technique": "SplitReveal", "spring": "slam", "delay": 0 }
+        },
+        {
+          "type": "text",
+          "content": "FASTER",
+          "style": "accent",
+          "font": { "family": "Oswald", "weight": 700, "size": 130 },
+          "color": "#f5d616",
+          "position": { "x": 180, "y": 1440 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 6 }
+        },
+        {
+          "type": "underline-accent",
+          "width": 380,
+          "position": { "x": 180, "y": 1590 },
+          "delay": 10
+        },
+        {
+          "type": "tag",
+          "content": "ONLINE LEARNING PLATFORM",
+          "font": { "size": 22 },
+          "position": { "x": 180, "y": 1640 },
+          "delay": 12
+        }
+      ],
+      "camera": { "type": "zoom-out-reveal", "from": 1.12, "to": 1.0 }
+    },
+    {
+      "id": "S2",
+      "label": "Data - Student Success",
+      "start": 44,
+      "end": 96,
+      "bg": "#0d1117",
+      "mode": "A",
+      "notes": "SAME dark bg. Dashboard pattern (AB4): donut chart (completion rate 94%) upper, 2 metric cards (50K+ Students, 200+ Courses) middle, trend sparkline lower. 50%+ height.",
+      "elements": [
+        {
+          "type": "dashboard",
+          "description": "Donut chart (300px, 94% completion, accent fill) + 2 metric cards (50K+ STUDENTS, 200+ COURSES) in bordered containers + ascending sparkline. Dashboard pattern from AB4.",
+          "position": { "x": 540, "y": 400 },
+          "size": { "w": 800, "h": 960 },
+          "zLayer": 2,
+          "role": "hero"
+        },
+        {
+          "type": "text",
+          "content": "STUDENT",
+          "style": "headline",
+          "font": { "family": "Oswald", "weight": 700, "size": 100 },
+          "color": "#ffffff",
+          "position": { "x": 180, "y": 1320 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 4 }
+        },
+        {
+          "type": "text",
+          "content": "SUCCESS",
+          "style": "accent",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#f5d616",
+          "position": { "x": 180, "y": 1440 },
+          "animation": { "technique": "SplitReveal", "spring": "elastic", "delay": 10 }
+        }
+      ],
+      "camera": { "type": "static" }
+    },
+    {
+      "id": "S3",
+      "label": "CTA - Enroll Today",
+      "start": 92,
+      "end": 144,
+      "bg": "linear-gradient(180deg, #1a3a8a, #3a7bd5)",
+      "mode": "B",
+      "notes": "Accent bg. Mode B center-frame. Book icon 120px stroke-only inline left. ENROLL in white, TODAY in pill container. CounterRoll 50000+ STUDENTS. Arc decorator. Tags 22px: 'CERTIFIED', 'SELF-PACED', 'EXPERT LED'.",
+      "elements": [
+        {
+          "type": "svg-icon",
+          "description": "Open book icon 120px, stroke-only, gold strokes",
+          "position": { "x": 180, "y": 750 },
+          "size": { "w": 120, "h": 120 },
+          "zLayer": 2,
+          "role": "accent",
+          "style": "stroke-only"
+        },
+        {
+          "type": "text",
+          "content": "ENROLL",
+          "style": "headline-center",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#ffffff",
+          "position": { "x": 320, "y": 770 },
+          "animation": { "technique": "SplitReveal", "spring": "slam", "delay": 6 }
+        },
+        {
+          "type": "text-in-pill",
+          "content": "TODAY",
+          "font": { "family": "Oswald", "weight": 700, "size": 130 },
+          "color": "#f5d616",
+          "containerStyle": "pill (borderRadius 999px)",
+          "position": { "x": 320, "y": 910 },
+          "animation": { "technique": "scale-explode+pill", "delay": 12 }
+        },
+        {
+          "type": "counter",
+          "value": "50000",
+          "suffix": "+",
+          "label": "STUDENTS",
+          "fontSize": 96,
+          "position": { "x": 540, "y": 1150 },
+          "animation": { "technique": "CounterRoll", "duration": 24 }
+        },
+        {
+          "type": "tags",
+          "items": ["CERTIFIED", "SELF-PACED", "EXPERT LED"],
+          "font": { "size": 22 },
+          "position": { "x": 540, "y": 1350 },
+          "opacity": 0.5
+        },
+        {
+          "type": "arc-decorator",
+          "description": "270° arc stroke wrapping left side of text block",
+          "position": { "x": 280, "y": 700 }
+        }
+      ],
+      "camera": { "type": "slow-zoom", "from": 1.0, "to": 1.05 }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "watermark",
+      "description": "Gold square 64x64 with 'ED' monogram, fixed top-right",
+      "position": { "x": 968, "y": 48 },
+      "zLayer": 15
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.5 },
+    "edgeBlur": { "intensity": 35 }
+  }
+}

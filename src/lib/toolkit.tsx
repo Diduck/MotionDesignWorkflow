@@ -391,6 +391,9 @@ export const CounterRoll: React.FC<{
   });
   const value = Math.round(from + (to - from) * progress);
 
+  // Format number with commas for readability
+  const formatted = value.toLocaleString("en-US");
+
   // Slight Y offset per digit change for rolling effect
   const yOffset = progress < 1 ? Math.sin(frame * 2) * 3 : 0;
 
@@ -401,7 +404,7 @@ export const CounterRoll: React.FC<{
       transform: `translateY(${yOffset}px)`,
       ...style,
     }}>
-      {prefix}{value}{suffix}
+      {prefix}{formatted}{suffix}
     </div>
   );
 };

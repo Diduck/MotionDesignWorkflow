@@ -1,0 +1,51 @@
+{
+  "id": "DeskGridIter4",
+  "title": "Morning Mindfulness",
+  "template": "desk-grid",
+  "fps": 24,
+  "totalFrames": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — Morning Calm",
+      "frames": [0, 48],
+      "keyword": "BREATHE",
+      "connector": "just",
+      "hero": "lotus-flower",
+      "heroDesc": "Lotus flower SVG, 600px tall, gradient pink-to-white petals, multi-layer depth",
+      "props": ["pen-top-left", "clip-bottom-left"],
+      "tornNote": true,
+      "oversizedLetter": "B",
+      "redStrings": 1,
+      "camera": { "type": "drift-right", "intensity": "subtle" }
+    },
+    {
+      "id": "S2",
+      "label": "Problem — Cortisol Spike",
+      "frames": [48, 96],
+      "keyword": "CORTISOL",
+      "connector": "your morning",
+      "hero": "alarm-clock",
+      "heroDesc": "Alarm clock SVG, 600px tall, gradient metallic body, ringing bells, stress lines",
+      "props": ["tape-bottom-right"],
+      "tornNote": false,
+      "oversizedLetter": "C",
+      "redStrings": 2,
+      "camera": { "type": "zoom-in", "intensity": "subtle" }
+    },
+    {
+      "id": "S3",
+      "label": "Solution — Simple Meditation",
+      "frames": [96, 144],
+      "keyword": "5 MINUTES",
+      "connector": "only takes",
+      "hero": "meditation-figure",
+      "heroDesc": "Meditation silhouette with zen circle, 650px tall, gradient warm tones",
+      "props": ["clip-top-right"],
+      "tornNote": false,
+      "oversizedLetter": "Z",
+      "redStrings": 1,
+      "camera": { "type": "slow-zoom", "intensity": "gentle" }
+    }
+  ]
+}

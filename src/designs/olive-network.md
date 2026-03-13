@@ -190,3 +190,44 @@ Total duration: ~550 frames (~23s) + 24f black reset = ~574 frames
 - Do not use parallax or camera shake — static camera is intentional
 - Do not mix more than 2 fonts or introduce a third text color
 - Keep bar chart data meaningful (unlike the source's arbitrary 9%)
+
+---
+
+## Workflow Metadata (BIBLE compliance)
+
+| Field | Value | Why |
+|-------|-------|-----|
+| `alignment` | `center` | Source video centers all content. No left-aligned text at x=180. |
+| `transitionStyle` | `overlap-clean` | Source uses hard cuts (1-2 frames). NO blob transitions. Use camera blur overlap only. |
+| `decorationDensity` | `minimal` | Source has massive negative space. The olive gradient IS the decoration. |
+| `textLayout` | `lower-third` | Text sits below visuals, but CLOSE (gap ≤ 200px from visual). |
+| `visualTextGap` | `≤ 200px` | Visual and text form one cohesive block, centered vertically on screen. |
+| `textShadow` | `2px 3px 6px rgba(0,0,0,0.5)` | Exact shadow from source. Apply to ALL headline+body text. |
+| `cameraOpenStyle` | `gradient-first` | Frame 0-2 = pure olive gradient visible, content fades in from frame 2. |
+
+---
+
+## Signature Elements Checklist (OBLIGATOIRE — BIBLE rule 27)
+
+Every animation using this template MUST include at least 4 of these 5 elements:
+
+1. **Orange/white two-tone text** — Key words in `#e8a012`, supporting in `#ffffff`, same size. EVERY scene.
+2. **Horizontal underline rule** — 2px white `scaleX` wipe. At least 2 scenes.
+3. **Vertical accent line** — 2px white `scaleY` draw, left of text block. At least 1 scene.
+4. **Concentric circle badge** — Outer white stroke + inner `#4a9edb` fill, elastic scale. At least 1 scene.
+5. **Hub-and-spoke network** — Central hub + radial icons + orthogonal connectors. Final scene preferred.
+
+---
+
+## Layout Variation Guide (BIBLE rule 33)
+
+Each video MUST use 3 DIFFERENT layouts across its 3 scenes. Recommended combos:
+
+| Combo | S1 | S2 | S3 |
+|-------|----|----|-----|
+| A | hero-top + text-bottom | full-bleed stat (giant counter) | network full-canvas |
+| B | split (icon-left + text-right) | hero-top + text-bottom | text-over-visual |
+| C | text-over-visual | network full-canvas | full-bleed stat |
+| D | full-bleed stat | split horizontal | hero-top + text-bottom |
+
+Never repeat the same layout in consecutive scenes.

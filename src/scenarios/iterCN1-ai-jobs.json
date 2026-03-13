@@ -1,0 +1,74 @@
+{
+  "id": "iterCN1-ai-jobs",
+  "template": "crypto-narrator",
+  "duration": 6,
+  "fps": 24,
+  "totalFrames": 144,
+  "script": "AI is replacing millions of jobs — and nobody is ready",
+  "scenes": [
+    {
+      "id": "S1-mystery-opener",
+      "type": "mystery-opener",
+      "start": 0,
+      "end": 56,
+      "duration": 56,
+      "text": {
+        "words": ["AI is", "replacing", "millions", "of jobs"],
+        "emphasis": ["replacing", "millions"]
+      },
+      "visuals": {
+        "hero": "silhouette-figure + blue-globe",
+        "description": "Dark silhouette with glowing eyes behind luminous blue globe. Globe rotates slowly. Silhouette represents anonymous tech power.",
+        "globe": { "size": 700, "position": "lower-center" },
+        "silhouette": { "position": "center-upper", "height": 550 }
+      },
+      "camera": "slow push-in scale 1.0→1.03",
+      "threadElement": "globe grows slightly across scenes (700→750→800)"
+    },
+    {
+      "id": "S2-mascot-data",
+      "type": "character-scene",
+      "start": 52,
+      "end": 100,
+      "duration": 48,
+      "text": {
+        "words": ["and", "nobody", "is", "ready"],
+        "emphasis": ["nobody", "ready"]
+      },
+      "visuals": {
+        "hero": "blue-mascot + coin-stacks",
+        "description": "Blue mascot character with worried expression. Gold coin stacks represent job market value crumbling. Stacks grow then one topples.",
+        "mascot": { "size": 200, "position": "center", "expression": "worried" },
+        "coinStacks": [
+          { "x": 280, "height": 200 },
+          { "x": 500, "height": 260 },
+          { "x": 720, "height": 140 }
+        ]
+      },
+      "camera": "static centered, mascot breathing",
+      "threadElement": "globe from S1 visible in background at 0.3 opacity"
+    },
+    {
+      "id": "S3-statement",
+      "type": "bold-statement",
+      "start": 96,
+      "end": 144,
+      "duration": 48,
+      "text": {
+        "lines": ["The future", "belongs to", "those who", "adapt."],
+        "accentLine": 3
+      },
+      "visuals": {
+        "hero": "none — text-only with atmospheric effects",
+        "lightRain": true
+      },
+      "camera": "subtle zoom 1.0→1.015",
+      "threadElement": "globe glow pulse visible behind text"
+    }
+  ],
+  "continuity": {
+    "threadElement": "Blue globe persists S1→S2 (bg)→S3 (glow only), growing subtly",
+    "colorThread": "Blue glow intensifies across scenes",
+    "transitions": "4-frame overlap between scenes, blur+scale exit"
+  }
+}

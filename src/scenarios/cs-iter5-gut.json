@@ -1,0 +1,65 @@
+{
+  "id": "CsIter5Gut",
+  "title": "Gut Bacteria Shape Your Mood",
+  "design": "clinical-scan",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Gut-Brain title",
+      "start": 0,
+      "end": 48,
+      "bg": "#d8ece6",
+      "elements": [
+        { "type": "ai-image", "description": "3D brain side profile, desaturated grey, clinical", "position": { "x": 650, "y": 480 }, "size": { "w": 600, "h": 600 }, "zLayer": 2 },
+        { "type": "text", "content": "your", "font": { "family": "Inter", "weight": 600, "size": 36, "style": "italic" }, "color": "#1a2a2a", "position": { "x": 180, "y": 720 }, "animation": { "technique": "SplitReveal", "delay": 6 } },
+        { "type": "text", "content": "Gut", "font": { "family": "Inter", "weight": 900, "size": 110, "style": "italic" }, "color": "#1a2a2a", "position": { "x": 180, "y": 770 }, "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 8 } }
+      ],
+      "camera": { "type": "slow-push", "zoom": { "from": 1.0, "to": 1.05 } }
+    },
+    {
+      "id": "S2",
+      "label": "Bacteria detail - scan with bullets",
+      "start": 44,
+      "end": 100,
+      "bg": "#d8ece6",
+      "elements": [
+        { "type": "ai-image", "description": "Brain right side with gut-brain axis highlighted", "position": { "x": 720, "y": 480 }, "size": { "w": 560, "h": 560 }, "zLayer": 2 },
+        { "type": "text", "content": "shapes mood", "font": { "family": "Inter", "weight": 700, "size": 48, "style": "italic" }, "color": "#2ee8a5", "position": { "x": 180, "y": 550 }, "animation": { "technique": "SplitReveal", "delay": 4 } },
+        { "type": "text", "content": "> produces serotonin", "style": "bullet", "delay": 12 },
+        { "type": "text", "content": "> signals via vagus", "style": "bullet", "delay": 26 },
+        { "type": "text", "content": "> alters emotions", "style": "bullet", "delay": 40 }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Closing - balance",
+      "start": 96,
+      "end": 144,
+      "bg": "#d8ece6",
+      "elements": [
+        { "type": "ai-image", "description": "Brain centered", "position": { "x": 540, "y": 480 }, "size": { "w": 620, "h": 620 }, "zLayer": 2 },
+        { "type": "text", "content": "balance", "font": { "family": "Inter", "weight": 900, "size": 110, "style": "italic" }, "color": "#2ee8a5", "position": { "x": 180, "y": 1350 }, "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 6 } },
+        { "type": "text", "content": "starts in your gut.", "font": { "family": "Inter", "weight": 400, "size": 28, "style": "italic" }, "color": "#1a2a2a", "position": { "x": 180, "y": 1490 }, "animation": { "technique": "Typewriter", "delay": 14 } }
+      ]
+    }
+  ],
+  "improvements_applied": [
+    "CS-ITER1: Better SVG brain (30+ control points, radial gradients, sulci detail)",
+    "CS-ITER1: Glow blend mode (screen layer above hero for colorization)",
+    "CS-ITER1: Scene crossfade opacity (no double display)",
+    "CS-ITER1: Reduced effect intensities for light template",
+    "CS-ITER1: Organic flowing curves via noise2D",
+    "CS-ITER2: Hero vertical centering Y=450-550",
+    "CS-ITER2: Concept label z-index above hero",
+    "CS-ITER2: Bullet > prefix accent color fontWeight 700",
+    "CS-ITER3: Concept label timing 4+ frames before first bullet",
+    "CS-ITER3: Glow fill intensity opacity 0.5-0.7",
+    "CS-ITER3: Flowing curves strokeWidth 2.5-3px",
+    "CS-ITER4: Hero breathing amplitude minimum 5px",
+    "CS-ITER4: Glow pulse opacity baseline 0.7 not 0.6"
+  ]
+}

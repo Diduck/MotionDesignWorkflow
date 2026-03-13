@@ -1,0 +1,91 @@
+{
+  "id": "MBLoop3Compound",
+  "title": "Compound Interest Is Boring Until It's Not",
+  "design": "mono-blob",
+  "fps": 24,
+  "durationFrames": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — Illustration first (VARY: no text lead)",
+      "start": 0,
+      "end": 36,
+      "layout": "hero-center-with-lower-text",
+      "elements": [
+        { "type": "vectorIllustration", "id": "coinStack", "desc": "Stack of 5 coins, flat black silhouette, slight 3D isometric tilt. Top coin tilted at angle.", "position": { "x": 540, "y": 550 }, "size": 450, "z": 2, "entry": "scale-up from center, snappy spring" },
+        { "type": "dashedSelectionBox", "w": 600, "h": 120, "position": { "x": 540, "y": 1150 }, "z": 2, "entry": "border draw 12f then text type", "content": "1% daily" },
+        { "type": "stackedText", "words": [{"t": "sounds", "kw": false}, {"t": "BORING", "kw": true, "size": 96}], "position": { "x": 540, "y": 1350 }, "z": 3, "entry": "WordCascadeReveal stagger 4f" },
+        { "type": "organicBlob", "size": 220, "position": { "x": -30, "y": 300 }, "z": 0, "blur": 20 },
+        { "type": "dotGridCircle", "diameter": 350, "position": { "x": 540, "y": 550 }, "z": 1, "opacity": 0.18 },
+        { "type": "organicBlob", "size": 180, "position": { "x": 980, "y": 1600 }, "z": 4, "blur": 16 }
+      ],
+      "camera": { "open": "scale 1.06→1, blur 3→0, 4f", "wander": "±3px X, ±2px Y", "exit": "ContentExitUp at f28" },
+      "thread": { "element": "coinStack grows across scenes: 5 coins → 8 → 15 → overflow" }
+    },
+    {
+      "id": "S2",
+      "label": "Math reveal — Split layout (VARY: text LEFT, element RIGHT)",
+      "start": 32,
+      "end": 72,
+      "layout": "split-horizontal",
+      "elements": [
+        { "type": "stackedText", "words": [{"t": "365 days", "kw": false, "size": 44}, {"t": "later", "kw": false, "size": 40}, {"t": "=", "kw": false, "size": 56}, {"t": "3,778%", "kw": true, "size": 104}], "position": { "x": 300, "y": 700 }, "z": 3, "entry": "WordCascadeReveal from LEFT (translateX -200→0)" },
+        { "type": "vectorIllustration", "id": "graphUp", "desc": "Simple upward curve graph, thick 14px stroke, ending with sharp uptick at right. No axes labels.", "position": { "x": 750, "y": 750 }, "size": 400, "z": 2, "entry": "CurvePathDraw 20f" },
+        { "type": "fineLineGrid", "w": 500, "h": 600, "position": { "x": 500, "y": 500 }, "z": 0, "opacity": 0.10 },
+        { "type": "organicBlob", "size": 280, "position": { "x": 950, "y": -60 }, "z": 4, "blur": 22 },
+        { "type": "bezierCurveStroke", "y1": 1300, "y2": 1250, "z": 1, "entry": "draw-on 20f" },
+        { "type": "stackedText", "words": [{"t": "not", "kw": false, "size": 36}, {"t": "magic", "kw": false, "size": 36}, {"t": "MATH", "kw": true, "size": 72}], "position": { "x": 540, "y": 1400 }, "z": 3, "entry": "WordCascadeReveal delayed 16f" }
+      ],
+      "camera": { "open": "swing-in from right, 3f", "wander": "±3px", "exit": "fade+blur at f64" }
+    },
+    {
+      "id": "S3",
+      "label": "Contrast — Full-bleed text (VARY: big text centered, no illustration)",
+      "start": 68,
+      "end": 108,
+      "layout": "full-bleed-text-stack",
+      "elements": [
+        { "type": "stackedText", "words": [{"t": "Most people", "kw": false, "size": 48}, {"t": "QUIT", "kw": true, "size": 120}, {"t": "at month", "kw": false, "size": 44}, {"t": "THREE", "kw": true, "size": 96}], "position": { "x": 540, "y": 650 }, "z": 3, "entry": "WordCascadeReveal, 'QUIT' enters with screen shake" },
+        { "type": "dotGridCircle", "diameter": 500, "position": { "x": 540, "y": 850 }, "z": 1, "opacity": 0.18 },
+        { "type": "organicBlob", "size": 300, "position": { "x": -80, "y": 900 }, "z": 0, "blur": 25 },
+        { "type": "organicBlob", "size": 200, "position": { "x": 980, "y": 200 }, "z": 4, "blur": 18 },
+        { "type": "dashedSelectionBox", "w": 380, "h": 100, "position": { "x": 540, "y": 1350 }, "z": 2, "entry": "DashedBoxTypeIn at f16", "content": "week 12" },
+        { "type": "fineLineGrid", "w": 400, "h": 300, "position": { "x": 100, "y": 1500 }, "z": 0, "opacity": 0.08 }
+      ],
+      "camera": { "open": "drop-in from top, scale 1.08→1", "wander": "±3px", "exit": "ContentExitUp at f100" }
+    },
+    {
+      "id": "S4",
+      "label": "Payoff — Illustration overflow (VARY: bottom-heavy, text on top)",
+      "start": 104,
+      "end": 144,
+      "layout": "text-top-illustration-bottom",
+      "elements": [
+        { "type": "stackedText", "words": [{"t": "Year five", "kw": false, "size": 40}, {"t": "you're", "kw": false, "size": 36}, {"t": "UNRECOGNIZABLE", "kw": true, "size": 72}], "position": { "x": 540, "y": 400 }, "z": 3, "entry": "WordCascadeReveal" },
+        { "type": "vectorIllustration", "id": "coinOverflow", "desc": "Overflowing pile of coins spilling from a container, flat black silhouette, coins scattered at various angles. Some coins mid-air.", "position": { "x": 540, "y": 1100 }, "size": 600, "z": 2, "entry": "FigureStaggerEntry — coins appear one by one from center" },
+        { "type": "bezierCurveStroke", "y1": 850, "y2": 900, "z": 1, "entry": "draw-on 20f, acts as divider between text and illustration" },
+        { "type": "organicBlob", "size": 250, "position": { "x": 540, "y": 1800 }, "z": 0, "blur": 22 },
+        { "type": "dotGridCircle", "diameter": 400, "position": { "x": 540, "y": 1100 }, "z": 1, "opacity": 0.16 },
+        { "type": "organicBlob", "size": 160, "position": { "x": -50, "y": -40 }, "z": 4, "blur": 15 }
+      ],
+      "camera": { "open": "scale 1.05→1, blur 3→0", "wander": "±3px", "exit": "blur out 4px over 10f" },
+      "thread": { "element": "coinStack thread: coins now overflowing — visual payoff of S1's modest stack" }
+    }
+  ],
+  "thread": {
+    "description": "Coin stack evolves: 5 neat coins (S1) → graph rising (S2) → nothing/contrast (S3) → overflow (S4)",
+    "type": "object-transformation"
+  },
+  "effects": {
+    "Grain": { "opacity": 0.03 },
+    "Vignette": { "opacity": 0.12 },
+    "EdgeBlur": { "intensity": 15 },
+    "Dots": { "color": "#c8c8c8", "count": 10 },
+    "Bokeh": { "count": 4, "color": "#888888" },
+    "Ghost": { "text": "COMPOUND", "fontSize": 160, "opacity": 0.02, "x": -60, "y": 400 },
+    "LightLeak": "DISABLED per template",
+    "ScanLineFlash": "DISABLED per template",
+    "ChromaticAberration": "KEYWORD-ONLY on QUIT and UNRECOGNIZABLE"
+  },
+  "notes": "ITER3 improvements: varied layouts (hero-center, split, full-bleed, text-top), ghost reduced to 160px/0.02, no LightLeak/ScanLineFlash, content fills vertical space, text entries from different directions"
+}

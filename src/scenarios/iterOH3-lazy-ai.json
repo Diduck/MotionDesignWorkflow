@@ -1,0 +1,108 @@
+{
+  "id": "IterOH3LazyAi",
+  "template": "outreach-hud",
+  "duration": 144,
+  "fps": 24,
+  "dimensions": { "w": 1080, "h": 1920 },
+  "script": "AI won't replace you. Lazy work will.",
+  "threadElement": {
+    "type": "counter",
+    "label": "EFFORT",
+    "unit": "%",
+    "positions": { "S1": "12%", "S2": "47%", "S3": "99%" },
+    "zone": "top-center",
+    "y": 130,
+    "font": "JetBrains Mono",
+    "fontSize": 28,
+    "adaptColor": true
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — Red swoosh reveal",
+      "range": [0, 48],
+      "signatureElements": ["swoosh", "bokeh", "HUD"],
+      "textAnimation": "SplitReveal",
+      "textZone": "HAUTE",
+      "camera": { "open": "zoom-out 1.5→1", "during": "wander", "exit": "blur-out" },
+      "layers": {
+        "Z0": { "ghost": "LAZY", "ghostFs": 380, "ghostX": -80, "ghostY": 200 },
+        "Z1": { "swoosh": true, "swooshStart": 4, "swooshDuration": 18, "dots": 10 },
+        "Z2": { "bokehDots": 3, "bokehColor": "#cc8833" },
+        "Z3": {
+          "text": [
+            { "content": "AI", "y": 500, "fontSize": 200, "weight": 900, "color": "#f4f0ea", "delay": 0, "animation": "SplitReveal" },
+            { "content": "won't replace", "y": 700, "fontSize": 56, "weight": 400, "color": "#a0a0a0", "delay": 6, "animation": "SplitReveal" },
+            { "content": "you.", "y": 790, "fontSize": 180, "weight": 900, "color": "#e04428", "delay": 10, "animation": "KineticLine", "chromatic": true }
+          ]
+        },
+        "Z4": { "HUD": true, "scanLines": true }
+      }
+    },
+    {
+      "id": "S2",
+      "label": "Build — Palette inversion + circle mask AI brain",
+      "range": [44, 96],
+      "signatureElements": ["circleMask", "paletteInversion", "HUD"],
+      "textAnimation": "TextScramble",
+      "textZone": "BASSE",
+      "camera": { "open": "lateral-slide -40→0", "during": "wander + slow-zoom", "exit": "blur-out" },
+      "paletteInversion": { "startFrame": 6, "duration": 12 },
+      "layers": {
+        "Z0": { "ghost": "WORK", "ghostFs": 400, "ghostX": -40, "ghostY": 280, "adaptColor": true },
+        "Z1": { "dots": 8, "adaptColor": true },
+        "Z2": {
+          "circleMask": {
+            "centerX": 540, "centerY": 650, "maxDiameter": 520,
+            "springType": "elastic", "delay": 8,
+            "content": "aiMockup",
+            "mockupElements": [
+              { "icon": "brain", "label": "GPT-5", "delay": 14 },
+              { "icon": "code", "label": "COPILOT", "delay": 20 },
+              { "icon": "image", "label": "MIDJOURNEY", "delay": 26 }
+            ]
+          }
+        },
+        "Z3": {
+          "text": [
+            { "content": "lazy work", "y": 1300, "fontSize": 140, "weight": 900, "color": "SYNC_WITH_BG", "delay": 16, "animation": "TextScramble", "chromatic": true },
+            { "content": "will.", "y": 1460, "fontSize": 160, "weight": 900, "color": "#e04428", "delay": 22, "animation": "KineticLine" },
+            { "content": "no tool fixes bad habits.", "y": 1600, "fontSize": 26, "weight": 400, "color": "#555555", "delay": 30, "animation": "Typewriter", "font": "JetBrains Mono" }
+          ],
+          "textColorSync": "interpolateColors with bg — ITER-OH2 rule"
+        },
+        "Z4": { "HUD": true, "bokeh": { "n": 4, "adaptColor": true } }
+      }
+    },
+    {
+      "id": "S3",
+      "label": "Payoff — Chat bubbles + cursor rain CTA",
+      "range": [92, 144],
+      "signatureElements": ["chatBubbles", "cursors", "HUD"],
+      "textAnimation": "CharStagger",
+      "textZone": "MÉDIANE",
+      "camera": { "open": "drop-in top→center", "during": "wander", "exit": "gentle-fade" },
+      "bgPhase": "light",
+      "layers": {
+        "Z0": { "ghost": "GRIND", "ghostFs": 350, "ghostX": -60, "ghostY": 250, "color": "rgba(26,26,26,0.04)" },
+        "Z1": { "dots": 8, "color": "rgba(26,26,26,0.08)" },
+        "Z2": {
+          "chatBubbles": [
+            { "text": "I used AI for everything", "color": "#00c8ff", "delay": 8 },
+            { "text": "Still got fired...", "color": "#4488cc", "delay": 16 },
+            { "text": "Turns out AI can't fix lazy", "color": "#e04428", "delay": 24 }
+          ],
+          "cursors": { "count": 4, "size": [80, 100], "startDelay": 4, "drift": "downward" }
+        },
+        "Z3": {
+          "text": [
+            { "content": "DO THE WORK.", "y": 900, "fontSize": 150, "weight": 900, "color": "#1a1a1a", "delay": 14, "animation": "CharStagger" },
+            { "content": "AI is a tool, not a shortcut.", "y": 1080, "fontSize": 40, "weight": 400, "color": "#555555", "delay": 24, "animation": "SplitReveal" }
+          ]
+        },
+        "Z4": { "HUD": { "opacity": 0.08 }, "bokeh": { "n": 3, "color": "#1a1a1a" } }
+      },
+      "exitReadability": "text exits faster than bg (4f vs 8f) — ITER-OH2 rule"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "id": "IterCN4NasaPhone",
+  "design": "crypto-narrator",
+  "duration": 6,
+  "fps": 24,
+  "totalFrames": 144,
+  "script": "Your phone has more power than NASA's 1969 computers.",
+  "scenes": [
+    {
+      "id": "S1",
+      "type": "mystery-opener",
+      "label": "Globe + Silhouette Opener",
+      "startFrame": 0,
+      "endFrame": 54,
+      "duration": "2.25s",
+      "text": {
+        "words": ["Your", "phone", "has", "more", "POWER"],
+        "emphasis": ["POWER"],
+        "position": "top-third",
+        "y": 180
+      },
+      "elements": [
+        {
+          "id": "globe",
+          "type": "blue-globe",
+          "size": "diameter 650px",
+          "position": "center-bottom, y=750",
+          "animation": "rotateY continuous, glow pulse",
+          "delay": 0,
+          "note": "BRIGHT BLUE hero — visible from frame 0 even through blur (CN3 fix)"
+        },
+        {
+          "id": "silhouette",
+          "type": "silhouette-figure",
+          "size": "520x950px",
+          "position": "center, y=200",
+          "animation": "fade in over 6f, edge glow",
+          "delay": 1
+        }
+      ],
+      "camera": "slow push-in scale 1.0→1.03",
+      "atmosphere": "radial blue glow behind globe, light rain streaks"
+    },
+    {
+      "id": "S2",
+      "type": "chart-card",
+      "label": "Computing Power Chart",
+      "startFrame": 54,
+      "endFrame": 102,
+      "duration": "2s",
+      "text": {
+        "words": ["than", "NASA's", "1969"],
+        "emphasis": ["NASA's", "1969"],
+        "position": "top-third",
+        "y": 140
+      },
+      "elements": [
+        {
+          "id": "chart",
+          "type": "data-chart-card",
+          "size": "860x440px",
+          "position": "center, y=450",
+          "animation": "PerspectiveTilt entry, curve traces L-to-R",
+          "delay": 1,
+          "content": {
+            "label": "COMPUTING POWER",
+            "curveType": "exponential",
+            "icon": "rocket",
+            "counter": { "from": 1, "to": 100000, "suffix": "x", "prefix": "" }
+          }
+        },
+        {
+          "id": "reflection",
+          "type": "card-reflection",
+          "animation": "scaleY(-1), opacity 0.2, mask gradient"
+        }
+      ],
+      "camera": "static with subtle float",
+      "atmosphere": "blue glow behind card"
+    },
+    {
+      "id": "S3",
+      "type": "bold-statement",
+      "label": "Computers Statement",
+      "startFrame": 102,
+      "endFrame": 144,
+      "duration": "1.75s",
+      "text": {
+        "words": ["COMPUTERS"],
+        "emphasis": ["COMPUTERS"],
+        "position": "center",
+        "y": 800,
+        "size": "72px",
+        "ghostWord": "POWER",
+        "ghostSize": "320px"
+      },
+      "elements": [],
+      "camera": "very subtle zoom 1.0→1.015",
+      "atmosphere": "radial glow 500px behind text, light rain, ghost word, bokeh dots"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "IterLI2Network",
+  "design": "leather-iris",
+  "script": "Your network is your net worth",
+  "duration_frames": 144,
+  "fps": 24,
+  "duration_seconds": 6,
+  "thread_element": {
+    "type": "EyeIcon",
+    "description": "Eye opens progressively S1→S3, grows in size. Laser beam in S3.",
+    "z_index": 15
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "label": "dark-network-hook",
+      "frames": [0, 48],
+      "polarity": "DARK",
+      "visual_coverage": "70%",
+      "z_layers": {
+        "Z0": "Ghost 'NET' 350px + leather texture + red ambient glow filling BASSE",
+        "Z1": "5 question marks (varied sizes 140-220px, scattered all 3 bands) + horizontal decorative line y=1550",
+        "Z2": "EyeIcon 300px at (540,350) thin-slit→half-open + red dot constellation around eye",
+        "Z3": "Text: 'your' 50px white y=900 | 'network' 160px red SLAM y=960 | 'is' 50px white y=1140",
+        "Z4": "6 bokeh circles red-tinted + 12 floating dots"
+      }
+    },
+    {
+      "id": 2,
+      "label": "light-net-worth",
+      "frames": [48, 96],
+      "polarity": "LIGHT",
+      "visual_coverage": "65%",
+      "z_layers": {
+        "Z0": "Ghost 'WORTH' faint + subtle dot grid pattern (40px gap, opacity 0.05)",
+        "Z1": "2 asterisks (top-right CW, bottom-left CCW) + thin horizontal rule y=1500 + diagonal line accent",
+        "Z2": "EyeIcon 280px at (540,300) half-open",
+        "Z3": "Text: 'your' 50px dark y=800 | 'net worth' 150px red SLAM y=860",
+        "Z4": "4 bokeh dark-tinted + 8 dots"
+      }
+    },
+    {
+      "id": 3,
+      "label": "dark-apex-beam",
+      "frames": [96, 144],
+      "polarity": "DARK",
+      "visual_coverage": "75%",
+      "z_layers": {
+        "Z0": "Ghost 'CONNECT' 350px + leather texture + intense red glow ambient in BASSE",
+        "Z1": "4 question marks + 6 red dot array arc + horizontal deco line y=1600",
+        "Z2": "EyeIcon 380px fully open at (540,300) + LaserBeam extending down + red glow halo",
+        "Z3": "Text: 'build yours' typewriter 50px white y=1100 | 'now' 170px red SLAM y=1170",
+        "Z4": "6 bokeh + 15 dots + scan line flash"
+      }
+    }
+  ]
+}

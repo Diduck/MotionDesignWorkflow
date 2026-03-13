@@ -1,0 +1,72 @@
+{
+  "id": "VtIter6Imposter",
+  "design": "velvet-throne",
+  "fps": 24,
+  "durationFrames": 144,
+  "durationSec": 6,
+  "hook": "Everyone thinks you have it figured out. You don't.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Pedestal",
+      "frames": [0, 47],
+      "composition": "centré-monumental",
+      "caption": {
+        "text": "They think you\nhave it figured out",
+        "position": { "x": 86, "y": 250 },
+        "enterType": "opacity-fade",
+        "charGap": 0
+      },
+      "illustration": {
+        "subject": "Figure standing tall on a crumbling pedestal. The pedestal has visible cracks. The figure stands proud but the base is falling apart under them.",
+        "prop": "Large crumbling pedestal (height 600px) with crack lines, pieces falling off edges",
+        "grounding": "Pedestal base sits on wide platform with shadow"
+      },
+      "background": {
+        "gradient": "3-layer: ambient glow + figure backlight + bottom darkening",
+        "backlight": "radialGradient centered on figure, #4a1a6b, radius 150%"
+      },
+      "transition": { "type": "zoom-pan-dolly", "scaleTo": 2.5, "panX": -400, "frames": [38, 47] }
+    },
+    {
+      "id": "S2",
+      "label": "Mirror",
+      "frames": [48, 95],
+      "composition": "figure-objet-derriere",
+      "caption": {
+        "text": "The mirror knows",
+        "position": { "x": 86, "y": 300 },
+        "enterType": "opacity-fade",
+        "charGap": 0
+      },
+      "illustration": {
+        "subject": "Figure standing in front of a giant ornate mirror. The reflection shows a smaller, crouched, diminished version of themselves. The real figure stands upright but the reflection reveals the truth.",
+        "prop": "Giant ornate mirror frame (height 950px) with decorative top arc, the reflection inside shows a smaller hunched figure",
+        "grounding": "Mirror frame base provides floor line"
+      },
+      "transition": { "type": "zoom-pan-dolly", "scaleTo": 2.2, "panX": -300, "frames": [86, 95] }
+    },
+    {
+      "id": "S3",
+      "label": "Mask",
+      "frames": [96, 143],
+      "composition": "tiers-gauche",
+      "caption": {
+        "text": "Drop the mask.\nOwn your story.",
+        "position": { "x": 550, "y": 300 },
+        "enterType": "opacity-fade",
+        "charGap": 0
+      },
+      "illustration": {
+        "subject": "Figure holding a theatrical mask away from their face, letting it fall. The mask is the confident persona. The real face (silhouette) is revealed. Small light rays emanate from the unmasked face.",
+        "prop": "Large theatrical mask (height 300px) falling/floating away from the figure, with subtle light rays from the figure's revealed face",
+        "grounding": "Figure stands on subtle platform, mask shadow below"
+      },
+      "transition": { "type": "zoom-pan-dolly", "scaleTo": 2.0, "panX": -200, "frames": [134, 143] }
+    }
+  ],
+  "threadElement": {
+    "name": "crack-to-light",
+    "description": "S1: cracks in the pedestal (weakness hidden). S2: cracks visible in the mirror reflection. S3: cracks transform into rays of light emanating from the real face — vulnerability becomes strength."
+  }
+}

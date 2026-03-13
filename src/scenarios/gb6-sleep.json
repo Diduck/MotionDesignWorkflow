@@ -1,0 +1,69 @@
+{
+  "id": "GB6Sleep",
+  "template": "grid-burst",
+  "fps": 24,
+  "durationInFrames": 144,
+  "resolution": [1080, 1920],
+  "hook": "Sleep isn't lazy. Your brain is rebuilding. Every hour you skip costs IQ points.",
+  "palette": {
+    "bg": "#f5f2ee",
+    "bgAlt": "#8b1a2b",
+    "primary": "#a8192e",
+    "txDark": "#2d2d2d",
+    "txLight": "#6b6560",
+    "txOnDark": "#f4f0ea",
+    "gridLine": "#d0ccc6",
+    "gridLineInv": "#7a1525"
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "frames": [0, 48],
+      "bg": "light",
+      "text": "Sleep isn't lazy.",
+      "hero": {
+        "type": "pillow-bed-svg",
+        "size": [400, 350],
+        "position": { "x": "center-right", "y": 650 },
+        "overlapsGrid": true
+      },
+      "accent": {
+        "type": "moon-stars-icon",
+        "position": { "y": 1450 }
+      },
+      "starBurst": ["top-right"]
+    },
+    {
+      "id": "S2",
+      "frames": [48, 96],
+      "bg": "inverted-maroon",
+      "text": "Your brain is rebuilding.",
+      "hero": {
+        "type": "brain-neural-svg",
+        "size": [280, 280],
+        "position": { "x": "right", "y": 340 }
+      },
+      "accent": {
+        "type": "gear-cog-icon",
+        "position": { "y": 1450 }
+      },
+      "starBursts": ["top-left", "bottom-right"]
+    },
+    {
+      "id": "S3",
+      "frames": [96, 144],
+      "bg": "light",
+      "text": "Every hour you skip costs IQ points.",
+      "hero": {
+        "type": "hourglass-svg",
+        "size": [350, 450],
+        "position": { "x": "center-right", "y": 600 },
+        "overlapsGrid": true
+      },
+      "accent": {
+        "type": "descending-numbers"
+      },
+      "starBurst": ["bottom-left"]
+    }
+  ]
+}

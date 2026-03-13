@@ -1,0 +1,219 @@
+{
+  "id": "PrIter4Email",
+  "title": "Email Marketing — Write for ONE Person",
+  "design": "pitch-reel",
+  "duration": 144,
+  "fps": 24,
+  "resolution": { "width": 1080, "height": 1920 },
+  "textLayout": "center-hero",
+  "decorationDensity": "minimal",
+
+  "script": "Your emails are getting ignored. Because you write for everyone. Write for ONE person. Watch your open rates explode.",
+
+  "palette": {
+    "bg_light": "#f2ede6",
+    "bg_dark": "#0a0a0a",
+    "accent": "#e02020",
+    "white": "#ffffff",
+    "tx_dark": "#1a1a1a",
+    "subtle": "#c0bcb6",
+    "ghost_pink": "#f5c8c8",
+    "red_glow": "rgba(224,32,32,0.3)"
+  },
+
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook-ignored",
+      "type": "Hook-Text",
+      "background": "LIGHT",
+      "frameRange": [0, 48],
+      "notes": "Open hard — cream scene. 'IGNORED' slams in last, anchoring the problem. Blobs frame the word-stack from top-right and bottom-left.",
+      "text": {
+        "words": ["Your", "emails", "are", "getting", "IGNORED"],
+        "accentWord": "IGNORED",
+        "accentColor": "#e02020",
+        "layout": "word-per-line-centered",
+        "typography": {
+          "supportingWords": { "size": 80, "weight": 700, "color": "#1a1a1a", "letterSpacing": "-0.02em" },
+          "accentWord":      { "size": 150, "weight": 900, "color": "#e02020", "letterSpacing": "-0.03em" }
+        }
+      },
+      "ghost": {
+        "word": "INBOX",
+        "size": 340,
+        "opacity": 0.04,
+        "color": "#1a1a1a",
+        "position": "center-screen",
+        "layer": "Z0"
+      },
+      "visual": {
+        "type": "organic-blobs",
+        "blobs": [
+          { "position": "top-right",   "size": 520, "offscreen": "40%", "color": "#000000", "blur": "2px" },
+          { "position": "bottom-left", "size": 460, "offscreen": "35%", "color": "#000000", "blur": "2px" },
+          { "position": "top-left",    "size": 300, "offscreen": "50%", "color": "#1a1a1a", "blur": "3px" }
+        ]
+      },
+      "animations": {
+        "blobEntry":    "shift into position via noise2D, f 0-3",
+        "textReveal":   "CharStagger word-by-word from=bottom snappy, stagger 4f each, f 2-14",
+        "accentReveal": "SplitReveal slam-scale 2x→1x slam spring, f 14-21",
+        "accentGhost":  "color-reveal ghost-pink→signal-red gentle, f 10-22",
+        "blobIdle":     "noise2D modulates 2-3 control points ±5px continuous",
+        "punchZoom":    "scale 1.0→1.05 last 3f before cut (f 45-48)",
+        "transition":   "hard-cut at f 48"
+      },
+      "zLayers": {
+        "Z0": "Ghost 'INBOX' 340px #1a1a1a opacity 0.04",
+        "Z1": "Grain texture opacity 0.04 — cream warmth",
+        "Z2": "3 organic black blobs at edges, partially offscreen",
+        "Z3": "word-stack centered: Your / emails / are / getting / IGNORED — text anchored",
+        "Z4": "Bokeh 4 cream circles scattered, blur 6px, opacity 0.15"
+      },
+      "effects": {
+        "grain": { "opacity": 0.04, "size": "1px", "animated": false }
+      }
+    },
+
+    {
+      "id": 2,
+      "name": "dark-everyone",
+      "type": "Dark-Minimal",
+      "background": "DARK",
+      "frameRange": [48, 96],
+      "notes": "Dark accusation scene. 'EVERYONE' detonates with red glow backlight. Cream blobs on dark bg for contrast. Ghost text provides texture without competing.",
+      "text": {
+        "words": ["Because", "you", "write", "for", "EVERYONE"],
+        "accentWord": "EVERYONE",
+        "accentColor": "#e02020",
+        "layout": "word-per-line-centered",
+        "typography": {
+          "supportingWords": { "size": 75, "weight": 700, "color": "#ffffff", "letterSpacing": "-0.02em" },
+          "accentWord":      { "size": 140, "weight": 900, "color": "#e02020", "letterSpacing": "-0.03em" }
+        }
+      },
+      "ghost": {
+        "word": "NOBODY",
+        "size": 320,
+        "opacity": 0.12,
+        "color": "#ffffff",
+        "position": "center-screen",
+        "layer": "Z0"
+      },
+      "visual": {
+        "type": "organic-blobs",
+        "blobs": [
+          { "position": "bottom-right", "size": 580, "offscreen": "45%", "color": "#3a3a3a", "blur": "2px" },
+          { "position": "top-left",     "size": 420, "offscreen": "40%", "color": "#3a3a3a", "blur": "2px" }
+        ]
+      },
+      "animations": {
+        "blobEntry":    "shift into position via noise2D, f 0-3 (local)",
+        "textReveal":   "CharStagger word-by-word from=bottom snappy, stagger 4f each, f 2-18",
+        "accentReveal": "SplitReveal slam-scale 2x→1x slam spring + color-reveal ghost-pink→signal-red, f 18-26",
+        "redBackglow":  "radial-gradient rgba(224,32,32,0.3) radius 0→120px linear, f 15-23",
+        "blobIdle":     "noise2D modulates ±5px continuous",
+        "punchZoom":    "scale 1.0→1.05 last 3f before cut (f 93-96)",
+        "transition":   "hard-cut at f 96"
+      },
+      "zLayers": {
+        "Z0": "Ghost 'NOBODY' 320px #ffffff opacity 0.12",
+        "Z1": "Vignette radial dark edges intensity 0.55",
+        "Z2": "2 organic dark-grey blobs (#3a3a3a) at corners, partially offscreen",
+        "Z3": "word-stack centered: Because / you / write / for / EVERYONE — text anchored",
+        "Z4": "Red backglow radial-gradient behind EVERYONE + Bokeh 3 dark circles"
+      },
+      "effects": {
+        "vignette":   { "spread": "60%", "color": "rgba(0,0,0,0.7)" },
+        "lightLeak":  { "color": "#e02020", "radius": 120, "opacity": 0.28, "behind": "EVERYONE" }
+      }
+    },
+
+    {
+      "id": 3,
+      "name": "cream-cta",
+      "type": "Light-Text",
+      "background": "LIGHT",
+      "frameRange": [96, 144],
+      "notes": "Resolution and CTA. 'ONE' is the pivot word — the answer to the problem. Second sentence 'Watch your open rates EXPLODE' lands as payoff. Blobs frame from top-right and bottom-left.",
+      "text": {
+        "lines": [
+          { "words": ["Write", "for", "ONE"], "accentWord": "ONE" },
+          { "words": ["Watch", "your", "open", "rates", "EXPLODE"], "accentWord": "EXPLODE" }
+        ],
+        "primaryAccent": "ONE",
+        "secondaryAccent": "EXPLODE",
+        "accentColor": "#e02020",
+        "layout": "word-per-line-centered",
+        "typography": {
+          "supportingWords":  { "size": 78, "weight": 700, "color": "#1a1a1a", "letterSpacing": "-0.02em" },
+          "primaryAccent":    { "size": 155, "weight": 900, "color": "#e02020", "letterSpacing": "-0.03em" },
+          "secondaryAccent":  { "size": 130, "weight": 900, "color": "#e02020", "letterSpacing": "-0.03em" }
+        },
+        "stagingNote": "First line (Write / for / ONE) reveals f 2-16, then brief hold f 16-22, then second line (Watch / your / open / rates / EXPLODE) stagger f 22-42"
+      },
+      "ghost": {
+        "word": "OPEN",
+        "size": 360,
+        "opacity": 0.04,
+        "color": "#1a1a1a",
+        "position": "center-screen",
+        "layer": "Z0"
+      },
+      "visual": {
+        "type": "organic-blobs",
+        "blobs": [
+          { "position": "top-right",    "size": 500, "offscreen": "38%", "color": "#000000", "blur": "2px" },
+          { "position": "bottom-left",  "size": 480, "offscreen": "42%", "color": "#000000", "blur": "2px" },
+          { "position": "bottom-right", "size": 280, "offscreen": "55%", "color": "#1a1a1a", "blur": "4px" }
+        ]
+      },
+      "animations": {
+        "blobEntry":         "shift into position via noise2D, f 0-3 (local)",
+        "line1Reveal":       "CharStagger word-by-word from=bottom snappy, stagger 4f each, f 2-14",
+        "oneAccentReveal":   "SplitReveal slam-scale 2x→1x slam spring, f 14-20",
+        "line2Reveal":       "CharStagger word-by-word from=bottom snappy, stagger 4f each, f 22-38",
+        "explodeAccent":     "SplitReveal slam-scale 1.8x→1x slam spring + color-reveal ghost-pink→signal-red, f 36-44",
+        "blobIdle":          "noise2D modulates ±5px continuous",
+        "transition":        "end (final scene)"
+      },
+      "zLayers": {
+        "Z0": "Ghost 'OPEN' 360px #1a1a1a opacity 0.04",
+        "Z1": "Grain texture opacity 0.04 — cream warmth",
+        "Z2": "3 organic black blobs at edges, partially offscreen",
+        "Z3": "word-stack centered — Write / for / ONE (pause) Watch / your / open / rates / EXPLODE — text anchored",
+        "Z4": "Bokeh 5 cream circles scattered, blur 6px, opacity 0.15"
+      },
+      "effects": {
+        "grain": { "opacity": 0.04, "size": "1px", "animated": false }
+      }
+    }
+  ],
+
+  "thread": {
+    "element": "open-rate-counter",
+    "description": "A small open-rate percentage display (e.g. '12%' in S1 ignored state, absent in S2 dark, '47%' in S3 CTA resolved state) — top-right corner, z-index 15, mono font 28px #888888",
+    "position": "top-right corner, 40px from edges"
+  },
+
+  "timing": {
+    "totalFrames": 144,
+    "totalSeconds": 6,
+    "scenes": [
+      { "scene": 1, "frameIn": 0,  "frameOut": 48,  "durationFrames": 48, "durationSeconds": 2 },
+      { "scene": 2, "frameIn": 48, "frameOut": 96,  "durationFrames": 48, "durationSeconds": 2 },
+      { "scene": 3, "frameIn": 96, "frameOut": 144, "durationFrames": 48, "durationSeconds": 2 }
+    ],
+    "transitions": [
+      { "atFrame": 48,  "type": "hard-cut", "punchZoom": true },
+      { "atFrame": 96,  "type": "hard-cut", "punchZoom": true }
+    ]
+  },
+
+  "globalEffects": {
+    "grain":    { "opacity": 0.04, "applyTo": "LIGHT scenes only" },
+    "vignette": { "intensity": 0.55, "applyTo": "DARK scenes only" },
+    "edgeBlur": { "intensity": 30 }
+  }
+}

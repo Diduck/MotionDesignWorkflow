@@ -29,11 +29,12 @@
 
 ### Font 1 — Inter (Google Fonts)
 - **Why:** Geometric sans-serif with extreme weight range (300–900). Tight letter-spacing (-1px to -2px) at heavy weights creates the magazine-editorial density. Variable font: load weights 400, 700, 900.
-- **Headline:** weight 900, sizes 42 / 52 / 64 / 72px (1080px-scaled values below)
-- **Sub-headline:** weight 700, sizes 36–44px
+- **Headline:** weight 900, sizes **90–130px** (must dominate top 25-35% of frame width). Previous sizes 42-72px were too small for 1080px format — the headline must be READABLE at scroll-speed.
+- **Sub-headline:** weight 700, sizes 52–72px
 - **Secondary:** weight 400, size 42px, color `#555555`
 - **Letter-spacing:** `-2px` at size 72+, `-1px` at size 42–64
 - **Special treatment:** First letter of key words (`B`ut, `T`he) renders in `#1a1a1a`; remaining letters render in `#F2A0B7` — drop-cap editorial feel, implemented per-character in CharStagger.
+- **Repeated-word pattern:** Key words like "Look" should appear 3× at different positions/scales around their anchor point (e.g., on the green band). This creates the editorial texture that defines this template.
 
 ### Font 2 — Playfair Display (Google Fonts, italic)
 - **Why:** Classical serif with high contrast strokes. Used as decorative editorial body filler and attribution signature — creates the print-magazine authenticity without competing with Inter headlines. Load weight 400 italic.
@@ -44,24 +45,69 @@
 
 ## Elements & Assets
 
-### Icons / Decorative
-- **Pendulum lines:** Two thin vertical SVG lines (1px stroke, `#333333`) with small filled circles at bottom. Positioned at ~15% and ~85% from left edge, hanging from top. → *Handled in create-animation*
-- **Registration mark dots:** Small filled circles (~12px diameter, `#333333`) at top-left and top-right corners with thin vertical descender lines. Editorial layout marks. → *Handled in create-animation*
-- **Underline swoosh:** Calligraphic SVG path beneath the word "results". Stroke `#1a1a1a`, strokeWidth 2, animated via PathFollower. → *Handled in create-animation*
-- **Crack lines:** SVG radial fracture pattern (white, strokeWidth 1.5) overlaid on green circle before shatter. Radiates from center in 8–12 directions. → *Handled in create-animation*
+> **NOTE:** The elements below describe the VISUAL STYLE of each category — not specific objects.
+> The SCENARIO decides what the objects ARE (a megaphone, a brain, a lock, etc.).
+> The TEMPLATE decides what the objects LOOK LIKE (grayscale editorial photo, halftone print, etc.).
 
-### Photos (AI Generation Prompts)
-- **Businessmen group:** `Editorial fashion photography, three businessmen in black suits and white shirts standing side by side, center man laughing, flanking men with glasses looking serious, plain white studio background, high contrast, shot from waist up, ultra sharp, monochrome, --ar 3:2 --style raw`
-- **Man profile:** `Grayscale editorial portrait of a businessman in dark suit and tie, strict profile view facing right, clean cutout white background, magazine-quality, dramatic side lighting, cropped at chest, ultra sharp monochrome --ar 2:3`
-- **Magnifying glasses:** `Product photography of vintage magnifying glasses with polished metal frames, transparent glass lens with subtle reflections, plain white background, 3 glasses at different angles, ultra sharp, realistic material --ar 16:9`
-- **Megaphone:** `Halftone dot-print illustration of a megaphone pointing left, vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic --ar 4:3`
+### Decorative patterns (always present regardless of scenario)
+- **Pendulum lines:** Two thin vertical SVG lines (1px stroke, `#333333`) with small filled circles at bottom. Positioned at ~15% and ~85% from left. Editorial layout decoration.
+- **Registration mark dots:** Small filled circles (~12px, `#333333`) at corners with vertical descenders. Editorial layout marks — gives the print/magazine feel.
+- **Body filler text:** 2-3 blocks of Playfair Display italic, 16-20px, `#555555`, lineHeight 1.4. Purely decorative texture, not meant to be read. Places: near shapes, bottom zone.
+- **Underline swoosh:** Calligraphic SVG path (stroke `#1a1a1a`, 2px) under a key word. Animated via PathFollower.
 
-*Post-process all photos with `filter: grayscale(100%) contrast(1.1)` in CSS.*
+### Photo style (for AI image generation — adapt SUBJECT per scenario)
+- **Style template for people:** `Editorial fashion photography, [SUBJECT DESCRIPTION], plain white studio background, high contrast, ultra sharp, monochrome --ar [ratio]`
+- **Style template for objects:** `Product photography of [OBJECT], polished, plain white background, ultra sharp, realistic material --ar [ratio]`
+- **Style template for graphic objects:** `Halftone dot-print illustration of [OBJECT], vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic --ar [ratio]`
+- **Post-process ALL photos:** `filter: grayscale(100%) contrast(1.1)` in CSS
+
+### Shape vocabulary (layout patterns to combine with scenario content)
+- **Horizontal band:** Full-width colored rectangle (`#1B8C4E`), ~200px tall. Text and key words placed ON the band.
+- **Speech triangle:** Large triangle pointing in a direction. Used to frame or highlight a concept.
+- **Diagonal beam:** Angled rectangle crossing the frame, creates dynamic asymmetry. **Max coverage: 40% of frame area** — if the beam is too large, it overwhelms the composition and hides the hero visual.
+- **Circle badge:** Large green circle (400-600px) as a container for key text. Can SHATTER as climax.
+- **Crack + shatter:** SVG radial fracture lines + exploding polygon fragments. The signature dramatic moment.
+
+### ⚠ TEXT ON SHAPE — Positioning Rules (CRITICAL)
+
+When placing text ON a green shape (band, triangle, circle, beam), the text Y coordinate must be **INSIDE** the shape's Y range, NOT below it:
+
+```
+Shape at top: 780, height: 200 → shape Y range = 780–980
+✅ Text top: 840 (centered inside shape)
+❌ Text top: 1000 (below the shape = NOT on it)
+```
+
+**Circle text positioning:** The circle center is at `(540, circleTop + radius)`. Text on the circle uses:
+- Word 1: `top: circleTop + radius - 60`, centered horizontally in circle
+- Word 2: `top: circleTop + radius + 10`, centered
+- Each word is INSIDE the circle boundary, with adequate padding (≥40px from edge)
+
+**Triangle text positioning:** Text goes in the WIDE part of the triangle (right side for left-origin triangles). Position text at X ≥ 50% of triangle width and Y within the vertical middle 60% of the triangle.
+
+### ⚠ Resolution Scene (S5) — Layout Rule
+
+The final resolution scene is the PUNCHLINE. It must be:
+- **Horizontally centered** using `textAlign: 'center', width: '100%', padding: '0 60px'` (safe zone margins prevent clipping)
+- **Vertically centered** around y=860 (optical center)
+- **Clean**: only text + underline swoosh + attribution. No shapes, no complex visuals.
+- NOT left-aligned at x=180 — that creates an asymmetric, unfinished look
+- **ZERO shatter fragments** visible — use `if (fl >= S5_START) return null;` in fragment loop
+- **ZERO S4 props** visible — magnifying glasses, circle, S4 text must `return null` when `fl >= S5_START`
+- **ZERO previous scene text** — each scene's text wrapper must `return null` outside its frame range
+
+### ⚠ Diagonal Beam — Visual Weight Control
+
+The diagonal beam must NOT compete with the hero visual:
+- **Max size**: 600×1200px
+- **Opacity**: 0.7–0.85 (never 1.0 — it overwhelms the scene)
+- **Z-index**: BELOW the hero visual and text
+- **Exit**: beam starts fading 2 frames before scene overlap
 
 ### Textures
-- **Film grain:** Generated at runtime via `Grain` effect component — opacity 0.04, monochromatic, applied as top-most layer across all scenes.
-- **Halftone on megaphone:** CSS `filter: contrast(1.5) brightness(1.2)` + SVG `feTurbulence` + dot pattern overlay simulating print dots. Alternatively apply Dots effect component at low opacity.
-- **Radial gradient background:** Pure CSS `radial-gradient(ellipse at 50% 40%, #eae7e2 0%, #b0ada8 100%)` — re-used across all 5 scenes with slight center/edge variation per scene.
+- **Film grain:** `Grain` effect, opacity 0.04, monochromatic, all scenes.
+- **Halftone overlay:** For graphic objects — CSS `filter: contrast(1.5) brightness(1.2)` + `Dots` effect at low opacity.
+- **Radial gradient background:** `radial-gradient(ellipse at 50% 40%, #eae7e2 0%, #b0ada8 100%)` — all scenes, slight variation per scene.
 
 ---
 

@@ -1,0 +1,153 @@
+{
+  "id": "IterAB2RealEstate",
+  "title": "Luxury Real Estate Agency",
+  "design": "agency-bold",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "iterationNotes": "AB2 — Applying AB1 learnings: consistent dark bg (60%+), accent-sized icons inline, container shapes, larger data viz, text-visual integration",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Luxury Homes",
+      "start": 0,
+      "end": 48,
+      "bg": "#0d1117",
+      "notes": "CONSISTENT dark bg (same as S2). Visual-hero mode: house icon hero + lower-third text",
+      "elements": [
+        {
+          "type": "illustration",
+          "description": "3D rendered luxury house icon, glossy white/gold materials, modern architecture",
+          "aiPrompt": "3D rendered modern luxury house icon, white walls gold accents, flat roof with pool, glossy plastic material, emoji-style proportions, isolated transparent background, studio lighting, 512x512, PNG",
+          "position": { "x": 540, "y": 500 },
+          "size": { "w": 450, "h": 400 },
+          "zLayer": 2,
+          "role": "hero"
+        },
+        {
+          "type": "text",
+          "content": "LUXURY",
+          "style": "headline-slam",
+          "font": { "family": "Oswald", "weight": 700, "size": 120 },
+          "color": "#ffffff",
+          "position": { "x": 540, "y": 1350 },
+          "animation": { "technique": "SplitReveal", "spring": "slam", "delay": 4 }
+        },
+        {
+          "type": "text",
+          "content": "HOMES",
+          "style": "accent",
+          "font": { "family": "Oswald", "weight": 700, "size": 130 },
+          "color": "#f5d616",
+          "position": { "x": 540, "y": 1490 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 10 }
+        },
+        {
+          "type": "container-shape",
+          "description": "Underline accent 4px below HOMES text, #f5d616, draw left→right",
+          "animation": { "technique": "draw", "delay": 14, "duration": 12 }
+        }
+      ],
+      "camera": { "type": "zoom-out-reveal", "from": 1.15, "to": 1.0 }
+    },
+    {
+      "id": "S2",
+      "label": "Prime Locations - Data",
+      "start": 44,
+      "end": 96,
+      "bg": "#0d1117",
+      "notes": "SAME dark bg as S1 (consistency). Bar chart hero (data-viz = hero, Mode B integrated). Labels ON bars.",
+      "elements": [
+        {
+          "type": "bar-chart",
+          "description": "5 ascending bars showing property value growth, blue gradient bars, labels ON bars (10K, 20K, 40K, 65K, 95K), axis labels, taking 50%+ of frame height",
+          "position": { "x": 540, "y": 400 },
+          "size": { "w": 864, "h": 960 },
+          "zLayer": 2,
+          "role": "hero"
+        },
+        {
+          "type": "text",
+          "content": "PRIME",
+          "style": "headline-slam",
+          "font": { "family": "Oswald", "weight": 700, "size": 100 },
+          "color": "#ffffff",
+          "position": { "x": 540, "y": 1380 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 6 }
+        },
+        {
+          "type": "text",
+          "content": "LOCATIONS",
+          "style": "accent",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#f5d616",
+          "position": { "x": 540, "y": 1510 },
+          "animation": { "technique": "SplitReveal", "spring": "elastic", "delay": 12 }
+        }
+      ],
+      "camera": { "type": "static" }
+    },
+    {
+      "id": "S3",
+      "label": "CTA - Invest Now",
+      "start": 92,
+      "end": 144,
+      "bg": "linear-gradient(180deg, #1a3a8a, #3a7bd5)",
+      "notes": "ACCENT bg (1/3 scenes = ok per AB1 rule). Text-dominant Mode B: center-frame text + inline icon.",
+      "elements": [
+        {
+          "type": "icon",
+          "description": "Gold key icon 120px inline left of text",
+          "position": { "x": 300, "y": 850 },
+          "size": { "w": 120, "h": 120 },
+          "zLayer": 2,
+          "role": "accent"
+        },
+        {
+          "type": "text",
+          "content": "INVEST",
+          "style": "headline-center",
+          "font": { "family": "Oswald", "weight": 700, "size": 120 },
+          "color": "#ffffff",
+          "position": { "x": 540, "y": 800 },
+          "animation": { "technique": "SplitReveal", "spring": "slam", "delay": 8 },
+          "mode": "B-center-frame"
+        },
+        {
+          "type": "text",
+          "content": "NOW",
+          "style": "accent-container",
+          "font": { "family": "Oswald", "weight": 700, "size": 140 },
+          "color": "#f5d616",
+          "position": { "x": 540, "y": 950 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 14 },
+          "container": { "type": "rounded-rect", "borderRadius": 24, "border": "2px #f5d616", "padding": 32 }
+        },
+        {
+          "type": "counter",
+          "value": "250",
+          "suffix": "+",
+          "label": "PROPERTIES SOLD",
+          "fontSize": 96,
+          "position": { "x": 540, "y": 1200 },
+          "animation": { "technique": "CounterRoll", "duration": 24 }
+        }
+      ],
+      "camera": { "type": "slow-zoom", "from": 1.0, "to": 1.05 }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "watermark",
+      "description": "Gold square 64x64 with 'RE' monogram, fixed top-right",
+      "position": { "x": 968, "y": 48 },
+      "zLayer": 15
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.5 },
+    "edgeBlur": { "intensity": 35 }
+  }
+}

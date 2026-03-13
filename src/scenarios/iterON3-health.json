@@ -1,0 +1,34 @@
+{
+  "id": "IterON3Health",
+  "design": "olive-network",
+  "duration": 144,
+  "fps": 24,
+  "script": "AI detects cancer faster. 94% accuracy in scans. Save more lives.",
+  "improvements_applied": [
+    "Rules 17-19 from iter1: center, no blob, proximity",
+    "Rule 12: camera open FAST",
+    "Rule 20: scene exit before enter (no ghosting)",
+    "Rule 21: lower-third decorative filler",
+    "Rule 22: hero visuals ≥400px"
+  ],
+  "scenes": [
+    {
+      "id": "S1", "name": "Hook — AI Detects Cancer", "start": 0, "end": 50,
+      "visuals": [{ "type": "svg-heartbeat-monitor", "size": "550x400", "position": "center y=350" }],
+      "text": { "setup": "AI detects cancer", "accent": "FASTER" },
+      "lowerFiller": "thin progress line at y=1500 + 3 dots"
+    },
+    {
+      "id": "S2", "name": "Stat — 94% Accuracy", "start": 48, "end": 100,
+      "visuals": [{ "type": "svg-brain-scan", "size": "500x500", "position": "center y=300" }],
+      "text": { "setup": "accuracy in scans", "accent": "94%" },
+      "lowerFiller": "horizontal rule at y=1450 + pill labels"
+    },
+    {
+      "id": "S3", "name": "CTA — Save Lives", "start": 98, "end": 144,
+      "visuals": [{ "type": "svg-network-medical", "size": "500x500", "position": "center y=300" }],
+      "text": { "setup": "Save more", "accent": "LIVES" },
+      "lowerFiller": "3 icon dots at y=1500"
+    }
+  ]
+}

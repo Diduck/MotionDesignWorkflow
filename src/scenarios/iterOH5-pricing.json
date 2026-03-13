@@ -1,0 +1,58 @@
+{
+  "id": "IterOH5Pricing",
+  "template": "outreach-hud",
+  "duration": 144,
+  "fps": 24,
+  "dimensions": { "w": 1080, "h": 1920 },
+  "script": "Your pricing is broken. Here's why nobody pays.",
+  "iterationFixes": [
+    "ITER-OH4: Scene 1 enterOp = 1 (no fade from black)",
+    "ITER-OH4: Parent bg syncs with last scene palette inversion",
+    "ITER-OH3: Camera open scale max 1.12, blur max 3px",
+    "ITER-OH3: Last scene no exitOp (stays visible to end)",
+    "ITER-OH2: interpolateColors text sync during palette inversion",
+    "ITER-OH2: Signature elements as toolkit — unique choreo"
+  ],
+  "threadElement": {
+    "type": "counter",
+    "label": "RATE",
+    "unit": "$/hr",
+    "positions": { "S1": "$15", "S2": "$15", "S3": "$150" },
+    "zone": "top-center",
+    "y": 130,
+    "adaptColor": true
+  },
+  "choreographyNote": "S1=HUD+typewriter (no cursors/swoosh/bubbles), S2=swoosh+circleMask, S3=cursors+paletteInversion. Each scene uses different signature elements and text zones.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — HUD surveillance + typewriter reveal",
+      "range": [0, 48],
+      "signatureElements": ["HUD-intensified", "bokeh-hero", "scanLines"],
+      "textAnimation": "Typewriter + SplitReveal",
+      "textZone": "HAUTE",
+      "enterOp": "1.0 (ITER-OH4: first scene, no crossfade)",
+      "camera": { "open": "scale 1.12→1, blur 3px (ITER-OH3)", "during": "wander", "exit": "blur-out" }
+    },
+    {
+      "id": "S2",
+      "label": "Build — Swoosh + circle mask pricing comparison",
+      "range": [44, 96],
+      "signatureElements": ["swoosh", "circleMask", "HUD"],
+      "textAnimation": "TextScramble + KineticLine",
+      "textZone": "BASSE",
+      "camera": { "open": "lateral-slide", "during": "wander + push-in", "exit": "blur-out" }
+    },
+    {
+      "id": "S3",
+      "label": "Payoff — Cursor rain + palette inversion + CTA",
+      "range": [92, 144],
+      "signatureElements": ["cursors", "paletteInversion", "chatBubbles-mini"],
+      "textAnimation": "CharStagger",
+      "textZone": "MÉDIANE",
+      "paletteInversion": { "startFrame": 4, "duration": 12 },
+      "exitOp": "none (ITER-OH4: last scene stays visible, parent bg synced)",
+      "parentBgSync": "main composition bg transitions BG_DARK→BG_LIGHT at frame 96+4"
+    }
+  ]
+}

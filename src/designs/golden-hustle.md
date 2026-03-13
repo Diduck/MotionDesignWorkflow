@@ -56,10 +56,17 @@
 
 ## Elements & Assets
 
+> **NOTE:** Elements below describe VISUAL STYLES, not specific objects.
+> The SCENARIO decides WHAT the subject is (a thinker, a runner, a clock, etc.).
+> The TEMPLATE decides HOW it looks (flat-vector neon-edge silhouette, gold monochrome, etc.).
+
 ### Silhouette Character
-- **Type:** Illustration
+- **Type:** Illustration (HIGH-DETAIL SVG or AI-generated)
 - **Description:** Flat-vector black fill businessman in suit. Faceless (solid black head, flat-top silhouette). Key detail: `~4px` yellow stroke (`#FFE44D`) tracing suit contours — lapels, shoulders, trouser seams, shoe outlines. White collar/tie rendered as negative space cutout.
-- **CSS filter:** `drop-shadow(0 0 12px #FFE44D)` on stroke layer for rim-glow illusion
+- **CSS filter:** `drop-shadow(0 0 12px #FFE44D) drop-shadow(0 0 24px rgba(255,228,77,0.3))` DOUBLE shadow for rim-glow
+- **SVG quality requirements:** Minimum 20+ bezier control points for body outline. Include: structured shoulders with visible lapel notches, defined elbow joints, separated fingers or fist shapes, knee articulation, shoe soles with heel. The silhouette should look like a fashion illustration, NOT a bathroom sign pictogram.
+- **MANDATORY approach:** Use AI image generation with prompt: "flat vector silhouette of businessman in black suit, [pose description], neon gold edge highlight outline only, pure black body, dark background, fashion illustration style, high detail, transparent background, full body standing" — this is NON-NEGOTIABLE. Hand-coded SVG paths for human figures ALWAYS look like bathroom sign pictograms, regardless of the number of control points. The AI-generated image is then used via `AnimatedImage` with entrance="scale-up" or "parallax-rise".
+- **Size:** Character fills 60-80% of frame height (1150-1540px). NEVER smaller than 900px.
 - **Asset:** handled in create-animation
 - **Z-layer:** 2
 
@@ -73,21 +80,25 @@
 ### Subtitle Text Block
 - **Type:** Text (code)
 - **Description:** 2–3 word burst, Bebas Neue 900, golden yellow. Replaces previous group with snap — no crossfade, no slide.
+- **Position:** OVERLAID on character — text must be at `50-65%` from top (y≈960-1250), NOT at the bottom separated from the visual. In the Pinterest reference, text appears at the character's waist/torso level, creating a unified visual-text composition.
 - **Asset:** handled in create-animation
 - **Z-layer:** 4
 
 ### Metaphor Illustration
-- **Type:** Illustration
-- **Variants:** hourglass · power drill + wood log · trapezoid glass with overflow arcs
-- **AI generation prompt:** `flat vector illustration, [object name], black and gold monochrome palette, golden neon edge highlight on outlines, dark olive background, minimalist geometric style, no gradients, bold silhouette, transparent background, luxury feel, business metaphor`
+- **Type:** Illustration (AI-generated per scenario)
+- **Style rule:** Every metaphor object uses the same visual language: flat-vector, black and gold monochrome, neon edge highlight. The OBJECT itself comes from the scenario, not the template.
+- **AI generation prompt template:** `flat vector illustration, [OBJECT FROM SCENARIO], black and gold monochrome palette, golden neon edge highlight on outlines, dark olive background, minimalist geometric style, no gradients, bold silhouette, transparent background, luxury feel`
+- **Examples of objects (from scenarios, NOT hardcoded):** hourglass for "time", compass for "direction", shield for "protection", scale for "balance", rocket for "growth"
 - **Color treatment:** Gold/dark matching background palette. Blue (`#5CAAEF`) only for water/liquid elements.
-- **Asset:** AI-generated (use prompt above per variant)
+- **Asset:** AI-generated (adapt prompt subject per scenario)
 - **Z-layer:** 2
 
 ### Liquid Blob Transition
 - **Type:** Full-screen SVG overlay
 - **Description:** Morphing organic shape, dark olive `#4A3D10`. Smooth undulating bezier edges (lava-lamp aesthetic). Light yellow feather bleed at edges (secondary lighter blob at `#6B5A1A`, `8px` blur offset). Expand from one edge → cover 100% frame → recede.
 - **Texture:** None — pure vector morphing
+- **Implementation:** MUST use SVG `<clipPath>` with animated bezier path (NOT `clip-path: circle()`!). Generate 16-24 points around a center, modulate each point's radius with `noise2D(seed, frame * 0.02, pointIndex)` for organic undulation. The blob edge must look like a lava-lamp, never a perfect circle.
+- **Feather edge:** Add a second blob layer at +15px radius in `#6B5A1A` with `filter: blur(8px)` underneath the main blob for the characteristic soft feather bleed.
 - **Asset:** handled in create-animation (animated SVG clipPath or mask)
 - **Z-layer:** 10
 
@@ -188,52 +199,73 @@ Covers full 1080x1920 frame. Layer Z0, always.
 
 ## Scene Structure (24fps)
 
-**Pattern:** Hook → Listicle Intro → [Blob → Character Scene → Blob → Metaphor Scene] × N mistakes
+> **NOTE:** The structure below describes SCENE TYPES and PACING PATTERNS.
+> The specific content (text, objects, characters) comes from the scenario.
 
+**Pattern:** Hook → Listicle Intro → [Blob → Content Scene] × N items
+
+| Scene Type | Duration | Pattern |
+|---|---|---|
+| **Hook** (1-3 shots) | 96-144f (4-6s) | Character pose, static → decorative element draws in → slow zoom begins. 2-3 word subtitle bursts. |
+| **Listicle intro** | 96-120f (4-5s) | N numbered cards stagger in (3f apart), main title appears, optional metaphor illustration fades in behind. |
+| **Blob transition** | 24-36f (1-1.5s) | Organic blob expands (10f) → full cover with section label (8f) → blob recedes (10f). |
+| **Character scene** | 96-144f (4-6s) | Silhouette character, full body or close-up. 2-3 word text bursts. Optional jump cut to different framing. |
+| **Metaphor scene** | 96-144f (4-6s) | Object illustration (from scenario) centered. Text cycles every 12-24f. Optional secondary element enters. |
+
+**Per-item budget:** ~120–144f for character + ~96–144f for metaphor + ~31f blob transitions.
+
+**Text pacing:** New word group every `12–24f` (0.5–1s). 2–3 words per group. Hard-replace, never crossfade.
+
+---
+
+---
+
+## ⚠ CRITICAL IMPLEMENTATION RULES (from iteration testing)
+
+### 1. AI Images are NON-NEGOTIABLE for human figures
+SVG hand-coded silhouettes ALWAYS produce stick-figure / bathroom-sign quality, regardless of the number of control points. The create-animation step MUST generate AI images for ALL human silhouettes using the prompt template in the Silhouette Character section. If AI generation is unavailable, use a LARGE geometric abstract shape instead — never a hand-coded SVG human.
+
+### 2. Visual density — character fills 65-80% of frame height
+The main character illustration must occupy 1150-1540px of the 1920px frame. In the Pinterest reference, the thinker fills ~70% of the frame with detailed shading and volume. A small silhouette surrounded by empty space = amateur look.
+
+### 3. Text overlays ON the character, not below
+In the reference video, text like "ARE YOU" appears at the character's waist level (y≈50-60% from top), not in a separate lower-third zone. The text and character form ONE unified composition. This creates visual integration instead of a "slide with caption" feeling.
+
+### 4. Camera open resolves in 4-6 frames
+The Pinterest reference shows the hook scene fully established from frame 1. Our camera open spring must resolve quickly: `{ stiffness: 120, damping: 18, mass: 0.8 }` with max blur of 4px (not 8px). The viewer must see the character within the first 0.2 seconds.
+
+### 5. Blob transition needs TRUE organic edges
+A `clip-path: circle()` or a polygon with ±20% noise still looks circular. The blob needs ±35-50% radius variation per point, with 20+ control points, and visible lava-lamp undulation. The feather edge blob (secondary layer) must be clearly visible.
+
+### 6. Frame 1 must show the hero — NEVER a blank frame
+The Pinterest reference shows the character fully visible from frame 1. Hero element must start at opacity ≥0.6 on frame 0, with its own instant entrance independent from camera open blur. A blank/blurry frame 1 means the viewer scrolls past.
+
+### 7. NO text-only scenes in short videos (≤6s)
+Every scene must have a visual hero element + text together. Text-only interstitial frames ("The Skill", "Take Action" on plain background) waste precious screen time. If the scenario includes transition text, it must appear overlaid on the NEXT scene's hero visual, not on its own empty scene.
+
+### 8. Geometric SVG must be OVERSIZED to compensate
+When using abstract geometric shapes (shield, diamond, scale) instead of AI-generated illustrations, increase size to 500-700px minimum. Add a glow halo (radialGradient behind the shape) to fill visual mass. Simple wireframe shapes need SIZE to feel impactful.
+
+### 9. Blob hold phase must be ultra-short
+The blob transition's "hold" phase (100% coverage) must not exceed 2-3 frames. A longer hold creates dead frames (just a dark olive screen with a tiny label). Use expand 45% / hold 10% / recede 45% timing. The section label should appear at coverage > 85%, not only during hold.
+
+### 10. Scene content must be ready BEFORE blob recedes
+In scenes 2+, text and hero visual must have delay=0 so they're already established when the blob pulls back to reveal the scene. The blob acts as a curtain — the scene behind it should be fully composed. Only the accent text (2nd line) should have a delayed entrance (8-12f) for staging.
+
+### 11. Gold text needs DARK SCRIM on gold gradient
+TX_PRIMARY (#F5D442) text is INVISIBLE in the mid-gradient zone (y=800-1100) even with heavy textShadow. The ONLY reliable fix is a **dark scrim** behind the text block:
+```tsx
+{/* Text scrim — between Z2 hero and Z3 text */}
+<div style={{
+  position: "absolute", left: 0, top: 900, width: 1080, height: 500,
+  background: "linear-gradient(180deg, transparent 0%, rgba(10,8,0,0.45) 30%, rgba(10,8,0,0.55) 100%)",
+  zIndex: 2,
+}} />
 ```
-HOOK (0–144f / 0–6s)
-  Shot 1:  0–48f   — Character pose, static. Text: "ARE YOU" snap-in at f6.
-  Shot 2:  48–96f  — Same pose. Red chart line draws in. Text: "TO GROW YOUR".
-  Shot 3:  96–144f — Slow zoom-in begins. Text: "THESE".
+This creates a darkened band that makes gold text pop. Additionally use `textShadow: "0 4px 24px rgba(0,0,0,0.8), 0 2px 8px rgba(0,0,0,0.6)"`. The scrim sits between hero visual (Z2) and text (Z3).
 
-LISTICLE INTRO (144–264f / 6–11s)
-  144–264f — 5 numbered cards stagger in (3f apart = 15f total stagger).
-             "MISTAKES" title appears at f168.
-             Hourglass fades in at f216 behind cards (opacity 0→0.7).
-
-BLOB TRANSITION A (264–295f / 11–12.3s)
-  264–271f — Blob expands to cover frame
-  271–278f — Full cover (section label visible through blob, white+yellow)
-  278–295f — Blob recedes, next scene revealed
-
-CHARACTER SCENE 1 (295–439f / 12.3–18.3s)
-  Shot 1:  295–367f — Standing businessman, full body, static. Text: "IT'S LIKE" at f301.
-  Shot 2:  367–391f — Jump cut to torso close-up. Text: "AT STRANGERS".
-  Shot 3:  391–439f — Group of 3 silhouettes, low angle. Text: "INSTEAD".
-  Shot 4:  (optional) Depth parallax: FG+BG split. Text: "BE SPECIFIC".
-
-BLOB TRANSITION B (439–470f / 18.3–19.6s)
-  Same timing as Transition A. Section label shows "2nd Mistake".
-
-METAPHOR SCENE 1 (470–614f / 19.6–25.6s)
-  470–518f — Drill at top-center, static. Text: "NOBODY CARES" (large, centered).
-  518–614f — Wood log cross-section enters bottom. Text cycles:
-               f518: "ABOUT THE"
-               f558: "YOU'RE NOT"
-               f590: "PERFECTLY"
-
-BLOB TRANSITION C (614–645f / 25.6–26.9s)
-  Section label: "3rd Mistake / Ignoring" (two-color white + yellow).
-
-METAPHOR SCENE 2 (645–720f / 26.9–30s)
-  645–720f — Trapezoid glass outline (neon border). Blue water stream pours in.
-             Glass fill rises. At f690 water overflows: two arc paths animate outward.
-             Text: "EVER POUR" at f651 → "THAT'S YOUR" at f696.
-```
-
-**Per-mistake budget:** `~120–144f` (5–6s) for character scenes + `~96–144f` (4–6s) for metaphor scenes + `~31f` blob transitions.
-
-**Text pacing:** New word group every `12–24f` (0.5–1s at 24fps). 2–3 words per group. Hard-replace, never crossfade.
+### 12. Circular SVGs need 650-800px minimum
+Crosshairs, scopes, globes — circular shapes look smaller than rectangular ones at the same pixel size. Use 650-800px diameter minimum (not 500-700). Add outer ring decorations to fill the bounding box.
 
 ---
 

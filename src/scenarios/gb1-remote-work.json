@@ -1,0 +1,64 @@
+{
+  "id": "GB1RemoteWork",
+  "design": "grid-burst",
+  "duration": 6,
+  "fps": 24,
+  "totalFrames": 144,
+  "script": "Remote work didn't kill offices. It killed the commute. And nobody wants it back.",
+
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "label": "Hook — Remote work didn't kill offices",
+      "start": 0,
+      "end": 48,
+      "type": "text-grid",
+      "bg": "#f5f2ee",
+      "lines": [
+        { "text": "Remote work", "size": 96, "weight": 800, "style": "italic", "color": "#a8192e", "indent": 0 },
+        { "text": "didn't kill", "size": 72, "weight": 500, "style": "italic", "color": "#2d2d2d", "indent": 50 },
+        { "text": "offices.", "size": 120, "weight": 800, "style": "italic", "color": "#2d2d2d", "indent": 100 }
+      ],
+      "elements": ["grid-bg", "diagonal-light", "star-burst-top-right"],
+      "transition_out": "white-flash-8fr",
+      "camera": "static-with-wander",
+      "ai_image": {
+        "prompt": "Cinematic aerial view of empty modern open-plan office with glass walls, morning golden light streaming through windows, desks with monitors but no people, shallow depth of field, editorial photography style, vertical crop 9:16",
+        "placement": "Z2, bottom-right, 40% frame, slight tilt -3deg",
+        "entry": "spring-scale from 0.85 to 1, delay 18fr"
+      }
+    },
+    {
+      "id": "S2-inversion",
+      "label": "Emphasis — It killed the commute",
+      "start": 48,
+      "end": 96,
+      "type": "text-grid-inverted",
+      "bg": "#8b1a2b",
+      "lines": [
+        { "text": "It killed", "size": 78, "weight": 700, "style": "italic", "color": "#f4f0ea", "indent": 0 },
+        { "text": "the commute.", "size": 108, "weight": 800, "style": "italic", "color": "#f4f0ea", "indent": 60 }
+      ],
+      "elements": ["grid-bg-inverted", "diagonal-light-inverted", "star-burst-cream-TL", "star-burst-cream-BR"],
+      "transition_in": "hard-cut",
+      "transition_out": "white-flash-8fr",
+      "camera": "static-with-wander"
+    },
+    {
+      "id": "S3-conclusion",
+      "label": "Conclusion — Nobody wants it back",
+      "start": 96,
+      "end": 144,
+      "type": "text-grid",
+      "bg": "#f5f2ee",
+      "lines": [
+        { "text": "And nobody", "size": 72, "weight": 500, "style": "italic", "color": "#6b6560", "indent": 0 },
+        { "text": "wants it", "size": 84, "weight": 700, "style": "italic", "color": "#2d2d2d", "indent": 50 },
+        { "text": "back.", "size": 132, "weight": 800, "style": "italic", "color": "#a8192e", "indent": 100 }
+      ],
+      "elements": ["grid-bg", "diagonal-light", "star-burst-dark-BL", "curved-S-line"],
+      "transition_out": "fade-out-12fr",
+      "camera": "static-with-wander"
+    }
+  ]
+}

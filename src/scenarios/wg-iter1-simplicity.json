@@ -1,0 +1,185 @@
+{
+  "meta": {
+    "design": "white-gallery",
+    "iteration": 1,
+    "compositionId": "WgIter1Simplicity",
+    "topic": "The Art of Simplicity — minimalist architecture",
+    "duration": 144,
+    "fps": 24,
+    "scenes": 2
+  },
+  "script": "Simplicity is the ultimate sophistication. In every form, less becomes more.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Simplicity is the ultimate",
+      "start": 0,
+      "end": 72,
+      "duration": 72,
+      "background": "#f5f5f5",
+      "accent": "#1a1a5e",
+      "elements": [
+        {
+          "id": "S1-ghost",
+          "type": "ghost",
+          "text": "SIMPLE",
+          "z": 0,
+          "position": { "x": -80, "y": 300 },
+          "fontSize": 320,
+          "color": "rgba(10,10,10,0.03)"
+        },
+        {
+          "id": "S1-grid",
+          "type": "cross-hatch-grid",
+          "z": 1,
+          "position": { "x": 340, "y": 400, "width": 400, "height": 380 },
+          "animation": "StaggerGrid diagonal, delay 0, 20 frames"
+        },
+        {
+          "id": "S1-hero-cube",
+          "type": "3d-object-placeholder",
+          "description": "Minimalist 3D cube, deep navy (#1a1a5e), beveled edges, floating on white void, soft contact shadow",
+          "z": 2,
+          "position": { "x": 540, "y": 550, "anchor": "center" },
+          "size": { "width": 500, "height": 500 },
+          "animation": {
+            "enter": "slide-from-right, spring heavy, delay 0, 20 frames",
+            "during": "subtle-float translateY sin ±5px period 55 frames",
+            "exit": "slide-left -1080px, 12 frames, eAccel"
+          }
+        },
+        {
+          "id": "S1-text-simplicity",
+          "type": "text-hero",
+          "content": "Simplicity",
+          "z": 3,
+          "position": { "x": 180, "y": 1320 },
+          "font": { "family": "Playfair Display", "weight": 900, "size": 100, "color": "#0a0a0a" },
+          "animation": "SplitReveal clipPath wipe L→R, delay 6, 15 frames, eOut"
+        },
+        {
+          "id": "S1-text-connector",
+          "type": "text-connector",
+          "content": "is the ultimate",
+          "z": 3,
+          "position": { "x": 200, "y": 1440 },
+          "font": { "family": "Playfair Display", "weight": 400, "style": "italic", "size": 54, "color": "#0a0a0a" },
+          "animation": "SplitReveal clipPath wipe L→R, delay 12, 12 frames, eOut"
+        },
+        {
+          "id": "S1-lower-deco",
+          "type": "decorative",
+          "description": "Thin horizontal line + 3 small dots",
+          "z": 3,
+          "position": { "x": 180, "y": 1600 },
+          "animation": "fade-in delay 18, 10 frames"
+        },
+        {
+          "id": "S1-bokeh",
+          "type": "bokeh",
+          "z": 4,
+          "count": 5
+        }
+      ],
+      "camera": {
+        "wander": "noise2D, ±10px X, ±7px Y, ±0.35° rotation",
+        "open": "spring heavy, blur 8→0, scale 1.12→1, translateX 40→0",
+        "exit": "blur 0→6, scale 1→0.95, frames 60-72"
+      },
+      "transition": {
+        "type": "scene-exit overlap 4-6 frames with S2 enter"
+      }
+    },
+    {
+      "id": "S2",
+      "label": "Sophistication in every form",
+      "start": 68,
+      "end": 144,
+      "duration": 76,
+      "background": "#f5f5f5",
+      "accent": "#c9a84c",
+      "elements": [
+        {
+          "id": "S2-ghost",
+          "type": "ghost",
+          "text": "FORM",
+          "z": 0,
+          "position": { "x": 100, "y": 450 },
+          "fontSize": 300,
+          "color": "rgba(10,10,10,0.03)"
+        },
+        {
+          "id": "S2-grid",
+          "type": "cross-hatch-grid",
+          "z": 1,
+          "position": { "x": 200, "y": 350, "width": 380, "height": 360 },
+          "animation": "StaggerGrid radial, delay 0, 20 frames"
+        },
+        {
+          "id": "S2-hero-arch",
+          "type": "3d-object-placeholder",
+          "description": "Minimalist 3D golden arch/pillar, polished brass (#c9a84c), classical proportion, floating on white void",
+          "z": 2,
+          "position": { "x": 540, "y": 500, "anchor": "center" },
+          "size": { "width": 480, "height": 580 },
+          "animation": {
+            "enter": "slide-from-bottom, spring heavy, delay 3, 20 frames",
+            "during": "subtle-float translateY sin ±4px period 60 frames",
+            "exit": "none (video ends)"
+          }
+        },
+        {
+          "id": "S2-text-sophistication",
+          "type": "text-hero",
+          "content": "Sophistication",
+          "z": 3,
+          "position": { "x": 180, "y": 1300 },
+          "font": { "family": "Playfair Display", "weight": 900, "size": 82, "color": "#0a0a0a" },
+          "animation": "CharStagger from bottom, delay 8, charGap 2, spring elastic"
+        },
+        {
+          "id": "S2-text-connector",
+          "type": "text-connector",
+          "content": "in every form",
+          "z": 3,
+          "position": { "x": 200, "y": 1420 },
+          "font": { "family": "Playfair Display", "weight": 400, "style": "italic", "size": 52, "color": "#0a0a0a" },
+          "animation": "SplitReveal clipPath wipe L→R, delay 16, 12 frames, eOut"
+        },
+        {
+          "id": "S2-lower-deco",
+          "type": "decorative",
+          "description": "Thin horizontal progress line + small decorative dots",
+          "z": 3,
+          "position": { "x": 180, "y": 1600 },
+          "animation": "fade-in delay 20, 10 frames"
+        },
+        {
+          "id": "S2-bokeh",
+          "type": "bokeh",
+          "z": 4,
+          "count": 5
+        }
+      ],
+      "camera": {
+        "wander": "noise2D, ±10px X, ±7px Y, ±0.35° rotation (different seeds from S1)",
+        "open": "spring heavy, blur 8→0, scale 1.10→1, translateX -40→0",
+        "exit": "none (video ends, hold last frame)"
+      }
+    }
+  ],
+  "threadElement": {
+    "type": "expanding-ring",
+    "description": "A thin ring that grows from 0 to 300px across both scenes, providing continuity",
+    "position": { "x": 540, "y": 800 },
+    "color": "#c8c8c8",
+    "animation": "ring grows from r=0 (frame 0) to r=300 (frame 144), stroke 2px, opacity 0.25"
+  },
+  "effects": {
+    "grain": { "opacity": 0.03, "note": "Very subtle to not destroy white gallery aesthetic" },
+    "vignette": { "intensity": 0.3, "note": "Very light — white bg must stay mostly pure" },
+    "edgeBlur": { "intensity": 25, "color": "rgba(0,0,0,0.25)" },
+    "lightLeak": "frame 0-30 and 68-98",
+    "scanLineFlash": "on transition frame 68"
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "CsIter4Neuro",
+  "template": "clinical-scan",
+  "iteration": 4,
+  "script": "Neuroplasticity rewires habits. Practice strengthens. Repetition builds. Your brain adapts.",
+  "duration": 144,
+  "fps": 24,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook",
+      "range": [0, 48],
+      "description": "Hero title 'your' + 'Plasticity' with brain sliding from right",
+      "elements": {
+        "ghost": "NEURO",
+        "brain": { "slideFrom": 900, "slideTo": 650, "y": 480, "w": 580 },
+        "text": [
+          { "type": "SplitReveal", "text": "your", "delay": 6, "y": 720 },
+          { "type": "CharStagger", "text": "Plasticity", "delay": 8, "y": 770, "chromatic": true }
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "label": "Scan Detail",
+      "range": [44, 100],
+      "description": "Rewires habits concept label with bullet points",
+      "elements": {
+        "ghost": "REWIRE",
+        "brain": { "x": 720, "y": 480, "w": 560 },
+        "glow": { "cx": 650, "cy": 460, "r": 95 },
+        "dashedCircle": { "cx": 650, "cy": 460, "r": 100, "glowFill": true },
+        "conceptLabel": { "text": "rewires habits", "delay": 4, "y": 550 },
+        "bullets": [
+          { "text": "practice strengthens", "delay": 14 },
+          { "text": "repetition builds", "delay": 28 },
+          { "text": "pathways grow", "delay": 42 }
+        ]
+      }
+    },
+    {
+      "id": "S3",
+      "label": "Closing",
+      "range": [96, 144],
+      "description": "Accent 'adapt' + closing typewriter",
+      "elements": {
+        "ghost": "ADAPT",
+        "brain": { "x": 540, "y": 480, "w": 620 },
+        "text": [
+          { "type": "CharStagger", "text": "adapt", "delay": 6, "y": 1350, "chromatic": true, "accent": true },
+          { "type": "Typewriter", "text": "your brain evolves.", "delay": 14, "y": 1490 }
+        ]
+      }
+    }
+  ],
+  "thread": {
+    "em": { "text": "EM", "font": "PlayfairDisplay italic", "size": 40, "position": "top-right" },
+    "editmastery": { "text": "editmastery", "position": "bottom-center" },
+    "barcode": "alternating"
+  },
+  "palette": {
+    "BG": "#d8ece6",
+    "ACCENT": "#2ee8a5",
+    "ACCENT_BRIGHT": "#00f5a0",
+    "TX": "#1a2a2a",
+    "HIGHLIGHT": "#1a1a4e",
+    "GRID": "rgba(150,180,170,0.08)"
+  },
+  "effects": {
+    "grain": 0.02,
+    "vignette": 0.3,
+    "edgeBlur": { "intensity": 20, "color": "rgba(180,200,190,0.3)" },
+    "lightLeak": 0.1,
+    "ghost": 0.02,
+    "bokeh": 3
+  }
+}

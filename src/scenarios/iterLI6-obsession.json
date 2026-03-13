@@ -1,0 +1,75 @@
+{
+  "id": "IterLI6Obsession",
+  "template": "leather-iris",
+  "script": "Money follows obsession",
+  "duration": 144,
+  "fps": 24,
+  "format": { "width": 1080, "height": 1920 },
+  "polarity": "dark-light-dark",
+  "variety_notes": "ITER-LI6: Classic dark→light→dark BUT beam apex in SCENE 2 (mid-video). Eye as closed-slit watermark S1, opens on light S2, iris-only zoom S3. GlitchSlice on final keyword. KineticLine S1.",
+  "scenes": [
+    {
+      "id": 1,
+      "range": [0, 48],
+      "polarity": "dark",
+      "keyword": "money",
+      "keywordY": 650,
+      "text": {
+        "connector": "when you chase",
+        "keyword": "money",
+        "alignment": "left",
+        "keyword_entry": "slam-spring",
+        "connector_entry": "KineticLine multi-speed words"
+      },
+      "eye": {
+        "variant": "closed-slit-watermark",
+        "size": 800,
+        "opacity": 0.08,
+        "note": "Huge closed eye slit as faint textural bg element"
+      },
+      "ghosts": ["CHASE", "GREED"]
+    },
+    {
+      "id": 2,
+      "range": [48, 96],
+      "polarity": "light",
+      "keyword": "runs",
+      "keywordY": 950,
+      "text": {
+        "connector": "it always",
+        "keyword": "runs",
+        "alignment": "center",
+        "keyword_entry": "CharStagger-scale",
+        "connector_entry": "fade-slide"
+      },
+      "eye": {
+        "variant": "centered-opening",
+        "size": 300
+      },
+      "beam": {
+        "variant": "vertical-drop-apex",
+        "note": "APEX moment in scene 2 (mid-video, not scene 3)"
+      },
+      "ghosts": ["FLEE", "AWAY"]
+    },
+    {
+      "id": 3,
+      "range": [96, 144],
+      "polarity": "dark",
+      "keyword": "obsession",
+      "keywordY": 800,
+      "text": {
+        "keyword": "obsession",
+        "connector": "but it follows",
+        "alignment": "right",
+        "keyword_entry": "GlitchSlice wrapping slam",
+        "connector_entry": "fade-slide-right, appears AFTER keyword"
+      },
+      "eye": {
+        "variant": "iris-only-zoom",
+        "note": "Giant iris circle fills 50% of frame, pulsing, no sclera. Opacity 0.08 per ITER-LI5 rule"
+      },
+      "ghosts": ["FOCUS", "LOCK"]
+    }
+  ]
+}

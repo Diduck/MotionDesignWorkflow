@@ -4,6 +4,7 @@
 
 **Mood:** Clinical / Scientific / Educational / Authoritative
 **Source analysis:** `references/pinterest/analyses/clinical-brain-scan.json`
+**Reference video:** `references/pinterest/clean-brain-modes.mp4` (NOTE: NOT clinical-brain-scan.mp4 which contains different content)
 **Format:** 1080x1920 px · 24 fps · Vertical
 
 ---
@@ -193,10 +194,26 @@ easing:         easeOut
 zIndex:         4
 ```
 
-### 5. No heavy post-processing
-> Intentionally: no `Grain`, no `Vignette`, no `ChromaticAberration`, no `LightLeak`.
-> The sterile quality depends on their absence. The only permitted exception:
+### 5. Light post-processing (BIBLE effects at REDUCED intensity)
+> **BIBLE rules override**: Grain, Vignette, EdgeBlur, LightLeak are ALWAYS present per BIBLE.
+> However, on this light/clinical template, use REDUCED intensities:
+> - Grain: `opacity: 0.02` (not 0.04)
+> - Vignette: `i: 0.3` (not 0.5)
+> - EdgeBlur: `intensity: 20, color: "rgba(180,200,190,0.3)"` (light sage, not dark)
+> - LightLeak: `progress max 0.1` (barely visible, not 0.3)
+> - Ghost: `opacity: 0.02` (barely perceptible)
+> - Bokeh: `n: 3` (fewer, not 5-6)
+> - ChromaticAberration: on accent word only, `intensity max 1.0` (subtle)
 > `GlitchSlice` on final frames only (last 6–8 frames) as exit distortion.
+
+### 6. Mint Glow Colorization — Blend Mode Pattern
+> The mint glow MUST colorize the hero object, not just sit behind it.
+> Layer stack: glow behind (opacity 0.7) → hero → glow duplicate above (opacity 0.3, mix-blend-mode: screen).
+> This creates the selective colorization effect visible in the reference video.
+
+### 7. Scene Transition Crossfade
+> Scene overlaps (4-8 frames) must use opacity crossfade to prevent double-display.
+> Outgoing scene fades out over 6 frames, incoming fades in over 6 frames.
 
 ---
 

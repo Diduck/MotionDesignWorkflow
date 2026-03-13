@@ -1,0 +1,123 @@
+{
+  "id": "IterRM1Perfume",
+  "title": "Luxury Perfume — Scent That Speaks",
+  "design": "rose-mask",
+  "fps": 24,
+  "duration": 6,
+  "totalFrames": 144,
+  "script": "Your scent speaks before you do. The right fragrance doesn't just complement — it defines. Elegance, bottled.",
+
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Scent Speaks",
+      "startFrame": 0,
+      "endFrame": 50,
+      "duration": "2.1s",
+      "text": {
+        "setup": "Your",
+        "accent": "SCENT",
+        "support": "speaks before you do"
+      },
+      "visual": {
+        "type": "ai-image",
+        "subject": "3D porcelain perfume bottle sculpture",
+        "position": "right 40%, centered vertically",
+        "size": "500px hero"
+      },
+      "camera": {
+        "enter": "zoom-out reveal (1.15→1) + blur",
+        "hold": "slow push-in on bottle, noise2D wander",
+        "exit": "zoom-pan right (scale 1→4, blur 0→12)"
+      },
+      "textReveal": "CharStagger on SCENT, fade-in on connectors",
+      "effects": ["Vignette", "Grain", "Bokeh rose-tinted"]
+    },
+    {
+      "id": 2,
+      "label": "It Defines",
+      "startFrame": 46,
+      "endFrame": 100,
+      "duration": "2.25s",
+      "text": {
+        "setup": "it",
+        "accent": "DEFINES",
+        "support": ""
+      },
+      "visual": {
+        "type": "ai-image",
+        "subject": "3D fragmenting porcelain face mask with rose-mauve tint, right half dissolving into cubic debris",
+        "position": "center, filling 60% of frame",
+        "size": "600px hero"
+      },
+      "camera": {
+        "enter": "arrives from previous zoom-pan, settles with spring",
+        "hold": "deep push-in on mask, noise2D wander",
+        "exit": "zoom-pan exit (scale 1→5, blur 0→15)"
+      },
+      "textReveal": "SplitReveal on DEFINES",
+      "effects": ["Vignette", "Grain", "LightLeak rose"]
+    },
+    {
+      "id": 3,
+      "label": "Elegance Bottled",
+      "startFrame": 96,
+      "endFrame": 144,
+      "duration": "2.0s",
+      "text": {
+        "setup": "",
+        "accent": "ELEGANCE",
+        "support": "bottled."
+      },
+      "visual": {
+        "type": "ai-image",
+        "subject": "3D realistic eyeball sculpture with pink-mauve iris, veined sclera",
+        "position": "center-left, with radial diagram lines",
+        "size": "400px"
+      },
+      "camera": {
+        "enter": "arrives from zoom-pan, spring settle",
+        "hold": "static with subtle wander, no exit (last scene)",
+        "exit": "none — hold to end"
+      },
+      "textReveal": "TextScramble on ELEGANCE, fade-in on 'bottled.'",
+      "effects": ["Vignette", "Grain", "Bokeh"]
+    }
+  ],
+
+  "imageAssets": [
+    {
+      "id": "perfume-bottle",
+      "prompt": "3D porcelain perfume bottle sculpture, smooth glossy surface, rose-mauve tint (#b85070), ornate cap with gold accent, studio lighting with soft rim light, isolated on transparent background, slight subsurface scattering, luxury product photography style, 1024x1024, PNG",
+      "filename": "iterrm1-perfume-bottle.png",
+      "removeBackground": true
+    },
+    {
+      "id": "mask-fragment",
+      "prompt": "3D porcelain face mask sculpture breaking apart, left half intact with rose-mauve glossy surface, right half exploding into cubic pixel fragments and small debris particles, dark burgundy tones on fragments, dramatic studio lighting, volumetric light rays through gaps, isolated on transparent background, 1024x1024, PNG",
+      "filename": "iterrm1-mask-fragment.png",
+      "removeBackground": true
+    },
+    {
+      "id": "eye-sculpture",
+      "prompt": "Hyper-realistic 3D eyeball sphere, pink-mauve iris with detailed fibrous texture, veined sclera with rose tint, glossy wet surface, studio lighting with soft catchlight reflection, isolated on transparent background, medical illustration quality, 512x512, PNG",
+      "filename": "iterrm1-eye.png",
+      "removeBackground": true
+    }
+  ],
+
+  "threadElement": {
+    "type": "fragmentation-particles",
+    "description": "Rose-mauve cubic debris particles that persist across scenes, drifting with noise2D. Start sparse in S1, multiply in S2, settle in S3.",
+    "zIndex": 15
+  },
+
+  "colorScheme": {
+    "bg": "linear-gradient(180deg, #d0d0d0 0%, #a0a0a0 100%)",
+    "text": {
+      "keyword": "#6b1530",
+      "connector": "#2a2a2a",
+      "accent": "#b85070"
+    }
+  }
+}

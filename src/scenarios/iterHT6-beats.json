@@ -1,0 +1,41 @@
+{
+  "id": "IterHT6Beats",
+  "design": "halftone-editorial",
+  "duration": 144,
+  "fps": 24,
+  "script": "Your brain on beats. Neural pathways light up. Dopamine floods your system. Listen deeper.",
+  "improvements_applied": [
+    "iter1: 10+ elements, aggressive sizing, corner decorations, EdgeBlur light-aware",
+    "iter2: ChromaticAberration 2.5, type bleed, layered shadows, dark scene density, narrative drift",
+    "iter3: type-wall lineHeight 0.85, scatter micro-labels, halftone r=3 op=0.5, photo-type overlap, dead-space audit",
+    "iter4: headphone hero SVG, waveform thread, bracket frame, GlitchSlice slam, ScanLineFlash transitions",
+    "iter5: screen shake post-impact, vertical rotated text, diagonal rule lines, TextScramble, PerspectiveTilt, CounterRoll",
+    "iter6: WaveDistort on transitions, KineticLine for keywords, PathFollower arc entries, overlap-collage photos 30%+, follow-through 2-4f stagger, dense/airy rhythm alternation"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 50,
+      "bg": "light",
+      "text": "YOUR BRAIN ON BEATS",
+      "notes": "Type wall: YOUR 140px + BRAIN 200px (chromatic) + ON BEATS 160px staircase. Brain circuit SVG hero with PathFollower arc entry. Vertical text left. Follow-through: script arrives 3f after headline."
+    },
+    {
+      "id": 2,
+      "start": 46,
+      "end": 98,
+      "bg": "light",
+      "text": "NEURAL PATHWAYS LIGHT UP. DOPAMINE FLOODS YOUR SYSTEM.",
+      "notes": "NEURAL TextScramble. PATHWAYS SplitReveal. LIGHT UP chromatic accent. KineticLine for DOPAMINE/FLOODS/SYSTEM. Photos overlap-collage 30% over type. WaveDistort on exit."
+    },
+    {
+      "id": 3,
+      "start": 94,
+      "end": 144,
+      "bg": "dark",
+      "text": "LISTEN DEEPER",
+      "notes": "Dark CTA. GlitchSlice + slam on DEEPER. Screen shake. KineticLine whisper. Maximum density. Flash out."
+    }
+  ]
+}

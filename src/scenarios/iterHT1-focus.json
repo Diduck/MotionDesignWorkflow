@@ -1,0 +1,78 @@
+{
+  "id": "IterHT1Focus",
+  "design": "halftone-editorial",
+  "duration": 144,
+  "fps": 24,
+  "script": "Your phone steals 4 hours a day. Reclaim your focus. Deep work wins.",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook-phone-theft",
+      "start": 0,
+      "end": 52,
+      "duration": "2.17s (52 frames)",
+      "layout": "center-hero + peripheral decorations",
+      "text": {
+        "setup": "YOUR PHONE",
+        "accent": "STEALS",
+        "support": "4 HOURS A DAY"
+      },
+      "visual": "AI image: smartphone on white background, editorial product shot, halftone dot backdrop",
+      "motion": {
+        "camera": "zoom-out reveal 1.12→1 + blur 8→0",
+        "textEntrance": "CharStagger word-by-word, snappy spring",
+        "accentReveal": "scale-explode 2.2→1 on STEALS",
+        "banner": "MaskExpand horizontal with '4 HOURS A DAY'"
+      }
+    },
+    {
+      "id": 2,
+      "name": "statement-reclaim",
+      "start": 48,
+      "end": 100,
+      "duration": "2.17s (52 frames)",
+      "layout": "giant left type + right visual",
+      "text": {
+        "setup": "RECLAIM",
+        "accent": "YOUR FOCUS",
+        "script": "take it back"
+      },
+      "visual": "AI image: focused person at minimalist desk, B&W editorial, halftone treatment",
+      "motion": {
+        "camera": "swing-in lateral -80→0",
+        "textEntrance": "SplitReveal slam from bottom",
+        "scriptAccent": "Playfair italic gentle bounce",
+        "photoInsert": "StaggerGrid from right with blue border"
+      }
+    },
+    {
+      "id": 3,
+      "name": "cta-deep-work",
+      "start": 96,
+      "end": 144,
+      "duration": "2s (48 frames)",
+      "layout": "dark mood + centered banner + glitch CTA",
+      "text": {
+        "banner": "DEEP WORK",
+        "accent": "WINS",
+        "ui": "FOCUS REEL // 2026 // EDITORIAL"
+      },
+      "visual": "Dark background with bracket frame + bokeh",
+      "motion": {
+        "camera": "static float reduced amplitude",
+        "bannerReveal": "MaskExpand with bracket frame draw-in",
+        "glitchCTA": "GlitchSlice + slam scale on WINS",
+        "exit": "white flash blowout"
+      }
+    }
+  ],
+  "threadElement": {
+    "type": "progress-bar",
+    "description": "Horizontal focus meter that fills across all scenes — starts empty (distracted), fills to full (focused)",
+    "position": "top-right corner, persistent"
+  },
+  "transitions": {
+    "1→2": "Ghost text fade (STEALS lingers at 15% opacity) + 4-frame overlap",
+    "2→3": "Crossfade light→dark over 8 frames"
+  }
+}

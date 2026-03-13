@@ -51,6 +51,8 @@ watermark → Inter 400 · 20px · #b0b0b0
 - **Description:** 2-4 amorphous shapes, pure `#0a0a0a`, CSS `filter: blur(15-25px)`. Positioned at screen edges and corners, never fully on-screen.
 - **Z-layers:** Z0 (behind text, depth illusion) and Z4 (foreground, partial overlap)
 - **Asset:** Handled in create-animation — generate SVG path blobs using a random bezier generator or pre-authored 5-7 point closed paths. Each blob needs a unique `d` attribute.
+- **⚠ POSITIONING CRITICAL:** Each blob CENTER must be at screen edge/corner, NOT centered on frame. Min 40% off-screen. Max size for Z4 foreground: 350px. A centered 600px blob will obliterate all content behind it even at Z0.
+- **⚠ SHAPE QUALITY:** Blobs must be ASYMMETRIC with 6-8 control points at varying distances from center. Use noise2D to modulate EACH control point independently (not uniform scaling). A blob that looks like a blurred circle is NOT organic — it must have distinct lobes and indentations.
 
 ### 2. `stackedText` — Primary Content
 - **Description:** Center-aligned word stack, Outfit. Keywords extra-bold `#1a1a1a`, secondary light `#888888`. Variable scale per word importance.
@@ -113,12 +115,15 @@ wobbly  → { mass: 0.6, damping: 8,  stiffness: 150 }  // keyword pulse
 | Effect | Source | Params | Intensity |
 |---|---|---|---|
 | **BlobGaussianBlur** | CSS `filter: blur()` | blur: 15-25px on blob `<svg>` wrapper | 0.8 — primary visual identity |
-| **Dots** | `lib/effects.tsx → Dots` | dotColor: `#c8c8c8`, spacing: 12, radius: 3, clipShape: "circle", opacity: 0.10 | 0.10 |
-| **FineLineGrid** | Custom SVG pattern | lineColor: `#e0e0e0`, gridSize: 20, opacity: 0.05 | 0.05 |
+| **Dots** | `lib/effects.tsx → Dots` | dotColor: `#c8c8c8`, spacing: 12, radius: 3, clipShape: "circle", opacity: 0.15-0.20 | 0.18 — must be VISIBLE in H264 render |
+| **FineLineGrid** | Custom SVG pattern | lineColor: `#e0e0e0`, gridSize: 20, opacity: 0.08-0.12 | 0.10 — must be visible, not ghost-level |
 | **Grain** | `lib/effects.tsx → Grain` | opacity: 0.03, animated: false | 0.03 — barely present, adds paper feel |
 | **Vignette** | `lib/effects.tsx → Vignette` | opacity: 0.15, radius: "70%" | 0.15 — keeps eyes on center content |
 
-**No LightLeak, no ChromaticAberration, no ScanLineFlash** — monochrome discipline forbids any color-introducing effects.
+**No LightLeak, no ScanLineFlash** — monochrome discipline forbids color-introducing effects.
+**ChromaticAberration** — ONLY on individual keyword text elements (targeted, not global). Adds punch to key reveals.
+**No global effects wrapping** — effects that tint the whole frame are forbidden.
+**Ghost text** — SKIP entirely. On #f2f2f2 background, even 0.02 opacity ghost is readable and distracting. Use dot/line grids for background texture instead.
 
 ---
 
@@ -140,6 +145,12 @@ wobbly  → { mass: 0.6, damping: 8,  stiffness: 150 }  // keyword pulse
 - Z4: foreground blobs with heavy gaussian blur — creates natural bokeh depth cue
 
 **No noise2D wander, no screen shake, no spring camera open** — this template is deliberately calm to let the typography carry tension.
+
+**⚠ BIBLE overrides:** Camera wander, open spring, and exit accelerate are BIBLE-mandatory even for this template. But adapt intensity:
+- Camera open blur: **MAX 3px** (light background amplifies blur artifacts)
+- Camera open scale: 1.05-1.08 (subtle, not dramatic)
+- Camera open translateX: max 20px (not 40px — light bg makes displacement very visible)
+- Camera wander amplitude: reduce to ±3px X, ±2px Y (half of normal)
 
 ---
 
@@ -170,6 +181,16 @@ Pattern: text > text > illustration > text (3:1 ratio)
 **Transition between scenes:** 12-16 frames overlap. Previous layer exits with `ContentExitUp`. Blobs shift position (new sine phase). Incoming content enters from Y+80px with WordCascadeReveal or FigureStaggerEntry.
 
 **Text hold before exit:** 7-12 frames of completed-state hold before ContentExitUp begins.
+
+### Scene Variety (CRITICAL)
+
+The scene structure above is an EXAMPLE, not a fixed template. Each video MUST vary:
+- **Scene order**: mix text/illustration/box scenes in different patterns each time
+- **Entry directions**: alternate between top, left, right, scale-in, fade — never repeat consecutively
+- **Content vertical position**: if S1 text is at y=700, S2 text at y=1200, S3 at y=500
+- **Decorative elements per scene**: rotate between dotGrid, lineGrid, bezierCurve, dashedBox
+- **Layout types to mix**: full-bleed text, split (illustration left + text right), centered stack, lower-third text with hero above, text-in-box
+- **Never** produce 2 consecutive text-only or 2 consecutive illustration scenes
 
 ---
 

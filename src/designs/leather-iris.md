@@ -310,3 +310,107 @@ Tension builds through DARK accumulation mid-video; LIGHT wins at the end.
 - Text overflowing the frame edge in scene 14 is **intentional** — do not clip or scale down. It signals abundance beyond containment.
 - The two decorative motifs (asterisks on light / question marks on dark) must **never coexist** in the same scene. This binary is load-bearing for the polarity system.
 - `accent_soft` (`#d86070`) appears only in repetition scenes 8 and 16 — it signals the phrase is becoming internalized rather than surprising. Do not use it for first appearances.
+
+---
+
+## Per-Scene Composition Guide (ITER-LI1)
+
+**LEÇON** : le template ne spécifiait pas la densité visuelle par scène. Les créations étaient trop vides.
+
+### Dark Scenes — Minimum Composition
+```
+┌─────────────────────────────────┐
+│ [Ghost text 350px, opacity 0.04]│  ← Z0 (HAUTE)
+│     [EyeIcon 300-350px]         │  ← Z2 (HAUTE/MÉDIANE)
+│ [QuestionMark] ... [QM] [QM]   │  ← Z1 (scattered)
+│                                 │
+│  "connector"                    │  ← Z3 (MÉDIANE)
+│  "KEYWORD"                      │  ← Z3 (red, large)
+│  "connector"                    │  ← Z3 (MÉDIANE)
+│                                 │
+│ ─── decorative line ───────     │  ← Z1 (BASSE separator)
+│ [red glow gradient ambient]     │  ← Z0 (BASSE fill)
+│ [Bokeh] [Dots]                  │  ← Z4 (foreground)
+└─────────────────────────────────┘
+```
+
+**Minimum elements per dark scene**: Eye icon + 4 question marks + ghost text + 2-3 text blocks + red ambient glow + leather texture + bokeh + dots + decorative separator = **12+ elements**
+
+### Light Scenes — Minimum Composition
+```
+┌─────────────────────────────────┐
+│           [Asterisk ✱]          │  ← Z1 (top-right)
+│                                 │
+│     [EyeIcon 250px]             │  ← Z2 (HAUTE)
+│ [Ghost text faint]              │  ← Z0 (MÉDIANE, behind text)
+│                                 │
+│  "KEYWORD"                      │  ← Z3 (red, large, center)
+│  "connector"                    │  ← Z3 (below)
+│                                 │
+│ ─── thin rule line ─────────    │  ← decorative (BASSE)
+│ [subtle grid dots pattern]      │  ← Z1 (BASSE fill, opacity 0.05)
+│ [Asterisk ✱]                    │  ← Z1 (bottom-left)
+│ [Bokeh] [Dots]                  │  ← Z4
+└─────────────────────────────────┘
+```
+
+**Minimum elements per light scene**: Eye icon + 2 asterisks + ghost text + 1-2 text blocks + spotlight gradient + grid/dots pattern + bokeh + thin rule = **10+ elements**
+
+### Visual Density Rules
+- **Leather texture** must be visible (opacity ≥ 0.5 on dark, ≥ 0.05 on light scenes)
+- **Red ambient glow** on dark scenes: `radial-gradient(circle at [eye position], #8b1a1a 0%, transparent 40%)` opacity 0.2-0.4
+- **Thin decorative lines** on all scenes: horizontal or diagonal, 1-2px stroke, opacity 0.1-0.15, positioned in the BASSE zone (y ≈ 1500-1600)
+- **Grid dot pattern** on light scenes: subtle dots grid (opacity 0.04-0.08, 40px gap) to fill empty space behind text
+- **Question marks** must vary in size (140-220px) AND opacity (0.2-0.6) for depth illusion — the largest are Z4 (foreground, most opaque), smallest are Z1 (background, faintest)
+
+### BASSE Zone Fill (ITER-LI3)
+- **Red ambient glow** must extend to y=1700 minimum (not stop at y=1200)
+- **Dark scenes** need at least 2 elements below y=1400: ghost text + decorative line or stamp label
+- **Light scenes** need at least 1 element below y=1400: ghost text ("MOTIVE", "WHY", etc.) or dot grid
+- **Stamp label** on final dark scene: uppercase, letter-spacing 8px, opacity 0.5, y≈1650 (e.g. "NO EXCEPTIONS", "PERIOD.", "WAKE UP")
+
+### Text X-Axis Variety (ITER-LI3)
+- **Dark scene 1**: left-aligned (x=80) — typewriter + keyword
+- **Light scene 2**: center-aligned (textAlign center) — spotlight focus
+- **Dark scene 3**: right-aligned (right=80) — shift visual weight, break pattern
+- The keyword can break alignment independently (e.g. centered keyword with left connector)
+
+### Ghost Text on Dark Scenes (ITER-LI3)
+- Dark scenes MUST have at least 1 ghost text (white, opacity 0.03-0.05, 200-300px)
+- Ghost word = keyword of scene OR thematic echo (e.g. "GRIND" behind "discipline", "FEAR" behind "failure")
+- Position in HAUTE zone (y=100-300) or BASSE zone (y=1400-1600), NOT overlapping main text
+
+### Structural Variety (ITER-LI4)
+The leather-iris template defines a STYLE, not a fixed layout. Each video must feel unique:
+- **Eye icon variations**: full eye centered, eye peeking from edge, eye as tiny repeated pattern, just the iris (no sclera), eye closed as horizontal slit, eye as background watermark
+- **Beam variations**: vertical center, diagonal from corner, horizontal sweep, beam already present on scene open (not always a reveal), beam as thin hairline vs thick column
+- **Text entry**: mix Typewriter, CharStagger, SplitReveal, TextScramble, scale-slam — never use the same entry type for all 3 scenes
+- **Scene polarity**: default dark→light→dark but also try: light→dark→dark, dark→dark→light (flash), all-dark-with-light-flash
+- **Keyword placement**: not always below connector. Can be ABOVE, can be ALONE (no connector), can be split across two lines with connector between
+- **Question marks / asterisks**: vary count (2-8), sizes, some scenes can use ONLY one giant "?" as composition element instead of scattered small ones
+
+### Hero-Absent Compensation (ITER-LI4)
+When eye icon is intentionally absent from a scene (for variety), compensate:
+- Increase keyword fontSize by 20-30% (e.g. 200px instead of 150px for "NOW")
+- Add a mid-zone ghost text (y=1000-1200) — not just HAUTE and BASSE
+- Double decorative element count (asterisks ×4, deco lines ×3)
+- Use a replacement graphic element (horizontal red bar, arc, circle) at similar visual weight
+
+### Light Scene Mid-Basse Fill (ITER-LI4)
+Light scenes must have at least 1 element in the y=1000-1400 gap:
+- Subtle horizontal line (opacity 0.08-0.12, 500-700px wide)
+- Ghost text at y≈1150 (thematic word, opacity 0.04)
+- Dot grid with higher density in this zone
+- Diagonal accent line passing through this area
+
+### Watermark Shape Edge Definition (ITER-LI6)
+Eye watermarks at large scale (>400px) lose recognizable shape when only using glow:
+- Closed-slit watermark: add 1px border (ACCENT, opacity 0.15) so slit shape reads as an eye
+- Iris-only zoom: use radial-gradient with sharper edge instead of pure glow — e.g. `radial-gradient(circle, ${ACCENT}22 0%, ${ACCENT}08 70%, transparent 100%)`
+- Any watermark eye variant: the OUTLINE must be recognizable even at opacity 0.08 — glow alone dissolves the form
+
+### Keyword Scale vs Backdrop (ITER-LI6)
+When a large backdrop element dominates the scene (iris zoom, giant slit), keyword must scale up:
+- Backdrop >40% frame: keyword fontSize ≥ 100px
+- Backdrop >60% frame: keyword fontSize ≥ 120px
+- Position keyword near center of backdrop element to create visual anchor

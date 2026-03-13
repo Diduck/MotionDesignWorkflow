@@ -1,0 +1,194 @@
+{
+  "id": "GHIter4Apps",
+  "title": "Delete These 3 Apps Now",
+  "design": "golden-hustle",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Phone with Red X",
+      "start": 0,
+      "end": 47,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Large flat-vector smartphone silhouette (portrait orientation), black fill with 5px gold neon outline (#FFE44D). Screen area is a dark rectangle with a bold red X drawn across it (#D43030, 12px strokes, corner-to-corner). Phone body has rounded corners (radius 60px), side buttons visible on right edge, notch or camera hole at top. Behind the phone: 3 concentric neon gold rings radiating outward (opacity 0.15, 0.10, 0.06) to fill visual mass. Phone fills 65% of frame height. Entrance: visible at opacity 1.0 by frame 0 — NO fade-in delay.",
+          "entrance": "instant — opacity 1.0 at frame 0, scale spring from 0.85 to 1.0 over 8 frames (stiffness:180, damping:16)",
+          "position": { "x": 540, "y": 280 },
+          "size": { "w": 540, "h": 1050 },
+          "zLayer": 2,
+          "glow": {
+            "type": "radial-halo",
+            "color": "rgba(255,228,77,0.18)",
+            "radius": 620
+          }
+        },
+        {
+          "type": "text",
+          "content": "DELETE THESE",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 138 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1000 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 5 },
+          "note": "Text overlaps bottom portion of phone — y=1000 sits inside the phone's lower screen zone, creating unified visual-text composition"
+        },
+        {
+          "type": "text",
+          "content": "3 APPS NOW",
+          "style": "accent-explode",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 118 },
+          "color": "#FFFFFF",
+          "position": { "x": 540, "y": 1170 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 14 }
+        }
+      ],
+      "camera": { "type": "static", "zoom": { "from": 1.0, "to": 1.05, "duration": 47 } }
+    },
+    {
+      "id": "T1",
+      "label": "Blob transition 1→2",
+      "start": 28,
+      "end": 52,
+      "transition": {
+        "type": "blob-wipe",
+        "duration": 24,
+        "color": "#4A3D10",
+        "featherColor": "#6B5A1A",
+        "featherBlur": 8,
+        "points": 22,
+        "radiusVariation": 0.42,
+        "label": { "ordinal": "", "keyword": "2" }
+      }
+    },
+    {
+      "id": "S2",
+      "label": "Content - Broken Chain Links",
+      "start": 28,
+      "end": 95,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "transition": { "type": "blob-wipe", "duration": 24, "color": "#4A3D10" },
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Three chain links in a vertical column, center link shattered/breaking apart. Each link: bold oval ring, 8px gold neon stroke (#FFE44D), black fill, glowing drop-shadow. The center link is fragmented into 5-7 flying shards with angular momentum — shards rotate and drift outward (animated over 48 frames). Top and bottom links intact and taut. Breaking point radiates a bright gold flash at frame 0. Chain column fills 70% of frame height. Abstract geometry — no human figures.",
+          "entrance": "snappy spring — opacity 1.0 at scene start (frame 28), scale from 0.80 to 1.0 over 10 frames",
+          "position": { "x": 540, "y": 200 },
+          "size": { "w": 520, "h": 1200 },
+          "zLayer": 2,
+          "animation": {
+            "shardDrift": {
+              "technique": "interpolate",
+              "description": "Center shard fragments translateX/Y and rotate progressively from frame 28 to frame 80, each shard has independent seed offset"
+            }
+          },
+          "glow": {
+            "type": "radial-halo",
+            "color": "rgba(255,228,77,0.15)",
+            "radius": 580
+          }
+        },
+        {
+          "type": "text",
+          "content": "STEALING",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 148 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1010 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 6 },
+          "note": "Text overlaid on chain lower half — y=1010 sits where the lower intact link ends, chain and text form one composition"
+        },
+        {
+          "type": "text",
+          "content": "YOUR TIME",
+          "style": "accent-explode",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 128 },
+          "color": "#D43030",
+          "position": { "x": 540, "y": 1190 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 16 }
+        }
+      ],
+      "camera": { "type": "static", "zoom": { "from": 1.0, "to": 1.08, "duration": 67 } }
+    },
+    {
+      "id": "T2",
+      "label": "Blob transition 2→3",
+      "start": 76,
+      "end": 100,
+      "transition": {
+        "type": "blob-wipe",
+        "duration": 24,
+        "color": "#4A3D10",
+        "featherColor": "#6B5A1A",
+        "featherBlur": 8,
+        "points": 20,
+        "radiusVariation": 0.45,
+        "label": { "ordinal": "", "keyword": "3" }
+      }
+    },
+    {
+      "id": "S3",
+      "label": "Payoff - Ascending Rocket/Arrow",
+      "start": 76,
+      "end": 143,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "transition": { "type": "blob-wipe", "duration": 24, "color": "#4A3D10" },
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Bold upward-pointing rocket silhouette. Flat vector, black fill, 5px neon gold outline (#FFE44D). Rocket body: elongated oval with pointed nose cone and two symmetrical delta fins at base. Flame exhaust: 3 tongue-shaped flares at base in #D43030 (danger red) with drop-shadow glow. Speed lines: 6 vertical gold dashes behind the rocket, staggered lengths, implying rapid ascent. Large upward double-arrow behind rocket (semi-transparent gold, opacity 0.12) adds directional mass. Rocket fills 60% of frame height. Ascending animation: translateY from +80px to 0px over 24 frames with spring (snappy). Subtle idle bob: sin wave ±6px vertical, period 60 frames.",
+          "entrance": "spring translateY +80→0 over 24 frames (stiffness:140, damping:14), opacity 1.0 at scene start",
+          "position": { "x": 540, "y": 250 },
+          "size": { "w": 500, "h": 1050 },
+          "zLayer": 2,
+          "animation": {
+            "idleBob": { "technique": "interpolate", "formula": "Math.sin(frame * 0.105) * 6", "axis": "y" },
+            "flameFlicker": { "technique": "interpolate", "formula": "Math.sin(frame * 0.4) * 0.15 + 0.85", "axis": "scaleX" }
+          },
+          "glow": {
+            "type": "radial-halo",
+            "color": "rgba(255,228,77,0.20)",
+            "radius": 560
+          }
+        },
+        {
+          "type": "text",
+          "content": "OR STAY",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 148 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1000 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 8 },
+          "note": "Text overlaid at rocket fin level — the rocket and text share visual space, not separated into two zones"
+        },
+        {
+          "type": "text",
+          "content": "STUCK",
+          "style": "accent-explode",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 178 },
+          "color": "#D43030",
+          "position": { "x": 540, "y": 1195 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 18 }
+        }
+      ],
+      "camera": { "type": "slow-zoom", "from": 1.0, "to": 1.12, "duration": 67 }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "delete-counter",
+      "description": "Small X mark icon that accumulates across scenes: 1 X in S1, 2 Xs in S2, 3 Xs in S3. Positioned top-right corner (x=920, y=80). Gold fill, 32px each, spaced 48px apart horizontally. Signals list progress without text.",
+      "position": { "x": 920, "y": 80 },
+      "zLayer": 15
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.55 },
+    "edgeBlur": { "intensity": 35, "color": "rgba(10,8,0,0.6)" }
+  }
+}

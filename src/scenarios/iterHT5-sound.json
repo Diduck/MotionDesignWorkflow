@@ -1,0 +1,40 @@
+{
+  "id": "IterHT5Sound",
+  "design": "halftone-editorial",
+  "duration": 144,
+  "fps": 24,
+  "script": "Sound hits different. Frequency reshapes neurons. Melody drives focus. Bass is power.",
+  "improvements_applied": [
+    "iter1: 10+ elements, aggressive sizing, corner decorations, EdgeBlur light-aware",
+    "iter2: ChromaticAberration 2.5, type bleed, layered shadows, dark scene density, narrative drift",
+    "iter3: type-wall lineHeight 0.85, scatter micro-labels, halftone r=3 op=0.5, photo-type overlap, dead-space audit",
+    "iter4: headphone hero SVG, waveform thread, bracket frame, GlitchSlice slam, ScanLineFlash transitions",
+    "iter5: screen shake post-impact, vertical rotated text, diagonal rule lines, TextScramble for tech words, PerspectiveTilt, dead-space interstitial fill, CounterRoll badge"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 50,
+      "bg": "light",
+      "text": "SOUND HITS DIFFERENT",
+      "notes": "Type wall: SOUND 200px + HITS 220px (bleed right) + DIFFERENT 120px staircase. Screen shake 6 frames after HITS. Vertical text 'FREQUENCY' rotated -90° left edge. Diagonal rule lines x2. Halftone + headphone hero."
+    },
+    {
+      "id": 2,
+      "start": 46,
+      "end": 98,
+      "bg": "light",
+      "text": "FREQUENCY RESHAPES NEURONS. MELODY DRIVES FOCUS.",
+      "notes": "TextScramble for NEURONS. PerspectiveTilt on MELODY. Type wall staircase. Photo inserts overlap headline. Diagonal lines continue. CounterRoll '440' HZ badge."
+    },
+    {
+      "id": 3,
+      "start": 94,
+      "end": 144,
+      "bg": "dark",
+      "text": "BASS IS POWER",
+      "notes": "Dark CTA. GlitchSlice + slam spring on POWER. Screen shake on slam. Vertical text 'FREQUENCY' ghost. Maximum bokeh 14. Flash out."
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "id": "IterMB1Sleep",
+  "title": "Two Sleep Modes",
+  "design": "minimal-brain",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Title — Our Sleep",
+      "start": 0,
+      "end": 36,
+      "bg": "#f5f5f5",
+      "elements": [
+        {
+          "type": "ghost-watermark",
+          "content": "sleep",
+          "position": { "x": 540, "y": 800 },
+          "size": 140,
+          "color": "#d5d5d5",
+          "font": { "family": "Inter", "weight": 900 },
+          "zLayer": 0
+        },
+        {
+          "type": "hero-3d-object",
+          "description": "Small grey moon/crescent on pin-needle, monochrome, product photography style",
+          "aiPrompt": "Photorealistic 3D render of a crescent moon, studio product photography style, soft diffused lighting from upper-left, subtle ambient occlusion, very soft drop shadow, on pure white background, no outline strokes, smooth surfaces. Fully desaturated grayscale (#7a7a7a base). PNG with transparency.",
+          "state": "small-mono",
+          "position": { "x": 540, "y": 750 },
+          "size": { "w": 120, "h": 90 },
+          "zLayer": 2
+        },
+        {
+          "type": "pin-needle",
+          "position": { "x": 540, "y": 850 },
+          "color": "#b0b0b0",
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "our",
+          "font": { "family": "Inter", "weight": 400, "size": 22 },
+          "color": "#1a1a1a",
+          "position": { "x": 350, "y": 700 },
+          "animation": { "technique": "fade-in", "delay": 2, "duration": 8 },
+          "zLayer": 3
+        },
+        {
+          "type": "text",
+          "content": "has two distinct",
+          "font": { "family": "Inter", "weight": 400, "size": 22 },
+          "color": "#1a1a1a",
+          "position": { "x": 300, "y": 1050 },
+          "animation": { "technique": "fade-in", "delay": 6, "duration": 8 },
+          "zLayer": 3
+        },
+        {
+          "type": "text-accent",
+          "content": "modes",
+          "font": { "family": "PlayfairDisplay", "weight": 700, "style": "italic", "size": 48 },
+          "color": "#d4382c",
+          "position": { "x": 620, "y": 1040 },
+          "animation": { "technique": "spring-scale", "spring": "snappy", "delay": 12 },
+          "zLayer": 3
+        },
+        {
+          "type": "zigzag-decor",
+          "positions": ["top-left", "bottom-right"],
+          "color": "#2a2a2a",
+          "animation": { "technique": "slide-in", "delay": 8 },
+          "zLayer": 2
+        }
+      ],
+      "camera": { "type": "static", "openScale": 1.12, "openBlur": 8 }
+    },
+    {
+      "id": "S2",
+      "label": "Transition — Moon morph",
+      "start": 32,
+      "end": 48,
+      "elements": [
+        {
+          "type": "hero-3d-object",
+          "description": "Moon scales 0.2→1.0, desaturates→color (coral pink), shifts right-center",
+          "state": "morph-to-large",
+          "animation": { "technique": "scale-morph", "easing": "easeOutBack", "duration": 12 }
+        }
+      ],
+      "camera": { "type": "push-in" }
+    },
+    {
+      "id": "S3",
+      "label": "Deep Sleep — Restorative/Healing/Slow",
+      "start": 44,
+      "end": 96,
+      "bg": "#f5f5f5",
+      "elements": [
+        {
+          "type": "hero-3d-object",
+          "description": "Large coral pink moon, right-center, partially cropped right",
+          "state": "large-color",
+          "position": { "x": 750, "y": 850 },
+          "size": { "w": 550 },
+          "zLayer": 2
+        },
+        {
+          "type": "dot-grid",
+          "position": "left-half",
+          "color": "#c8c8c8",
+          "opacity": 0.35,
+          "zLayer": 1
+        },
+        {
+          "type": "swoosh-curve",
+          "position": "right",
+          "color": ["#e0e0e0", "#d0d0d0"],
+          "zLayer": 0
+        },
+        {
+          "type": "bullet-list",
+          "items": ["Restorative", "Healing", "Slow"],
+          "font": { "family": "PlayfairDisplay", "weight": 700, "style": "italic", "size": 42 },
+          "color": "#1a1a1a",
+          "position": { "x": 200, "y": 600 },
+          "animation": { "technique": "stagger-fade-slide", "stagger": 7, "delay": 4 },
+          "zLayer": 3
+        }
+      ],
+      "camera": { "type": "static", "openScale": 1.1 }
+    },
+    {
+      "id": "S4",
+      "label": "Slide — Moon right to left",
+      "start": 92,
+      "end": 104,
+      "elements": [
+        {
+          "type": "hero-3d-object",
+          "description": "Moon slides from right-center to left-center",
+          "animation": { "technique": "slide-horizontal", "easing": "easeInOutCubic", "duration": 12 }
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "label": "Light Sleep — Alert/Dreaming/Fast",
+      "start": 100,
+      "end": 144,
+      "bg": "#f5f5f5",
+      "elements": [
+        {
+          "type": "hero-3d-object",
+          "description": "Large coral pink moon, left-center, partially cropped left",
+          "state": "large-color",
+          "position": { "x": 330, "y": 750 },
+          "size": { "w": 550 },
+          "zLayer": 2
+        },
+        {
+          "type": "dot-grid",
+          "position": "right-half",
+          "color": "#c8c8c8",
+          "opacity": 0.35,
+          "zLayer": 1
+        },
+        {
+          "type": "swoosh-curve",
+          "position": "left",
+          "color": ["#e0e0e0", "#d0d0d0"],
+          "zLayer": 0
+        },
+        {
+          "type": "bullet-list",
+          "items": ["Alert", "Dreaming", "Fast"],
+          "font": { "family": "PlayfairDisplay", "weight": 700, "style": "italic", "size": 42 },
+          "color": "#1a1a1a",
+          "position": { "x": 580, "y": 1200 },
+          "animation": { "technique": "stagger-fade-slide", "stagger": 7, "delay": 4 },
+          "zLayer": 3
+        }
+      ],
+      "camera": { "type": "static" }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "hero-object",
+      "description": "Moon persists across all scenes — small grey in S1, morphs to large coral, slides between S3/S5",
+      "zLayer": 5
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.03 },
+    "vignette": { "intensity": 0.35 },
+    "edgeBlur": { "intensity": 25, "color": "rgba(0,0,0,0.15)" }
+  }
+}

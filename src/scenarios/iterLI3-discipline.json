@@ -1,0 +1,79 @@
+{
+  "id": "IterLI3Discipline",
+  "template": "leather-iris",
+  "script": "Discipline beats motivation every time",
+  "duration": 144,
+  "fps": 24,
+  "format": { "width": 1080, "height": 1920 },
+  "polarity": "dual",
+  "scenes": [
+    {
+      "id": 1,
+      "range": [0, 48],
+      "polarity": "dark",
+      "keyword": "discipline",
+      "keywordY": 600,
+      "camera": {
+        "open": { "blur": 8, "scale": 1.12, "translateX": 40 },
+        "exit": { "blur": 6, "scale": 0.95 }
+      },
+      "eye": { "open": [0.05, 0.45], "size": 280, "position": { "x": 400, "y": 400 } },
+      "elements": [
+        "leather-texture",
+        "question-marks-5",
+        "red-dot-array",
+        "ghost-DISC",
+        "ghost-GRIND",
+        "deco-line-basse",
+        "spotlight-gradient",
+        "red-ambient-glow"
+      ]
+    },
+    {
+      "id": 2,
+      "range": [48, 96],
+      "polarity": "light",
+      "keyword": "beats motivation",
+      "keywordY": 1100,
+      "camera": {
+        "open": { "blur": 8, "scale": 1.1, "translateX": -40 },
+        "exit": { "blur": 6, "scale": 0.95 }
+      },
+      "eye": { "open": [0.45, 0.65], "size": 260, "position": { "x": 400, "y": 900 } },
+      "elements": [
+        "dot-grid",
+        "asterisk-ornaments",
+        "diagonal-line",
+        "ghost-BEAT",
+        "deco-line-basse",
+        "spotlight-gradient"
+      ]
+    },
+    {
+      "id": 3,
+      "range": [96, 144],
+      "polarity": "dark",
+      "keyword": "every time",
+      "keywordY": 750,
+      "camera": {
+        "open": { "blur": 8, "scale": 1.12, "translateY": -30 },
+        "exit": { "blur": 4, "fadeOut": true }
+      },
+      "eye": { "open": [0.65, 1.0], "size": 380, "position": { "x": 350, "y": 320 }, "laser": true },
+      "elements": [
+        "leather-texture",
+        "question-marks-4",
+        "red-dot-array",
+        "laser-beam",
+        "ghost-TIME",
+        "ghost-APEX",
+        "deco-line-accent",
+        "spotlight-gradient",
+        "red-ambient-glow-double"
+      ]
+    }
+  ],
+  "globalEffects": ["grain", "vignette", "edge-blur", "light-leak", "scan-line-flash"],
+  "threadElement": "eye-icon-growing",
+  "colorTransitions": ["dark→light@48", "light→dark@96"]
+}

@@ -1,0 +1,82 @@
+{
+  "id": "IterLI5OnePercent",
+  "template": "leather-iris",
+  "script": "One percent better every day",
+  "duration": 144,
+  "fps": 24,
+  "format": { "width": 1080, "height": 1920 },
+  "polarity": "light-dark-light",
+  "variety_notes": "ITER-LI5: LIGHT→DARK→LIGHT bookend structure. Eye peeks from right edge S1. Horizontal beam sweep S2. Keyword alone huge S3. SplitReveal + Typewriter + CharStagger mix.",
+  "scenes": [
+    {
+      "id": 1,
+      "range": [0, 48],
+      "polarity": "light",
+      "keyword": "revolution",
+      "keywordY": 750,
+      "visual_coverage": 0.85,
+      "text": {
+        "connector": "you don't need a",
+        "keyword": "revolution",
+        "alignment": "center",
+        "keyword_entry": "SplitReveal-style (scale slam from center)",
+        "connector_entry": "fade-slide-down from above"
+      },
+      "eye": {
+        "variant": "peek-right-edge",
+        "size": 300,
+        "note": "Eye half-visible, peeking from right edge of frame"
+      },
+      "mid_zone_fill": "ghost text 'CHANGE' at y=1150 + horizontal line at y=1200",
+      "ghosts": ["REVOLT", "CHANGE"]
+    },
+    {
+      "id": 2,
+      "range": [48, 96],
+      "polarity": "dark",
+      "keyword": "better",
+      "keywordY": 700,
+      "visual_coverage": 0.88,
+      "text": {
+        "connector": "just get one percent",
+        "keyword": "better",
+        "alignment": "right",
+        "keyword_entry": "Typewriter (for contrast with S1 and S3)",
+        "connector_entry": "fade-slide-right"
+      },
+      "eye": {
+        "variant": "centered-large",
+        "size": 350
+      },
+      "beam": {
+        "variant": "horizontal-sweep",
+        "note": "Horizontal beam from eye center to left edge, not vertical"
+      },
+      "ghosts": ["GROW", "1%"]
+    },
+    {
+      "id": 3,
+      "range": [96, 144],
+      "polarity": "light",
+      "keyword": "day.",
+      "keywordY": 800,
+      "visual_coverage": 0.85,
+      "text": {
+        "keyword": "day.",
+        "connector": "every single",
+        "alignment": "center",
+        "keyword_entry": "CharStagger-scale, keyword FIRST alone",
+        "connector_entry": "appears below 12 frames later",
+        "note": "Reverse order: keyword above, connector below"
+      },
+      "eye": {
+        "variant": "iris-only-watermark",
+        "note": "Just the red circle (no sclera) as faint watermark bg element"
+      },
+      "mid_zone_fill": "ghost 'DAILY' at y=1100 + deco line at y=1150 + deco line at y=1250",
+      "ghosts": ["DAILY", "EVERY"]
+    }
+  ],
+  "globalEffects": ["grain", "vignette", "edge-blur", "scan-line-flash"],
+  "colorTransitions": ["light→dark@48 (black flash)", "dark→light@96 (white flash)"]
+}

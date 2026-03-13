@@ -1,0 +1,162 @@
+{
+  "id": "PrIter6Fitness",
+  "title": "Fitness — Your Body Keeps Score",
+  "design": "pitch-reel",
+  "duration": 144,
+  "fps": 24,
+  "resolution": { "width": 1080, "height": 1920 },
+  "textLayout": "varied",
+  "decorationDensity": "minimal",
+
+  "script": "Your body keeps score of every skipped workout. Three months from now you'll wish you started today. Move. Now.",
+
+  "palette": {
+    "bg_light": "#f2ede6",
+    "bg_dark": "#0a0a0a",
+    "accent": "#e02020",
+    "white": "#ffffff",
+    "tx_dark": "#1a1a1a",
+    "subtle": "#c0bcb6",
+    "blob_dark": "#3a3a3a"
+  },
+
+  "varietyNote": "PR-ITER4+5 RULES: 3 scenes, 3 DIFFERENT layouts, 3 DIFFERENT animations, 3 DIFFERENT blob configs. Also: DARK→LIGHT→DARK sequence (reverse of usual) for freshness.",
+
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook-body",
+      "type": "Light-LeftHeavy",
+      "background": "LIGHT",
+      "frameRange": [0, 48],
+      "notes": "Layout: left-heavy — text left-aligned at x=80. Animation: scale-in per word (not slide, not stagger). Blobs: single massive on right edge only. Starting with LIGHT for variety vs iter5.",
+      "layout": "left-heavy",
+      "text": {
+        "words": ["Your", "body", "keeps", "SCORE"],
+        "alignment": "left",
+        "x": 80,
+        "accentWord": "SCORE",
+        "accentColor": "#e02020",
+        "typography": {
+          "supportingWords": { "size": 80, "weight": 700, "color": "#1a1a1a" },
+          "accentWord": { "size": 150, "weight": 900, "color": "#e02020" }
+        }
+      },
+      "ghost": {
+        "word": "BODY",
+        "size": 380,
+        "opacity": 0.04,
+        "color": "#1a1a1a",
+        "position": "right-center, partially off-screen"
+      },
+      "visual": {
+        "type": "organic-blobs",
+        "blobs": [
+          { "position": "right-edge", "size": 650, "offscreen": "50%", "color": "#000000" }
+        ]
+      },
+      "animations": {
+        "textEntry": "scale-in per word (each word scales from 0 to 1), stagger 4f, f 2-18",
+        "accentSlam": "slam spring + chromatic aberration (max 1.5 on light bg), f 14-22",
+        "blobIdle": "noise2D ±5px continuous",
+        "punchZoom": "scale 1.0→1.05, f 45-48",
+        "transition": "hard-cut at f 48"
+      }
+    },
+
+    {
+      "id": 2,
+      "name": "dark-wish",
+      "type": "Dark-RevealCascade",
+      "background": "DARK",
+      "frameRange": [48, 96],
+      "notes": "Layout: reveal-cascade — words appear at DIFFERENT screen positions (scattered, not stacked). Animation: fade-through at random positions. Blobs: two mid-size, top-left and bottom-center.",
+      "layout": "reveal-cascade",
+      "text": {
+        "positions": [
+          { "word": "Three", "x": 120, "y": 400, "size": 60, "weight": 400, "color": "#888888" },
+          { "word": "months", "x": 350, "y": 480, "size": 65, "weight": 700, "color": "#ffffff" },
+          { "word": "from now", "x": 80, "y": 600, "size": 55, "weight": 400, "color": "#888888" },
+          { "word": "you'll wish", "x": 200, "y": 750, "size": 60, "weight": 400, "color": "#888888" },
+          { "word": "you", "x": 400, "y": 880, "size": 70, "weight": 700, "color": "#ffffff" },
+          { "word": "STARTED", "x": 100, "y": 1020, "size": 130, "weight": 900, "color": "#e02020" }
+        ],
+        "accentWord": "STARTED"
+      },
+      "ghost": {
+        "word": "WISH",
+        "size": 350,
+        "opacity": 0.12,
+        "color": "#ffffff",
+        "position": "center-bottom"
+      },
+      "visual": {
+        "type": "organic-blobs",
+        "blobs": [
+          { "position": "top-left", "size": 450, "offscreen": "40%", "color": "#3a3a3a" },
+          { "position": "bottom-center", "size": 380, "offscreen": "45%", "color": "#3a3a3a" }
+        ]
+      },
+      "animations": {
+        "textEntry": "fade-through at positions (opacity only, no motion), stagger 5f, f 2-30",
+        "accentSlam": "slam spring + red backglow + chromatic aberration (max 1.0 on dark), f 26-34",
+        "blobIdle": "noise2D ±5px continuous",
+        "transition": "hard-cut at f 96"
+      }
+    },
+
+    {
+      "id": 3,
+      "name": "cta-move",
+      "type": "Light-SingleWord",
+      "background": "LIGHT",
+      "frameRange": [96, 144],
+      "notes": "Layout: single-word — massive 'MOVE' fills center, then small 'Now.' after. Animation: slam from top (drop-in, not scale). Blobs: three corners (top-left, bottom-left, bottom-right) for visual enclosure.",
+      "layout": "single-word",
+      "text": {
+        "heroWord": "MOVE",
+        "heroSize": 250,
+        "subtext": "Now.",
+        "subtextSize": 80,
+        "accentColor": "#e02020"
+      },
+      "ghost": {
+        "word": "GO",
+        "size": 500,
+        "opacity": 0.04,
+        "color": "#1a1a1a",
+        "position": "center"
+      },
+      "visual": {
+        "type": "organic-blobs",
+        "blobs": [
+          { "position": "top-left", "size": 350, "offscreen": "50%", "color": "#000000" },
+          { "position": "bottom-left", "size": 400, "offscreen": "45%", "color": "#000000" },
+          { "position": "bottom-right", "size": 320, "offscreen": "55%", "color": "#1a1a1a" }
+        ]
+      },
+      "animations": {
+        "heroEntry": "drop-in from y=-500 to y=center, heavy spring, f 0-10",
+        "subtextEntry": "fade-through, f 16-22",
+        "zoomHold": "slow zoom 1→1.05 for urgency",
+        "transition": "end (final scene)"
+      }
+    }
+  ],
+
+  "thread": {
+    "element": "heartbeat-pulse",
+    "description": "Small heart icon that pulses — slow in S1 (resting), faster in S2 (anticipation), racing in S3 (action). Size: 40px, top-right. Adapts color to scene bg.",
+    "position": "top-right, 60px from edges"
+  },
+
+  "timing": {
+    "totalFrames": 144,
+    "totalSeconds": 6,
+    "scenes": [
+      { "scene": 1, "frameIn": 0,  "frameOut": 48,  "durationFrames": 48 },
+      { "scene": 2, "frameIn": 48, "frameOut": 96,  "durationFrames": 48 },
+      { "scene": 3, "frameIn": 96, "frameOut": 144, "durationFrames": 48 }
+    ]
+  }
+}

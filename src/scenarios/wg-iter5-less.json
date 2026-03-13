@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "design": "white-gallery",
+    "iteration": 5,
+    "compositionId": "WgIter5Less",
+    "topic": "Less But Better — Dieter Rams' design philosophy",
+    "duration": 144,
+    "fps": 24,
+    "scenes": 2
+  },
+  "script": "Less, but better. Every detail serves a purpose — nothing is arbitrary.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Less but better",
+      "layout": "D — Full-Width Statement (impactful)",
+      "start": 0,
+      "end": 72,
+      "duration": 72,
+      "background": "#f5f5f5",
+      "accent": "#c9a84c",
+      "elements": [
+        {
+          "id": "S1-ghost",
+          "type": "ghost",
+          "text": "LESS",
+          "z": 0,
+          "position": { "x": 100, "y": 120 },
+          "fontSize": 350,
+          "color": "rgba(10,10,10,0.03)"
+        },
+        {
+          "id": "S1-grid",
+          "type": "cross-hatch-grid-with-dots",
+          "z": 1,
+          "position": { "x": 80, "y": 60, "width": 850, "height": 800 },
+          "lineSpacing": 25,
+          "intersectionDots": true,
+          "dotRadius": 1.5,
+          "opacity": 0.5
+        },
+        {
+          "id": "S1-lightbeam",
+          "type": "diagonal-light-beam",
+          "z": 1,
+          "angle": 130,
+          "note": "Subtle directional shadow, NOT white wash"
+        },
+        {
+          "id": "S1-starburst",
+          "type": "starburst",
+          "z": 1,
+          "color": "#c9a84c",
+          "size": 800,
+          "position": { "x": -200, "y": -250, "anchor": "top-left" },
+          "points": 10,
+          "note": "Layout D: starburst top-left corner, 30% cropped"
+        },
+        {
+          "id": "S1-text-less",
+          "type": "text-hero",
+          "content": "Less,",
+          "z": 3,
+          "position": { "x": 180, "y": 320 },
+          "font": { "family": "Playfair Display", "weight": 900, "size": 150, "color": "#c9a84c" },
+          "animation": "SplitReveal clipPath wipe L→R, delay 4, 15 frames, eOut",
+          "note": "Layout D: text upper-third y=300-600, LARGE 140-160px, fills width"
+        },
+        {
+          "id": "S1-text-but-better",
+          "type": "text-secondary",
+          "content": "but better.",
+          "z": 3,
+          "position": { "x": 200, "y": 490 },
+          "font": { "family": "Playfair Display", "weight": 700, "style": "italic", "size": 82, "color": "#0a0a0a" },
+          "animation": "SplitReveal clipPath wipe L→R, delay 10, 12 frames, eOut"
+        },
+        {
+          "id": "S1-hero-radio",
+          "type": "3d-object-placeholder",
+          "description": "Braun T3 pocket radio, 3D rendered, clean white body with gold dial (#c9a84c), Dieter Rams iconic design, floating on white void, soft shadow",
+          "z": 2,
+          "position": { "x": 540, "y": 1050, "anchor": "center" },
+          "size": { "width": 650, "height": 650 },
+          "animation": {
+            "enter": "slide-from-bottom, spring heavy, delay 6, 20 frames",
+            "during": "subtle-float translateY sin ±4px period 55 frames",
+            "exit": "blur 0→5, scale 1→0.97, frames 60-72"
+          },
+          "note": "Layout D: hero center-bottom y=900-1300, large 650px"
+        },
+        {
+          "id": "S1-arc",
+          "type": "decorative-arc",
+          "z": 2,
+          "path": "Quarter circle sweep from right side",
+          "position": { "x": 600, "y": 500 }
+        },
+        {
+          "id": "S1-bokeh",
+          "type": "bokeh",
+          "z": 4,
+          "count": 4
+        }
+      ],
+      "camera": {
+        "wander": "noise2D, ±10px X, ±7px Y, ±0.35° rotation",
+        "open": "spring fast, blur 4→0, scale 1.08→1",
+        "exit": "blur 0→5, scale 1→0.97, frames 60-72"
+      }
+    },
+    {
+      "id": "S2",
+      "label": "Every detail serves a purpose",
+      "layout": "E — Asymmetric Wrap (magazine)",
+      "start": 68,
+      "end": 144,
+      "duration": 76,
+      "background": "#f5f5f5",
+      "accent": "#1a1a5e",
+      "elements": [
+        {
+          "id": "S2-ghost",
+          "type": "ghost",
+          "text": "PURPOSE",
+          "z": 0,
+          "position": { "x": -40, "y": 250 },
+          "fontSize": 260,
+          "color": "rgba(10,10,10,0.03)"
+        },
+        {
+          "id": "S2-grid",
+          "type": "cross-hatch-grid-with-dots",
+          "z": 1,
+          "position": { "x": 120, "y": 150, "width": 800, "height": 780 },
+          "intersectionDots": true
+        },
+        {
+          "id": "S2-lightbeam",
+          "type": "diagonal-light-beam",
+          "z": 1,
+          "angle": 142,
+          "note": "Different angle from S1"
+        },
+        {
+          "id": "S2-starburst",
+          "type": "starburst",
+          "z": 1,
+          "color": "#1a1a5e",
+          "size": 780,
+          "position": { "x": 680, "y": 550, "anchor": "right-edge" },
+          "points": 10,
+          "note": "Layout E: starburst right edge y=600-1000, 30% cropped"
+        },
+        {
+          "id": "S2-hero-calculator",
+          "type": "3d-object-placeholder",
+          "description": "Braun ET66 calculator, 3D rendered, matte black body with circular colored buttons, clean geometric design, floating on white void",
+          "z": 2,
+          "position": { "x": 280, "y": 550, "anchor": "center" },
+          "size": { "width": 400, "height": 550 },
+          "animation": {
+            "enter": "slide-from-left, spring heavy, delay 4, 20 frames",
+            "during": "subtle-float translateY sin ±5px period 50 frames",
+            "exit": "none (video ends)"
+          },
+          "note": "Layout E: hero object left side, y=400-700"
+        },
+        {
+          "id": "S2-text-every",
+          "type": "text-connector",
+          "content": "Every detail",
+          "z": 3,
+          "position": { "x": 500, "y": 480 },
+          "font": { "family": "Playfair Display", "weight": 400, "style": "italic", "size": 60, "color": "#0a0a0a" },
+          "animation": "SplitReveal clipPath wipe L→R, delay 8, 12 frames, eOut",
+          "note": "Layout E: text wraps right of object, right-aligned, y=500-900"
+        },
+        {
+          "id": "S2-text-serves",
+          "type": "text-secondary",
+          "content": "serves a",
+          "z": 3,
+          "position": { "x": 520, "y": 580 },
+          "font": { "family": "Playfair Display", "weight": 700, "style": "italic", "size": 76, "color": "#0a0a0a" },
+          "animation": "SplitReveal, delay 12"
+        },
+        {
+          "id": "S2-text-purpose",
+          "type": "text-hero",
+          "content": "purpose.",
+          "z": 3,
+          "position": { "x": 480, "y": 690 },
+          "font": { "family": "Playfair Display", "weight": 900, "size": 120, "color": "#1a1a5e" },
+          "animation": "CharStagger from bottom, delay 16, spring elastic"
+        },
+        {
+          "id": "S2-deco-line",
+          "type": "decorative",
+          "description": "Thin line + dots below text",
+          "z": 3,
+          "position": { "x": 500, "y": 850 }
+        },
+        {
+          "id": "S2-bokeh",
+          "type": "bokeh",
+          "z": 4,
+          "count": 4
+        }
+      ],
+      "camera": {
+        "wander": "noise2D, ±10px X, ±7px Y, ±0.35° rotation (different seeds)",
+        "open": "spring fast, blur 4→0, scale 1.06→1, translateX -25→0",
+        "exit": "none (video ends)"
+      }
+    }
+  ],
+  "threadElement": {
+    "type": "expanding-ring",
+    "position": { "x": 540, "y": 850 },
+    "color": "#c8c8c8",
+    "strokeWidth": 3,
+    "opacity": 0.35,
+    "animation": "ring r=0 → r=260 over 144 frames"
+  },
+  "effects": {
+    "grain": { "opacity": 0.012 },
+    "vignette": { "intensity": 0.08 },
+    "edgeBlur": { "intensity": 3, "color": "rgba(0,0,0,0.06)" },
+    "lightLeak": "frame 0-18 and 68-86, subtle",
+    "scanLineFlash": "transition frame 68"
+  }
+}

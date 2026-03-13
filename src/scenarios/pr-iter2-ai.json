@@ -1,0 +1,82 @@
+{
+  "id": "PrIter2Ai",
+  "title": "AI Replaces Manual Tasks — Pitch Reel",
+  "design": "pitch-reel",
+  "duration": 144,
+  "fps": 24,
+  "resolution": { "width": 1080, "height": 1920 },
+  "textLayout": "center-hero",
+  "decorationDensity": "minimal",
+
+  "script": "AI is replacing every manual task. Adapt or become irrelevant. Learn automation now.",
+
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook-text",
+      "type": "Hook-Text",
+      "background": "LIGHT",
+      "frameRange": [0, 48],
+      "text": {
+        "words": ["AI", "is", "replacing", "every", "manual", "Task"],
+        "accentWord": "Task",
+        "layout": "word-per-line-centered"
+      },
+      "visual": {
+        "type": "organic-blobs",
+        "blobs": [
+          { "position": "top-right", "size": 500, "offscreen": "40%" },
+          { "position": "bottom-left", "size": 450, "offscreen": "35%" }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "dark-warning",
+      "type": "Dark-Minimal",
+      "background": "DARK",
+      "frameRange": [44, 96],
+      "text": {
+        "words": ["Adapt", "or", "become", "Irrelevant"],
+        "accentWord": "Irrelevant",
+        "layout": "word-per-line-centered"
+      },
+      "visual": {
+        "type": "organic-blobs",
+        "blobs": [
+          { "position": "top-left", "size": 550, "offscreen": "45%", "color": "#f2ede6" }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "cream-cta",
+      "type": "Light-Text",
+      "background": "LIGHT",
+      "frameRange": [92, 144],
+      "text": {
+        "words": ["Learn", "Automation", "Now"],
+        "accentWord": "Automation",
+        "layout": "word-per-line-centered"
+      },
+      "visual": {
+        "type": "organic-blobs",
+        "blobs": [
+          { "position": "bottom-right", "size": 500, "offscreen": "40%" },
+          { "position": "top-left", "size": 400, "offscreen": "50%" }
+        ]
+      }
+    }
+  ],
+
+  "thread": {
+    "element": "progress-bar",
+    "description": "Thin horizontal progress bar at top that fills across all 3 scenes"
+  },
+
+  "globalEffects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.5 },
+    "edgeBlur": { "intensity": 30 }
+  }
+}

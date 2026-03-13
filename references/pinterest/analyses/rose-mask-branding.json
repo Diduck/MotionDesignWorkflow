@@ -1,0 +1,159 @@
+{
+  "name": "Rose Mask Branding",
+  "sourceFile": "pinterest_975873813024141277_5458501305578339776.mp4",
+  "duration": 17,
+  "resolution": "720x1280",
+  "fps": 60,
+  "overview": "Brand identity promotional reel for RankKit agency. Narrative arc: 'People don't buy from strangers — they buy from faces and brands they recognize and trust.' Uses 3D porcelain mask sculptures in rose-mauve tones that fragment into pixel debris against silver-grey metallic backgrounds with flowing light streaks. Heavy use of cinematic camera zooms and parallax between mask visuals and typographic layers. Closes with content showcase carousel and clean CTA.",
+
+  "quoi": {
+    "type": "brand-identity-promo",
+    "elements": [
+      "3D porcelain face masks (rose-mauve, half-fragmenting into pixel debris)",
+      "3D realistic eyeball sculptures (pink-mauve iris, veined sclera)",
+      "Bold serif headlines in burgundy/dark red",
+      "Smaller sans-serif connector words in charcoal/black",
+      "Red brush-stroke X mark (rejection symbol on stranger)",
+      "3D illustrated businessman figure (mauve-tinted, suit and tie)",
+      "Flowing diagonal light streaks on silver-grey backgrounds",
+      "Content carousel mockup (3 phone-sized video thumbnails in rounded card)",
+      "Social media icons row (email, Instagram, LinkedIn, web globe)",
+      "RankKit brand logo with gradient tagline"
+    ],
+    "scenes": [
+      {
+        "id": 1,
+        "label": "People Don't Buy",
+        "time": "0:00-0:02",
+        "frames": "0001-0002",
+        "description": "Large 3D porcelain face mask centered, rose-mauve tint. Right half fragmenting into pixel/cube debris floating outward. Behind: 'PEOPLE DON'T BUY' in massive stacked burgundy serif caps, filling the frame. Shallow depth-of-field with bokeh on foreground debris. Silver-grey gradient background.",
+        "bg": "silver-grey gradient #c8c8c8 to #e8e8e8 with soft radial vignette",
+        "textContent": "PEOPLE DON'T BUY",
+        "elements": ["3D porcelain mask (half-fragmenting)", "pixel/cube debris particles", "bokeh foreground elements"],
+        "motion": "camera slow push-in on mask, text already visible as background layer, debris particles drifting outward with noise2D, slight parallax between text Z0 and mask Z2"
+      },
+      {
+        "id": 2,
+        "label": "From Strangers",
+        "time": "0:02-0:04",
+        "frames": "0003-0005",
+        "description": "Camera pans right via aggressive zoom transition. 3D illustrated businessman in mauve-tinted suit appears center-right. Bold red brush-stroke X painted across his face (rejection symbol). 'From STRANGERS' text bottom-left — 'From' in small black sans-serif, 'STRANGERS' in massive burgundy serif caps. Silver-grey background persists.",
+        "bg": "silver-grey gradient #c0c0c0 to #e0e0e0",
+        "textContent": "From STRANGERS",
+        "elements": ["3D businessman figure (mauve suit)", "red brush-stroke X overlay on face", "foreground mask fragment (edge-of-frame, blurred)"],
+        "motion": "aggressive zoom-pan transition from scene 1, businessman scales in from right, X mark brush-stroke animates on (stroke draw), text SplitReveal from bottom"
+      },
+      {
+        "id": 3,
+        "label": "They Buy",
+        "time": "0:04-0:05",
+        "frames": "0006-0007",
+        "description": "Transition zoom into a close-up of a new mask — this one partially pixelated/voxelized on the right side. Camera rapidly panning. Remnants of previous scene's text 'BUY' visible bottom-left during transition. Small foreground mask fragment blurred at edge.",
+        "bg": "silver-grey with diagonal light streaks",
+        "textContent": "BUY (transitional)",
+        "elements": ["3D voxelized mask close-up", "light streaks", "motion blur from transition"],
+        "motion": "rapid camera zoom-pan from scene 2 to scene 3, heavy motion blur during transition, parallax on all layers"
+      },
+      {
+        "id": 4,
+        "label": "From Faces They Recognize",
+        "time": "0:05-0:08",
+        "frames": "0008-0012",
+        "description": "New 3D porcelain mask appears from right, pristine and glossy, with glass shard/light spike effects emanating from behind it. Camera settled into medium shot. 'from Faces' top — 'from' small black sans, 'Faces' large burgundy serif. 'they recognize' bottom — 'they' small dark, 'recognize' large burgundy serif. Diagonal flowing light streaks cross the background.",
+        "bg": "silver-grey gradient with subtle warm tone shift, diagonal light streaks #d0d0d0",
+        "textContent": "from Faces they recognize",
+        "elements": ["3D porcelain mask (pristine, glossy)", "glass shard light spikes behind mask", "diagonal flowing light streaks"],
+        "motion": "mask ArcEntrance from right with elastic spring, glass shards burst outward on arrival, text CharStagger per-word, light streaks drift slowly via noise2D"
+      },
+      {
+        "id": 5,
+        "label": "Rankkit Turns Brands",
+        "time": "0:08-0:10",
+        "frames": "0013-0015",
+        "description": "Camera zooms in dramatically on voxelized/fragmented mask in profile view (right half of frame). Left side shows 'Rankkit turns Brands' — 'Rankkit turns' in smaller mixed case, 'Brands' in massive burgundy serif. Bottom text 'into Recognizable' appearing. The mask surface is dark burgundy with visible cube/voxel fragments and small glowing pink particles.",
+        "bg": "darker silver-grey #a0a0a0 to #c8c8c8, shifted darker",
+        "textContent": "Rankkit turns Brands into Recognizable Identities",
+        "elements": ["3D voxelized mask in profile (dark burgundy)", "pink glowing micro-particles", "flowing light streaks"],
+        "motion": "slow camera push-in on mask profile, text appears in 2-phase stagger: 'Rankkit turns Brands' first, then 'into Recognizable Identities' 0.5s later, parallax between text and mask layers"
+      },
+      {
+        "id": 6,
+        "label": "Into Recognizable Identities",
+        "time": "0:10-0:11",
+        "frames": "0016-0017",
+        "description": "Continuation of scene 5 — camera has pushed even closer to the mask profile, now filling right 60% of frame. 'into Recognizable Identities' now fully visible bottom-left in the same style. Deep shadows on the mask surface emphasize the voxel/cube texture.",
+        "bg": "darker gradient, edge vignette intensifying",
+        "textContent": "into Recognizable Identities",
+        "elements": ["3D voxelized mask extreme close-up", "deep shadow play"],
+        "motion": "continued slow push-in, text holds static, slight camera wander via noise2D"
+      },
+      {
+        "id": 7,
+        "label": "Through Vision",
+        "time": "0:11-0:13",
+        "frames": "0020-0022",
+        "description": "Scene transition to 3D eyeball sculptures. Central eyeball (pink-mauve iris, veined sclera) floating center-frame with thin black radial lines extending outward like a diagram. 'Through Vision' text centered above — 'Through' in small black sans, 'Vision' in large rose-burgundy serif. Secondary eyeballs visible at corners (top-left, bottom-right) partially out of frame, creating depth.",
+        "bg": "silver-grey gradient #c5c5c5, slightly darker than intro scenes",
+        "textContent": "Through Vision",
+        "elements": ["3D eyeball sculpture (central, detailed iris)", "radial diagram lines from eye", "secondary eyeballs at corners (bokeh/blur)"],
+        "motion": "eyeballs float in with ArcEntrance from different directions, radial lines draw outward (PathFollower), text fade-in with slight scale, foreground/background eyes create parallax depth"
+      },
+      {
+        "id": 8,
+        "label": "Through Content",
+        "time": "0:13-0:14",
+        "frames": "0025",
+        "description": "Scene shows a content carousel mockup — 3 vertical phone-sized video thumbnails arranged in a rounded rectangular card frame with rose-mauve border. Thumbnails show real content creators/influencers. Below: 'Through Content' — 'Through' small black sans, 'Content' large burgundy serif. Background is silver-grey with diagonal light streaks.",
+        "bg": "silver-grey gradient with subtle diagonal light streaks",
+        "textContent": "Through Content",
+        "elements": ["content carousel card (3 video thumbnails)", "rose-mauve card border with rounded corners", "diagonal light streaks"],
+        "motion": "carousel card scales up from center with elastic spring, thumbnails appear staggered left-to-right inside card, text CharStagger below"
+      },
+      {
+        "id": 9,
+        "label": "CTA — Let's Create Something Iconic",
+        "time": "0:14-0:17",
+        "frames": "0030-0034",
+        "description": "Clean white background (#ffffff). RankKit logo centered (navy 'RankKit' text with red bar-chart icon left, gradient 'Believe. Build. Brand.' tagline below). Below logo: 'Lets create something iconic, DM us now!' in grey/navy text with 'DM us now!' in bold red-orange. Contact info: www.rankkit.in and phone number. Row of 4 social media icons (email, Instagram, LinkedIn, web globe) in colored circles. Ultra-clean, corporate CTA finale.",
+        "bg": "pure white #ffffff",
+        "textContent": "Lets create something iconic, DM us now!",
+        "elements": ["RankKit logo (navy + red chart icon)", "gradient tagline 'Believe. Build. Brand.'", "contact info (URL + phone)", "social media icon row (4 icons in colored circles)"],
+        "motion": "logo scale-in from center, tagline text CharStagger word-by-word, CTA text fades in below, social icons StaggerGrid pop-in left-to-right, all with gentle spring timing"
+      }
+    ]
+  },
+
+  "comment": {
+    "palette": {
+      "ROSE_MAUVE": "#b85070",
+      "BURGUNDY_TEXT": "#6b1530",
+      "SILVER_BG": "#d0d0d0",
+      "CHARCOAL": "#2a2a2a",
+      "WHITE": "#ffffff",
+      "RED_ACCENT": "#e82020"
+    },
+    "typography": {
+      "primary": "Serif (Playfair Display or similar) — used for all keyword headlines at 80-120px, burgundy color",
+      "secondary": "Sans-serif (Inter or similar) — used for connector words ('from', 'into', 'they', 'Through') at 36-48px, charcoal color",
+      "hierarchy": "Keyword in large burgundy serif + preposition/connector in small dark sans = creates visual rhythm and reading flow"
+    },
+    "signature_techniques": [
+      "3D porcelain mask sculptures as recurring visual motif — whole, fragmenting, and voxelized variants",
+      "Pixel/voxel debris fragmentation effect — half the mask dissolves into cubic particles",
+      "Silver-grey metallic backgrounds with diagonal flowing light streaks",
+      "Dual-font hierarchy: large serif keywords + small sans connectors",
+      "Red brush-stroke X as rejection/negation symbol",
+      "3D eyeball sculptures as 'vision' metaphor",
+      "Consistent rose-mauve color tint on all 3D elements",
+      "Aggressive camera zoom-pans between scenes with motion blur",
+      "Clean white CTA finale contrasting the dark-tinted main body"
+    ],
+    "motion_patterns": {
+      "scene_transitions": "Aggressive zoom-pan with heavy motion blur, scale 1→6 over 0.3s",
+      "text_entry": "CharStagger or SplitReveal, keywords first then connectors",
+      "3d_elements": "ArcEntrance with elastic spring, or slow push-in on static element",
+      "particles": "noise2D driven drift on debris, constant subtle movement",
+      "camera": "Always active — slow push-in during hold, aggressive zoom during transitions"
+    }
+  }
+}

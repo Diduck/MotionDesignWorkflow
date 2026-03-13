@@ -1,0 +1,56 @@
+{
+  "id": "IterHT3Cook",
+  "design": "halftone-editorial",
+  "duration": 144,
+  "fps": 24,
+  "script": "Cooking is chemistry you can taste. Heat transforms. Flavor compounds. Art meets science.",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook-chemistry",
+      "start": 0,
+      "end": 50,
+      "layout": "center-hero + corner decorations + halftone backdrop",
+      "text": {
+        "headline": "COOKING IS",
+        "accent": "CHEMISTRY",
+        "script": "you can taste"
+      },
+      "hero": "Pot/pan SVG with steam animation, 500px, Z2",
+      "elements_min_10": true,
+      "type_bleed": "CHEMISTRY at 190px bleeds right edge"
+    },
+    {
+      "id": 2,
+      "name": "statement-transform",
+      "start": 46,
+      "end": 98,
+      "layout": "giant left type wall 70% height + right photo stack",
+      "text": {
+        "headline": "HEAT TRANSFORMS",
+        "accent": "FLAVOR COMPOUNDS",
+        "script": "beyond recognition"
+      },
+      "photos": "3 rich SVG food/kitchen inserts with blue border + chromatic",
+      "type_bleed": "HEAT at 200px crops left edge via left:-40"
+    },
+    {
+      "id": 3,
+      "name": "cta-art-science",
+      "start": 94,
+      "end": 144,
+      "layout": "dark + bracket frame + banner + glitch CTA",
+      "text": {
+        "banner": "ART MEETS",
+        "accent": "SCIENCE",
+        "ui": "CULINARY REEL // 2026"
+      },
+      "dark_density": "grain 2x, bokeh 12, ghost 0.05, radial center glow"
+    }
+  ],
+  "threadElement": {
+    "type": "temperature-gauge",
+    "description": "Vertical thermometer that rises from cold to hot across all scenes",
+    "position": "right edge, z=15"
+  }
+}

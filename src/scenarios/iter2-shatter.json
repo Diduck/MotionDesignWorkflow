@@ -1,0 +1,182 @@
+{
+  "id": "Iter2Shatter",
+  "title": "Your Reputation Is Built By Actions",
+  "design": "glass-shatter",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 192,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Editorial Headline",
+      "start": 0,
+      "end": 48,
+      "bg": "radial-gradient(ellipse at 50% 40%, #eae7e2 0%, #b0ada8 100%)",
+      "elements": [
+        {
+          "type": "shape",
+          "description": "Green horizontal band spanning full width, height ~200px, MaskExpand scaleX from left",
+          "color": "#1B8C4E",
+          "position": { "y": "45%" },
+          "animation": { "technique": "MaskExpand", "duration": 6 }
+        },
+        {
+          "type": "text",
+          "content": "Your\nreputation",
+          "font": { "family": "Inter", "weight": 900, "size": 72, "letterSpacing": "-2px" },
+          "color": "#1a1a1a",
+          "position": { "x": "18%", "y": "8%" },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "stagger": 2 }
+        },
+        {
+          "type": "image",
+          "description": "Grayscale editorial photo of businessman in suit, standing confidently",
+          "aiPrompt": "Editorial fashion photography, businessman in black suit standing with arms crossed, confident pose, plain white studio background, high contrast, monochrome, ultra sharp, cropped at knees --ar 2:3",
+          "position": { "x": "center", "y": "35%" },
+          "size": { "w": 500, "h": 750 },
+          "filter": "grayscale(100%) contrast(1.1)",
+          "animation": { "technique": "StaggerGrid", "spring": "heavy" }
+        },
+        {
+          "type": "text",
+          "content": "Built",
+          "font": { "family": "Inter", "weight": 900, "size": 52 },
+          "color": "#F2A0B7",
+          "note": "Pink text on green band",
+          "position": { "x": "50%", "y": "48%" },
+          "animation": { "technique": "SplitReveal", "delay": 8 }
+        },
+        {
+          "type": "body-filler",
+          "description": "Small serif decorative text blocks, Playfair Display italic 18px, color #555, 2-3 blocks",
+          "position": { "y": "70%" }
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Speech Shape - Says More",
+      "start": 44,
+      "end": 80,
+      "bg": "radial-gradient(ellipse at 50% 40%, #eae7e2 0%, #b0ada8 100%)",
+      "elements": [
+        {
+          "type": "shape",
+          "description": "Green triangle speech bubble pointing left, MaskExpand from left",
+          "color": "#1B8C4E",
+          "animation": { "technique": "MaskExpand", "duration": 10 }
+        },
+        {
+          "type": "text",
+          "content": "Actions",
+          "font": { "family": "Inter", "weight": 900, "size": 64 },
+          "color": "#F2A0B7",
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 6 }
+        },
+        {
+          "type": "text",
+          "content": "speak louder",
+          "font": { "family": "Inter", "weight": 400, "size": 42 },
+          "color": "#555555",
+          "animation": { "technique": "CharStagger", "delay": 10 }
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Megaphone - Attention",
+      "start": 76,
+      "end": 112,
+      "bg": "radial-gradient(ellipse at 50% 40%, #eae7e2 0%, #b0ada8 100%)",
+      "elements": [
+        {
+          "type": "shape",
+          "description": "Green diagonal beam from bottom-right to top-left",
+          "color": "#1B8C4E",
+          "animation": { "technique": "MaskExpand", "duration": 8 }
+        },
+        {
+          "type": "image",
+          "description": "Halftone megaphone illustration",
+          "aiPrompt": "Halftone dot-print illustration of a megaphone pointing left, vintage newspaper print style, black and white, high contrast, isolated on white, bold graphic --ar 4:3",
+          "animation": { "technique": "ArcEntrance", "spring": "elastic" }
+        },
+        {
+          "type": "text",
+          "content": "LOUDER",
+          "font": { "family": "Inter", "weight": 900, "size": 72 },
+          "color": "#1a1a1a",
+          "animation": { "technique": "SplitReveal", "clipPath": true }
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "Circle Badge + Shatter",
+      "start": 108,
+      "end": 168,
+      "bg": "radial-gradient(ellipse at 50% 40%, #eae7e2 0%, #b0ada8 100%)",
+      "elements": [
+        {
+          "type": "shape",
+          "description": "Large green circle badge center-screen, scale-spring entrance",
+          "color": "#1B8C4E",
+          "size": { "diameter": 500 },
+          "animation": { "technique": "scale-spring", "spring": "elastic" }
+        },
+        {
+          "type": "text-cascade",
+          "words": ["Not", "your", "words"],
+          "font": { "family": "Inter", "weight": 900, "size": 52 },
+          "color": "#FFFFFF",
+          "animation": { "stagger": 5 }
+        },
+        {
+          "type": "shatter",
+          "trigger": "frame 40 of scene",
+          "phases": {
+            "crack": { "duration": 3, "lines": 10 },
+            "explode": { "duration": 10, "fragments": 50 },
+            "clear": { "duration": 5 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "label": "Resolution - Clean Text",
+      "start": 164,
+      "end": 192,
+      "bg": "radial-gradient(ellipse at 50% 40%, #eae7e2 0%, #b0ada8 100%)",
+      "elements": [
+        {
+          "type": "text",
+          "content": "Only your",
+          "font": { "family": "Inter", "weight": 400, "size": 42 },
+          "color": "#555555",
+          "animation": { "technique": "Typewriter" }
+        },
+        {
+          "type": "text",
+          "content": "actions",
+          "font": { "family": "Inter", "weight": 900, "size": 64 },
+          "color": "#1a1a1a",
+          "animation": { "technique": "SplitReveal", "spring": "snappy" }
+        },
+        {
+          "type": "text",
+          "content": "define you.",
+          "font": { "family": "Inter", "weight": 400, "size": 42 },
+          "color": "#555555",
+          "animation": { "technique": "Typewriter", "delay": 8 }
+        }
+      ]
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.25 },
+    "scanLineFlash": "on hard cuts"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "id": "GB2AiJobs",
+  "design": "grid-burst",
+  "duration": 6,
+  "fps": 24,
+  "totalFrames": 144,
+  "script": "AI didn't steal your job. It exposed the parts that were already dead.",
+
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "label": "Hook — AI didn't steal your job",
+      "start": 0,
+      "end": 48,
+      "type": "text-grid",
+      "bg": "#f5f2ee",
+      "lines": [
+        { "text": "AI didn't", "size": 84, "weight": 800, "style": "italic", "color": "#a8192e", "indent": 0 },
+        { "text": "steal your", "size": 72, "weight": 500, "style": "italic", "color": "#2d2d2d", "indent": 50 },
+        { "text": "job.", "size": 132, "weight": 800, "style": "italic", "color": "#2d2d2d", "indent": 100 }
+      ],
+      "svg_visual": {
+        "type": "3D chess piece (king toppling)",
+        "size": "400x500px",
+        "placement": "right side, partially behind floating grid, top: 300px",
+        "entry": "spring-scale from 0.8 to 1, delay 8fr",
+        "description": "Golden metallic chess king piece, toppling at -15deg angle, symbolizing disrupted hierarchy"
+      },
+      "elements": ["floating-grid-rect", "diagonal-light", "star-burst-top-right"],
+      "transition_out": "white-flash-8fr",
+      "camera": "static-with-wander"
+    },
+    {
+      "id": "S2-inversion",
+      "label": "Emphasis — It exposed",
+      "start": 48,
+      "end": 96,
+      "type": "text-grid-inverted",
+      "bg": "#8b1a2b",
+      "lines": [
+        { "text": "It exposed", "size": 78, "weight": 700, "style": "italic", "color": "#f4f0ea", "indent": 0 },
+        { "text": "the parts", "size": 84, "weight": 800, "style": "italic", "color": "#f4f0ea", "indent": 50 }
+      ],
+      "elements": ["grid-bg-inverted-fullbleed", "diagonal-light-inverted", "star-burst-cream-TL", "star-burst-cream-BR"],
+      "transition_in": "hard-cut",
+      "transition_out": "white-flash-8fr",
+      "camera": "static-with-wander"
+    },
+    {
+      "id": "S3-conclusion",
+      "label": "Conclusion — that were already dead",
+      "start": 96,
+      "end": 144,
+      "type": "text-grid",
+      "bg": "#f5f2ee",
+      "lines": [
+        { "text": "that were", "size": 66, "weight": 500, "style": "italic", "color": "#6b6560", "indent": 0 },
+        { "text": "already", "size": 84, "weight": 700, "style": "italic", "color": "#2d2d2d", "indent": 50 },
+        { "text": "dead.", "size": 132, "weight": 800, "style": "italic", "color": "#a8192e", "indent": 100 }
+      ],
+      "svg_visual": {
+        "type": "Wilted rose / dried flower",
+        "size": "350x450px",
+        "placement": "left side, overlapping with text area, top: 150px",
+        "entry": "parallax-rise from bottom, spring gentle",
+        "description": "Monochrome dried botanical branch, desaturated warm tones, organic curves"
+      },
+      "elements": ["floating-grid-rect-right", "diagonal-light", "curved-S-line"],
+      "transition_out": "fade-out-12fr",
+      "camera": "static-with-wander"
+    }
+  ],
+
+  "validation": {
+    "visual_hero_count": 2,
+    "visual_hero_min_required": 2,
+    "text_only_scenes": ["S2-inversion (exception: color inversion is the visual)"],
+    "pass": true
+  }
+}

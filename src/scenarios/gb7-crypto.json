@@ -1,0 +1,71 @@
+{
+  "id": "GB7Crypto",
+  "template": "grid-burst",
+  "fps": 24,
+  "durationFrames": 144,
+  "dimensions": { "width": 1080, "height": 1920 },
+  "quote": "Bitcoin isn't money. It's a bet against governments. And governments always fight back.",
+  "scenes": [
+    {
+      "id": "S1",
+      "frames": [0, 48],
+      "bg": "#f5f2ee",
+      "text": ["Bitcoin isn't", "money."],
+      "hero": {
+        "type": "bitcoin-coin",
+        "size": "400x400",
+        "position": { "right": 80, "top": 650 },
+        "style": "metallic gold gradient 4-stop, tilted -5deg, overlaps grid ~40%"
+      },
+      "accent": {
+        "type": "cracked-bank-icon",
+        "size": "200x200",
+        "position": { "left": 160, "top": 1400 },
+        "style": "maroon tones, crack lines"
+      },
+      "starBurst": { "pos": "top-right", "size": 380, "color": "#a8192e" }
+    },
+    {
+      "id": "S2",
+      "frames": [48, 96],
+      "bg": "#8b1a2b",
+      "inverted": true,
+      "text": ["It's a bet", "against", "governments."],
+      "hero": {
+        "type": "capitol-dome",
+        "size": "350x350",
+        "position": { "right": 60, "top": 400 },
+        "style": "cream on maroon, large for dark bg contrast"
+      },
+      "accent": {
+        "type": "dice-gamble",
+        "size": "220x180",
+        "position": { "left": 180, "top": 1440 },
+        "style": "cream with dots"
+      },
+      "starBursts": [
+        { "pos": "top-left", "size": 320, "color": "#f4f0ea" },
+        { "pos": "bottom-right", "size": 280, "color": "#f4f0ea" }
+      ]
+    },
+    {
+      "id": "S3",
+      "frames": [96, 144],
+      "bg": "#f5f2ee",
+      "text": ["Governments", "always", "fight back."],
+      "hero": {
+        "type": "shield-sword",
+        "size": "380x420",
+        "position": { "left": 340, "top": 600 },
+        "style": "dark maroon with gold accents, overlaps grid ~35%"
+      },
+      "accent": {
+        "type": "chain-handcuff",
+        "size": "200x160",
+        "position": { "left": 150, "top": 1420 },
+        "style": "dark iron tones"
+      },
+      "starBurst": { "pos": "bottom-left", "size": 350, "color": "#a8192e" }
+    }
+  ]
+}

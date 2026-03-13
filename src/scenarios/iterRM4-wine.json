@@ -1,0 +1,71 @@
+{
+  "id": "IterRM4Wine",
+  "title": "Fine Wine Investment — Taste That Appreciates",
+  "design": "rose-mask",
+  "fps": 24,
+  "duration": 6,
+  "totalFrames": 144,
+  "script": "Wine isn't a drink. It's a legacy. Invest in flavor.",
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — Wine isn't a drink",
+      "startFrame": 0,
+      "endFrame": 50,
+      "layout": "visual-CENTER-hero, text-TOP-overlay (NOT text-left like RM2/RM3)",
+      "text": {
+        "keyword": "WINE",
+        "connector": "isn't a",
+        "keyword2": "DRINK.",
+        "reveal": "MaskExpand diamond shape",
+        "position": "center-top y=250-500"
+      },
+      "visual": {
+        "type": "whole-mask centered",
+        "position": "center y=350-1100, 750px height",
+        "entrance": "drop-in from top"
+      },
+      "camera": { "enter": "zoom-out 1.5→1.0", "hold": "push-in + wander", "exit": "zoom-blur" }
+    },
+    {
+      "id": 2,
+      "label": "Development — It's a Legacy",
+      "startFrame": 46,
+      "endFrame": 100,
+      "layout": "text-RIGHT, visual-LEFT (REVERSED from all previous iterations)",
+      "text": {
+        "connector": "IT'S a",
+        "keyword": "LEGACY.",
+        "reveal": "Typewriter + CharStagger from=left",
+        "position": "right side x=550-980, y=450-650"
+      },
+      "visual": {
+        "type": "profile-mask voxelized",
+        "position": "left side x=-50 to 450",
+        "entrance": "swing from left"
+      },
+      "camera": { "enter": "swing-left settle", "hold": "push-in + wander", "exit": "zoom-blur" }
+    },
+    {
+      "id": 3,
+      "label": "CTA — Invest in Flavor",
+      "startFrame": 96,
+      "endFrame": 144,
+      "layout": "abstract-sphere large BG, text center-bottom",
+      "text": {
+        "keyword": "INVEST",
+        "connector": "in",
+        "keyword2": "FLAVOR.",
+        "reveal": "KineticLine with varying speeds",
+        "position": "center y=1050-1350"
+      },
+      "visual": {
+        "type": "abstract porcelain sphere with internal glow",
+        "position": "center-top, 550px",
+        "entrance": "scale elastic from center"
+      },
+      "camera": { "enter": "scale 0.85→1.0", "hold": "wander only", "exit": "none" }
+    }
+  ],
+  "varietyNotes": "Scene 1 visual-center (vs always right). Scene 2 text-right (vs always left). Scene 3 abstract sphere (vs always eye). Text reveals: MaskExpand/Typewriter/KineticLine (all new vs RM1-3)."
+}

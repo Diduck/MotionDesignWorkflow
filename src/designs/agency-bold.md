@@ -253,4 +253,81 @@ Frame 48–60: Rapid zoom-pan exit (scale 1→3 + translateY -200) creating moti
 
 ---
 
+---
+
+## Iteration Learnings (AB1)
+
+### Background Strategy
+Use **ONE dominant background** for 60-80% of scenes (preferably `#0d1117` dark). Reserve alternate bg (blue gradient or pastel) for maximum 1-2 accent scenes. Avoid 3+ different backgrounds — it fragments visual identity.
+
+### Icon Roles
+- **3D icons** in this template are **accent-sized** (80-150px) inline with text, NOT 400px hero blocks
+- Only use hero-sized (300-500px) for opening/closing visual statements
+- Service label icons: 60px max, inline left of label text
+
+### Text Positioning
+- Value-prop cards: use **Mode A** (lower-third text + hero visual above)
+- CTA/Brand reveal scenes: use **Mode B** (center-frame text, icon inline)
+- Data chart scenes: chart IS the hero (Mode B), text embedded below chart
+
+### Container Shapes
+Add **rounded rect containers** (borderRadius 24px, border 2px `#3a7bd5`) around service labels and CTA text. Add **underline accent** (3px `#f5d616`) below headline for emphasis.
+
+### Data Viz
+Bar charts and line charts must be LARGE (min 960px height, 864px width). Counter numbers use font-size 96px minimum. Labels on bars directly, not as separate floating text.
+
+### Scene Transitions (AB2)
+- Hero elements MORPH between scenes (shape transform, not cross-fade)
+- If elements too different: EXIT hero1 rapidly (scale→0.3, 4fr) THEN enter hero2
+- Never show two hero visuals simultaneously during overlap
+
+### Mode B Checklist (AB2)
+- All text lines must be in safe zone AND visible (test at peak frame)
+- When icon inline LEFT, text `left: max(320, iconRight+20)`
+- Always fill the BASSE band (y=1200-1800) with counter, decorative line, or tags
+- Ghost text opacity minimum 0.04 (0.03 is invisible after MP4 compression)
+
 *Source analysis: `references/pinterest/analyses/agency-promo-bold.json` | Reference video: `motion_11.mp4` | 14 scenes, 30s, 30fps source → adapted for 1080×1920, 24fps Remotion*
+
+### Hook Scene Text Timing (AB3)
+Headlines in hook scenes (S1) MUST have `delay: 0-2`, NOT `delay: 4+`. Dead air at the start = viewer scroll-away. Sub-headlines can have delay 6-10.
+
+### Scene Overlap Guard (AB3)
+When scenes overlap (4 frames), exiting scene text fades to opacity 0 within 2 frames. Prevents text collision between outgoing and incoming content.
+
+### Feature Tag Sizing (AB4)
+Decorative tags in lower zone: **min 22px font, opacity 0.5+**. 18px at mobile resolution becomes illegible after MP4 compression.
+
+### Dashboard Data Viz Layout (AB4)
+Recommended layout for data-heavy scenes: donut/pie (300px diameter, upper) → metric cards (2 bordered containers, middle) → trend sparkline (lower). Fills 50%+ frame height naturally.
+
+### Container Shape Selection (AB5)
+- **CTA keywords**: pill container (`borderRadius: 999`)
+- **Service labels**: rounded rect (`borderRadius: 24`)
+- **Stat counters**: no container, just large font
+
+### Icon Style (AB3-AB5)
+Accent icons (≤150px) should be **stroke-only** (`strokeWidth: 2-3, fill: "none"`). Reference uses thin line-art, not filled SVGs. Hero icons (300px+) may use subtle gradient fills.
+
+### Arc Decorator (AB3-AB5)
+Add curved arc strokes as text decorators — half-circle or 270° arc framing text. Animate with progressive draw-on (interpolate strokeDashoffset). Width: 2px, color: ACCENT or WHITE at 0.4 opacity.
+
+### Camera Open vs Headline Independence (AB6)
+Headline text with `delay=0` gets hidden by camera open blur (6px). Fix: place headline in a separate layer OUTSIDE the camera blur `AbsoluteFill` wrapper. Apply only position transforms (wX, wY) to headline, NOT the blur. This makes text readable at frame 1 while background still has cinematic blur entry.
+
+### Mode B CTA — Fill Full Frame (AB6)
+After counter+label (~y=700), add minimum 2 elements in y=800-1800: feature tags row, decorative line + tagline, or secondary stat. Never leave 50%+ of CTA scene as empty gradient.
+
+### Star Rating Bar Chart Pattern (AB6)
+Effective data viz: 5 bars for 1-5★, small-to-dominant progression, last bar gold accent with glow border, others blue gradient. Star symbols (★) as x-axis labels. Skewed distribution creates strong visual impact.
+
+### Hook Headline Animation (AB7)
+Use `interpolate` (not `SplitReveal`) for the FIRST headline word in hook scenes. Pattern: `translateY: interpolate(fl, [0, 6], [30, 0])` + `opacity: interpolate(fl, [0, 3], [0, 1])`. SplitReveal's spring takes 3+ frames to produce visible motion — too slow for frame-1 readability. SplitReveal remains for sub-headlines at delay 6+.
+
+### Mode B Vertical Spacing (AB7)
+Stack CTA elements with 120px minimum gaps: pill text (y~910) → counter (y~1150) → tags (y~1300) → decorative line (y~1420) → tagline (y~1500). Tight spacing causes text overlap at render.
+
+### Confirmed Patterns (AB4+AB7)
+- **Dashboard layout**: donut (300px) + 2 metric cards + sparkline — works reliably for data scenes
+- **Arc decorator**: 270° stroke curve adds visual sophistication, confirmed across AB5-AB7
+- **Stroke-only icons**: lighter visual weight, better match to reference style

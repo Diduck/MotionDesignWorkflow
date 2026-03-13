@@ -1,0 +1,240 @@
+{
+  "id": "DeskGridIter1",
+  "title": "3 Productivity Hacks",
+  "design": "desk-grid",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Pinned Note",
+      "start": 0,
+      "end": 48,
+      "bg": "#f0ede8",
+      "elements": [
+        {
+          "type": "background",
+          "id": "grid-bg",
+          "description": "White/cream grid paper with #d8d5d0 grid lines at 40px spacing, subtle dots at intersections",
+          "zLayer": 0
+        },
+        {
+          "type": "prop",
+          "id": "fountain-pen",
+          "description": "Black fountain pen top-left corner, angled 45deg",
+          "aiPrompt": "Top-down flat-lay photo of a black fountain pen on white grid paper, 45 degree angle, studio lighting, no background, PNG with transparent BG, ultra sharp, product photography",
+          "position": { "x": 120, "y": 180 },
+          "zLayer": 1
+        },
+        {
+          "type": "prop",
+          "id": "paperclip",
+          "description": "Silver paperclip bottom-left, rotated 15deg",
+          "aiPrompt": "Silver metal paperclip isolated on transparent background, top-down view, sharp studio lighting, PNG",
+          "position": { "x": 100, "y": 1700 },
+          "zLayer": 1
+        },
+        {
+          "type": "card",
+          "id": "torn-note",
+          "description": "Torn-edge paper card ~60% width, pinned center with red 3D thumbtack, 3deg rotation, canvas texture fill #e8e4dc, drop shadow",
+          "position": { "x": 540, "y": 700 },
+          "size": { "w": 650, "h": 800 },
+          "zLayer": 2
+        },
+        {
+          "type": "decoration",
+          "id": "red-strings",
+          "description": "2 red ribbon/string lines arcing across frame, #c43a2e, 4px, bezier curves",
+          "animation": { "technique": "PathFollower", "spring": "elastic", "delay": 12 },
+          "zLayer": 1
+        },
+        {
+          "type": "text",
+          "content": "STILL WASTING",
+          "style": "typewriter-stamp",
+          "font": { "family": "Inter", "weight": 900, "size": 64 },
+          "color": "#1a1a1a",
+          "position": { "x": 540, "y": 620 },
+          "animation": { "technique": "Typewriter", "spring": "snappy", "delay": 6 }
+        },
+        {
+          "type": "text",
+          "content": "your mornings?",
+          "style": "script-accent",
+          "font": { "family": "PlayfairDisplay", "weight": 400, "size": 36, "style": "italic" },
+          "color": "#666666",
+          "position": { "x": 540, "y": 700 },
+          "animation": { "technique": "SplitReveal", "spring": "gentle", "delay": 18 }
+        },
+        {
+          "type": "typography",
+          "id": "oversized-letter",
+          "content": "P",
+          "font": { "family": "Inter", "weight": 900, "size": 380 },
+          "color": "#3a3a3a",
+          "opacity": 0.07,
+          "position": { "x": 700, "y": 200 },
+          "animation": { "technique": "MaskExpand", "spring": "heavy", "delay": 0 },
+          "zLayer": 0
+        },
+        {
+          "type": "overlay",
+          "id": "leaf-shadows",
+          "description": "Organic leaf shadow overlay, opacity 0.12, slow drift",
+          "aiPrompt": "Tropical leaf shadow projection on white surface, high contrast black silhouette, transparent PNG, overhead studio strobe light",
+          "zLayer": 0
+        }
+      ],
+      "camera": { "type": "drift-right", "translateX": { "from": 0, "to": 4 }, "duration": 48 }
+    },
+    {
+      "id": "S2",
+      "label": "Hack 1 - Time Block",
+      "start": 44,
+      "end": 96,
+      "bg": "#f0ede8",
+      "transition": { "type": "ribbon-wipe", "duration": 18, "color": "#c43a2e" },
+      "elements": [
+        {
+          "type": "background",
+          "id": "grid-bg",
+          "zLayer": 0
+        },
+        {
+          "type": "hero-image",
+          "id": "product-render",
+          "description": "3D render of a minimalist desk clock, floating diagonal at 15 degree tilt",
+          "aiPrompt": "Minimalist desk clock 3D render, floating diagonal at 15 degree tilt, dramatic studio lighting from top-left, contact shadow below, pure white background, ultra-realistic product visualization, PNG",
+          "position": { "x": 540, "y": 500 },
+          "size": { "w": 500, "h": 500 },
+          "animation": { "technique": "ArcEntrance", "spring": "heavy", "delay": 4, "fromX": 400, "fromY": -200 },
+          "zLayer": 2
+        },
+        {
+          "type": "typography",
+          "id": "oversized-letter",
+          "content": "T",
+          "font": { "family": "Inter", "weight": 900, "size": 350 },
+          "color": "#3a3a3a",
+          "opacity": 0.07,
+          "position": { "x": 150, "y": 300 },
+          "animation": { "technique": "MaskExpand", "spring": "heavy", "delay": 2 },
+          "zLayer": 0
+        },
+        {
+          "type": "text",
+          "content": "TIME BLOCK",
+          "style": "heading-stamp",
+          "font": { "family": "Inter", "weight": 900, "size": 72 },
+          "color": "#d4382c",
+          "position": { "x": 540, "y": 1200 },
+          "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 10 }
+        },
+        {
+          "type": "text",
+          "content": "everything.",
+          "style": "script-accent",
+          "font": { "family": "PlayfairDisplay", "weight": 400, "size": 36, "style": "italic" },
+          "color": "#1a1a1a",
+          "position": { "x": 540, "y": 1300 },
+          "animation": { "technique": "SplitReveal", "spring": "gentle", "delay": 20 }
+        },
+        {
+          "type": "detail",
+          "id": "barcode",
+          "description": "Small barcode stamp, bottom-right of note area",
+          "zLayer": 2
+        }
+      ],
+      "camera": { "type": "zoom-in", "scale": { "from": 1.0, "to": 1.03 }, "duration": 52 }
+    },
+    {
+      "id": "S3",
+      "label": "Hack 2 - Deep Work",
+      "start": 92,
+      "end": 144,
+      "bg": "#f0ede8",
+      "transition": { "type": "scale-exit", "duration": 12 },
+      "elements": [
+        {
+          "type": "background",
+          "id": "grid-bg",
+          "zLayer": 0
+        },
+        {
+          "type": "hero-image",
+          "id": "product-render",
+          "description": "3D render of noise-cancelling headphones, floating",
+          "aiPrompt": "Noise-cancelling headphones 3D render, floating diagonal at 15 degree tilt, dramatic studio lighting from top-left, contact shadow below, pure white background, ultra-realistic product visualization, PNG",
+          "position": { "x": 540, "y": 550 },
+          "size": { "w": 550, "h": 550 },
+          "animation": { "technique": "ArcEntrance", "spring": "heavy", "delay": 4, "fromX": -350, "fromY": 200 },
+          "zLayer": 2
+        },
+        {
+          "type": "typography",
+          "id": "oversized-letter",
+          "content": "D",
+          "font": { "family": "Inter", "weight": 900, "size": 380 },
+          "color": "#3a3a3a",
+          "opacity": 0.07,
+          "position": { "x": 700, "y": 250 },
+          "animation": { "technique": "MaskExpand", "spring": "heavy", "delay": 0 },
+          "zLayer": 0
+        },
+        {
+          "type": "decoration",
+          "id": "red-strings",
+          "description": "Red strings connecting headphones to text area",
+          "animation": { "technique": "PathFollower", "spring": "elastic", "delay": 8 },
+          "zLayer": 1
+        },
+        {
+          "type": "text",
+          "content": "DEEP WORK",
+          "style": "heading-stamp",
+          "font": { "family": "Inter", "weight": 900, "size": 72 },
+          "color": "#d4382c",
+          "position": { "x": 540, "y": 1250 },
+          "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 12 }
+        },
+        {
+          "type": "text",
+          "content": "no distractions.",
+          "style": "script-accent",
+          "font": { "family": "PlayfairDisplay", "weight": 400, "size": 32, "style": "italic" },
+          "color": "#666666",
+          "position": { "x": 540, "y": 1350 },
+          "animation": { "technique": "SplitReveal", "spring": "gentle", "delay": 22 }
+        },
+        {
+          "type": "card",
+          "id": "torn-note",
+          "description": "Smaller torn note behind headphones with pencil scribbles",
+          "position": { "x": 540, "y": 600 },
+          "size": { "w": 500, "h": 400 },
+          "zLayer": 1
+        }
+      ],
+      "camera": { "type": "drift-left", "translateX": { "from": 0, "to": -5 }, "scale": { "from": 1.0, "to": 1.02 }, "duration": 52 }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "hack-counter",
+      "description": "Hack number badge evolving: #1, #2 across scenes",
+      "position": { "x": 920, "y": 100 },
+      "zLayer": 15
+    }
+  ],
+  "effects": {
+    "grain": { "intensity": 0.04, "size": 1.5 },
+    "vignette": { "intensity": 0.15, "radius": 0.85 },
+    "edgeBlur": { "intensity": 30, "color": "rgba(0,0,0,0.15)" },
+    "ghost": { "opacity": 0.08, "offset": 3 },
+    "lightLeak": { "intensity": 0.06, "position": "top-right" }
+  }
+}

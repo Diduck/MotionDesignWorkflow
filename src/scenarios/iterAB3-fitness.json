@@ -1,0 +1,152 @@
+{
+  "id": "IterAB3Fitness",
+  "title": "Fitness Coaching Agency",
+  "design": "agency-bold",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "iterationNotes": "AB3 — Fitness coaching: consistent dark bg S1+S2, accent bg S3 only. Dumbbell hero S1, heart rate line chart S2, Mode B center-frame S3 with counter + container shape.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Transform Your Body",
+      "start": 0,
+      "end": 48,
+      "bg": "#0d1117",
+      "notes": "CONSISTENT dark bg (same as S2). Visual-hero mode: dumbbell SVG hero + lower-third text (Mode A)",
+      "elements": [
+        {
+          "type": "illustration",
+          "description": "Dumbbell SVG icon, gold/white strokes, hero size centered upper frame",
+          "position": { "x": 540, "y": 500 },
+          "size": { "w": 420, "h": 300 },
+          "zLayer": 2,
+          "role": "hero"
+        },
+        {
+          "type": "text",
+          "content": "TRANSFORM",
+          "style": "headline-slam",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#ffffff",
+          "position": { "x": 540, "y": 1350 },
+          "animation": { "technique": "SplitReveal", "spring": "slam", "delay": 4 }
+        },
+        {
+          "type": "text",
+          "content": "YOUR BODY",
+          "style": "accent",
+          "font": { "family": "Oswald", "weight": 700, "size": 130 },
+          "color": "#f5d616",
+          "position": { "x": 540, "y": 1490 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 10 }
+        },
+        {
+          "type": "container-shape",
+          "description": "Underline accent 4px below YOUR BODY text, #f5d616, draw left→right",
+          "animation": { "technique": "draw", "delay": 14, "duration": 12 }
+        }
+      ],
+      "camera": { "type": "zoom-out-reveal", "from": 1.15, "to": 1.0 }
+    },
+    {
+      "id": "S2",
+      "label": "Expert Trainers - Data",
+      "start": 44,
+      "end": 96,
+      "bg": "#0d1117",
+      "notes": "SAME dark bg as S1 (consistency). Heart rate line chart hero (data-viz 50%+ height, Mode A). Lower-third text.",
+      "elements": [
+        {
+          "type": "line-chart",
+          "description": "Heart rate line chart with ascending peaks, blue gradient stroke, 50%+ frame height, axis labels",
+          "position": { "x": 540, "y": 400 },
+          "size": { "w": 864, "h": 960 },
+          "zLayer": 2,
+          "role": "hero"
+        },
+        {
+          "type": "text",
+          "content": "EXPERT",
+          "style": "headline-slam",
+          "font": { "family": "Oswald", "weight": 700, "size": 100 },
+          "color": "#ffffff",
+          "position": { "x": 540, "y": 1380 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 6 }
+        },
+        {
+          "type": "text",
+          "content": "TRAINERS",
+          "style": "accent",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#f5d616",
+          "position": { "x": 540, "y": 1510 },
+          "animation": { "technique": "SplitReveal", "spring": "elastic", "delay": 12 }
+        }
+      ],
+      "camera": { "type": "static" }
+    },
+    {
+      "id": "S3",
+      "label": "CTA - Join Today",
+      "start": 92,
+      "end": 144,
+      "bg": "linear-gradient(180deg, #1a3a8a, #3a7bd5)",
+      "notes": "ACCENT bg (1/3 scenes = ok per AB1 rule). Text-dominant Mode B: center-frame text + inline icon + counter in lower zone.",
+      "elements": [
+        {
+          "type": "icon",
+          "description": "Flame/fire icon 120px inline left of text, gold strokes",
+          "position": { "x": 300, "y": 850 },
+          "size": { "w": 120, "h": 120 },
+          "zLayer": 2,
+          "role": "accent"
+        },
+        {
+          "type": "text",
+          "content": "JOIN",
+          "style": "headline-center",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#ffffff",
+          "position": { "x": 540, "y": 800 },
+          "animation": { "technique": "SplitReveal", "spring": "slam", "delay": 8 },
+          "mode": "B-center-frame"
+        },
+        {
+          "type": "text",
+          "content": "TODAY",
+          "style": "accent-container",
+          "font": { "family": "Oswald", "weight": 700, "size": 130 },
+          "color": "#f5d616",
+          "position": { "x": 540, "y": 950 },
+          "animation": { "technique": "scale-explode", "spring": "slam", "delay": 14 },
+          "container": { "type": "rounded-rect", "borderRadius": 24, "border": "3px #f5d616", "padding": 32 }
+        },
+        {
+          "type": "counter",
+          "value": "5000",
+          "suffix": "+",
+          "label": "MEMBERS",
+          "fontSize": 96,
+          "position": { "x": 540, "y": 1200 },
+          "animation": { "technique": "CounterRoll", "duration": 24 }
+        }
+      ],
+      "camera": { "type": "slow-zoom", "from": 1.0, "to": 1.05 }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "watermark",
+      "description": "Gold square 64x64 with 'FT' monogram, fixed top-right",
+      "position": { "x": 968, "y": 48 },
+      "zLayer": 15
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.5 },
+    "edgeBlur": { "intensity": 35 }
+  }
+}

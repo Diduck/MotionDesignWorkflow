@@ -1,0 +1,103 @@
+{
+  "id": "VtIter1AiJobs",
+  "template": "velvet-throne",
+  "fps": 24,
+  "totalFrames": 144,
+  "duration": 6.0,
+  "script": "AI is replacing your job. Are you ready... or already obsolete?",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — AI Threat",
+      "startFrame": 0,
+      "endFrame": 48,
+      "caption": "AI is replacing your job",
+      "captionDelay": 4,
+      "background": {
+        "gradient": "radial-gradient(ellipse at 50% 58%, #4a1a6b, #2a0845, #1a0530)"
+      },
+      "heroVisual": {
+        "type": "vector",
+        "description": "Businessman silhouette seated on throne with a digital circuit-pattern shadow behind, suggesting AI presence",
+        "position": { "x": "50%", "y": "55%" },
+        "size": { "width": 450, "height": 600 }
+      },
+      "backgroundElement": {
+        "type": "stepped-pedestal",
+        "description": "4-step pedestal with circuit-line pattern on risers"
+      },
+      "transition": {
+        "type": "zoom-pan-dolly",
+        "exitStart": 38,
+        "scaleTo": 2.5,
+        "panX": -400,
+        "duration": 10
+      }
+    },
+    {
+      "id": "S2",
+      "label": "Tension — Question",
+      "startFrame": 44,
+      "endFrame": 96,
+      "caption": "Are you ready...",
+      "captionDelay": 4,
+      "background": {
+        "gradient": "radial-gradient(ellipse at 45% 62%, #3d1566, #1a0a3d, #0d0520)"
+      },
+      "heroVisual": {
+        "type": "vector",
+        "description": "Silhouette in The Thinker pose, seated on broken gear/cog",
+        "position": { "x": "45%", "y": "58%" },
+        "size": { "width": 420, "height": 500 }
+      },
+      "backgroundElement": {
+        "type": "zigzag-arrow",
+        "description": "Upward zigzag arrow chart — progress/growth symbol"
+      },
+      "transition": {
+        "type": "zoom-pan-dolly",
+        "exitStart": 42,
+        "scaleTo": 2.2,
+        "panX": -300,
+        "duration": 10
+      }
+    },
+    {
+      "id": "S3",
+      "label": "Punchline — Obsolescence",
+      "startFrame": 92,
+      "endFrame": 144,
+      "caption": "or already obsolete?",
+      "captionDelay": 6,
+      "background": {
+        "gradient": "radial-gradient(ellipse at 55% 48%, #4a1a6b, #2a0845, #1a0530)"
+      },
+      "heroVisual": {
+        "type": "vector",
+        "description": "Silhouette hunched at desk, monitor showing loading/buffering",
+        "position": { "x": "50%", "y": "58%" },
+        "size": { "width": 500, "height": 550 }
+      },
+      "backgroundElement": {
+        "type": "clock-face",
+        "description": "Large analog clock at 40% opacity, slowly rotating"
+      },
+      "transition": {
+        "type": "zoom-pan-dolly",
+        "exitStart": 42,
+        "scaleTo": 2.0,
+        "panX": -200,
+        "duration": 10
+      }
+    }
+  ],
+  "threadElement": {
+    "type": "circuit-ring",
+    "description": "A ring that starts as organic circle in S1, morphs to circuit-pattern in S2, then fragments in S3"
+  },
+  "effects": {
+    "vignette": { "intensity": 0.6 },
+    "grain": { "opacity": 0.04 },
+    "edgeBlur": { "intensity": 40 }
+  }
+}

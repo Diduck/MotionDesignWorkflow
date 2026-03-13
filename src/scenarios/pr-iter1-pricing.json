@@ -1,0 +1,142 @@
+{
+  "id": "PrIter1Pricing",
+  "title": "Stop Underpricing — Freelance Value",
+  "design": "pitch-reel",
+  "duration": 144,
+  "fps": 24,
+  "resolution": { "width": 1080, "height": 1920 },
+
+  "script": "Stop underpricing yourself. Your skills have real value. Charge what you're worth.",
+
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook-lightbulb",
+      "type": "Hook-Object",
+      "background": "LIGHT",
+      "frameRange": [0, 48],
+      "text": {
+        "setup": "Stop",
+        "accent": "UNDERPRICING",
+        "support": "yourself."
+      },
+      "visual": {
+        "type": "mixed",
+        "hero": "3D lightbulb with dollar sign filament, photorealistic glass, silver screw-base, faint warm glow, transparent background, studio product photography",
+        "heroSize": "450px",
+        "heroPosition": { "x": "center", "y": 350 },
+        "decorative": ["wireframe-dot-grid", "barcode-ornament", "s-curve-ribbon"]
+      },
+      "animations": {
+        "heroEntrance": "ArcEntrance elastic",
+        "heroIdle": "float Y ±8px period 50f",
+        "textReveal": "CharStagger from=bottom snappy",
+        "accentReveal": "slam-scale 2.2x→1x slam spring",
+        "transition": "hard-cut"
+      },
+      "camera": {
+        "enter": "zoom-out 1.12→1 + blur 8→0 + translateX 40→0",
+        "during": "wander noise2D",
+        "exit": "accelerate blur 0→6 + scale 1→0.95 last 10f"
+      },
+      "zLayers": {
+        "Z0": "Ghost 'VALUE' 320px, rgba cream accent 0.04",
+        "Z1": "wireframe-dot-grid 0.3 opacity + s-curve-ribbon",
+        "Z2": "3D lightbulb hero 450px + barcode ornament",
+        "Z3": "text anchored — setup + accent + support",
+        "Z4": "Bokeh 5 circles cream accent"
+      }
+    },
+    {
+      "id": 2,
+      "name": "dark-figure",
+      "type": "Dark-Figure",
+      "background": "DARK",
+      "frameRange": [44, 96],
+      "text": {
+        "setup": "Your skills have",
+        "accent": "REAL VALUE",
+        "support": ""
+      },
+      "visual": {
+        "type": "mixed",
+        "hero": "Halftone businessman silhouette, white dots on black, hands on hips, confident pose, head replaced by white circle containing 'real value?' text",
+        "heroSize": "1100px height",
+        "heroPosition": { "x": "center", "y": 80 },
+        "decorative": ["wireframe-grid dark 0.15 opacity", "red-backglow behind accent"]
+      },
+      "animations": {
+        "heroEntrance": "scale 0.85→1 heavy spring",
+        "heroIdle": "breathing scale 1.0-1.02 via sin(frame/30)",
+        "circleReveal": "MaskExpand circle snappy",
+        "textReveal": "CharStagger from=bottom",
+        "accentReveal": "color-reveal ghost-pink→signal-red + slam-scale",
+        "transition": "hard-cut"
+      },
+      "camera": {
+        "enter": "zoom-out 1.1→1 + blur 8→0",
+        "during": "wander noise2D",
+        "exit": "accelerate blur + scale"
+      },
+      "zLayers": {
+        "Z0": "Ghost 'SKILLS' 300px dark accent glow",
+        "Z1": "wireframe-grid dark + Dots particles",
+        "Z2": "halftone businessman 1100px + white circle head",
+        "Z3": "text lower-third — setup + accent",
+        "Z4": "Bokeh + red-backglow behind accent word"
+      }
+    },
+    {
+      "id": 3,
+      "name": "cream-reveal",
+      "type": "Cream-Reveal",
+      "background": "LIGHT",
+      "frameRange": [92, 144],
+      "text": {
+        "setup": "Charge what",
+        "accent": "YOU'RE WORTH",
+        "support": ""
+      },
+      "visual": {
+        "type": "mixed",
+        "hero": "3D money briefcase, open, filled with dollar stacks, chrome clasps, slight rotation, transparent background, product render",
+        "heroSize": "500px",
+        "heroPosition": { "x": "center", "y": 300 },
+        "decorative": ["s-curve-ribbon", "hd-4k-badge-bar", "emoji-sunglasses scattered depth"]
+      },
+      "animations": {
+        "heroEntrance": "PerspectiveTilt rotateY -90°→-15° heavy spring",
+        "heroIdle": "float Y ±6px",
+        "textReveal": "SplitReveal horizontal snappy",
+        "accentReveal": "color-reveal ghost→red 12f",
+        "transition": "end"
+      },
+      "camera": {
+        "enter": "zoom-out 1.12→1 + blur 8→0 + translateX -40→0",
+        "during": "wander + slow zoom-in 1→1.05",
+        "exit": "none (final scene)"
+      },
+      "zLayers": {
+        "Z0": "Ghost 'WORTH' 350px cream accent",
+        "Z1": "s-curve-ribbon + Dots particles",
+        "Z2": "3D briefcase hero + sunglasses emoji scatter",
+        "Z3": "text lower-third — setup + accent color-reveal",
+        "Z4": "Bokeh 6 circles + HD/4K badge bar"
+      }
+    }
+  ],
+
+  "thread": {
+    "element": "price-tag-counter",
+    "description": "A price tag that starts at $15/hr in S1, stays visible, jumps to $150/hr in S3 — visual metaphor for value increase",
+    "position": "top-right corner, z-index 15"
+  },
+
+  "globalEffects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.55 },
+    "edgeBlur": { "intensity": 35 },
+    "lightLeak": { "frames": [0, 30], "color": "signal-red" },
+    "scanLineFlash": { "atTransitions": [44, 92] }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "IterMB2Motivation",
+  "title": "Two Types of Motivation",
+  "design": "minimal-brain",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "workflowImprovements": "MB1: larger hero (700-900px), line-grid not dots, accent-highlight-zone, bottom-zone fill, complex SVG fallback",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Title — Our Drive",
+      "start": 0,
+      "end": 36,
+      "bg": "#f5f5f5",
+      "elements": [
+        { "type": "ghost-watermark", "content": "drive", "size": 140, "zLayer": 0 },
+        { "type": "hero-3d-object", "description": "Small grey flame/torch on pin, monochrome", "state": "small-mono", "size": { "w": 120, "h": 120 }, "zLayer": 2 },
+        { "type": "pin-needle", "zLayer": 2 },
+        { "type": "text", "content": "our drive", "font": { "family": "Inter", "weight": 400, "size": 22 }, "zLayer": 3 },
+        { "type": "text", "content": "comes in two forms", "font": { "family": "Inter", "weight": 400, "size": 22 }, "zLayer": 3 },
+        { "type": "text-accent", "content": "forms", "font": { "family": "PlayfairDisplay", "weight": 700, "style": "italic", "size": 48 }, "color": "#d4382c", "zLayer": 3 },
+        { "type": "zigzag-decor", "zLayer": 2 }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Intrinsic — Passion/Purpose/Joy",
+      "start": 32,
+      "end": 92,
+      "elements": [
+        { "type": "hero-3d-object", "description": "Large coral flame, right-center, 800px, partially cropped right, complex SVG with 3+ layers", "state": "large-color", "size": { "w": 800 }, "zLayer": 2 },
+        { "type": "line-grid", "side": "left", "opacity": 0.2, "zLayer": 1 },
+        { "type": "accent-highlight-zone", "description": "Dashed circle 250px overlapping flame core, accent fill 0.15 opacity", "zLayer": 2 },
+        { "type": "swoosh-curve", "side": "right", "zLayer": 0 },
+        { "type": "bullet-list", "items": ["Passion", "Purpose", "Joy"], "position": "left", "zLayer": 3 },
+        { "type": "bottom-label", "content": "intrinsic", "font": { "family": "Inter", "weight": 700, "size": 14 }, "position": { "y": 1700 }, "zLayer": 3 }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Extrinsic — Reward/Status/Fear",
+      "start": 88,
+      "end": 144,
+      "elements": [
+        { "type": "hero-3d-object", "description": "Large coral flame, left-center, 800px, partially cropped left", "state": "large-color", "size": { "w": 800 }, "zLayer": 2 },
+        { "type": "line-grid", "side": "right", "opacity": 0.2, "zLayer": 1 },
+        { "type": "accent-highlight-zone", "description": "Dashed circle on flame, accent fill", "zLayer": 2 },
+        { "type": "swoosh-curve", "side": "left", "zLayer": 0 },
+        { "type": "bullet-list", "items": ["Reward", "Status", "Fear"], "position": "right-bottom", "zLayer": 3 },
+        { "type": "bottom-label", "content": "extrinsic", "font": { "family": "Inter", "weight": 700, "size": 14 }, "position": { "y": 1700 }, "zLayer": 3 }
+      ]
+    }
+  ],
+  "threadElements": [
+    { "type": "hero-object", "description": "Flame persists: small grey → morph to large coral → slide left" }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.03 },
+    "vignette": { "intensity": 0.35 },
+    "edgeBlur": { "intensity": 25, "color": "rgba(0,0,0,0.15)" }
+  }
+}

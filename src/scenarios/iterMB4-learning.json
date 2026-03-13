@@ -1,0 +1,47 @@
+{
+  "id": "IterMB4Learning",
+  "title": "Two Learning Styles",
+  "design": "minimal-brain",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "workflowImprovements": "MB3: intersection dots on grid, category-label near bullets, hero edge blending mask, wider grid coverage",
+  "scenes": [
+    {
+      "id": "S1", "label": "Title — How We Learn", "start": 0, "end": 36,
+      "elements": [
+        { "type": "ghost-watermark", "content": "learn", "size": 140 },
+        { "type": "hero-3d-object", "description": "Small grey book/lightbulb on pin, monochrome", "state": "small-mono", "size": { "w": 120, "h": 120 } },
+        { "type": "pin-needle" },
+        { "type": "text", "content": "how we learn" },
+        { "type": "text", "content": "comes in two" },
+        { "type": "text-accent", "content": "styles" },
+        { "type": "zigzag-decor" }
+      ]
+    },
+    {
+      "id": "S2", "label": "Active — Hands-on/Engaging/Building", "start": 32, "end": 92,
+      "elements": [
+        { "type": "hero-3d-object", "description": "Large coral lightbulb, right-center, 850px wide, edge-blending mask on right side. Glow halo for mass.", "state": "large-color", "size": { "w": 850 } },
+        { "type": "svg-line-grid", "coverage": "80%", "opacity": 0.2, "note": "SVG lines WITH intersection dots" },
+        { "type": "accent-highlight-zone", "description": "Dashed circle 200px above hero center (z=8)", "zLayer": 8 },
+        { "type": "category-label", "content": "active", "position": "above bullet list, accent color" },
+        { "type": "bullet-list", "items": ["Hands-on", "Engaging", "Building"], "position": "left, close to hero" },
+        { "type": "bottom-label", "content": "active learning" }
+      ]
+    },
+    {
+      "id": "S3", "label": "Passive — Absorbing/Observing/Receiving", "start": 88, "end": 144,
+      "elements": [
+        { "type": "hero-3d-object", "description": "Large coral lightbulb, left-center, 850px, edge-blending mask on left side", "state": "large-color", "size": { "w": 850 } },
+        { "type": "svg-line-grid", "coverage": "80%", "opacity": 0.2, "note": "SVG lines WITH intersection dots" },
+        { "type": "accent-highlight-zone", "zLayer": 8 },
+        { "type": "category-label", "content": "passive", "position": "above bullet list, accent color" },
+        { "type": "bullet-list", "items": ["Absorbing", "Observing", "Receiving"], "position": "right-bottom, close to hero" },
+        { "type": "bottom-label", "content": "passive learning" }
+      ]
+    }
+  ],
+  "effects": { "grain": { "opacity": 0.03 }, "vignette": { "intensity": 0.35 }, "edgeBlur": { "intensity": 25 } }
+}

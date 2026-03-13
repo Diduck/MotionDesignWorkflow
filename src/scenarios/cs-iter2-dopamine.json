@@ -1,0 +1,57 @@
+{
+  "id": "CsIter2Dopamine",
+  "title": "Dopamine Hijacks Decisions",
+  "design": "clinical-scan",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Dopamine title",
+      "start": 0,
+      "end": 48,
+      "bg": "#d8ece6",
+      "elements": [
+        { "type": "ai-image", "description": "3D brain side profile, desaturated grey, clinical", "position": { "x": 650, "y": 500 }, "size": { "w": 650, "h": 650 }, "zLayer": 2 },
+        { "type": "text", "content": "your", "font": { "family": "Inter", "weight": 600, "size": 36, "style": "italic" }, "color": "#1a2a2a", "position": { "x": 180, "y": 750 }, "animation": { "technique": "SplitReveal", "delay": 6 } },
+        { "type": "text", "content": "Dopamine", "font": { "family": "Inter", "weight": 900, "size": 110, "style": "italic" }, "color": "#1a2a2a", "position": { "x": 180, "y": 800 }, "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 8 } }
+      ],
+      "camera": { "type": "slow-push", "zoom": { "from": 1.0, "to": 1.05 } }
+    },
+    {
+      "id": "S2",
+      "label": "Hijacks - Scan detail",
+      "start": 44,
+      "end": 100,
+      "bg": "#d8ece6",
+      "elements": [
+        { "type": "ai-image", "description": "Brain right side with reward center highlighted", "position": { "x": 720, "y": 480 }, "size": { "w": 600, "h": 600 }, "zLayer": 2 },
+        { "type": "text", "content": "hijacks choices", "font": { "family": "Inter", "weight": 700, "size": 48, "style": "italic" }, "color": "#2ee8a5", "position": { "x": 180, "y": 580 }, "animation": { "technique": "SplitReveal", "delay": 4 } },
+        { "type": "text", "content": "> craves reward", "style": "bullet", "delay": 14 },
+        { "type": "text", "content": "> ignores risk", "style": "bullet", "delay": 31 },
+        { "type": "text", "content": "> overrides logic", "style": "bullet", "delay": 48 }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Closing - awareness",
+      "start": 96,
+      "end": 144,
+      "bg": "#d8ece6",
+      "elements": [
+        { "type": "ai-image", "description": "Brain centered", "position": { "x": 540, "y": 480 }, "size": { "w": 650, "h": 650 }, "zLayer": 2 },
+        { "type": "text", "content": "awareness", "font": { "family": "Inter", "weight": 900, "size": 110, "style": "italic" }, "color": "#2ee8a5", "position": { "x": 180, "y": 1380 }, "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 6 } },
+        { "type": "text", "content": "is your defense.", "font": { "family": "Inter", "weight": 400, "size": 28, "style": "italic" }, "color": "#1a2a2a", "position": { "x": 180, "y": 1520 }, "animation": { "technique": "Typewriter", "delay": 14 } }
+      ]
+    }
+  ],
+  "improvements_applied": [
+    "CS-ITER1: Better SVG brain (30+ control points, radial gradients, sulci detail)",
+    "CS-ITER1: Glow blend mode (screen layer above hero for colorization)",
+    "CS-ITER1: Scene crossfade opacity (no double display)",
+    "CS-ITER1: Reduced effect intensities for light template",
+    "CS-ITER1: Organic flowing curves via noise2D"
+  ]
+}

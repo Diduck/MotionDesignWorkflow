@@ -1,0 +1,157 @@
+{
+  "id": "IterAB4Saas",
+  "title": "SaaS Product — Scale Your Startup",
+  "design": "agency-bold",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "iterationNotes": "AB4 — SaaS product promo. S1+S2 consistent dark bg, S3 accent bg (navy→blue gradient). Rocket hero S1, dashboard data viz S2, CTA Mode B S3.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Scale Your Startup",
+      "start": 0,
+      "end": 48,
+      "bg": "#0d1117",
+      "notes": "Dark bg. Rocket SVG hero (300-400px) centered upper frame. Mode A lower-third text.",
+      "elements": [
+        {
+          "type": "illustration",
+          "description": "Rocket SVG icon, accent-gold exhaust flame, white body, ascending with subtle breathing animation",
+          "position": { "x": 540, "y": 450 },
+          "size": { "w": 360, "h": 400 },
+          "zLayer": 2,
+          "role": "hero"
+        },
+        {
+          "type": "text",
+          "content": "SCALE YOUR",
+          "style": "headline-slam",
+          "font": { "family": "Oswald", "weight": 700, "size": 100 },
+          "color": "#ffffff",
+          "position": { "x": 180, "y": 1300 },
+          "animation": { "technique": "SplitReveal", "spring": "slam", "delay": 4 }
+        },
+        {
+          "type": "text",
+          "content": "STARTUP",
+          "style": "accent",
+          "font": { "family": "Oswald", "weight": 700, "size": 130 },
+          "color": "#f5d616",
+          "position": { "x": 180, "y": 1440 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 10 }
+        },
+        {
+          "type": "container-shape",
+          "description": "Underline accent 4px below STARTUP text, #f5d616, draw left→right",
+          "animation": { "technique": "draw", "delay": 14, "duration": 12 }
+        }
+      ],
+      "camera": { "type": "zoom-out-reveal", "from": 1.12, "to": 1.0 }
+    },
+    {
+      "id": "S2",
+      "label": "Smart Analytics - Dashboard",
+      "start": 44,
+      "end": 96,
+      "bg": "#0d1117",
+      "notes": "SAME dark bg as S1. Dashboard with pie chart + metric cards (large, dominant). Mode A lower-third.",
+      "elements": [
+        {
+          "type": "dashboard",
+          "description": "Pie chart (300px) with 3 segments (accent, blue, blue-light) + 2 metric cards (Revenue +42%, Users 10K) arranged as dominant data viz taking 50%+ height",
+          "position": { "x": 540, "y": 400 },
+          "size": { "w": 800, "h": 960 },
+          "zLayer": 2,
+          "role": "hero"
+        },
+        {
+          "type": "text",
+          "content": "SMART",
+          "style": "headline-slam",
+          "font": { "family": "Oswald", "weight": 700, "size": 100 },
+          "color": "#ffffff",
+          "position": { "x": 180, "y": 1320 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 6 }
+        },
+        {
+          "type": "text",
+          "content": "ANALYTICS",
+          "style": "accent",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#f5d616",
+          "position": { "x": 180, "y": 1440 },
+          "animation": { "technique": "SplitReveal", "spring": "elastic", "delay": 12 }
+        }
+      ],
+      "camera": { "type": "static" }
+    },
+    {
+      "id": "S3",
+      "label": "CTA - Get Started",
+      "start": 92,
+      "end": 144,
+      "bg": "linear-gradient(180deg, #1a3a8a, #3a7bd5)",
+      "notes": "ACCENT bg. Mode B center-frame. Laptop icon inline. Rounded container around STARTED. Counter 10,000+ USERS. Fill lower zone (y=1200-1800) with decorative elements.",
+      "elements": [
+        {
+          "type": "icon",
+          "description": "Laptop icon 120px inline left of text, accent gold",
+          "position": { "x": 180, "y": 750 },
+          "size": { "w": 120, "h": 100 },
+          "zLayer": 2,
+          "role": "accent"
+        },
+        {
+          "type": "text",
+          "content": "GET",
+          "style": "headline-center",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#ffffff",
+          "position": { "x": 320, "y": 770 },
+          "animation": { "technique": "SplitReveal", "spring": "slam", "delay": 8 },
+          "mode": "B-center-frame"
+        },
+        {
+          "type": "text",
+          "content": "STARTED",
+          "style": "accent-container",
+          "font": { "family": "Oswald", "weight": 700, "size": 130 },
+          "color": "#f5d616",
+          "position": { "x": 320, "y": 910 },
+          "animation": { "technique": "scale-explode", "spring": "slam", "delay": 14 },
+          "container": { "type": "rounded-rect", "borderRadius": 24, "border": "3px #f5d616", "padding": 32 }
+        },
+        {
+          "type": "counter",
+          "value": "10000",
+          "suffix": "+",
+          "label": "USERS",
+          "fontSize": 96,
+          "position": { "x": 540, "y": 1200 },
+          "animation": { "technique": "CounterRoll", "duration": 24 }
+        },
+        {
+          "type": "decorative",
+          "description": "Horizontal accent line + SaaS feature tags filling lower zone y=1200-1800",
+          "position": { "x": 540, "y": 1500 }
+        }
+      ],
+      "camera": { "type": "slow-zoom", "from": 1.0, "to": 1.05 }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "watermark",
+      "description": "Gold square 64x64 with 'SA' monogram, fixed top-right",
+      "position": { "x": 968, "y": 48 },
+      "zLayer": 15
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.5 },
+    "edgeBlur": { "intensity": 35 }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "IterMB5Stress",
+  "title": "Two Types of Stress",
+  "design": "minimal-brain",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "workflowImprovements": "MB4: COMPOSITION VARIATION — different layouts, text animations, scene structures",
+  "variationAxes": ["scene-structure: question-answer", "hero-layout: background+peek", "text-animation: TextScramble+scale-pop", "vertical-position: top-heavy S2, bottom-heavy S3", "decor: barcode+separator instead of zigzag+swoosh"],
+  "scenes": [
+    {
+      "id": "S1", "label": "Hook — What kind of stress?", "start": 0, "end": 40,
+      "layout": "question-hook",
+      "elements": [
+        { "type": "text-question", "content": "what kind of stress are you feeling?", "style": "large serif italic 52px, centered, staggered word reveal" },
+        { "type": "hero-3d-object", "description": "Heart/brain enters from bottom with spring, lands center, small-mono 160px", "state": "small-mono", "animation": "slide-up from y=2200 to y=800, spring" },
+        { "type": "barcode-decor", "position": "top-left corner", "note": "replaces zigzag — variation" },
+        { "type": "thin-separator", "position": "horizontal line at y=1100, 60% width centered" }
+      ]
+    },
+    {
+      "id": "S2", "label": "Eustress — Motivating/Focused/Energizing", "start": 36, "end": 92,
+      "layout": "hero-background",
+      "elements": [
+        { "type": "hero-3d-object", "description": "FULL-BLEED centered heart, 1200px, opacity 0.12, greyscale. Background texture, NOT the focal point.", "state": "large-bg", "size": { "w": 1200 }, "opacity": 0.12 },
+        { "type": "svg-line-grid", "coverage": "80%", "opacity": 0.18 },
+        { "type": "category-label", "content": "eustress", "position": "top-third, y=350, centered" },
+        { "type": "text-dominant", "items": ["Motivating", "Focused", "Energizing"], "style": "TextScramble reveal, 56px each, centered, vertical stack", "position": "center y=420-680" },
+        { "type": "accent-highlight-zone", "description": "Large dashed circle behind text, 400px, very subtle", "zLayer": 2 },
+        { "type": "bottom-label", "content": "good stress" }
+      ]
+    },
+    {
+      "id": "S3", "label": "Distress — Draining/Scattered/Paralyzing", "start": 88, "end": 144,
+      "layout": "hero-peek-top",
+      "elements": [
+        { "type": "hero-3d-object", "description": "Large coral heart peeking from TOP of frame, y=-200, 900px, only bottom 60% visible. Edge-blend on bottom.", "state": "large-color", "size": { "w": 900 }, "position": "top-peek" },
+        { "type": "svg-line-grid", "coverage": "70%", "opacity": 0.2 },
+        { "type": "category-label", "content": "distress", "position": "center-bottom area, y=1100" },
+        { "type": "text-dominant", "items": ["Draining", "Scattered", "Paralyzing"], "style": "scale-pop per word, 52px, centered, y=1160-1400" },
+        { "type": "accent-highlight-zone", "zLayer": 8 },
+        { "type": "bottom-label", "content": "bad stress" }
+      ]
+    }
+  ],
+  "effects": { "grain": { "opacity": 0.03 }, "vignette": { "intensity": 0.35 }, "edgeBlur": { "intensity": 25 } }
+}

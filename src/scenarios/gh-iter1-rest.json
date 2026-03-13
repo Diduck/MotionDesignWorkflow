@@ -1,0 +1,143 @@
+{
+  "id": "GHIter1Rest",
+  "title": "3 Signs Your Body Needs Rest",
+  "design": "golden-hustle",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Exhausted Thinker",
+      "start": 0,
+      "end": 48,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "elements": [
+        {
+          "type": "silhouette",
+          "description": "Flat-vector businessman silhouette slumped in chair, head down, exhausted posture. Black fill, yellow neon edge (#FFE44D) 4px stroke on suit contours. Conveys burnout.",
+          "aiPrompt": "flat vector silhouette of exhausted businessman slumped in office chair, head down, neon gold edge highlight outline only, pure black body, dark background, fashion illustration style, high detail, transparent background, full body",
+          "position": { "x": 540, "y": 250 },
+          "size": { "w": 600, "h": 1100 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "YOUR BODY",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 130 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1350 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 6 }
+        },
+        {
+          "type": "text",
+          "content": "IS WARNING YOU",
+          "style": "accent-explode",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 110 },
+          "color": "#FFFFFF",
+          "position": { "x": 540, "y": 1500 },
+          "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 14 }
+        },
+        {
+          "type": "svg",
+          "description": "Red jagged heartbeat line, stroke #D43030, 6px, ECG-like pattern crossing behind figure",
+          "animation": { "technique": "PathFollower", "spring": "heavy", "duration": 36 },
+          "zLayer": 1
+        }
+      ],
+      "camera": { "type": "static", "zoom": { "from": 1.0, "to": 1.08, "duration": 48 } }
+    },
+    {
+      "id": "S2",
+      "label": "3 Signs Cards",
+      "start": 44,
+      "end": 96,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "transition": { "type": "blob-wipe", "duration": 16, "color": "#4A3D10" },
+      "elements": [
+        {
+          "type": "numbered-cards",
+          "count": 3,
+          "description": "3 numbered square cards 270x270, yellow neon border 6px, glow pulse, zigzag layout",
+          "animation": { "technique": "StaggerGrid", "spring": "snappy", "stagger": 3 }
+        },
+        {
+          "type": "illustration",
+          "description": "Semi-transparent brain illustration behind cards, gold/dark palette with neural network lines",
+          "aiPrompt": "flat vector illustration, human brain with neural connections, black and gold monochrome palette, golden neon edge highlight, dark olive background, minimalist geometric style, transparent background",
+          "position": { "x": 540, "y": 960 },
+          "size": { "w": 450, "h": 450 },
+          "zLayer": 1
+        },
+        {
+          "type": "text",
+          "content": "WARNING SIGNS",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 120 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1450 },
+          "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 12 }
+        }
+      ],
+      "camera": { "type": "static" }
+    },
+    {
+      "id": "S3",
+      "label": "Recovery - Listen",
+      "start": 92,
+      "end": 144,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "transition": { "type": "blob-wipe", "duration": 16, "color": "#4A3D10" },
+      "elements": [
+        {
+          "type": "silhouette",
+          "description": "Standing businessman with arms raised in victory/stretch pose, neon gold edge glow, energy aura radiating",
+          "aiPrompt": "flat vector silhouette of businessman standing with arms raised victoriously, neon gold edge highlight outline only, pure black body, energy aura, dark background, fashion illustration, full body, transparent background, high detail",
+          "position": { "x": 540, "y": 200 },
+          "size": { "w": 550, "h": 1100 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "LISTEN",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 140 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1350 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 8 }
+        },
+        {
+          "type": "text",
+          "content": "NOW",
+          "style": "accent-explode",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 160 },
+          "color": "#FFFFFF",
+          "position": { "x": 540, "y": 1500 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 16 }
+        },
+        {
+          "type": "svg",
+          "description": "Neon spiral energy orbiting character, #FFE44D stroke 3px, drop-shadow glow",
+          "animation": { "technique": "OrbitMotion", "speed": 3 },
+          "zLayer": 3
+        }
+      ],
+      "camera": { "type": "slow-zoom", "from": 1.0, "to": 1.12, "duration": 52 }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "heartbeat-line",
+      "description": "ECG heartbeat line that evolves: erratic in S1, flatline in S2, strong steady in S3 — transforms the frame spatially",
+      "position": { "x": 0, "y": 960 },
+      "zLayer": 15
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.55 },
+    "edgeBlur": { "intensity": 35, "color": "rgba(10,8,0,0.6)" }
+  }
+}

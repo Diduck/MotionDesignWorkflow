@@ -1,0 +1,72 @@
+{
+  "id": "CsIter3Cortisol",
+  "template": "clinical-scan",
+  "iteration": 3,
+  "duration": 144,
+  "fps": 24,
+  "script": "Cortisol shrinks your brain. Stress kills neurons. Memory weakens. Thinking slows.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook",
+      "range": [0, 48],
+      "camera": "open-spring + wander + exit-accelerate",
+      "content": {
+        "heroTitle": "Cortisol",
+        "subText": "your",
+        "visual": "brain SVG right side, slides to center",
+        "chromatic": "Cortisol"
+      }
+    },
+    {
+      "id": "S2",
+      "label": "Scan Detail",
+      "range": [44, 100],
+      "camera": "wander + slow zoom",
+      "content": {
+        "conceptLabel": "shrinks neurons",
+        "bullets": [
+          "> stress kills",
+          "> memory weakens",
+          "> thinking slows"
+        ],
+        "visual": "brain centered, dashed circle scan, mint glow dual-layer"
+      }
+    },
+    {
+      "id": "S3",
+      "label": "Closing",
+      "range": [96, 144],
+      "camera": "open-spring + wander + final zoom",
+      "content": {
+        "accentWord": "calm",
+        "closingText": "rebuilds your brain.",
+        "chromatic": "calm"
+      }
+    }
+  ],
+  "palette": {
+    "BG": "#d8ece6",
+    "ACCENT": "#2ee8a5",
+    "ACCENT_BRIGHT": "#00f5a0",
+    "TX": "#1a2a2a",
+    "HIGHLIGHT": "#1a1a4e"
+  },
+  "fonts": {
+    "body": "Inter italic",
+    "logo": "Playfair Display italic"
+  },
+  "effects": {
+    "grain": 0.02,
+    "vignette": 0.3,
+    "edgeBlur": 20,
+    "lightLeak": 0.1,
+    "ghost": 0.02,
+    "bokeh": 3
+  },
+  "threadElements": {
+    "logo": "EM (Playfair italic 40px, top-right)",
+    "watermark": "editmastery (bottom-center)",
+    "barcode": "alternating corners"
+  }
+}

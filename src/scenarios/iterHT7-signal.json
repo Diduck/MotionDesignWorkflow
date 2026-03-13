@@ -1,0 +1,33 @@
+{
+  "id": "IterHT7Signal",
+  "design": "halftone-editorial",
+  "duration": 144,
+  "fps": 24,
+  "script": "Silence is noise. Your mind decodes frequency. Every beat rewires circuits. Feel the signal.",
+  "improvements_applied": [
+    "iter1: 10+ elements, aggressive sizing, corner decorations, EdgeBlur light-aware",
+    "iter2: ChromaticAberration 2.5, type bleed, layered shadows, dark scene density, narrative drift",
+    "iter3: type-wall lineHeight 0.85, scatter micro-labels, halftone r=3 op=0.5, photo-type overlap, dead-space audit",
+    "iter4: headphone hero SVG, waveform thread, bracket frame, GlitchSlice slam, ScanLineFlash transitions",
+    "iter5: screen shake, vertical text, diagonal rules, TextScramble, PerspectiveTilt, CounterRoll",
+    "iter6: WaveDistort, KineticLine, PathFollower, overlap-collage, follow-through stagger",
+    "iter7: OrbitMotion satellites, StaggerGrid pattern moment, Typewriter terminal, ArcEntrance hero, dual-word CTA slam, ALL toolkit components used"
+  ],
+  "scenes": [
+    {
+      "id": 1, "start": 0, "end": 50, "bg": "light",
+      "text": "SILENCE IS NOISE",
+      "notes": "Type wall: SILENCE 200px + IS 100px + NOISE 180px. Signal radar SVG hero with ArcEntrance. OrbitMotion satellites. Typewriter 'DECODING SIGNAL...' bottom. StaggerGrid micro pattern."
+    },
+    {
+      "id": 2, "start": 46, "end": 98, "bg": "light",
+      "text": "YOUR MIND DECODES FREQUENCY. EVERY BEAT REWIRES CIRCUITS.",
+      "notes": "TextScramble DECODES. FREQUENCY chromatic 200px bleed. REWIRES PerspectiveTilt. KineticLine for EVERY/BEAT/REWIRES. WaveDistort exit. Overlap-collage photos."
+    },
+    {
+      "id": 3, "start": 94, "end": 144, "bg": "dark",
+      "text": "FEEL THE SIGNAL",
+      "notes": "Dual-word CTA: FEEL banner + SIGNAL 240px slam. Screen shake. CounterRoll countdown. OrbitMotion bokeh satellites. Maximum density."
+    }
+  ]
+}

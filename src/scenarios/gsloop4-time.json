@@ -1,0 +1,76 @@
+{
+  "id": "GSLoop4Time",
+  "title": "Time Doesn't Wait",
+  "design": "glass-shatter",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "script": "Time doesn't wait. Neither does opportunity. Stop planning. Start doing.",
+  "iterationNotes": "Iter4: HARD CLEANUP S5 per BIBLE (3x fail fix). Text ON shapes. Diagonal beam opacity 0.75. S5 center-aligned. Unique camera seeds. 15+ SVG paths.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — Time doesn't",
+      "start": 0,
+      "end": 36,
+      "elements": [
+        { "type": "shape", "description": "Green horizontal band", "position": { "y": 780 }, "size": { "w": 1080, "h": 200 } },
+        { "type": "text", "content": "Time", "font": { "size": 110, "weight": 900 }, "color": "#1a1a1a", "position": { "x": 180, "y": 140 } },
+        { "type": "text", "content": "doesn't", "font": { "size": 72, "weight": 700 }, "color": "#888888", "position": { "x": 180, "y": 270 } },
+        { "type": "image-svg", "description": "Hourglass with sand flowing, detailed SVG 20+ paths, halftone style", "position": { "x": "center", "y": 350 }, "size": { "w": 500, "h": 650 } },
+        { "type": "text", "content": "TIME", "note": "Repeated 3x on green band — editorial pattern", "positions": [{"x":180,"y":810},{"x":480,"y":800},{"x":740,"y":820}] },
+        { "type": "body-filler", "positions": [{"x":600,"y":380,"w":380},{"x":80,"y":1500,"w":420}] },
+        { "type": "pendulum-lines" }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Speech — wait",
+      "start": 32,
+      "end": 64,
+      "elements": [
+        { "type": "shape", "description": "Green speech triangle" },
+        { "type": "image-svg", "description": "Profile silhouette of man looking at watch, detailed", "position": { "x": -50, "y": 200 }, "size": { "w": 350, "h": 500 } },
+        { "type": "text", "content": "wait.", "color": "#F2A0B7", "note": "Drop-cap: w is #1a1a1a, rest pink. ON triangle", "position": { "x": 420, "y": 620 } },
+        { "type": "text", "content": "Neither does", "color": "#ffffff", "note": "ON triangle, inside wide part", "position": { "x": 430, "y": 700 } }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Impact — OPPORTUNITY",
+      "start": 60,
+      "end": 84,
+      "elements": [
+        { "type": "shape", "description": "Green diagonal beam — MAX 600px wide, 1200px tall, opacity 0.75", "size": { "w": 600, "h": 1200 } },
+        { "type": "image-svg", "description": "Door opening with light rays, halftone style", "position": { "x": 480, "y": 350 }, "size": { "w": 450, "h": 450 } },
+        { "type": "text", "content": "OPPORTUNITY", "font": { "size": 72, "weight": 900 }, "position": { "x": 100, "y": 1350 }, "note": "Must be visible, NOT hidden by beam" }
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "Reversal + Shatter — Stop planning",
+      "start": 80,
+      "end": 128,
+      "elements": [
+        { "type": "shape", "description": "Green circle 500px", "position": "center at y=700" },
+        { "type": "text-cascade", "words": ["Stop", "PLANNING"], "note": "Text ON circle, centered inside", "positions": "circle-center-relative" },
+        { "type": "magnifying-glasses", "count": 2 },
+        { "type": "shatter", "trigger": "fl=36", "fragments": 55 }
+      ]
+    },
+    {
+      "id": "S5",
+      "label": "Resolution — Start doing",
+      "start": 120,
+      "end": 144,
+      "layout": "CENTER-ALIGNED per BIBLE fix",
+      "elements": [
+        { "type": "text", "content": "Start", "position": "centered y=780" },
+        { "type": "text", "content": "doing.", "font": { "size": 72, "weight": 900 }, "position": "centered y=860" },
+        { "type": "decoration", "description": "Underline swoosh" },
+        { "type": "text", "content": "— Now or never.", "font": "Playfair italic 28px" }
+      ]
+    }
+  ]
+}

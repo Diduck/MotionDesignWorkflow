@@ -1,0 +1,85 @@
+{
+  "id": "MBLoop5Brand",
+  "title": "Your Name Is Your Brand",
+  "design": "mono-blob",
+  "fps": 24,
+  "durationFrames": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — Dashed box with nameplate hero center, question text below",
+      "start": 0,
+      "end": 36,
+      "layout": "box-hero-center-text-below",
+      "elements": [
+        { "type": "dashedSelectionBox", "w": 650, "h": 180, "position": { "x": 540, "y": 550 }, "z": 2, "entry": "DashedBoxTypeIn at f2", "content": "@yourname" },
+        { "type": "stackedText", "words": [{"t": "is already a", "kw": false, "size": 40}, {"t": "BRAND", "kw": true, "size": 110}, {"t": "you just don't", "kw": false, "size": 38}, {"t": "control it", "kw": false, "size": 42}], "position": { "x": 540, "y": 850 }, "z": 3, "entry": "WordCascadeReveal delayed 8f" },
+        { "type": "dotGridCircle", "diameter": 400, "position": { "x": 540, "y": 550 }, "z": 1, "opacity": 0.18 },
+        { "type": "organicBlob", "size": 230, "position": { "x": -40, "y": -30 }, "z": 4, "blur": 20 },
+        { "type": "organicBlob", "size": 200, "position": { "x": 950, "y": 1600 }, "z": 0, "blur": 18 },
+        { "type": "bezierCurveStroke", "y1": 1500, "y2": 1450, "z": 1, "entry": "draw-on at f12" }
+      ],
+      "camera": { "open": "scale 1.05→1, blur 3→0", "wander": "±3px", "exit": "ContentExitUp at f28" }
+    },
+    {
+      "id": "S2",
+      "label": "Illustration — Megaphone hero LEFT, text RIGHT (reverse split from iter4)",
+      "start": 32,
+      "end": 72,
+      "layout": "split-illustration-left",
+      "elements": [
+        { "type": "vectorIllustration", "id": "megaphone", "desc": "Large megaphone silhouette pointing right, with sound waves emanating. 400px wide.", "position": { "x": 250, "y": 600 }, "size": 400, "z": 2, "entry": "scale-in from left, snappy" },
+        { "type": "stackedText", "words": [{"t": "Every post", "kw": false, "size": 40}, {"t": "SPEAKS", "kw": true, "size": 88}, {"t": "for you", "kw": false, "size": 42}], "position": { "x": 750, "y": 550 }, "z": 3, "entry": "WordCascadeReveal from right" },
+        { "type": "fineLineGrid", "w": 450, "h": 600, "position": { "x": 550, "y": 400 }, "z": 0, "opacity": 0.10 },
+        { "type": "organicBlob", "size": 260, "position": { "x": 920, "y": -50 }, "z": 4, "blur": 20 },
+        { "type": "stackedText", "words": [{"t": "or against you", "kw": true, "size": 56}], "position": { "x": 540, "y": 1300 }, "z": 3, "entry": "fade-in delayed 18f" },
+        { "type": "dotGridCircle", "diameter": 300, "position": { "x": 250, "y": 1250 }, "z": 1, "opacity": 0.16 },
+        { "type": "organicBlob", "size": 180, "position": { "x": -60, "y": 1500 }, "z": 0, "blur": 16 }
+      ],
+      "camera": { "open": "swing-in from right", "wander": "±3px", "exit": "fade+blur at f64" }
+    },
+    {
+      "id": "S3",
+      "label": "Full-bleed text impact — big centered text with curve as divider",
+      "start": 68,
+      "end": 108,
+      "layout": "full-bleed-impact",
+      "elements": [
+        { "type": "bezierCurveStroke", "y1": 350, "y2": 400, "z": 1, "entry": "draw-on at f0" },
+        { "type": "stackedText", "words": [{"t": "Silence", "kw": false, "size": 48}, {"t": "is a", "kw": false, "size": 36}, {"t": "BRAND", "kw": true, "size": 120}, {"t": "decision", "kw": false, "size": 52}], "position": { "x": 540, "y": 600 }, "z": 3, "entry": "WordCascadeReveal, BRAND with chromatic + shake" },
+        { "type": "dashedSelectionBox", "w": 500, "h": 100, "position": { "x": 540, "y": 1200 }, "z": 2, "entry": "DashedBoxTypeIn at f16", "content": "the wrong one" },
+        { "type": "dotGridCircle", "diameter": 500, "position": { "x": 540, "y": 800 }, "z": 1, "opacity": 0.18 },
+        { "type": "organicBlob", "size": 280, "position": { "x": -70, "y": 600 }, "z": 0, "blur": 22 },
+        { "type": "organicBlob", "size": 200, "position": { "x": 980, "y": 1300 }, "z": 4, "blur": 18 }
+      ],
+      "camera": { "open": "scale 1.06→1", "wander": "±3px", "exit": "ContentExitUp at f100", "shake": "on BRAND f8" }
+    },
+    {
+      "id": "S4",
+      "label": "Payoff — Shield illustration CENTER + text wrapping around",
+      "start": 104,
+      "end": 144,
+      "layout": "illustration-center-text-wrap",
+      "elements": [
+        { "type": "stackedText", "words": [{"t": "Own", "kw": true, "size": 80}], "position": { "x": 540, "y": 350 }, "z": 3, "entry": "WordCascadeReveal" },
+        { "type": "vectorIllustration", "id": "shield", "desc": "Shield shape with a person silhouette inside, representing personal brand protection. 400px tall.", "position": { "x": 540, "y": 800 }, "size": 400, "z": 2, "entry": "scale-up from center, elastic" },
+        { "type": "stackedText", "words": [{"t": "your", "kw": false, "size": 40}, {"t": "NARRATIVE", "kw": true, "size": 80}], "position": { "x": 540, "y": 1250 }, "z": 3, "entry": "WordCascadeReveal from bottom, delayed 12f" },
+        { "type": "dotGridCircle", "diameter": 450, "position": { "x": 540, "y": 800 }, "z": 1, "opacity": 0.16 },
+        { "type": "organicBlob", "size": 200, "position": { "x": -50, "y": -30 }, "z": 4, "blur": 16 },
+        { "type": "organicBlob", "size": 220, "position": { "x": 960, "y": 1650 }, "z": 0, "blur": 20 }
+      ],
+      "camera": { "open": "scale 1.05→1, blur 3→0", "wander": "±3px", "exit": "blur out 4px" }
+    }
+  ],
+  "effects": {
+    "Grain": { "opacity": 0.03 },
+    "Vignette": { "opacity": 0.12 },
+    "EdgeBlur": { "intensity": 15 },
+    "Dots": { "color": "#c8c8c8", "count": 10 },
+    "Bokeh": { "count": 4, "color": "#888888" },
+    "Ghost": "DISABLED",
+    "LightLeak": "DISABLED",
+    "ScanLineFlash": "DISABLED",
+    "ChromaticAberration": "KEYWORD-ONLY on BRAND and NARRATIVE"
+  }
+}

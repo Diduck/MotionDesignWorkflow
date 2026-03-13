@@ -1,0 +1,102 @@
+{
+  "id": "GHIter3CEO",
+  "title": "The One Skill CEOs Master",
+  "design": "golden-hustle",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Shield with Crown",
+      "start": 0,
+      "end": 48,
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Large ornate shield (fills 65% of frame) with crown on top. Gold neon outlines, dark fill. Shield has inner cross pattern. Crown has 5 points with jewel dots. Visual metaphor for 'defending your decisions'.",
+          "entrance": "snappy spring — visible at 50%+ by frame 3",
+          "position": { "x": 540, "y": 250 },
+          "size": { "w": 700, "h": 1000 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "ONE SKILL",
+          "note": "OVERLAPPING bottom of shield — text at y=1000 while shield extends to y=1250, creating 250px overlap",
+          "position": { "x": 540, "y": 1000 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 5 }
+        },
+        {
+          "type": "text",
+          "content": "SEPARATES",
+          "note": "Below ONE SKILL, still overlapping shield glow zone",
+          "position": { "x": 540, "y": 1150 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 12 }
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "The Answer - Diamond",
+      "start": 44,
+      "end": 96,
+      "transition": { "type": "blob-wipe", "duration": 16 },
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Rotating diamond/gem shape with facets. Gold gradient facets, neon edges. Radiating light lines from center. Fills 50% of frame. Abstract metaphor for 'clarity of thought'.",
+          "entrance": "elastic spring — visible immediately",
+          "position": { "x": 540, "y": 400 },
+          "size": { "w": 600, "h": 700 }
+        },
+        {
+          "type": "text",
+          "content": "DECISIVE",
+          "note": "Text overlaps the diamond's lower portion",
+          "position": { "x": 540, "y": 900 }
+        },
+        {
+          "type": "text",
+          "content": "THINKING",
+          "position": { "x": 540, "y": 1080 }
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Final CTA - Scale of Justice",
+      "start": 92,
+      "end": 144,
+      "transition": { "type": "blob-wipe", "duration": 16 },
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Scale of justice (balancing scale). Gold neon outlines. One side heavier (tilted). Chains animated with subtle sway. Central pillar with decorative base. Fills 55% of frame.",
+          "position": { "x": 540, "y": 200 },
+          "size": { "w": 700, "h": 800 }
+        },
+        {
+          "type": "text",
+          "content": "DECIDE",
+          "position": { "x": 540, "y": 950 }
+        },
+        {
+          "type": "text",
+          "content": "OR DIE",
+          "style": "accent-red",
+          "position": { "x": 540, "y": 1120 }
+        }
+      ]
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "crown-points",
+      "description": "5 small crown point shapes that light up progressively: 2 in S1, 4 in S2, 5 in S3. Positioned at top of frame. Spatial transformation.",
+      "position": { "x": 540, "y": 60 },
+      "zLayer": 15
+    }
+  ]
+}

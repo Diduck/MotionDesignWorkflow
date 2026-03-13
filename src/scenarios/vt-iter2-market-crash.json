@@ -1,0 +1,49 @@
+{
+  "id": "VtIter2MarketCrash",
+  "template": "velvet-throne",
+  "fps": 24,
+  "totalFrames": 144,
+  "duration": 6.0,
+  "script": "Your portfolio just crashed 40%. Nobody warned you. Now what?",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — The Crash",
+      "startFrame": 0,
+      "endFrame": 48,
+      "caption": "Your portfolio just crashed 40%",
+      "captionPosition": "top-quarter",
+      "heroVisual": {
+        "type": "vector",
+        "description": "Businessman on throne, confident but unaware — large isometric throne with 3D steps, figure covers 55% viewport height",
+        "size": { "width": 600, "height": 1000 }
+      }
+    },
+    {
+      "id": "S2",
+      "label": "Tension — Nobody warned you",
+      "startFrame": 44,
+      "endFrame": 96,
+      "caption": "Nobody warned you",
+      "captionPosition": "top-quarter",
+      "heroVisual": {
+        "type": "vector",
+        "description": "Thinker figure on broken chart/graph — large, volumetric, isometric pieces",
+        "size": { "width": 550, "height": 960 }
+      }
+    },
+    {
+      "id": "S3",
+      "label": "Punchline — Now what?",
+      "startFrame": 92,
+      "endFrame": 144,
+      "caption": "Now what?",
+      "captionPosition": "top-quarter",
+      "heroVisual": {
+        "type": "vector",
+        "description": "Worker at desk with falling chart lines on monitors — clock background, volumetric desk",
+        "size": { "width": 600, "height": 1000 }
+      }
+    }
+  ]
+}

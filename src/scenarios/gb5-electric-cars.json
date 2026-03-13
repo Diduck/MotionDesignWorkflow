@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "id": "GB5ElectricCars",
+    "design": "grid-burst",
+    "duration": 6,
+    "fps": 24,
+    "totalFrames": 144,
+    "format": { "width": 1080, "height": 1920 },
+    "validation": {
+      "everySceneHasVisualHero": true,
+      "textMaxPercent": 35,
+      "minVisualsTotal": 6,
+      "visualOverlapsGrid": true,
+      "invertedSceneHasAccent": true,
+      "bottomThirdFilled": true
+    }
+  },
+  "script": {
+    "hook": "Electric cars won't save the planet.",
+    "development": "Lithium mines poison rivers. Battery waste has no solution.",
+    "twist": "They just move the pollution where you can't see it."
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — EVs won't save",
+      "frames": [0, 47],
+      "duration": "2s",
+      "background": "#f5f2ee",
+      "layout": {
+        "textPosition": { "x": 180, "y": 280, "staircaseIndent": 50 },
+        "gridPosition": { "x": 350, "y": 350, "width": 450, "height": 550 },
+        "heroVisual": {
+          "type": "svg-detailed",
+          "subject": "electric car with plug cable, side view, maroon/dark tones with cream highlights",
+          "size": { "width": 420, "height": 350 },
+          "position": { "x": 450, "y": 500 },
+          "overlapsGrid": true,
+          "overlapPercent": 40
+        },
+        "accentVisual": {
+          "type": "svg-icon",
+          "subject": "lightning bolt with crack/break",
+          "size": { "width": 150, "height": 200 },
+          "position": { "x": 180, "y": 1450 },
+          "note": "Bottom-third fill element"
+        }
+      },
+      "text": [
+        { "content": "Electric cars", "size": 96, "color": "#a8192e", "weight": 800, "style": "italic" },
+        { "content": "won't save", "size": 78, "color": "#2d2d2d", "weight": 500, "style": "italic" },
+        { "content": "the planet.", "size": 120, "color": "#2d2d2d", "weight": 800, "style": "italic" }
+      ],
+      "elements": ["floatingGrid", "diagonalLight", "starBurst-topRight", "curvedSLine"],
+      "starBursts": [{ "corner": "top-right", "color": "#a8192e", "size": 380 }],
+      "transition": { "type": "whiteFlash", "frames": [46, 53] }
+    },
+    {
+      "id": "S2",
+      "label": "Inverted — lithium mines",
+      "frames": [48, 95],
+      "duration": "2s",
+      "background": "#8b1a2b",
+      "layout": {
+        "textPosition": { "x": 180, "y": 500, "staircaseIndent": 50 },
+        "gridPosition": "full-bleed",
+        "heroVisual": {
+          "type": "svg-detailed",
+          "subject": "skull/warning symbol with toxic drip, cream color on maroon",
+          "size": { "width": 280, "height": 280 },
+          "position": { "x": 650, "y": 350 },
+          "note": "Accent on inverted scene — MUST have visual even on maroon bg"
+        },
+        "accentVisual": {
+          "type": "svg-icon",
+          "subject": "water droplet with skull inside, cream fill",
+          "size": { "width": 130, "height": 160 },
+          "position": { "x": 200, "y": 1500 },
+          "note": "Bottom-third fill on inverted scene"
+        }
+      },
+      "text": [
+        { "content": "LITHIUM", "size": 54, "color": "#f4f0ea30", "weight": 800, "style": "italic", "role": "ghost-bg", "position": { "y": 250 } },
+        { "content": "Lithium mines", "size": 78, "color": "#f4f0ea", "weight": 700, "style": "italic" },
+        { "content": "poison", "size": 120, "color": "#f4f0ea", "weight": 800, "style": "italic" },
+        { "content": "rivers.", "size": 96, "color": "#f4f0ea", "weight": 700, "style": "italic" }
+      ],
+      "elements": ["fullGrid-inverted", "starBurst-topLeft-cream", "starBurst-bottomRight-cream"],
+      "starBursts": [
+        { "corner": "top-left", "color": "#f4f0ea", "size": 320 },
+        { "corner": "bottom-right", "color": "#f4f0ea", "size": 280 }
+      ],
+      "transition": { "type": "whiteFlash", "frames": [94, 101] }
+    },
+    {
+      "id": "S3",
+      "label": "Twist — just moved pollution",
+      "frames": [96, 143],
+      "duration": "2s",
+      "background": "#f5f2ee",
+      "layout": {
+        "textPosition": { "x": 180, "y": 350, "staircaseIndent": 50 },
+        "gridPosition": { "x": 300, "y": 400, "width": 450, "height": 550 },
+        "heroVisual": {
+          "type": "svg-detailed",
+          "subject": "factory with smokestacks emitting dark clouds, industrial silhouette",
+          "size": { "width": 400, "height": 400 },
+          "position": { "x": 450, "y": 900 },
+          "overlapsGrid": true,
+          "overlapPercent": 35
+        },
+        "accentVisual": {
+          "type": "svg-icon",
+          "subject": "closed eye / blindfold icon",
+          "size": { "width": 140, "height": 100 },
+          "position": { "x": 750, "y": 350 },
+          "note": "Represents 'can't see it'"
+        }
+      },
+      "text": [
+        { "content": "They just", "size": 54, "color": "#2d2d2d", "weight": 500, "style": "italic" },
+        { "content": "moved", "size": 120, "color": "#a8192e", "weight": 800, "style": "italic" },
+        { "content": "the pollution.", "size": 78, "color": "#2d2d2d", "weight": 700, "style": "italic" }
+      ],
+      "elements": ["floatingGrid", "diagonalLight", "starBurst-bottomLeft", "curvedSLine"],
+      "starBursts": [{ "corner": "bottom-left", "color": "#a8192e", "size": 350 }],
+      "bottomThirdElements": ["starBurst-bottomLeft", "factory hero visual at y=900-1300"]
+    }
+  ]
+}

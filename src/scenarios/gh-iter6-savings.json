@@ -1,0 +1,127 @@
+{
+  "id": "GHIter6Savings",
+  "title": "Your Savings Are Melting",
+  "design": "golden-hustle",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Melting coin stack",
+      "start": 0,
+      "end": 47,
+      "layout": "hero-top + text-bottom",
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Stack of 5 coins (650px wide, 800px tall) melting/dripping downward. Gold neon outline, dark fill. Top coins intact, bottom coins deforming with drip trails. Glow halo behind. Radiating alarm rings from top coin.",
+          "entrance": "INSTANT — opacity 0.7 at frame 0 (rule 23), spring to 1.0 over 4 frames",
+          "size": { "w": 650, "h": 800 },
+          "note": "Rule 25+35: geometric SVG 650px wide for visual mass"
+        },
+        {
+          "type": "text",
+          "content": "YOUR SAVINGS",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 148 },
+          "color": "#F5D442",
+          "position": { "y": 1020 },
+          "animation": { "delay": 3 },
+          "note": "Rule 34: heavy shadow rgba(0,0,0,0.8) for contrast on mid-gradient"
+        },
+        {
+          "type": "text",
+          "content": "ARE MELTING",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 138 },
+          "color": "#D43030",
+          "position": { "y": 1190 },
+          "animation": { "delay": 10 }
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "start": 36,
+      "end": 52,
+      "transition": { "type": "blob-wipe", "duration": 16, "holdPercent": 0.08, "note": "Rule 26+36: minimal hold, semi-transparent peak" }
+    },
+    {
+      "id": "S2",
+      "label": "Content - Hourglass with sand/money flowing",
+      "start": 48,
+      "end": 95,
+      "layout": "hero-center + text-overlay",
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Large hourglass (700×1100px) with sand/money particles falling through. Top bulb emptying, bottom bulb filling. Gold neon outline, dark fill. Particle stream in center. Timer ticking marks around edge.",
+          "entrance": "delay=0 — ready before blob recedes (rule 28)",
+          "size": { "w": 700, "h": 1100 },
+          "note": "Rule 25: oversized geometric (700px)"
+        },
+        {
+          "type": "text",
+          "content": "EVERY SECOND",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 140 },
+          "color": "#F5D442",
+          "position": { "y": 1000 },
+          "animation": { "delay": 0, "note": "Rule 28: delay=0 for non-hook" },
+          "note": "Rule 34: double shadow for gold-on-gold contrast"
+        },
+        {
+          "type": "text",
+          "content": "COUNTS",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 178 },
+          "color": "#FFFFFF",
+          "position": { "y": 1180 },
+          "animation": { "delay": 8 }
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "start": 84,
+      "end": 98,
+      "transition": { "type": "blob-wipe", "duration": 14, "holdPercent": 0.08 }
+    },
+    {
+      "id": "S3",
+      "label": "Payoff - Rising bar chart / growth",
+      "start": 96,
+      "end": 143,
+      "layout": "hero-top + text-bottom",
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "3 ascending bar chart columns (650×900px). Left bar short (300px), middle medium (500px), right tall (800px) — showing growth. Gold neon outlines with percentage labels inside. Upward arrow between bars. Top bar has star/sparkle burst.",
+          "entrance": "delay=0, staggered bars (bar1 at 0, bar2 at +4f, bar3 at +8f)",
+          "size": { "w": 650, "h": 900 }
+        },
+        {
+          "type": "text",
+          "content": "INVEST",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 158 },
+          "color": "#F5D442",
+          "position": { "y": 1050 },
+          "animation": { "delay": 0 }
+        },
+        {
+          "type": "text",
+          "content": "OR LOSE",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 178 },
+          "color": "#D43030",
+          "position": { "y": 1230 },
+          "animation": { "delay": 10 }
+        }
+      ]
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "dollar-signs",
+      "description": "Small $ signs accumulating: 1 in S1, 2 in S2, 3 in S3. Top-center, gold.",
+      "position": { "x": 540, "y": 60 }
+    }
+  ]
+}

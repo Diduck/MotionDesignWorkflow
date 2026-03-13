@@ -2,7 +2,13 @@
 
 **Visual type:** `mixed` — 3D lightbulb (AI) + halftone businessman (AI) + note cards (SVG)
 
+**Text layout:** `center-hero` — text IS the primary visual, positioned CENTER-SCREEN (y=300-1000), each word on its own line (word-per-line vertical stack), centered horizontally. NOT lower-third.
+
+**Decoration density:** `minimal` — large organic blob shapes at edges for framing, clean negative space between. NO wireframe grids, NO barcode ornaments, NO badge bars unless the scene specifically calls for them.
+
 **Mood:** Aggressive dual-tone sales pitch that alternates between warm cream and cinematic black, with a single red keyword slamming into focus per scene.
+
+**Key visual signature:** LARGE organic black blob shapes (300-600px) at corners/edges of cream scenes, partially off-screen, with blur/shadow depth. These blobs are the visual ANCHOR of the template — they frame the centered text and create visual weight. On dark scenes, the blob shapes are cream/grey colored.
 
 ---
 
@@ -10,7 +16,7 @@
 
 | Role | Name | Hex |
 |------|------|-----|
-| DARK (bg_dark) | Pure Black | `#000000` |
+| DARK (bg_dark) | Rich Black | `#0a0a0a` |
 | LIGHT (bg_light) | Warm Cream | `#f2ede6` |
 | ACCENT | Signal Red | `#e02020` |
 | WHITE | Text on Dark | `#ffffff` |
@@ -36,12 +42,16 @@
 
 | Role | Size | Weight | Color |
 |------|------|--------|-------|
-| Hero keyword (strategy, working) | 64–72px | 900 | `#e02020` |
-| Accent word (ideas, growth, content) | 42–52px | 900 | `#e02020` |
-| Supporting bold (You've got the, And the) | 36–40px | 700 | `#1a1a1a` / `#ffffff` |
-| Connector text (Because, But not) | 30–36px | 400–600 | `#1a1a1a` / `#ffffff` |
-| Small / list items | 28px | 700 | `#1a1a1a` / `#888888` |
+| Hero keyword (strategy, working) | 120–160px | 900 | `#e02020` |
+| Accent word (ideas, growth, content) | 80–110px | 900 | `#e02020` |
+| Supporting bold (You've got the, And the) | 60–80px | 700 | `#1a1a1a` / `#ffffff` |
+| Connector text (Because, But not) | 50–65px | 400–600 | `#1a1a1a` / `#ffffff` |
+| Small / list items | 36px | 700 | `#1a1a1a` / `#888888` |
 | Micro (badge bar) | 8px | 400 | `#888888` |
+
+**⚠ IMPORTANT:** Previous sizes (64-72px hero) were based on incorrect analysis. The Pinterest reference shows text filling 60-80% of frame WIDTH. In a 1080px wide frame, hero words at 120-160px fill the correct proportion. Each word should be on its OWN LINE, vertically stacked, center-aligned.
+
+**⚠ PR-ITER3 — Size Ratio Rule:** The accent/hero word should be max 2x the size of supporting text, NOT 3-4x. If hero keyword = 140px, supporting words = 70-80px minimum. Too extreme a ratio makes supporting text feel like fine print and breaks the word-stack rhythm.
 
 **Letter-spacing rule:** `-0.02em` to `-0.03em` on hero and accent words. Default tracking on all smaller text.
 
@@ -81,6 +91,25 @@ Real photo/image → AI generation prompt:
 - White glow/rim light on silhouette edges: `box-shadow: 0 0 20px rgba(255,255,255,0.15)`
 - Implementation: SVG dot grid masked to a businessman silhouette path, or CSS `radial-gradient` dot repeat clipped to shape
 
+### ⚠ PRIMARY VISUAL ELEMENT — Organic Blob Shapes (SIGNATURE)
+
+**These are the MOST IMPORTANT visual element of this template.** Every cream scene has 2-3 large organic black blob shapes at the edges/corners, partially off-screen. They frame the centered text and create visual weight.
+
+**Organic Black Blobs** → handled in create-animation
+- SVG `<path>` with cubic bezier, 8-12 control points creating amorphous organic form
+- Size: 300-600px each, positioned at edges/corners (partially off-screen by 30-50%)
+- Color: `#000000` on cream scenes, `#3a3a3a` on dark scenes (NOT same as bg — must contrast)
+- `filter: blur(2px)` + `box-shadow: 0 20px 60px rgba(0,0,0,0.3)` for depth
+- 2-3 blobs per scene at DIFFERENT corners (e.g., top-right + bottom-left)
+- Subtle idle animation: `noise2D` modulating 2-3 control points, ±5px
+- These blobs are the visual FRAMING device — text sits in the negative space BETWEEN them
+
+**Dashed Container Rectangle** → handled in create-animation
+- Dashed border rectangle around text groupings (certain scenes only)
+- `border: 2px dashed #1a1a1a`, `border-radius: 0px`
+- Contains 2-3 lines of text (connector + accent + support)
+- Small cursor/arrow icon at bottom-right corner
+
 ### Shapes / UI Elements
 
 **White Head Circle** → handled in create-animation
@@ -91,17 +120,15 @@ Real photo/image → AI generation prompt:
 - Rect 280×360px, `background: #9a9590`, `border-radius: 4px`, `box-shadow: 4px 8px 20px rgba(0,0,0,0.25)`, `transform: rotate(-3deg)`
 - Red 3D pushpin at top-center: circle `#e02020` with specular highlight, 20px diameter
 
-**HD/4K Badge Bar** → handled in create-animation
+**HD/4K Badge Bar** → used SPARINGLY, NOT on every scene
 - Thin bar `height: 3%`, `width: 40%`, `color: #888888`, `font-size: 8px`
-- Text: globe icon + "HD" badge + "VIDEO" label + "4K" badge
-- Persistent across all cream scenes, positioned at `y: 94%`
+- Only on scenes where reference shows it, NOT default decoration
 
 ### Textures & Patterns
 
-**Wireframe Dot-Grid** → handled in create-animation
-- SVG grid: lines at 20px intervals, `stroke: #c8c8c8`, `strokeWidth: 1px`; circles at intersections, `r: 2px`, `fill: #c8c8c8`
-- Cream scenes: `opacity: 0.3`; Dark scenes: `opacity: 0.15`, `stroke: rgba(255,255,255,1)`
-- Applied as a positioned `<svg>` element behind text, 40×30% of canvas area
+**Wireframe Dot-Grid** → used SPARINGLY, NOT default
+- SVG grid: lines at 20px intervals — only in scenes where reference explicitly shows grid overlay
+- NOT to be placed on every cream scene — this template is MINIMAL
 
 **Grey S-Curve Ribbon** → handled in create-animation
 - SVG `<path>` with cubic bezier from `(50%, 0%)` to `(50%, 100%)` with control points creating S-shape
@@ -190,11 +217,13 @@ Real photo/image → AI generation prompt:
 ### Cream Scenes — Static, Object-Driven Motion
 No camera movement. All sense of motion comes from element entrances and exits. Objects float on noise-based Y oscillation (`Math.sin(frame/50) * 8`) after entering. The static camera lets the 3D objects read clearly against the flat cream.
 
-### Dark Scenes — Static, Depth via Effects
+### Dark Scenes — Static, Depth via Effects (PR-ITER3: VISIBILITY)
 No camera movement. Depth is simulated via:
-- Vignette darkening the edges
+- Vignette darkening the edges (but NOT full black — keep center at bg_dark `#0a0a0a`)
 - Red backglow creating a light source behind accent words
 - Wireframe grid at 15% opacity reading as receding background plane
+- **Blobs on dark scenes: `#3a3a3a`** (must be visible against `#0a0a0a` bg — NOT same color as bg)
+- **Ghost text on dark scenes: opacity 0.10-0.15** (must be visible as texture, not invisible)
 
 ### Card / Screenshot Scenes — Perspective Tilt (Scene-Level)
 For Instagram profile card (scene 9) and pinned note card (scene 6):
@@ -211,13 +240,53 @@ Cut occurs at frame boundary. No dissolve, fade-to-black, or easing. The only ex
 
 Template follows strict **CREAM → DARK → CREAM → DARK** alternation. Never two same-tone scenes in a row.
 
+### ⚠ Text Positioning — CENTER-SCREEN, NOT Lower-Third
+
+In this template, text is the PRIMARY VISUAL ELEMENT. It must be:
+- **Horizontally centered** (`textAlign: "center"`, `left: 0, right: 0`)
+- **Vertically centered** in the frame (text block center around y=500-900)
+- **Word-per-line stacking**: each word gets its own `<div>` on a separate line
+- **Size hierarchy**: hero keyword 2-3x the size of connector words
+- Supporting/connector words in grey (`#888`) or lighter weight, hero word in bold black or red
+
+This is NOT a lower-third template. Text at y=1300+ is WRONG for this template.
+
+### ⚠ PR-ITER4 — SCENE VARIETY (ANTI-REPETITION)
+
+**CRITICAL:** Each video MUST vary its scene layouts. Using the same centered WordStack in every scene produces cookie-cutter results. The template describes the STYLE, not a fixed structure to repeat verbatim.
+
+**Available text layouts** (use at least 2 different ones per 3-scene video, 3+ for longer):
+
+| Layout ID | Description | When to use |
+|-----------|-------------|-------------|
+| `center-stack` | Word-per-line vertical stack, centered | Hook/impact scenes — 1 per video max |
+| `left-heavy` | Text left-aligned at x=80-120, blobs on right | Argumentative scenes (because, but, here's why) |
+| `dashed-container` | Text inside dashed border rectangle, cursor icon | Key facts, definitions, questions |
+| `split-two` | Two text blocks — one top (small), one bottom (large accent) | Resolution/CTA with setup+payoff |
+| `single-word` | ONE massive word (200-300px) fills the frame | Maximum impact moments |
+| `reveal-cascade` | Words appear at different screen positions (not stacked) | Energetic/dynamic scenes |
+
+**Blob position variety:** NEVER repeat the same blob configuration in consecutive scenes. Rotate between:
+- Top-right + bottom-left (diagonal)
+- Top-left + bottom-right (reverse diagonal)
+- Single massive blob filling one edge
+- Three small blobs scattered
+
+**Text animation variety:** NEVER use the same entrance for consecutive scenes. Rotate between:
+- Bottom-up stagger (CharStagger from bottom)
+- Left-slide (text slides from left, stagger per word)
+- Scale-in (words scale from 0 → 1, stagger)
+- Fade-through (opacity only, no motion — for calm/dark scenes)
+- Split-reveal (text splits from center outward)
+
 ### Beat Template Per Scene (convert 25fps source → 24fps: multiply frame counts by 0.96)
 
 ```
 f 0     : Background is already set (no fade-in — hard cut arrival)
-f 0–5   : Supporting text fades in (opacity 0→1, Y +15px→0), easing ease-out, 5f
-f 5–12  : Red keyword enters last — slam-scale from 2x or 3x to 1x, slam spring, 6–8f
-f 12–20 : Full layout holds — all elements visible, idle animations active (float, breathing)
+f 0–3   : Organic blob shapes enter/shift position
+f 2–5   : Supporting words fade in one-by-one (word-per-line, stagger 3-4f each)
+f 5–12  : Red keyword enters last — slam-scale from 2x to 1x, slam spring, 6–8f
+f 12–20 : Full layout holds — all elements visible, blob idle noise
 f 20    : Hard cut to next scene (1–2f)
 ```
 
@@ -235,13 +304,13 @@ f 20    : Hard cut to next scene (1–2f)
 
 | Scene # | Type | Content Pattern | Background | Duration |
 |---|---|---|---|---|
-| 1 | Hook-Object | 3D object + 2-line text (supporting + keyword) + decorative grid | LIGHT | 48f |
-| 2 | Dark-Figure | Halftone character + white circle head with question + hero keyword below | DARK | 48f |
-| 3 | Dark-Minimal | 2-word inline text: modifier (white) + keyword (red glow) | DARK | 24–36f |
-| 4 | Cream-Chaos | S-curve ribbon + scattered emoji (depth layers) + inline text + keyword | LIGHT | 48f |
-| 5 | Dark-Object | Wireframe grid + 3D object (rotate-in) + stacked 3-line text | DARK | 48f |
-| 6 | Cream-Card | S-curve ribbon + pinned note card (drops in) + staggered list items | LIGHT | 48f |
-| 7 | Cream-Brand | Brand wordmark (gradient) + 3-word sentence with center keyword | LIGHT | 48f |
+| 1 | Hook-Text | Organic blobs (2-3) + word-per-line centered text (4-6 words stacked) + hero keyword RED | LIGHT | 48f |
+| 2 | Dark-Figure | Halftone character + white circle head with question + hero keyword center | DARK | 48f |
+| 3 | Light-Object | Organic blobs + 3D object (large, edge-positioned) + dashed container with text | LIGHT | 36–48f |
+| 4 | Dark-Minimal | Center-screen 2-3 word text: connector (grey) + keyword (white/red glow) | DARK | 24–36f |
+| 5 | Light-Text | Organic blobs + word-per-line text with different word sizes + cursor icon | LIGHT | 48f |
+| 6 | Cream-Card | Pinned note card (drops in) + staggered list items + blob framing | LIGHT | 48f |
+| 7 | Cream-Brand | Brand wordmark (gradient) + 3-word center sentence + blob framing | LIGHT | 48f |
 | 8 | Cream-Reveal | 2-line centered text + color-reveal keyword (ghost→full red) | LIGHT | 48f |
 | 9 | Dark-Screenshot | Profile card (perspective flip-in) + float idle | DARK | 48f |
 | 10 | Cream-Object | 3D object entry + 2-line text (supporting + slam keyword) | LIGHT | 48f |

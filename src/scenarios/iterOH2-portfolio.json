@@ -1,0 +1,157 @@
+{
+  "id": "IterOH2Portfolio",
+  "title": "Your portfolio is invisible",
+  "design": "outreach-hud",
+  "type": "VECTOR",
+  "duration": { "frames": 144, "fps": 24, "seconds": 6 },
+  "resolution": { "w": 1080, "h": 1920 },
+  "palette": {
+    "bgDark": "#0a0a0f",
+    "bgLight": "#f4f0ea",
+    "textPrimary": "#f4f0ea",
+    "textOnLight": "#1a1a1a",
+    "red": "#e04428",
+    "cyan": "#00c8ff",
+    "amber": "#cc8833",
+    "pink": "#cc4488",
+    "hudGray": "#555555"
+  },
+  "fonts": {
+    "headline": { "family": "Inter", "weight": 900, "letterSpacing": "-0.02em", "case": "lowercase" },
+    "subtitle": { "family": "Inter", "weight": 400 },
+    "hud": { "family": "JetBrains Mono", "weight": 400 }
+  },
+  "thread": {
+    "element": "VIEWS counter",
+    "font": "JetBrains Mono 28px",
+    "position": { "y": 130, "align": "center" },
+    "behavior": [
+      { "scene": 1, "value": "0→3", "color": "#f4f0ea" },
+      { "scene": 2, "value": "3", "color": "#f4f0ea" },
+      { "scene": 3, "value": "3", "color": "#1a1a1a" }
+    ]
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — your portfolio",
+      "frames": [0, 48],
+      "overlap": { "enter": [0, 6], "exit": [42, 48] },
+      "camera": {
+        "open": "zoom-out 1.12→1.0 + blur 8→0",
+        "wander": { "seeds": ["c2aX", "c2aY", "c2aR"] },
+        "exit": "accelerate f42-48"
+      },
+      "layers": {
+        "Z0": {
+          "amberBokeh": { "count": 3, "blur": "45px", "opacity": 0.06 },
+          "ghost": { "text": "WORK", "fontSize": 350, "opacity": 0.04 }
+        },
+        "Z1": { "dots": { "count": 10, "color": "rgba(244,240,234,0.08)" } },
+        "Z2": {
+          "cursorArrows": {
+            "count": 5,
+            "size": "80-100px",
+            "positions": "scattered mid-frame",
+            "drift": "gentle downward"
+          }
+        },
+        "Z3": {
+          "texts": [
+            { "content": "your", "font": "Inter 400", "size": 52, "color": "#a0a0a0", "y": 1300, "reveal": "SplitReveal", "delay": 6 },
+            { "content": "portfolio", "font": "Inter 900", "size": 160, "color": "#f4f0ea", "y": 1400, "reveal": "slam spring", "delay": 12 }
+          ]
+        },
+        "Z4": {
+          "hud": { "cornerBrackets": "3px stroke", "hatching": true, "codeText": true, "opacity": 0.15 },
+          "bokeh": { "count": 5, "color": "#00c8ff" }
+        }
+      },
+      "effects": {
+        "lightLeak": { "trigger": "slam on 'portfolio'", "frames": [12, 24] },
+        "chromaticAberration": { "intensity": 0.8, "duration": 5, "target": "portfolio" }
+      }
+    },
+    {
+      "id": 2,
+      "label": "Build — is invisible",
+      "frames": [44, 96],
+      "overlap": { "enter": [44, 50], "exit": [90, 96] },
+      "camera": {
+        "open": "lateral slide -40→0 + blur 6→0",
+        "wander": { "seeds": ["c2bX", "c2bY", "c2bR"] },
+        "pushIn": "1.0→1.03",
+        "exit": "accelerate f90-96"
+      },
+      "layers": {
+        "Z0": { "ghost": { "text": "GONE", "fontSize": 400, "opacity": 0.04, "color": "rgba(224,68,40,0.04)" } },
+        "Z1": {
+          "redSwoosh": { "stroke": 14, "color": "#e04428", "drawOn": 20, "delay": 6 },
+          "dots": { "count": 8, "color": "rgba(224,68,40,0.1)" }
+        },
+        "Z2": {
+          "frozenCursors": { "count": 2, "causality": "portfolio stopped being seen" }
+        },
+        "Z3": {
+          "texts": [
+            { "content": "is", "font": "Inter 400", "size": 48, "color": "#a0a0a0", "y": 1300, "reveal": "clip-reveal", "delay": 8 },
+            { "content": "invisible.", "font": "Inter 900", "size": 130, "color": "#e04428", "y": 1400, "reveal": "TextScramble", "delay": 14, "duration": 14 },
+            { "content": "buried under 10,000 others.", "font": "JetBrains Mono 400", "size": 26, "color": "#555555", "y": 1560, "reveal": "Typewriter", "delay": 26 }
+          ]
+        },
+        "Z4": {
+          "hud": { "opacity": 0.15 },
+          "bokeh": { "count": 4, "color": "#e04428" }
+        }
+      },
+      "effects": {
+        "scanLineFlash": { "active": true },
+        "chromaticAberration": { "intensity": 0.8, "target": "invisible" }
+      }
+    },
+    {
+      "id": 3,
+      "label": "Shock — show up",
+      "frames": [92, 144],
+      "overlap": { "enter": [92, 98], "exit": [138, 144] },
+      "camera": {
+        "open": "zoom-settle 1.03→1.0",
+        "wander": { "seeds": ["c2cX", "c2cY", "c2cR"] },
+        "exit": "f138-144"
+      },
+      "paletteInversion": { "from": "#0a0a0f", "to": "#f4f0ea", "duration": 12, "startAt": "fl=4" },
+      "layers": {
+        "Z0": { "ghost": { "text": "SHOW", "fontSize": 350, "opacity": 0.04 } },
+        "Z1": { "dots": { "count": 8 } },
+        "Z2": {
+          "circleMask": {
+            "center": [540, 700],
+            "diameter": "0→550px",
+            "spring": "elastic",
+            "content": {
+              "portfolioCards": [
+                { "label": "#1 VIDEO EDIT", "delay": 16 },
+                { "label": "#2 BRAND DESIGN", "delay": 24 },
+                { "label": "#3 WEB PROJECT", "delay": 32 }
+              ],
+              "cardStyle": { "bg": "white", "text": "#1a1a1a", "borderRadius": 12, "spring": "snappy", "stagger": 8 }
+            }
+          }
+        },
+        "Z3": {
+          "texts": [
+            { "content": "SHOW UP.", "font": "Inter 900", "size": 170, "color": "#1a1a1a", "y": 1350, "reveal": "CharStagger from bottom", "delay": 20 },
+            { "content": "or stay invisible.", "font": "Inter 400", "size": 44, "color": "#555555", "y": 1520, "reveal": "SplitReveal", "delay": 30 }
+          ]
+        },
+        "Z4": {
+          "bokeh": { "count": 4, "adaptColor": true }
+        }
+      },
+      "effects": {
+        "lightLeak": { "trigger": "palette inversion", "frames": [96, 108] }
+      }
+    }
+  ],
+  "globalEffects": ["Grain", "Vignette", "EdgeBlur", "LightLeak", "ScanLineFlash"]
+}

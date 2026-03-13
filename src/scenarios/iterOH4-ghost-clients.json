@@ -1,0 +1,104 @@
+{
+  "id": "IterOH4GhostClients",
+  "template": "outreach-hud",
+  "duration": 144,
+  "fps": 24,
+  "dimensions": { "w": 1080, "h": 1920 },
+  "script": "Clients ghost you for a reason.",
+  "threadElement": {
+    "type": "counter",
+    "label": "READ",
+    "unit": "",
+    "suffix": "/50",
+    "positions": { "S1": "0/50", "S2": "12/50", "S3": "50/50" },
+    "zone": "top-center",
+    "y": 130,
+    "adaptColor": true
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — Chat bubbles as opening (variety: no cursors, no swoosh)",
+      "range": [0, 48],
+      "signatureElements": ["chatBubbles", "bokeh", "HUD"],
+      "textAnimation": "TextScramble",
+      "textZone": "MÉDIANE",
+      "camera": { "open": "zoom 1.12→1, blur 3px max (ITER-OH3)", "during": "wander", "exit": "blur-out" },
+      "hookFrameZero": "ghost text + bokeh visible at 40% opacity from f0 (ITER-OH3)",
+      "layers": {
+        "Z0": { "ghost": "SEEN", "ghostFs": 380, "ghostY": 200, "startOpacity": 0.4 },
+        "Z1": { "dots": 10 },
+        "Z2": {
+          "chatBubbles": [
+            { "text": "Hey, loved your work!", "color": "#00c8ff", "delay": 2, "y": 300 },
+            { "text": "Can you send a quote?", "color": "#4488cc", "delay": 8, "y": 400 },
+            { "text": "...", "color": "#555555", "delay": 16, "y": 500, "note": "silence bubble = ghosting" }
+          ]
+        },
+        "Z3": {
+          "text": [
+            { "content": "ghosted.", "y": 900, "fontSize": 160, "weight": 900, "color": "#e04428", "delay": 20, "animation": "TextScramble", "chromatic": true },
+            { "content": "again.", "y": 1080, "fontSize": 140, "weight": 900, "color": "#f4f0ea", "delay": 26, "animation": "SplitReveal" }
+          ]
+        },
+        "Z4": { "HUD": true, "bokeh": { "n": 3, "color": "#cc8833" } }
+      }
+    },
+    {
+      "id": "S2",
+      "label": "Build — Cursor rain + slam (variety: cursors in S2 not S1)",
+      "range": [44, 96],
+      "signatureElements": ["cursors", "scanLines", "HUD"],
+      "textAnimation": "KineticLine",
+      "textZone": "BASSE",
+      "camera": { "open": "drop-in top→center", "during": "wander + push-in", "exit": "blur-out" },
+      "layers": {
+        "Z0": { "ghost": "WHY?", "ghostFs": 420, "ghostY": 250 },
+        "Z1": { "dots": 8, "scanLines": "intensified opacity 0.12" },
+        "Z2": {
+          "cursors": { "count": 6, "size": [80, 110], "drift": "downward", "startDelay": 2 }
+        },
+        "Z3": {
+          "text": [
+            { "content": "your pitch", "y": 1300, "fontSize": 60, "weight": 400, "color": "#a0a0a0", "delay": 6, "animation": "SplitReveal" },
+            { "content": "is forgettable.", "y": 1400, "fontSize": 140, "weight": 900, "color": "#f4f0ea", "delay": 12, "animation": "KineticLine", "chromatic": true },
+            { "content": "same template. same words. same result.", "y": 1560, "fontSize": 24, "weight": 400, "color": "#555555", "delay": 22, "animation": "Typewriter", "font": "JetBrains Mono" }
+          ]
+        },
+        "Z4": { "HUD": true, "bokeh": { "n": 4, "color": "#00c8ff" } }
+      }
+    },
+    {
+      "id": "S3",
+      "label": "Payoff — Palette inversion + swoosh + CTA (variety: swoosh in S3 not S1)",
+      "range": [92, 144],
+      "signatureElements": ["paletteInversion", "swoosh", "circleMask"],
+      "textAnimation": "CharStagger",
+      "textZone": "HAUTE",
+      "camera": { "open": "lateral-slide", "during": "wander", "exit": "none (ITER-OH3: last scene no exit)" },
+      "paletteInversion": { "startFrame": 4, "duration": 12 },
+      "lastFrameResidual": "exitOp clamped at 0.15 (ITER-OH3)",
+      "layers": {
+        "Z0": { "ghost": "STAND", "ghostFs": 360, "ghostY": 300, "adaptColor": true },
+        "Z1": {
+          "swoosh": true, "swooshStart": 8, "swooshDuration": 18,
+          "dots": 8, "adaptColor": true
+        },
+        "Z2": {
+          "circleMask": {
+            "centerX": 540, "centerY": 1100, "maxDiameter": 400,
+            "delay": 14, "content": "proofMockup"
+          }
+        },
+        "Z3": {
+          "text": [
+            { "content": "STAND OUT.", "y": 450, "fontSize": 170, "weight": 900, "color": "SYNC_WITH_BG", "delay": 16, "animation": "CharStagger" },
+            { "content": "or keep getting ghosted.", "y": 640, "fontSize": 42, "weight": 400, "color": "#555555", "delay": 26, "animation": "SplitReveal" }
+          ],
+          "textColorSync": "interpolateColors with bg"
+        },
+        "Z4": { "HUD": { "adaptColor": true }, "bokeh": { "n": 3, "adaptColor": true } }
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "IterHT2Archi",
+  "design": "halftone-editorial",
+  "duration": 144,
+  "fps": 24,
+  "script": "Great architecture is invisible. You don't see it. You feel it. Space shapes emotion.",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook-invisible",
+      "start": 0,
+      "end": 50,
+      "duration": "2.08s (50 frames)",
+      "layout": "center-hero + 4 corner decorations + halftone backdrop",
+      "text": {
+        "headline": "GREAT ARCHITECTURE",
+        "accent": "INVISIBLE",
+        "script": "is truly"
+      },
+      "visual": "SVG building silhouette with halftone dot pattern behind (400px+)",
+      "elements_checklist": [
+        "ghost text 'SPACE' fs=350 at Z0",
+        "halftone dot pattern 500px at Z1",
+        "building SVG hero 400px at Z2",
+        "4 corner geometric shapes at Z2/Z4",
+        "headline 160px at Z3",
+        "accent 180px with chromatic at Z3",
+        "script accent 48px at Z3",
+        "dots particles at Z1",
+        "leaf shadow overlay at Z0",
+        "UI chrome header/footer at Z3",
+        "banner bar with 'IS INVISIBLE' at Z3",
+        "bokeh at Z4"
+      ],
+      "motion": {
+        "camera": "zoom-out reveal 1.12→1 + blur 8→0",
+        "textEntrance": "CharStagger word-by-word snappy",
+        "accentReveal": "scale-explode 2.2→1 on INVISIBLE",
+        "banner": "MaskExpand horizontal"
+      }
+    },
+    {
+      "id": 2,
+      "name": "statement-feel",
+      "start": 46,
+      "end": 98,
+      "duration": "2.17s (52 frames)",
+      "layout": "giant left type wall 60% height + right photo stack",
+      "text": {
+        "headline": "YOU DON'T SEE IT",
+        "accent": "YOU FEEL IT",
+        "script": "with every breath"
+      },
+      "visual": "3 B&W architectural photo inserts with blue border + chromatic",
+      "elements_checklist": [
+        "ghost text 'INVISIBLE' fs=300 from scene 1 at Z0",
+        "leaf shadow at Z0",
+        "dots at Z1",
+        "3 photo inserts with rich textures at Z2",
+        "4 corner decorations at Z2/Z4",
+        "headline 180px filling 60% height at Z3",
+        "accent 160px with chromatic at Z3",
+        "script accent 52px at Z3",
+        "banner at Z3",
+        "UI chrome at Z3",
+        "bokeh at Z4"
+      ],
+      "motion": {
+        "camera": "swing-in lateral -60→0",
+        "textEntrance": "SplitReveal slam",
+        "photoStack": "stagger from right 4-frame gaps"
+      }
+    },
+    {
+      "id": 3,
+      "name": "cta-emotion",
+      "start": 94,
+      "end": 144,
+      "duration": "2.08s (50 frames)",
+      "layout": "dark bg + bracket frame + centered banner + glitch CTA",
+      "text": {
+        "banner": "SPACE SHAPES",
+        "accent": "EMOTION",
+        "ui": "ARCHITECTURE REEL // 2026"
+      },
+      "visual": "Dark with bracket frame + bokeh particles",
+      "elements_checklist": [
+        "ghost text 'FEEL' fs=280 at Z0",
+        "dots at Z1",
+        "bracket frame at Z2",
+        "banner MaskExpand at Z3",
+        "script accent at Z3",
+        "glitch CTA 200px at Z3",
+        "UI chrome dark mode at Z3",
+        "bokeh 8 particles at Z4",
+        "white flash exit",
+        "vignette 0.4"
+      ],
+      "motion": {
+        "camera": "reduced drift 60%",
+        "bannerReveal": "MaskExpand + bracket draw-in",
+        "glitchCTA": "GlitchSlice + slam on EMOTION",
+        "exit": "white flash blowout"
+      }
+    }
+  ],
+  "threadElement": {
+    "type": "expanding-ring",
+    "description": "Architectural circle that grows from 40px to 300px across scenes — represents spatial awareness expanding",
+    "position": "centered, persistent across scenes, z=15"
+  }
+}

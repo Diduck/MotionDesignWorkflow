@@ -1,0 +1,54 @@
+{
+  "id": "IterMB6Habits",
+  "title": "Building Habits",
+  "design": "minimal-brain",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "workflowImprovements": "MB5: hero-bg contrast rules, hook density, proven variation works",
+  "variationAxes": ["scene-structure: build-up (progressive reveal)", "hero-layout: text-dominant→build-up→split", "text-animation: KineticLine+SplitReveal", "vertical-position: centered→bottom-heavy→full-split", "decor: corner-brackets + numbered-labels"],
+  "scenes": [
+    {
+      "id": "S1", "label": "Text-Dominant — habits shape everything", "start": 0, "end": 42,
+      "layout": "text-dominant",
+      "elements": [
+        { "type": "text-headline", "content": "habits", "style": "Inter 900, 120px, ghost watermark, y=300" },
+        { "type": "text-subtitle", "content": "shape everything", "style": "KineticLine, Playfair italic 48px, slides in from left at y=500" },
+        { "type": "hero-3d-object", "description": "Small coral gear/cog floating at top-right corner, 180px, NOT on pin", "state": "small-color", "size": { "w": 180 }, "position": "top-right corner floating" },
+        { "type": "corner-brackets", "position": "bottom-left and top-right thin L-brackets" },
+        { "type": "numbered-label", "content": "01", "position": "top-left, above ghost text" },
+        { "type": "thin-separator", "position": "y=650, 40% width" }
+      ]
+    },
+    {
+      "id": "S2", "label": "Build-Up — stack accumulates (Repeat/Track/Reward)", "start": 38, "end": 96,
+      "layout": "build-up",
+      "elements": [
+        { "type": "hero-3d-object", "description": "Gear grows from 180px to 600px as elements stack. Center-bottom anchor at y=1000.", "state": "growing", "animation": "progressive scale tied to text reveals" },
+        { "type": "svg-line-grid", "coverage": "80%", "opacity": 0.2 },
+        { "type": "numbered-label", "content": "02", "position": "top-left" },
+        { "type": "text-stack", "items": [
+          { "text": "Repeat", "reveal": "SplitReveal from left", "size": "52px" },
+          { "text": "Track", "reveal": "SplitReveal from right", "size": "52px" },
+          { "text": "Reward", "reveal": "SplitReveal from left", "size": "52px" }
+        ], "position": "center, y=400-700, each word triggers hero to grow bigger" },
+        { "type": "accent-highlight-zone", "zLayer": 8 },
+        { "type": "category-label", "content": "the method", "position": "above text stack" }
+      ]
+    },
+    {
+      "id": "S3", "label": "Result — small changes, big results", "start": 92, "end": 144,
+      "layout": "hero-bottom-anchor",
+      "elements": [
+        { "type": "hero-3d-object", "description": "Large coral gear 900px, anchored at bottom, cropping below y=1920. Only top 60% visible.", "state": "large-color-bottom" },
+        { "type": "text-conclusion", "content": "small changes", "style": "Playfair italic 56px, centered y=350" },
+        { "type": "text-accent", "content": "big results.", "style": "Inter 900, 72px, accent color, centered y=440" },
+        { "type": "numbered-label", "content": "03", "position": "top-left" },
+        { "type": "corner-brackets", "position": "top-right" },
+        { "type": "bottom-label", "content": "habit loop" }
+      ]
+    }
+  ],
+  "effects": { "grain": { "opacity": 0.03 }, "vignette": { "intensity": 0.35 }, "edgeBlur": { "intensity": 25 } }
+}

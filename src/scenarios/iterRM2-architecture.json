@@ -1,0 +1,39 @@
+{
+  "id": "IterRM2Architecture",
+  "title": "Architecture Studio — Spaces That Breathe",
+  "design": "rose-mask",
+  "fps": 24,
+  "duration": 6,
+  "totalFrames": 144,
+  "script": "Great spaces don't happen by accident. They're sculpted. Every line, every shadow — intentional.",
+
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Spaces Don't Happen",
+      "startFrame": 0,
+      "endFrame": 50,
+      "text": { "setup": "Great", "accent": "SPACES", "support": "don't happen by accident" },
+      "visual": { "type": "svg-volumetric", "subject": "Porcelain architectural model fragment" },
+      "composition": "text-behind-visual, text y=400-700, visual overlay y=200-900"
+    },
+    {
+      "id": 2,
+      "label": "They're Sculpted",
+      "startFrame": 46,
+      "endFrame": 100,
+      "text": { "setup": "They're", "accent": "SCULPTED", "support": "" },
+      "visual": { "type": "svg-volumetric", "subject": "Fragmenting voxelized face profile" },
+      "composition": "60/40 split, text left, mask right filling frame"
+    },
+    {
+      "id": 3,
+      "label": "Intentional",
+      "startFrame": 96,
+      "endFrame": 144,
+      "text": { "setup": "Every line, every shadow —", "accent": "INTENTIONAL", "support": "" },
+      "visual": { "type": "svg-volumetric", "subject": "Eye sculpture with radial diagram" },
+      "composition": "centered eye with text wrap"
+    }
+  ]
+}

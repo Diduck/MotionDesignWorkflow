@@ -46,47 +46,50 @@
 
 ## Elements & Assets
 
-### Silhouette Figure
-- **Type:** Illustration (SVG)
-- **Description:** Head + shoulders + torso human silhouette, V-neck suit collar. Two small horizontal ellipses for glowing slit-eyes. Blue edge-glow aura.
-- **Implementation:** Handled in create-animation. SVG path for body shape; eyes are white-filled ellipses with `filter: blur(3px)` + opacity pulse. Body: `radialGradient(#1a2a45 center → transparent edge)`. `box-shadow: 0 0 80px rgba(64,176,255,0.35)`.
+> **NOTE:** Elements below describe VISUAL STYLES and COMPONENT TYPES, not specific objects.
+> The SCENARIO decides the subject (Bitcoin, stocks, real estate...).
+> The TEMPLATE decides the look (dark-blue glow, gold accents, silhouette mystery...).
 
-### Blue Globe
-- **Type:** 3D Element (CSS + SVG)
-- **Description:** Luminous blue sphere, white continent outlines (Europe/Africa centered), partially cropped at frame bottom. Radiates glow.
-- **Implementation:** Handled in create-animation. CSS sphere via `radial-gradient(circle at 38% 35%, #40b0ff, #1060a0)`. SVG overlay with continent paths, continuous `rotateY`. `box-shadow: 0 0 100px rgba(64,176,255,0.4)`.
+### Style: Mystery silhouette figure
+- **Visual language:** Dark human silhouette shape with glowing slit-eyes and blue edge-glow aura. Creates anonymous authority/mystery. The IDENTITY of the figure comes from the scenario.
+- **Implementation:** SVG or AI-generated. Body fill: `#1a2a50` (NOT black — must be 30-40% lighter than bg `#0a0e1a`). Eyes: white ellipses, `filter: blur(3px)`, opacity pulse 0.6-0.8. Edge glow: double drop-shadow `filter: drop-shadow(0 0 12px #40b0ff) drop-shadow(0 0 30px rgba(64,176,255,0.15))`.
+- **MINIMUM SIZE:** SVG width ≥ 500px, height ≥ 900px. The silhouette MUST dominate the upper half of the frame (≥47% frame height). A small silhouette (300-400px) is invisible on mobile.
+- **Edge glow stroke:** `stroke: #40b0ff`, `strokeWidth: 2px`, `opacity: 0.5` — NOT 1.5px/0.4 which is too subtle on dark bg.
 
-### Blue Mascot
-- **Type:** Character (CSS)
-- **Description:** Simple blue sphere with two 6px white dot-eyes and a 12px-wide white arc smile. Darker center, blue edge glow. Sits atop a larger half-sphere body.
-- **Implementation:** Handled in create-animation. Two nested `border-radius: 50%` divs. Head: `radial-gradient(#050a15 40%, #2060a0 100%)`. Eyes: 6px white circles. Smile: SVG arc stroke, white, 1px.
+### Style: Luminous sphere/globe
+- **Visual language:** Glowing blue sphere with inner detail. Can be a globe (continent outlines), a planet, an atom, a data sphere — depending on scenario. The sphere IS the visual anchor of this template.
+- **Implementation:** CSS `radial-gradient(circle at 38% 35%, #40b0ff, #1060a0)`. SVG overlay for detail lines (continent paths with ≥20 control points for organic shapes). Continuous `rotateY`. `box-shadow: 0 0 80px rgba(64,176,255,0.35), 0 0 160px rgba(64,176,255,0.15)`.
+- **MINIMUM SIZE:** diameter ≥ 600px. The globe should fill ≥55% of the frame width. A 400px globe looks like a small dot.
+- **Specular highlight:** radial-gradient ellipse at top-left (25%, 15%), rgba(255,255,255,0.15) — gives the 3D illusion.
 
-### Bitcoin Coin
-- **Type:** 3D Element (CSS + SVG)
-- **Description:** Gold metallic ring border, white center with Bitcoin ₿ symbol. 3D depth ring on edge. Three coins in arc: center at 1.2× scale, sides at 1×.
-- **Implementation:** Handled in create-animation. Gold ring: 4px border with `linear-gradient(gold tones)`. Inner white circle. SVG ₿ symbol. Continuous `rotateY` (4s per revolution).
+### Style: Cute mascot character
+- **Visual language:** Simple sphere-head character with dot-eyes and arc-smile. Friendly contrast to the dark mysterious tone. Can represent any concept (helper, guide, narrator).
+- **Implementation:** Two nested `border-radius: 50%` divs. Head: `radial-gradient(#050a15 40%, #2060a0 100%)`. Eyes: 8px white circles (not 6px — too small). Breathing: `scale(1.0→1.03)` sine.
+- **MINIMUM SIZE:** Head diameter ≥ 150px, total character height ≥ 300px. The mascot must be clearly recognizable at phone-screen distance. Below 250px total, it's a dot.
 
-### News Article Card
-- **Type:** Card (div)
-- **Description:** `borderRadius: 16px`, photo fills top 60%, bold uppercase headline below with `#c8a832` highlighted key words. Mirror reflection below card at 0.25 opacity.
-- **Photo asset:** AI generation prompt — *"Aerial view of a bronze Bitcoin statue in a city plaza, overcast sky, photojournalistic, Canon 5D, slightly desaturated, cool blue tint, sharp focus"*
-- **Reflection:** `scaleY(-1)`, `opacity: 0.25`, `mask: linear-gradient(to bottom, rgba(255,255,255,0.3) 0%, transparent 60%)`, 4px gap below original.
+### Style: Metallic token/coin
+- **Visual language:** Gold metallic ring border, inner white circle with icon/symbol. 3D depth via ring edge. The SYMBOL inside adapts to the scenario (₿, $, ⚡, 🔒, etc.).
+- **Implementation:** Gold ring: 4px border, `linear-gradient(gold tones)`. Continuous `rotateY`. Arrange in arc (center 1.2×, sides 1×).
 
-### Chart Card
-- **Type:** Data Viz (SVG inside div)
-- **Description:** `borderRadius: 16px`, `linear-gradient(135deg, #1a2a50, #2080c0)`. Exponential curve (white stroke, 2px, no fill). Price counter above. Bitcoin orange icon (24px circle).
-- **Curve texture:** SVG `<path>` for exponential curve. Draw via `strokeDashoffset` animation. No fill.
+### Component: News/Article card
+- **Visual language:** `borderRadius: 16px`, photo top 60%, bold uppercase headline with `#c8a832` highlighted key words. Mirror reflection below at 0.25 opacity.
+- **Photo style template:** `[SUBJECT from scenario], photojournalistic, Canon 5D, slightly desaturated, cool blue tint, sharp focus`
+- **Reflection:** `scaleY(-1)`, `opacity: 0.25`, `mask: linear-gradient(to bottom, rgba(255,255,255,0.3) 0%, transparent 60%)`.
 
-### Comparison Bars
-- **Type:** Data Viz (divs)
-- **Description:** Two vertical bars, `linear-gradient(to top, #1a1a2a, #c8a832)`. Circular avatar portraits above with ring borders (dashed for Musk, solid gold for Satoshi). Satoshi bar overshoots Musk bar.
-- **Avatar photos:** AI generation prompt — *"Portrait of a tech billionaire in a dark suit, circular crop, neutral expression, dark background, editorial photography style, desaturated, blue tint overlay"* (adapt subject per use case).
-- **Light streaks background:** 8–12 vertical white lines, 1px wide, 100–400px tall, `opacity: 0.08–0.15`, translating downward at 100–300px/s, random X positions.
+### Component: Data chart card
+- **Visual language:** `borderRadius: 16px`, `linear-gradient(135deg, #1a2a50, #2080c0)`. Line chart drawn via `strokeDashoffset`. Price counter above. Icon circle (24px, adapts to scenario).
+- **LOWER FRAME FILL:** Card scenes MUST include light rain + bokeh particles below the card. The bottom 800px of frame cannot be empty dark void. Add at minimum: reflection + 6-8 light streaks + 4-6 floating dots.
 
-### Coin Stacks (transition element)
-- **Type:** Illustration (CSS)
-- **Description:** Gold cylindrical coin stacks with horizontal band texture.
-- **Texture creation:** CSS only — stacked `borderRadius: 50%` ellipses with `linear-gradient(#c8a832, #a08520)`, each 4–6px tall, spaced 3px.
+### Component: Comparison bars
+- **Visual language:** Two vertical bars, `linear-gradient(to top, #1a1a2a, #c8a832)`. Circular avatar portraits above. One bar overshoots the other for dramatic comparison.
+- **Avatar style:** `Portrait of [SUBJECT], circular crop, neutral expression, dark background, editorial, desaturated, blue tint`.
+
+### Component: Stacked tokens (transition)
+- **Visual language:** Gold cylindrical stacks with horizontal band texture. Used during scene transitions.
+- **Implementation:** CSS stacked `borderRadius: 50%` ellipses, `linear-gradient(#c8a832, #a08520)`.
+
+### Atmospheric: Light rain/streaks
+- **Visual language:** 8–12 vertical white lines, 1px wide, 100–400px tall, `opacity: 0.08–0.15`, translating downward. Adds depth to dark scenes.
 
 ---
 
@@ -98,7 +101,7 @@
 | CoinArcEntrance | `ArcEntrance` | `elastic` (300,8,0.4) | Center coin first, L+R at +200ms delay |
 | CurveTrace | `PathFollower` | — | 2s L-to-R, `easeOut` |
 | PriceCounterRoll | `CounterRoll` | — | 2s, `easeOut`, digit-by-digit |
-| BarGrowthRace | `MaskExpand` | `heavy` (60,14,1.5) | Height 0→target, Satoshi bar overshoots Musk |
+| BarGrowthRace | `MaskExpand` | `snappy` (200,14,0.6) | Height 50→target with overshoot. NEVER use `heavy` spring from 0 — bars invisible for 15+ frames |
 | CardPerspectiveEntry | `PerspectiveTilt` | `snappy` (200,18,0.6) | `rotateX(15deg)→0`, `scale(0.6)→1.0` |
 | ElementEntrance (generic) | — | `snappy` (200,18,0.6) | `scale(0.6)→1.0` |
 | ElementExit (generic) | — | — | `scale(1.0)→0.85` + `opacity→0` over 7f |
@@ -107,6 +110,10 @@
 | CoinSpin (idle) | — | — | `rotateY` continuous, 1 full revolution per 4s |
 
 **Word-by-word system:** Normal weight + `#8899aa` for prepositions/articles, then shift to `#ffffff`. Bold weight (`700`) for key nouns/verbs. The gray→white transition is the secondary micro-animation.
+
+**CRITICAL — Emphasis size ratio:** Emphasis words must be ≥1.5x the size of normal words. At 1080w: normal = 38-40px, emphasis = 58-64px. A ratio of 1.3x (52 vs 40) is TOO SUBTLE — the hierarchy is invisible at phone-scroll speed. The reference video uses roughly 1.6-1.8x ratio between bold and light words.
+
+**Gray→white transition timing:** The muted color (#8899aa) should persist for ≥12 frames (0.5s) before shifting to white. If the shift is instant (< 6 frames), the gray phase is invisible and the two-tier system loses its effect.
 
 ---
 
@@ -124,19 +131,20 @@
 
 ---
 
-## Camera — Per Scene
+## Camera — Per Scene Type
 
-| Scene | Movement | Notes |
+> These are camera patterns per SCENE TYPE, not per specific scene. The scenario decides which type each scene is.
+
+| Scene Type | Movement | Notes |
 |---|---|---|
-| S1 Globe/Silhouette | Slow push-in: `scale(1.0)→1.03` over 96f | Centered, globe drifts slightly on Y |
-| S2 Coin Transition | Static, elements scale in | Vertical wipe carries the scene change energy |
-| S3 News Card | Static after card settles | Card entry IS the camera "hit" |
-| S4 Mascot/Coins | Static, centered | Mascot breathing IS the only movement |
-| S5 Statement Text | Very subtle zoom: `scale(1.0)→1.015` over 48f | Let text do the work |
-| S6 Price Chart | Static with subtle float | Card hover via `translateY(0→-4px→0)`, 3s cycle |
-| S7 Comparison Bars | Slow upward pan: `translateY(0→-30px)` over 96f as Satoshi bar overtakes | Sync pan peak with bar overtake frame |
-| S8 Black Breath | Static black | `opacity(1.0)→0` over 12f, hold 12f |
-| S9 Loop Recap | Same as S1 | Mirror S1 exactly |
+| **Mystery opener** (silhouette + sphere) | Slow push-in: `scale(1.0)→1.03` over ~96f | Centered, sphere drifts on Y |
+| **Transition scene** (tokens/stacks) | Static, elements scale in | Vertical wipe carries energy |
+| **Card reveal** (news/chart card) | Static after card settles | Card PerspectiveTilt entry IS the camera "hit" |
+| **Character scene** (mascot + objects) | Static, centered | Mascot breathing = only movement |
+| **Statement** (text only) | Very subtle zoom: `scale(1.0)→1.015` | Let text do the work |
+| **Data viz** (chart/bars) | Slow pan or static with float | Sync pan with data overtake moment |
+| **Black breath** (dramatic pause) | Static black | Fade to black 12f, hold 12f |
+| **Loop recap** | Same as opener | Mirror opener for seamless loop |
 
 **Depth layering (Z-order, back to front):**
 1. Background gradient
@@ -153,17 +161,26 @@
 
 | Scene | Label | In Frame | Out Frame | Duration | Key Animation |
 |---|---|---|---|---|---|
-| S1 | Mystery Opener | 0 | 96 | 96f (4s) | Globe rotation starts, silhouette glow pulse begins, word-reveal starts at f12 |
-| S2 | Coin Stack Transition | 96 | 144 | 48f (2s) | Vertical wipe at f96, coin stacks grow upward, mascot bounces in from right |
-| S3 | News Article Card | 144 | 240 | 96f (4s) | Card PerspectiveTilt entry at f144, reflection appears at f160, hover starts at f180 |
-| S4 | Mascot With Bitcoins | 240 | 384 | 144f (6s) | Center coin ArcEntrance at f240, L+R coins at f245, word-reveal through f360 |
-| S5 | Bold Statement | 384 | 432 | 48f (2s) | SplitReveal line 1 at f384, line 2 at f389, upward drift starts f390 |
-| S6 | Price Chart | 432 | 528 | 96f (4s) | Card entry at f432, curve traces f450→f498, CounterRoll f450→f510 |
-| S7 | Wealth Comparison | 528 | 624 | 96f (4s) | Avatar ArcEntrance at f528, bars grow f540→f580, Satoshi overtake at f575 |
-| S8 | Black Breath | 624 | 648 | 24f (1s) | Fade to black over f624→f636, hold f636→f648 |
-| S9 | Globe Recap | 648 | 720 | 72f (3s) | Mirror of S1, creates loop structure |
+> **NOTE:** The scene structure below is an EXAMPLE from the original reference video.
+> New animations should NOT copy this structure. Use it to understand PACING and SCENE TYPES,
+> then compose your own scene order based on the scenario content.
 
-**Total: 720 frames = 30s @ 24fps**
+| Scene Type | Typical Duration | Animation Pattern |
+|---|---|---|
+| **Mystery opener** | 72-96f (3-4s) | Sphere + silhouette establish mood, word-reveal begins |
+| **Transition** | 36-48f (1.5-2s) | Vertical wipe, token stacks grow, mascot enters |
+| **Card reveal** | 72-96f (3-4s) | PerspectiveTilt entry, reflection appears, hover float |
+| **Character + objects** | 96-144f (4-6s) | Tokens ArcEntrance, word-reveal continues |
+| **Bold statement** | 36-48f (1.5-2s) | SplitReveal lines, upward drift |
+| **Data viz** | 72-96f (3-4s) | Curve traces, CounterRoll, bars grow |
+| **Black breath** | 24f (1s) | Fade to black, hold, dramatic pause |
+| **Loop recap** | 48-72f (2-3s) | Mirror opener scene |
+
+**Pacing rule:** 8-9 scene types for a 30s video, 3-4 for an 8s video. Always opener → content → statement.
+
+**Scene 1 MUST use a BRIGHT hero:** Globe (luminous blue) or silhouette+globe combo. NEVER start with mascot or dark-fill-only elements — they are invisible at frame 0-3 on the dark background. Save mascot/character for Scene 2+.
+
+**Black breath duration scales with video length:** ≤8s video = max 12f, 8-15s = max 18f, 15-30s = max 24f.
 
 **Transition timing:**
 - Scene wipe (vertical): 7f (0.3s)

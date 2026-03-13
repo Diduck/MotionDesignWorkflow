@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "design": "white-gallery",
+    "iteration": 4,
+    "compositionId": "WgIter4Invisible",
+    "topic": "Design Is Invisible — good design disappears into function",
+    "duration": 144,
+    "fps": 24,
+    "scenes": 2
+  },
+  "script": "Good design is invisible. When it works, you never notice it.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Good design is invisible",
+      "layout": "B — Text-Centered (editorial)",
+      "start": 0,
+      "end": 72,
+      "duration": 72,
+      "background": "#f5f5f5",
+      "accent": "#1a1a5e",
+      "elements": [
+        {
+          "id": "S1-ghost",
+          "type": "ghost",
+          "text": "INVISIBLE",
+          "z": 0,
+          "position": { "x": -60, "y": 200 },
+          "fontSize": 280,
+          "color": "rgba(10,10,10,0.03)"
+        },
+        {
+          "id": "S1-grid",
+          "type": "cross-hatch-grid",
+          "z": 1,
+          "position": { "x": 100, "y": 80, "width": 800, "height": 750 },
+          "lineSpacing": 25,
+          "lineColor": "#c8c8c8",
+          "opacity": 0.5,
+          "animation": "opacity reveal 0→0.5, delay 0, 18 frames"
+        },
+        {
+          "id": "S1-lightbeam",
+          "type": "diagonal-light-beam",
+          "z": 1,
+          "gradient": "linear-gradient(135deg, transparent 20%, rgba(0,0,0,0.03) 35%, transparent 45%, rgba(255,255,255,0.4) 55%, rgba(255,255,255,0.6) 65%, transparent 80%)"
+        },
+        {
+          "id": "S1-starburst",
+          "type": "starburst",
+          "z": 1,
+          "color": "#1a1a5e",
+          "size": 800,
+          "position": { "x": -280, "y": -200, "anchor": "top-left" },
+          "points": 10,
+          "note": "Top-left corner, 40% cropped — Layout B has starburst in top corner"
+        },
+        {
+          "id": "S1-text-good",
+          "type": "text-hero",
+          "content": "Good design",
+          "z": 3,
+          "position": { "x": 540, "y": 650, "anchor": "center" },
+          "font": { "family": "Playfair Display", "weight": 400, "style": "italic", "size": 68, "color": "#0a0a0a" },
+          "animation": "SplitReveal clipPath wipe L→R, delay 4, 15 frames, eOut",
+          "note": "Layout B: text CENTERED in frame, y=600-1000"
+        },
+        {
+          "id": "S1-text-invisible",
+          "type": "text-hero",
+          "content": "is Invisible",
+          "z": 3,
+          "position": { "x": 540, "y": 780, "anchor": "center" },
+          "font": { "family": "Playfair Display", "weight": 900, "size": 130, "color": "#1a1a5e" },
+          "animation": "CharStagger from bottom, delay 10, charGap 2, spring elastic",
+          "note": "Hero keyword in accent color, LARGE"
+        },
+        {
+          "id": "S1-hero-glasses",
+          "type": "3d-object-placeholder",
+          "description": "Minimalist transparent reading glasses, 3D rendered, thin navy wireframe (#1a1a5e), crystal-clear lenses, floating on white void",
+          "z": 2,
+          "position": { "x": 540, "y": 1350, "anchor": "center" },
+          "size": { "width": 550, "height": 350 },
+          "animation": {
+            "enter": "slide-from-bottom, spring heavy, delay 6, 20 frames",
+            "during": "subtle-float translateY sin ±4px period 55 frames",
+            "exit": "slide-left -1080px, 12 frames, eAccel"
+          },
+          "note": "Layout B: object bottom-right, y=1200-1600 — partially cropped"
+        },
+        {
+          "id": "S1-arc",
+          "type": "decorative-arc",
+          "z": 2,
+          "stroke": "#c8c8c8",
+          "strokeWidth": 2,
+          "opacity": 0.6,
+          "path": "S-curve from top-right to center-left, ~400px sweep",
+          "animation": "draw-in stroke-dashoffset, delay 8, 20 frames"
+        },
+        {
+          "id": "S1-bokeh",
+          "type": "bokeh",
+          "z": 4,
+          "count": 4
+        }
+      ],
+      "camera": {
+        "wander": "noise2D, ±10px X, ±7px Y, ±0.35° rotation",
+        "open": "spring fast, blur 4→0, scale 1.08→1",
+        "exit": "blur 0→4, scale 1→0.97, frames 60-72"
+      },
+      "transition": {
+        "type": "scene-exit overlap 4-6 frames with S2 enter"
+      }
+    },
+    {
+      "id": "S2",
+      "label": "When it works you never notice",
+      "layout": "C — Diagonal Balance (dynamic)",
+      "start": 68,
+      "end": 144,
+      "duration": 76,
+      "background": "#f5f5f5",
+      "accent": "#c9a84c",
+      "elements": [
+        {
+          "id": "S2-ghost",
+          "type": "ghost",
+          "text": "WORKS",
+          "z": 0,
+          "position": { "x": 200, "y": 350 },
+          "fontSize": 300,
+          "color": "rgba(10,10,10,0.03)"
+        },
+        {
+          "id": "S2-grid",
+          "type": "cross-hatch-grid",
+          "z": 1,
+          "position": { "x": 150, "y": 200, "width": 780, "height": 800 },
+          "lineSpacing": 25,
+          "lineColor": "#c8c8c8",
+          "opacity": 0.5,
+          "animation": "opacity reveal 0→0.5, delay 0, 18 frames"
+        },
+        {
+          "id": "S2-lightbeam",
+          "type": "diagonal-light-beam",
+          "z": 1,
+          "gradient": "linear-gradient(140deg, transparent 25%, rgba(0,0,0,0.03) 38%, transparent 48%, rgba(255,255,255,0.35) 58%, rgba(255,255,255,0.55) 68%, transparent 82%)",
+          "note": "Slightly different angle from S1 for variety"
+        },
+        {
+          "id": "S2-starburst",
+          "type": "starburst",
+          "z": 1,
+          "color": "#c9a84c",
+          "size": 850,
+          "position": { "x": -200, "y": 1300, "anchor": "bottom-left" },
+          "points": 10,
+          "note": "Bottom-left, 40% cropped — Layout C starburst position"
+        },
+        {
+          "id": "S2-hero-doorknob",
+          "type": "3d-object-placeholder",
+          "description": "Polished gold brass door handle/knob, 3D rendered, high specular (#c9a84c), mounted on white plate, floating on white void, soft contact shadow",
+          "z": 2,
+          "position": { "x": 700, "y": 350, "anchor": "center" },
+          "size": { "width": 450, "height": 500 },
+          "animation": {
+            "enter": "slide-from-right, spring heavy, delay 3, 20 frames",
+            "during": "subtle-float translateY sin ±5px period 50 frames",
+            "exit": "none (video ends)"
+          },
+          "note": "Layout C: object top-right, y=200-500"
+        },
+        {
+          "id": "S2-text-when",
+          "type": "text-connector",
+          "content": "When it works,",
+          "z": 3,
+          "position": { "x": 120, "y": 850 },
+          "font": { "family": "Playfair Display", "weight": 400, "style": "italic", "size": 56, "color": "#0a0a0a" },
+          "animation": "SplitReveal clipPath wipe L→R, delay 8, 12 frames, eOut",
+          "note": "Layout C: text center-left, y=800-1100"
+        },
+        {
+          "id": "S2-text-you",
+          "type": "text-connector",
+          "content": "you never",
+          "z": 3,
+          "position": { "x": 140, "y": 940 },
+          "font": { "family": "Playfair Display", "weight": 700, "style": "italic", "size": 72, "color": "#0a0a0a" },
+          "animation": "SplitReveal clipPath wipe L→R, delay 12, 12 frames, eOut"
+        },
+        {
+          "id": "S2-text-notice",
+          "type": "text-hero",
+          "content": "notice it.",
+          "z": 3,
+          "position": { "x": 160, "y": 1050 },
+          "font": { "family": "Playfair Display", "weight": 900, "size": 110, "color": "#c9a84c" },
+          "animation": "CharStagger from bottom, delay 16, charGap 2, spring elastic"
+        },
+        {
+          "id": "S2-deco-line",
+          "type": "decorative",
+          "description": "Thin horizontal line below text + 3 small dots",
+          "z": 3,
+          "position": { "x": 140, "y": 1200 },
+          "animation": "fade-in delay 22, 10 frames"
+        },
+        {
+          "id": "S2-bokeh",
+          "type": "bokeh",
+          "z": 4,
+          "count": 4
+        }
+      ],
+      "camera": {
+        "wander": "noise2D, ±10px X, ±7px Y, ±0.35° rotation (different seeds)",
+        "open": "spring fast, blur 4→0, scale 1.06→1, translateX -30→0",
+        "exit": "none (video ends, hold last frame)"
+      }
+    }
+  ],
+  "threadElement": {
+    "type": "expanding-ring",
+    "description": "A thin ring that grows across both scenes, providing continuity",
+    "position": { "x": 540, "y": 900 },
+    "color": "#c8c8c8",
+    "strokeWidth": 3,
+    "opacity": 0.35,
+    "animation": "ring grows from r=0 (frame 0) to r=280 (frame 144)"
+  },
+  "effects": {
+    "grain": { "opacity": 0.012, "note": "BIBLE-minimum per white-gallery template" },
+    "vignette": { "intensity": 0.08, "note": "BIBLE-minimum — NO visible dark edges" },
+    "edgeBlur": { "intensity": 3, "color": "rgba(0,0,0,0.06)", "note": "BIBLE-minimum" },
+    "lightLeak": "frame 0-20 and 68-88, very subtle",
+    "scanLineFlash": "on transition frame 68"
+  }
+}

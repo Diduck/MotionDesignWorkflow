@@ -1,0 +1,78 @@
+{
+  "id": "DeskGridIter2",
+  "title": "Clean Eating Myths",
+  "design": "desk-grid",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Salad Note",
+      "start": 0,
+      "end": 48,
+      "bg": "#f0ede8",
+      "elements": [
+        { "type": "background", "id": "grid-bg", "zLayer": 0 },
+        { "type": "overlay", "id": "leaf-shadows", "description": "Organic shadows with blur(10px), opacity 0.06, complex bezier paths", "zLayer": 0 },
+        { "type": "typography", "id": "oversized-letter", "content": "M", "opacity": 0.06, "zLayer": 0 },
+        { "type": "prop", "id": "fountain-pen", "position": { "x": 100, "y": 160 }, "zLayer": 1 },
+        { "type": "prop", "id": "tape-strip", "position": { "x": 920, "y": 1700 }, "zLayer": 1 },
+        { "type": "card", "id": "torn-note", "description": "Torn note with noise2D edges, pinned center", "position": { "x": 540, "y": 650 }, "size": { "w": 650, "h": 700 }, "zLayer": 2 },
+        { "type": "hero-image", "id": "product-render", "description": "3D render of a salad bowl with greens overflowing", "aiPrompt": "Top-down product photography of a ceramic salad bowl filled with fresh colorful greens, cherry tomatoes, avocado slices, floating diagonal at 15 degree tilt, dramatic studio lighting, contact shadow, pure white background, ultra-realistic, PNG transparent", "position": { "x": 540, "y": 500 }, "size": { "w": 500, "h": 500 }, "animation": { "technique": "ArcEntrance", "spring": "heavy", "delay": 6 }, "zLayer": 2 },
+        { "type": "decoration", "id": "red-strings", "animation": { "technique": "PathFollower", "spring": "elastic", "delay": 14 }, "zLayer": 1 },
+        { "type": "text", "content": "CLEAN EATING", "font": { "family": "Inter", "weight": 900, "size": 72 }, "color": "#1a1a1a", "position": { "x": 200, "y": 1200 }, "animation": { "technique": "Typewriter", "delay": 8 } },
+        { "type": "text", "content": "is a lie.", "font": { "family": "PlayfairDisplay", "weight": 400, "size": 38, "style": "italic" }, "color": "#d4382c", "position": { "x": 220, "y": 1290 }, "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 18 } }
+      ],
+      "camera": { "type": "drift-right", "translateX": { "from": 0, "to": 4 }, "duration": 48 }
+    },
+    {
+      "id": "S2",
+      "label": "Myth 1 - Calories",
+      "start": 44,
+      "end": 96,
+      "bg": "#f0ede8",
+      "transition": { "type": "ribbon-wipe", "duration": 18 },
+      "elements": [
+        { "type": "background", "id": "grid-bg", "zLayer": 0 },
+        { "type": "overlay", "id": "leaf-shadows", "zLayer": 0 },
+        { "type": "typography", "id": "oversized-letter", "content": "C", "opacity": 0.06, "zLayer": 0 },
+        { "type": "hero-image", "id": "product-render", "description": "3D render of a kitchen scale with food", "aiPrompt": "Minimalist kitchen scale 3D render with small apple on top, floating diagonal at 15 degree tilt, dramatic studio lighting from top-left, contact shadow below, pure white background, ultra-realistic product visualization, PNG", "position": { "x": 540, "y": 550 }, "size": { "w": 480, "h": 480 }, "animation": { "technique": "ArcEntrance", "spring": "heavy", "delay": 4 }, "zLayer": 2 },
+        { "type": "card", "id": "torn-note", "position": { "x": 540, "y": 600 }, "size": { "w": 480, "h": 350 }, "zLayer": 1 },
+        { "type": "text", "content": "CALORIES", "font": { "family": "Inter", "weight": 900, "size": 72 }, "color": "#d4382c", "position": { "x": 200, "y": 1200 }, "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 10 } },
+        { "type": "text", "content": "don't tell the full story.", "font": { "family": "PlayfairDisplay", "weight": 400, "size": 32, "style": "italic" }, "color": "#666666", "position": { "x": 220, "y": 1300 }, "animation": { "technique": "SplitReveal", "spring": "gentle", "delay": 20 } },
+        { "type": "detail", "id": "barcode", "zLayer": 2 }
+      ],
+      "camera": { "type": "zoom-in", "scale": { "from": 1.0, "to": 1.03 }, "duration": 52 }
+    },
+    {
+      "id": "S3",
+      "label": "Myth 2 - Supplements",
+      "start": 92,
+      "end": 144,
+      "bg": "#f0ede8",
+      "transition": { "type": "scale-exit", "duration": 12 },
+      "elements": [
+        { "type": "background", "id": "grid-bg", "zLayer": 0 },
+        { "type": "overlay", "id": "leaf-shadows", "zLayer": 0 },
+        { "type": "typography", "id": "oversized-letter", "content": "S", "opacity": 0.06, "zLayer": 0 },
+        { "type": "hero-image", "id": "product-render", "description": "3D render of supplement pill bottles", "aiPrompt": "Two vitamin supplement bottles 3D render, one open with pills spilling, floating diagonal at 15 degree tilt, dramatic studio lighting from top-left, contact shadow below, pure white background, ultra-realistic product visualization, PNG", "position": { "x": 540, "y": 500 }, "size": { "w": 520, "h": 520 }, "animation": { "technique": "ArcEntrance", "spring": "heavy", "delay": 4 }, "zLayer": 2 },
+        { "type": "decoration", "id": "red-strings", "animation": { "technique": "PathFollower", "spring": "elastic", "delay": 10 }, "zLayer": 1 },
+        { "type": "text", "content": "SUPPLEMENTS", "font": { "family": "Inter", "weight": 900, "size": 68 }, "color": "#d4382c", "position": { "x": 200, "y": 1200 }, "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 12 } },
+        { "type": "text", "content": "won't fix bad habits.", "font": { "family": "PlayfairDisplay", "weight": 400, "size": 32, "style": "italic" }, "color": "#666666", "position": { "x": 220, "y": 1300 }, "animation": { "technique": "SplitReveal", "spring": "gentle", "delay": 22 } }
+      ],
+      "camera": { "type": "drift-left", "translateX": { "from": 0, "to": -5 }, "scale": { "from": 1.0, "to": 1.02 }, "duration": 52 }
+    }
+  ],
+  "threadElements": [
+    { "type": "myth-counter", "description": "Myth counter badge evolving across scenes", "position": { "x": 920, "y": 100 }, "zLayer": 15 }
+  ],
+  "effects": {
+    "grain": { "intensity": 0.04, "size": 1.5 },
+    "vignette": { "intensity": 0.15, "radius": 0.85 },
+    "edgeBlur": { "intensity": 30, "color": "rgba(0,0,0,0.15)" },
+    "ghost": { "opacity": 0.08, "offset": 3 },
+    "lightLeak": { "intensity": 0.06, "position": "top-right" }
+  }
+}

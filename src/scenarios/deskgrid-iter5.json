@@ -1,0 +1,55 @@
+{
+  "id": "DeskGridIter5",
+  "template": "desk-grid",
+  "topic": "Vintage Photography Tips",
+  "duration": "6s",
+  "fps": 24,
+  "totalFrames": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — The Analog Revival",
+      "frames": [0, 48],
+      "keyword": "FILM",
+      "connector": "go back to",
+      "hero": "vintage-camera-svg",
+      "heroSize": "650px",
+      "tornNote": true,
+      "oversizedLetter": "F",
+      "props": ["fountain-pen-top-left", "paperclip-bottom-left"],
+      "redStrings": 2,
+      "leafShadows": true,
+      "camera": { "type": "drift-right", "speed": "slow" }
+    },
+    {
+      "id": "S2",
+      "label": "Development — Why Film Grain Matters",
+      "frames": [48, 96],
+      "keyword": "GRAIN",
+      "connector": "the real",
+      "hero": "film-strip-svg",
+      "heroSize": "620px",
+      "tornNote": false,
+      "oversizedLetter": "G",
+      "props": ["tape-strip-bottom-right"],
+      "redStrings": 1,
+      "leafShadows": true,
+      "camera": { "type": "zoom-in", "speed": "subtle" }
+    },
+    {
+      "id": "S3",
+      "label": "Conclusion — Start Shooting Analog",
+      "frames": [96, 144],
+      "keyword": "SHOOT",
+      "connector": "just",
+      "hero": "aperture-lens-svg",
+      "heroSize": "640px",
+      "tornNote": false,
+      "oversizedLetter": "S",
+      "props": ["aged-paper-top-right"],
+      "redStrings": 2,
+      "leafShadows": true,
+      "camera": { "type": "static-wander", "speed": "none" }
+    }
+  ]
+}

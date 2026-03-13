@@ -1,0 +1,135 @@
+{
+  "id": "IterON1Cyber",
+  "design": "olive-network",
+  "duration": 144,
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "script": "Your data is exposed. 3 billion records breached last year. Encrypt everything.",
+  "scenes": [
+    {
+      "id": "S1",
+      "name": "Hook — Data Exposed",
+      "start": 0,
+      "end": 52,
+      "text": {
+        "setup": "Your data is",
+        "accent": "EXPOSED",
+        "support": ""
+      },
+      "visuals": [
+        {
+          "type": "svg-shield-cracked",
+          "desc": "Large shield SVG with crack line animating through center, olive/white stroke",
+          "size": "500x600",
+          "position": "center-upper"
+        },
+        {
+          "type": "horizontal-rule",
+          "desc": "White underline wipe below setup text"
+        }
+      ],
+      "camera": {
+        "open": "zoom-out-reveal",
+        "during": "wander",
+        "exit": "blur-accelerate"
+      },
+      "timing": {
+        "f0-f3": "Camera open (blur→sharp, scale 1.12→1)",
+        "f3-f8": "Shield SVG draws stroke-by-stroke (PathFollower)",
+        "f8-f14": "Crack line animates through shield center",
+        "f10-f16": "'Your data is' SplitReveal from right, orange",
+        "f18-f26": "'EXPOSED' scale-explode 2.2→1, white, chromatic aberration",
+        "f28-f36": "Data particles scatter from crack (StaggerGrid burst)",
+        "f40-f52": "Hold + camera exit blur"
+      }
+    },
+    {
+      "id": "S2",
+      "name": "Stat — 3 Billion",
+      "start": 48,
+      "end": 100,
+      "text": {
+        "setup": "records breached",
+        "accent": "3,000,000,000",
+        "support": "last year"
+      },
+      "visuals": [
+        {
+          "type": "svg-bar-chart",
+          "desc": "Bar chart with cyan bars growing, white axes, showing breach scale",
+          "size": "600x400",
+          "position": "center-middle"
+        },
+        {
+          "type": "connector-lines",
+          "desc": "Orthogonal green connector lines from bars to stat labels"
+        }
+      ],
+      "camera": {
+        "open": "slide-in-left",
+        "during": "wander + slow-zoom",
+        "exit": "blur-accelerate"
+      },
+      "timing": {
+        "f0-f3": "Camera open",
+        "f4-f18": "Bar chart grows (elastic spring), 3 bars cyan",
+        "f12-f18": "'records breached' CharStagger from bottom, white",
+        "f20-f30": "'3,000,000,000' CounterRoll 0→3B, orange, scale impact",
+        "f30-f36": "Connector lines draw from bars (PathFollower)",
+        "f36-f42": "'last year' fade in, white smaller",
+        "f42-f52": "Hold + camera exit"
+      }
+    },
+    {
+      "id": "S3",
+      "name": "CTA — Encrypt Everything",
+      "start": 96,
+      "end": 144,
+      "text": {
+        "setup": "",
+        "accent": "ENCRYPT",
+        "support": "everything."
+      },
+      "visuals": [
+        {
+          "type": "svg-lock-icon",
+          "desc": "Padlock SVG that closes/locks with satisfying click animation",
+          "size": "400x500",
+          "position": "center-upper"
+        },
+        {
+          "type": "concentric-circles",
+          "desc": "Blue concentric circles expanding behind lock, elastic overshoot"
+        },
+        {
+          "type": "pill-labels",
+          "desc": "Service pills: 'AES-256', 'TLS 1.3', 'Zero Trust' popping in stagger"
+        }
+      ],
+      "camera": {
+        "open": "drop-in-vertical",
+        "during": "wander + zoom-in 1→1.15",
+        "exit": "none (final)"
+      },
+      "timing": {
+        "f0-f3": "Camera open",
+        "f3-f18": "Lock SVG draws stroke-by-stroke, then 'clicks' shut at f18",
+        "f10-f22": "Concentric circles MaskExpand elastic behind lock",
+        "f16-f22": "'ENCRYPT' TextScramble decode, orange, large",
+        "f24-f30": "'everything.' SplitReveal below, white",
+        "f28-f40": "Pills stagger in: 'AES-256', 'TLS 1.3', 'Zero Trust'",
+        "f36-f48": "Camera zoom 1→1.15, gentle spring",
+        "f40-f48": "Hold on completed composition"
+      }
+    }
+  ],
+  "thread": {
+    "type": "shield-crack-progression",
+    "desc": "Shield starts intact S1, cracks S2, repairs/locks S3 — spatial transformation",
+    "tier": "A"
+  },
+  "transitions": {
+    "S1→S2": "Organic blob transition with olive color, 4-frame overlap",
+    "S2→S3": "Organic blob transition, 4-frame overlap"
+  }
+}

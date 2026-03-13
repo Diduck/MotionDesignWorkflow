@@ -1,0 +1,77 @@
+{
+  "id": "IterON6Focus",
+  "design": "olive-network",
+  "duration": 144,
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "script": "Multitasking kills productivity. Deep focus boosts output 400%. Master your flow.",
+  "improvements_applied": [
+    "Rules 17-33: all cumulative",
+    "Rule 34: scene overlap 2-4 frames — NO empty frames between scenes",
+    "Rule 35: lower filler visible (opacity ≥0.4, dots ≥10px, line ≥2px)"
+  ],
+  "layout_variation_plan": {
+    "rule": "BIBLE rule 33 — combo C",
+    "S1": "text-over-visual: brain SVG fills upper canvas, text overlaid with dark band at y=700",
+    "S2": "full-bleed-stat: giant 400% counter, pie chart floating aside",
+    "S3": "split-vertical: flow diagram LEFT stretching full height, text RIGHT bottom"
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "name": "Hook — Multitasking Kills",
+      "start": 0,
+      "end": 49,
+      "duration_frames": 50,
+      "layout": "TEXT-OVER-VISUAL: brain-scatter fills canvas, dark band + text overlaid",
+      "overlap": "S2 starts at frame 48 (2-frame overlap, rule 34)",
+      "text": {
+        "setup": "Multitasking kills",
+        "accent": "PRODUCTIVITY"
+      },
+      "visuals": ["BrainScatterSVG 600px as bg", "dark overlay band y=680-980", "underline rule below text"],
+      "lowerFiller": "3 large dots (12px) at y=1500, opacity 0.5"
+    },
+    {
+      "id": "S2",
+      "name": "Stat — 400% Boost",
+      "start": 48,
+      "end": 99,
+      "duration_frames": 52,
+      "layout": "FULL-BLEED-STAT: giant 400% center, small pie chart at right side",
+      "overlap": "starts at f48 (overlap S1 f48-49), S3 starts at f98 (2-frame overlap)",
+      "text": {
+        "setup": "Deep focus boosts output",
+        "accent": "400%"
+      },
+      "visuals": ["concentric badge behind counter", "pie chart 200px at x=800 y=700", "vertical accent lines"],
+      "lowerFiller": "pill labels ['Focus', 'Flow', 'Output'] at y=1500, font 20px"
+    },
+    {
+      "id": "S3",
+      "name": "CTA — Master Your Flow",
+      "start": 98,
+      "end": 143,
+      "duration_frames": 46,
+      "layout": "SPLIT-VERTICAL: flow-diagram LEFT (x=60-500), text block RIGHT (x=540-1000)",
+      "overlap": "starts at f98 (overlap S2 f98-99)",
+      "text": {
+        "setup": "Master your",
+        "accent": "FLOW"
+      },
+      "visuals": ["FlowDiagramSVG 440x800 left side", "underline rule right side", "hub-spoke mini at bottom right"],
+      "lowerFiller": "progress bar 3px at y=1500, olive fill animating, opacity 0.5"
+    }
+  ],
+  "transitions": {
+    "S1→S2": "2-frame overlap (f48-49): S1 exits opacity→0 over f46-49, S2 contentOp ramps f48-52",
+    "S2→S3": "2-frame overlap (f98-99): S2 exits opacity→0 over f96-99, S3 contentOp ramps f98-102"
+  },
+  "signature_elements_checklist": {
+    "orange_white_text_hierarchy": "all 3 scenes",
+    "horizontal_underline_rule": "S1 + S3",
+    "vertical_accent_line": "S2 (flanking stat)",
+    "concentric_circle_badge": "S2 (behind counter)",
+    "hub_and_spoke": "S3 mini version"
+  }
+}

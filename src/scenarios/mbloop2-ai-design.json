@@ -1,0 +1,229 @@
+{
+  "id": "MBLoop2AiDesign",
+  "title": "AI is Replacing Designers",
+  "design": "mono-blob",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - AI Creates Faster",
+      "start": 0,
+      "end": 36,
+      "bg": "#f2f2f2",
+      "elements": [
+        {
+          "type": "blob",
+          "description": "Thread blob: small seed 200px, top-right corner, 50% off-screen. Will grow across scenes.",
+          "position": { "x": 950, "y": -30 },
+          "size": { "w": 200, "h": 200 },
+          "zLayer": 4
+        },
+        {
+          "type": "blob",
+          "description": "Accent blob, bottom-left, 180px, 45% off-screen",
+          "position": { "x": -40, "y": 1700 },
+          "size": { "w": 180, "h": 180 },
+          "zLayer": 0
+        },
+        {
+          "type": "dot-grid",
+          "description": "Circular dot grid 400px behind text, opacity 0.18",
+          "position": { "x": 540, "y": 850 },
+          "zLayer": 1
+        },
+        {
+          "type": "bezier-curve",
+          "description": "14px curved stroke spanning width, decorative",
+          "zLayer": 1,
+          "animation": { "technique": "CurvePathDraw", "spring": "heavy", "duration": 20 }
+        },
+        {
+          "type": "text-stack",
+          "words": [
+            { "text": "AI", "isKeyword": true, "size": 96 },
+            { "text": "creates faster", "isKeyword": false, "size": 48 },
+            { "text": "than you", "isKeyword": false, "size": 44 }
+          ],
+          "position": { "x": 540, "y": 700 },
+          "animation": { "technique": "WordCascadeReveal", "stagger": 4, "delay": 6 }
+        }
+      ],
+      "camera": { "openBlur": 3, "openScale": 1.06, "openTranslateX": 15 }
+    },
+    {
+      "id": "S2",
+      "label": "Problem - But Can It Think",
+      "start": 32,
+      "end": 72,
+      "bg": "#f2f2f2",
+      "elements": [
+        {
+          "type": "blob",
+          "description": "Thread blob grows to 300px, moves to right edge, 40% off-screen",
+          "position": { "x": 950, "y": 250 },
+          "size": { "w": 300, "h": 300 },
+          "zLayer": 4
+        },
+        {
+          "type": "fine-line-grid",
+          "description": "Orthogonal grid 700x900px, opacity 0.10",
+          "position": { "x": 190, "y": 350 },
+          "zLayer": 0
+        },
+        {
+          "type": "svg-illustration",
+          "description": "Flat vector brain silhouette split in two halves: left half = circuit board pattern (#0a0a0a), right half = organic curves (#0a0a0a). Height 960px centered. Represents AI vs human thinking.",
+          "position": { "x": 540, "y": 200 },
+          "size": { "w": 600, "h": 960 },
+          "zLayer": 2,
+          "animation": { "technique": "FigureStaggerEntry", "spring": "snappy", "stagger": 4 }
+        },
+        {
+          "type": "text-stack",
+          "words": [
+            { "text": "but can it", "isKeyword": false, "size": 44 },
+            { "text": "THINK", "isKeyword": true, "size": 92 }
+          ],
+          "position": { "x": 540, "y": 1350 },
+          "animation": { "technique": "WordCascadeReveal", "stagger": 4, "delay": 12 }
+        }
+      ],
+      "camera": { "openBlur": 3, "openScale": 1.05, "openTranslateX": -15 }
+    },
+    {
+      "id": "S3",
+      "label": "Visual - Creativity Requires Empathy",
+      "start": 68,
+      "end": 108,
+      "bg": "#f2f2f2",
+      "elements": [
+        {
+          "type": "blob",
+          "description": "Thread blob: 320px, left edge now, 40% off-screen. Migrated from right.",
+          "position": { "x": -60, "y": 350 },
+          "size": { "w": 320, "h": 320 },
+          "zLayer": 0
+        },
+        {
+          "type": "blob",
+          "description": "Small accent blob, top-right, 150px",
+          "position": { "x": 980, "y": -20 },
+          "size": { "w": 150, "h": 150 },
+          "zLayer": 4
+        },
+        {
+          "type": "dashed-box",
+          "description": "Large dashed box containing illustration area, 700x500px",
+          "position": { "x": 540, "y": 600 },
+          "size": { "w": 700, "h": 500 },
+          "zLayer": 2,
+          "animation": { "technique": "DashedBoxTypeIn", "spring": "elastic", "delay": 4 }
+        },
+        {
+          "type": "svg-illustration",
+          "description": "Inside dashed box: flat vector hand holding paintbrush, creating a heart shape. Pure #0a0a0a. Represents human creativity/empathy that AI lacks.",
+          "position": { "x": 540, "y": 600 },
+          "size": { "w": 500, "h": 400 },
+          "zLayer": 2,
+          "animation": { "technique": "FigureStaggerEntry", "spring": "snappy", "stagger": 6, "delay": 16 }
+        },
+        {
+          "type": "dot-grid",
+          "description": "Dot grid circle 350px behind illustration, opacity 0.18",
+          "position": { "x": 540, "y": 600 },
+          "zLayer": 1
+        },
+        {
+          "type": "text-stack",
+          "words": [
+            { "text": "Creativity requires", "isKeyword": false, "size": 44 },
+            { "text": "EMPATHY", "isKeyword": true, "size": 88 }
+          ],
+          "position": { "x": 540, "y": 1350 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 22 }
+        }
+      ],
+      "camera": { "openBlur": 3, "openScale": 1.06, "openTranslateY": 15 }
+    },
+    {
+      "id": "S4",
+      "label": "Conclusion - Adapt or Disappear",
+      "start": 104,
+      "end": 144,
+      "bg": "#f2f2f2",
+      "elements": [
+        {
+          "type": "blob",
+          "description": "Thread blob: 250px, bottom-center, 50% off-screen. Settled down.",
+          "position": { "x": 540, "y": 1800 },
+          "size": { "w": 250, "h": 250 },
+          "zLayer": 0
+        },
+        {
+          "type": "blob",
+          "description": "Accent blob top-left, 200px, 40% off-screen",
+          "position": { "x": -50, "y": -30 },
+          "size": { "w": 200, "h": 200 },
+          "zLayer": 4
+        },
+        {
+          "type": "bezier-curve",
+          "description": "Sweeping curve from bottom-left to top-right, 14px",
+          "zLayer": 1,
+          "animation": { "technique": "CurvePathDraw", "spring": "heavy", "duration": 20 }
+        },
+        {
+          "type": "dot-grid",
+          "description": "Large dot grid 500px, centered, opacity 0.18",
+          "position": { "x": 540, "y": 800 },
+          "zLayer": 1
+        },
+        {
+          "type": "text-stack",
+          "words": [
+            { "text": "Adapt", "isKeyword": true, "size": 88 },
+            { "text": "or", "isKeyword": false, "size": 42 }
+          ],
+          "position": { "x": 540, "y": 800 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 6 }
+        },
+        {
+          "type": "text",
+          "content": "DISAPPEAR",
+          "style": "accent-explode",
+          "font": { "family": "Outfit", "weight": 800, "size": 96 },
+          "color": "#1a1a1a",
+          "position": { "x": 540, "y": 1050 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 16, "screenShake": true }
+        },
+        {
+          "type": "dashed-box",
+          "description": "Box wraps DISAPPEAR, follow-through after impact",
+          "position": { "x": 540, "y": 1080 },
+          "size": { "w": 500, "h": 140 },
+          "zLayer": 2,
+          "animation": { "technique": "DashedBoxTypeIn", "spring": "elastic", "delay": 20 }
+        }
+      ],
+      "camera": { "openBlur": 3, "openScale": 1.05, "openTranslateX": 15 }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "evolving-blob",
+      "description": "Thread blob migrates across screen: S1=200px top-right → S2=300px right edge → S3=320px left edge (crossed over) → S4=250px bottom-center (settled). Represents AI presence growing then settling.",
+      "zLayer": "variable"
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.03 },
+    "vignette": { "intensity": 0.12 },
+    "edgeBlur": { "intensity": 15, "color": "rgba(0,0,0,0.2)" },
+    "ghost": { "text": "DESIGN", "opacity": 0.035, "fontSize": 260, "color": "rgba(26,26,26,0.035)" },
+    "dots": { "color": "#c8c8c8", "count": 10 },
+    "bokeh": { "color": "#888888", "count": 4 }
+  }
+}

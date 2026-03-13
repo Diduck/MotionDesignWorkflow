@@ -1,0 +1,91 @@
+{
+  "id": "MBLoop4Sleep",
+  "title": "Sleep Kills Creativity — Or Does It?",
+  "design": "mono-blob",
+  "fps": 24,
+  "durationFrames": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — BIG text centered, dashed box below (text-first, no illustration)",
+      "start": 0,
+      "end": 36,
+      "layout": "full-bleed-text-centered",
+      "elements": [
+        { "type": "stackedText", "words": [{"t": "You sleep", "kw": false, "size": 48}, {"t": "8 HOURS", "kw": true, "size": 110}, {"t": "and call it", "kw": false, "size": 42}, {"t": "productive", "kw": false, "size": 44}], "position": { "x": 540, "y": 550 }, "z": 3, "entry": "WordCascadeReveal, drop-in from top" },
+        { "type": "dotGridCircle", "diameter": 450, "position": { "x": 540, "y": 750 }, "z": 1, "opacity": 0.18 },
+        { "type": "dashedSelectionBox", "w": 500, "h": 100, "position": { "x": 540, "y": 1250 }, "z": 2, "entry": "DashedBoxTypeIn at f14", "content": "really?" },
+        { "type": "organicBlob", "size": 250, "position": { "x": 950, "y": -40 }, "z": 4, "blur": 20 },
+        { "type": "organicBlob", "size": 200, "position": { "x": -60, "y": 1650 }, "z": 0, "blur": 18 },
+        { "type": "bezierCurveStroke", "y1": 1450, "y2": 1400, "z": 1, "entry": "draw-on at f8" }
+      ],
+      "camera": { "open": "scale 1.05→1, blur 3→0", "wander": "±3px", "exit": "ContentExitUp at f28" }
+    },
+    {
+      "id": "S2",
+      "label": "Illustration scene — Moon+brain hero RIGHT, text LEFT (split layout)",
+      "start": 32,
+      "end": 72,
+      "layout": "split-illustration-right",
+      "elements": [
+        { "type": "vectorIllustration", "id": "moonBrain", "desc": "Crescent moon shape containing a brain silhouette inside. 400px wide, detailed brain with sulci. Moon acts as container.", "position": { "x": 720, "y": 600 }, "size": 450, "z": 2, "entry": "scale-in from center, gentle spring" },
+        { "type": "stackedText", "words": [{"t": "Your brain", "kw": false, "size": 40}, {"t": "REBUILDS", "kw": true, "size": 80}, {"t": "while you", "kw": false, "size": 38}, {"t": "dream", "kw": false, "size": 44}], "position": { "x": 280, "y": 550 }, "z": 3, "entry": "WordCascadeReveal from left" },
+        { "type": "fineLineGrid", "w": 500, "h": 700, "position": { "x": 50, "y": 350 }, "z": 0, "opacity": 0.10 },
+        { "type": "organicBlob", "size": 280, "position": { "x": -70, "y": 200 }, "z": 0, "blur": 22 },
+        { "type": "stackedText", "words": [{"t": "memory", "kw": true, "size": 64}, {"t": "consolidation", "kw": false, "size": 36}], "position": { "x": 540, "y": 1350 }, "z": 3, "entry": "fade-in delayed 16f" },
+        { "type": "organicBlob", "size": 160, "position": { "x": 980, "y": 1500 }, "z": 4, "blur": 16 }
+      ],
+      "camera": { "open": "swing-in from left", "wander": "±3px", "exit": "fade+blur at f64" }
+    },
+    {
+      "id": "S3",
+      "label": "Contrast — Dashed box with clock hero CENTERED, text around (box-centered)",
+      "start": 68,
+      "end": 108,
+      "layout": "box-centered-with-text",
+      "elements": [
+        { "type": "stackedText", "words": [{"t": "Skip it", "kw": false, "size": 44}], "position": { "x": 540, "y": 350 }, "z": 3, "entry": "WordCascadeReveal" },
+        { "type": "dashedSelectionBox", "w": 600, "h": 450, "position": { "x": 540, "y": 750 }, "z": 2, "entry": "DashedBoxTypeIn at f4" },
+        { "type": "vectorIllustration", "id": "brokenClock", "desc": "Alarm clock silhouette with crack line through face, hands at 3am. 350px wide inside the dashed box.", "position": { "x": 540, "y": 750 }, "size": 350, "z": 2, "entry": "scale-up inside box at f10" },
+        { "type": "stackedText", "words": [{"t": "and your", "kw": false, "size": 42}, {"t": "IDEAS", "kw": true, "size": 96}, {"t": "break too", "kw": false, "size": 40}], "position": { "x": 540, "y": 1300 }, "z": 3, "entry": "WordCascadeReveal from bottom, delayed 14f" },
+        { "type": "organicBlob", "size": 220, "position": { "x": 920, "y": -30 }, "z": 4, "blur": 18 },
+        { "type": "dotGridCircle", "diameter": 380, "position": { "x": 540, "y": 750 }, "z": 1, "opacity": 0.16 },
+        { "type": "organicBlob", "size": 240, "position": { "x": -80, "y": 1100 }, "z": 0, "blur": 20 }
+      ],
+      "camera": { "open": "scale 1.06→1", "wander": "±3px", "exit": "ContentExitUp at f100", "shake": "on IDEAS reveal f18" }
+    },
+    {
+      "id": "S4",
+      "label": "Payoff — Full text with bezier, illustration bottom-right (asymmetric)",
+      "start": 104,
+      "end": 144,
+      "layout": "text-dominant-with-accent",
+      "elements": [
+        { "type": "bezierCurveStroke", "y1": 300, "y2": 350, "z": 1, "entry": "draw-on at f2" },
+        { "type": "stackedText", "words": [{"t": "Protect", "kw": true, "size": 88}, {"t": "your", "kw": false, "size": 40}, {"t": "SLEEP", "kw": true, "size": 120}], "position": { "x": 540, "y": 550 }, "z": 3, "entry": "WordCascadeReveal, SLEEP with chromatic + screen shake" },
+        { "type": "vectorIllustration", "id": "pillowStar", "desc": "Pillow silhouette with small stars floating above it. 300px wide, bottom-right of frame.", "position": { "x": 780, "y": 1200 }, "size": 300, "z": 2, "entry": "gentle float-up from below" },
+        { "type": "dotGridCircle", "diameter": 500, "position": { "x": 350, "y": 700 }, "z": 1, "opacity": 0.18 },
+        { "type": "fineLineGrid", "w": 400, "h": 400, "position": { "x": 600, "y": 1000 }, "z": 0, "opacity": 0.08 },
+        { "type": "organicBlob", "size": 200, "position": { "x": -40, "y": -30 }, "z": 4, "blur": 16 },
+        { "type": "organicBlob", "size": 220, "position": { "x": 960, "y": 1700 }, "z": 0, "blur": 20 }
+      ],
+      "camera": { "open": "scale 1.05→1, blur 3→0", "wander": "±3px", "exit": "blur out 4px over 10f" }
+    }
+  ],
+  "thread": {
+    "description": "Sleep metaphor evolves: productive statement (S1) → brain rebuilding (S2) → broken clock (S3) → protected pillow (S4)",
+    "type": "concept-arc"
+  },
+  "effects": {
+    "Grain": { "opacity": 0.03 },
+    "Vignette": { "opacity": 0.12 },
+    "EdgeBlur": { "intensity": 15 },
+    "Dots": { "color": "#c8c8c8", "count": 10 },
+    "Bokeh": { "count": 4, "color": "#888888" },
+    "Ghost": "DISABLED — light bg per MBLOOP-ITER3",
+    "LightLeak": "DISABLED per template",
+    "ScanLineFlash": "DISABLED per template",
+    "ChromaticAberration": "KEYWORD-ONLY on SLEEP"
+  },
+  "notes": "ITER4: no ghost text, SVG heroes 300-450px, immediate scene entries (delay max 2f), tight scatter, 4 different layout types"
+}

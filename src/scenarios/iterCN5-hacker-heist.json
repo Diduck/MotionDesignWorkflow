@@ -1,0 +1,109 @@
+{
+  "id": "IterCN5HackerHeist",
+  "design": "crypto-narrator",
+  "duration": 6,
+  "fps": 24,
+  "totalFrames": 144,
+  "script": "A single hacker stole $600 million in one afternoon.",
+  "scenes": [
+    {
+      "id": "S1",
+      "type": "mystery-opener",
+      "label": "Globe + Silhouette Opener",
+      "startFrame": 0,
+      "endFrame": 50,
+      "duration": "2.08s",
+      "text": {
+        "words": ["A", "single", "HACKER"],
+        "emphasis": ["HACKER"],
+        "position": "top-third",
+        "y": 180
+      },
+      "elements": [
+        {
+          "id": "globe",
+          "type": "blue-globe",
+          "size": "diameter 650px",
+          "position": "center-bottom, y=750",
+          "animation": "rotateY continuous, glow pulse",
+          "delay": 0,
+          "note": "BRIGHT hero visible from frame 0 (CN3 fix)"
+        },
+        {
+          "id": "silhouette",
+          "type": "silhouette-figure",
+          "size": "520x950px",
+          "position": "center, y=200",
+          "animation": "fade in over 6f, edge glow",
+          "delay": 1,
+          "note": "Detailed SVG with shoulders, V-neck, sharp head (CN4 fix)"
+        }
+      ],
+      "camera": "slow push-in scale 1.0→1.03",
+      "atmosphere": "radial blue glow, light rain streaks"
+    },
+    {
+      "id": "S2",
+      "type": "character-scene",
+      "label": "Mascot + Coins",
+      "startFrame": 50,
+      "endFrame": 96,
+      "duration": "1.92s",
+      "text": {
+        "words": ["stole", "$600", "MILLION"],
+        "emphasis": ["$600", "MILLION"],
+        "position": "top-third",
+        "y": 140
+      },
+      "elements": [
+        {
+          "id": "mascot",
+          "type": "blue-mascot",
+          "size": "head 160px, total 350px",
+          "position": "center, y=500",
+          "animation": "breathing scale, bounce entry",
+          "delay": 1
+        },
+        {
+          "id": "coins",
+          "type": "bitcoin-coin",
+          "count": 3,
+          "size": "center 100px (1.2x), sides 80px",
+          "position": "arc below mascot, y=850",
+          "animation": "ArcEntrance from below, continuous rotateY",
+          "delay": 4
+        }
+      ],
+      "camera": "static centered, mascot breathing only",
+      "atmosphere": "light rain, blue glow behind mascot"
+    },
+    {
+      "id": "S3",
+      "type": "comparison-bars",
+      "label": "Time Comparison",
+      "startFrame": 96,
+      "endFrame": 144,
+      "duration": "2s",
+      "text": {
+        "words": ["in", "one", "AFTERNOON"],
+        "emphasis": ["AFTERNOON"],
+        "position": "top-third",
+        "y": 140
+      },
+      "elements": [
+        {
+          "id": "bars",
+          "type": "comparison-bars",
+          "labels": ["Normal heist", "This hack"],
+          "values": [30, 95],
+          "position": "center, y=500",
+          "animation": "bars grow from bottom with spring, 'This hack' bar overshoots",
+          "delay": 2
+        }
+      ],
+      "camera": "slight upward pan as bars grow",
+      "atmosphere": "light rain streaks, bokeh particles below bars",
+      "lowerFill": true
+    }
+  ]
+}

@@ -264,3 +264,93 @@ Swiss editorial design · Risograph/letterpress printing · Luxury fashion brand
 - Fast-paced entertainment content (tempo is editorial, not hype)
 - Brands with no strong visual identity / no clear product hero
 - Content needing bright saturated color palettes (this system is muted and precise)
+
+---
+
+## ⚠ Implementation Notes (from iteration testing)
+
+### Sizing Minimums (CRITICAL)
+- **Headlines (Barlow Condensed 900)**: minimum 140px, prefer 160-200px. The statement scene should fill 60-70% of frame HEIGHT with type.
+- **Accent words**: minimum 160px with scale-explode 2.2→1 + ChromaticAberration intensity ≥ 1.0
+- **Script accent (Playfair italic)**: minimum 48px, positioned directly adjacent to headlines
+- **Ghost text**: fs ≥ 300px, opacity ≥ 0.12 — must be READABLE as architectural backdrop
+- **Banner text (Barlow 700)**: minimum 32px inside teal bar
+
+### Floating Corner Decorations (MANDATORY)
+Each scene MUST include 4 decorative elements at corners (per floatingDecorations spec):
+- Position: extending 30-40px beyond canvas edges at each corner
+- Z-layer: Z2 (parallax 0.55x) or Z4 (-0.3x)
+- Motion: continuous slow rotation 1-3°/s
+- Sizes: varied (80px, 100px, 120px, 90px)
+- These fill the empty corner space and create the "editorial magazine" density
+
+### EdgeBlur on Cream Background
+- Do NOT use standard EdgeBlur on cream (#f0ece4) background — it muddies the premium feel
+- Use only `Vignette i={0.3}` on light scenes
+- Reserve EdgeBlur for dark scenes (#0a0a0a) only
+
+### Photo Inserts Quality
+When the scenario calls for "B&W photo inserts", they MUST have:
+- Visible content/texture (not flat grey gradients)
+- Multiple tonal values (highlights, midtones, shadows)
+- `filter: grayscale(100%) contrast(1.1)` applied
+- `2px solid #2850A0` border with ChromaticAberration on the border
+- If no AI images available: use rich SVG illustrations with multiple shapes, not flat rectangles
+
+### Short-Form Adaptation (≤8 seconds)
+- Minimum 3 scenes for ≤6s video
+- Each scene maintains the full 10+ element density
+- Keep: flash intro (6-8f) + hook + statement + dark CTA
+- Skip: keyword carousel, logo float, emotional scroll (these need ≥3s each)
+
+### ChromaticAberration Intensity (CRITICAL — iter2 fix)
+- The ChromaticAberration component at intensity 1.0 is INVISIBLE at render time
+- Minimum intensity: **2.5** for accent words, **1.5** for photo borders
+- The RGB split should be 3-5px visible at the rendered resolution
+- Apply to: all Barlow 900 headlines, photo border elements, brand logos
+
+### Type Bleed / Off-Frame Crop (iter2 fix)
+- At least 1 headline per scene should be positioned to CROP at frame edges
+- Use `left: -40px` or `fontSize` large enough to overflow right edge
+- This creates editorial tension and implies scale beyond the frame
+- Scene 2's statement wall especially should fill 70-80% of vertical frame with type
+
+### Leaf Shadow Layers (iter2 fix)
+- Single SVG leaf shadow is too flat
+- Use 2-3 overlapping shapes: one sharp (opacity 0.08), one blurred (blur 4px, opacity 0.05), one very faint (opacity 0.03)
+- Each moves at a different horizontal speed
+- Cover at least 40% of the cream background with shadow texture
+
+### Dark Scene Density (iter2 fix)
+- Dark scenes (#0a0a0a) must NEVER be >40% pure black
+- Add: grain 2x, bokeh 10+, ghost text 0.05 opacity, radial center glow rgba(255,255,255,0.03)
+- Bracket frame + banner + UI chrome must all be visible simultaneously
+- Radial glow: rgba(255,255,255,0.06) — 0.03 was invisible
+
+### Photo-Type Integration Modes (iter3 fix)
+Photos MUST NOT sit in a neat sidebar column separate from type. Choose one of:
+- **overlap-collage**: photos overlap headline text by 30%+, at different z-depths. Text bleeds over photo edges.
+- **sidebar-interleaved**: photos stacked right BUT with varying sizes, slight rotations (±2°), and overlapping edges. Script text crosses from text zone into photo zone.
+- **mask-in-type**: background-clip:text to show imagery through letterforms (advanced, use sparingly)
+
+### Headline Wall Density (iter3 fix)
+Statement scenes must create a TYPE WALL:
+- Each word on its own line
+- lineHeight: 0.85 (tight stacking, words almost touching)
+- Vary fontSize per line for staircase rhythm: e.g. 200 / 110 / 180 / 160
+- Headlines must cover ≥40% of 1920px height (≥770px)
+- NO gap > 20px between lines
+
+### Scatter Micro-Labels (iter3 fix)
+Every scene needs 4-6 dispersed micro-labels (Roboto Mono 8-10px):
+- Content examples: "VOL.03", "REF: 2026", "SECT.A", "P.12", "36.7°N"
+- Scattered across frame, not just in header/footer
+- Creates the "printed magazine" editorial DNA
+
+### Halftone Dot Visibility (iter3 fix)
+The halftone dot pattern is the SIGNATURE of this template:
+- Dot radius: r="3" minimum (was r="2" — invisible)
+- Pattern spacing: 10px
+- Base opacity: 0.5 (was 0.3 — invisible)
+- Radial fade starts at 80% radius (was 60%)
+- Cover ≥40% of frame area

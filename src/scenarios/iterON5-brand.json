@@ -1,0 +1,141 @@
+{
+  "id": "IterON5Brand",
+  "design": "olive-network",
+  "duration": 144,
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "script": "Your brand is invisible. 82% judge by first impression. Stand out now.",
+  "improvements_applied": [
+    "Rules 17-28: all cumulative",
+    "Rule 29: VARIATION — 3 different layouts across 3 scenes",
+    "Rule 30: template = style not content",
+    "Rule 31: Ghost/Dots/Bokeh INSIDE contentOp wrapper",
+    "Rule 32: transition max 4 frames exit",
+    "Rule 33: layout variation plan below"
+  ],
+  "layout_variation_plan": {
+    "rule": "BIBLE rule 33 — combo B variant",
+    "S1": "split-horizontal: icon cluster LEFT + text RIGHT (not centered hero-top)",
+    "S2": "full-bleed-stat: giant 82% counter fills center screen, small supporting text",
+    "S3": "text-over-visual: network diagram as background, text overlaid with semi-transparent overlay"
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "name": "Hook — Brand Invisible",
+      "start": 0,
+      "end": 47,
+      "duration_frames": 48,
+      "layout": "SPLIT-HORIZONTAL: visual cluster LEFT (x=80-480), text block RIGHT (x=520-980)",
+      "camera": {
+        "open": "gradient-first, content fades in frame 2-6 (rule 26)",
+        "during": "noise2D wander",
+        "exit": "opacity 0 over last 4 frames (rule 32)"
+      },
+      "text": {
+        "position": "RIGHT side, x=520, y=600-900, left-aligned within right half",
+        "setup": "Your brand is",
+        "accent": "INVISIBLE",
+        "hierarchy": "orange/white (rule 27)"
+      },
+      "visuals": [
+        {
+          "type": "EyeSVG",
+          "desc": "Stylized eye with crossed-out pupil (invisible metaphor), 400x400, with animated scan lines",
+          "size": "400x400",
+          "position": "LEFT half, x=240 y=500",
+          "animation": "scale spring + pupil cross-out wipes in"
+        },
+        {
+          "type": "horizontal-underline-rule",
+          "position": "below text, y=950, width=400 (right half only)",
+          "animation": "scaleX wipe (rule 27)"
+        }
+      ],
+      "lowerFiller": "progress line + 3 dots at y=1500"
+    },
+    {
+      "id": "S2",
+      "name": "Stat — 82% First Impression",
+      "start": 48,
+      "end": 95,
+      "duration_frames": 48,
+      "layout": "FULL-BLEED-STAT: giant counter center screen (y=500-900), small text above+below",
+      "camera": {
+        "open": "gradient-first, content fades in frame 2-6",
+        "during": "noise2D wander + slow zoom 1→1.06",
+        "exit": "opacity 0 over last 4 frames"
+      },
+      "text": {
+        "position": "counter at y=600 center, label at y=500 center, sub-text at y=900 center",
+        "setup": "judge by first impression",
+        "accent": "82%",
+        "hierarchy": "orange giant counter (180px) + white body (48px)"
+      },
+      "visuals": [
+        {
+          "type": "concentric-circle-badge",
+          "desc": "Large badge behind counter, 300px, as background accent",
+          "position": "center x=540 y=700, z behind text",
+          "animation": "scale spring elastic (rule 27)"
+        },
+        {
+          "type": "vertical-accent-line",
+          "position": "x=340, y=480, height=500 (flanking the stat)",
+          "animation": "scaleY wipe (rule 27)"
+        }
+      ],
+      "lowerFiller": "pill labels ['Design', 'Trust', 'Impact'] at y=1500"
+    },
+    {
+      "id": "S3",
+      "name": "CTA — Stand Out Now",
+      "start": 96,
+      "end": 143,
+      "duration_frames": 48,
+      "layout": "TEXT-OVER-VISUAL: network diagram fills canvas as BG, text overlaid center with dark overlay band",
+      "camera": {
+        "open": "gradient-first, content fades in frame 2-6",
+        "during": "noise2D wander + zoom 1→1.10",
+        "exit": "none — final scene, hold"
+      },
+      "text": {
+        "position": "center screen y=800-1000, over dark overlay band",
+        "setup": "Stand out",
+        "accent": "NOW",
+        "hierarchy": "orange/white (rule 27)"
+      },
+      "visuals": [
+        {
+          "type": "BrandNetworkSVG",
+          "desc": "Full-bleed network diagram covering entire canvas, hub at y=600, nodes spread wide, low opacity (0.3) as background texture",
+          "size": "900x900",
+          "position": "center, fills canvas",
+          "animation": "hub + nodes animate in, then overlay band slides in, then text"
+        },
+        {
+          "type": "dark-overlay-band",
+          "desc": "Semi-transparent dark band y=750-1050 for text readability",
+          "animation": "wipes in from left"
+        },
+        {
+          "type": "horizontal-underline-rule",
+          "position": "below NOW text, y=1060",
+          "animation": "scaleX wipe (rule 27)"
+        }
+      ],
+      "lowerFiller": "5 dots at y=1500"
+    }
+  ],
+  "transitions": {
+    "S1→S2": "4-frame exit (rule 32), S1 opacity 0 by f47, S2 content fades in from f50",
+    "S2→S3": "4-frame exit (rule 32), S2 opacity 0 by f95, S3 content fades in from f98"
+  },
+  "signature_elements_checklist": {
+    "orange_white_text_hierarchy": "all 3 scenes",
+    "horizontal_underline_rule": "S1 + S3",
+    "vertical_accent_line": "S2",
+    "concentric_circle_badge": "S2 (large, behind counter)",
+    "hub_and_spoke_network": "S3 (full-bleed background)"
+  }
+}

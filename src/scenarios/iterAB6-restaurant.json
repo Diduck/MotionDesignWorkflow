@@ -1,0 +1,169 @@
+{
+  "id": "IterAB6Restaurant",
+  "title": "Premium Restaurant Branding",
+  "design": "agency-bold",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "iterationNotes": "AB6 — Restaurant branding. All AB1-AB5 learnings: S1+S2 consistent dark bg, S3 accent. Hook headline delay=0. Stroke-only accent icons. Pill container for CTA. Arc decorator. Feature tags 22px min.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Taste Excellence",
+      "start": 0,
+      "end": 48,
+      "bg": "#0d1117",
+      "mode": "A",
+      "notes": "Dark bg. Fork+knife SVG hero (400px) stroke-only. Mode A lower-third. Headline delay=0 (AB3 fix). Underline accent. Arc decorator around hero.",
+      "elements": [
+        {
+          "type": "svg-icon",
+          "description": "Fork and knife crossed, stroke-only (strokeWidth 2.5, fill none), gold/white, hero 400px, with arc decorator (270° curve) around it",
+          "position": { "x": 540, "y": 450 },
+          "size": { "w": 400, "h": 400 },
+          "zLayer": 2,
+          "role": "hero",
+          "style": "stroke-only"
+        },
+        {
+          "type": "text",
+          "content": "TASTE",
+          "style": "headline-slam",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#ffffff",
+          "position": { "x": 180, "y": 1300 },
+          "animation": { "technique": "SplitReveal", "spring": "slam", "delay": 0 }
+        },
+        {
+          "type": "text",
+          "content": "EXCELLENCE",
+          "style": "accent",
+          "font": { "family": "Oswald", "weight": 700, "size": 120 },
+          "color": "#f5d616",
+          "position": { "x": 180, "y": 1440 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 6 }
+        },
+        {
+          "type": "underline-accent",
+          "width": 420,
+          "position": { "x": 180, "y": 1580 },
+          "delay": 10
+        },
+        {
+          "type": "tag",
+          "content": "FINE DINING EXPERIENCE",
+          "font": { "size": 22 },
+          "position": { "x": 180, "y": 1630 },
+          "delay": 12
+        }
+      ],
+      "camera": { "type": "zoom-out-reveal", "from": 1.12, "to": 1.0 }
+    },
+    {
+      "id": "S2",
+      "label": "Data - 5-Star Reviews",
+      "start": 44,
+      "end": 96,
+      "bg": "#0d1117",
+      "mode": "A",
+      "notes": "SAME dark bg. Star rating bar chart hero (864x960) — 5 bars for 1-5 stars, last bar dominant. Labels ON bars. Mode A lower-third.",
+      "elements": [
+        {
+          "type": "bar-chart",
+          "description": "5 vertical bars representing star ratings (1★ to 5★). Heights: 5%, 8%, 15%, 30%, 92%. Gold gradient on 5★ bar, blue on others. Labels ON bars (count numbers). Large: 864x960",
+          "position": { "x": 108, "y": 80 },
+          "size": { "w": 864, "h": 960 },
+          "zLayer": 2,
+          "role": "hero"
+        },
+        {
+          "type": "text",
+          "content": "5-STAR",
+          "style": "headline",
+          "font": { "family": "Oswald", "weight": 700, "size": 100 },
+          "color": "#ffffff",
+          "position": { "x": 180, "y": 1320 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 4 }
+        },
+        {
+          "type": "text",
+          "content": "REVIEWS",
+          "style": "accent",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#f5d616",
+          "position": { "x": 180, "y": 1440 },
+          "animation": { "technique": "SplitReveal", "spring": "elastic", "delay": 10 }
+        }
+      ],
+      "camera": { "type": "static" }
+    },
+    {
+      "id": "S3",
+      "label": "CTA - Reserve Now",
+      "start": 92,
+      "end": 144,
+      "bg": "linear-gradient(180deg, #1a3a8a, #3a7bd5)",
+      "mode": "B",
+      "notes": "Accent bg. Mode B center-frame. Wine glass icon 120px stroke-only inline left. RESERVE in white, NOW in pill container (borderRadius 999, AB5 fix). CounterRoll 2000+ GUESTS. Arc decorator wrapping text block.",
+      "elements": [
+        {
+          "type": "svg-icon",
+          "description": "Wine glass icon 120px, stroke-only, gold strokes",
+          "position": { "x": 180, "y": 750 },
+          "size": { "w": 120, "h": 120 },
+          "zLayer": 2,
+          "role": "accent",
+          "style": "stroke-only"
+        },
+        {
+          "type": "text",
+          "content": "RESERVE",
+          "style": "headline-center",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#ffffff",
+          "position": { "x": 320, "y": 770 },
+          "animation": { "technique": "SplitReveal", "spring": "slam", "delay": 6 }
+        },
+        {
+          "type": "text-in-pill",
+          "content": "NOW",
+          "font": { "family": "Oswald", "weight": 700, "size": 130 },
+          "color": "#f5d616",
+          "containerStyle": "pill (borderRadius 999px)",
+          "position": { "x": 320, "y": 910 },
+          "animation": { "technique": "scale-explode+pill", "delay": 12 }
+        },
+        {
+          "type": "counter",
+          "value": "2000",
+          "suffix": "+",
+          "label": "GUESTS SERVED",
+          "fontSize": 96,
+          "position": { "x": 540, "y": 1150 },
+          "animation": { "technique": "CounterRoll", "duration": 24 }
+        },
+        {
+          "type": "arc-decorator",
+          "description": "270° arc stroke wrapping left side of text block, 2px white at 0.4 opacity, progressive draw-on",
+          "position": { "x": 280, "y": 700 },
+          "size": { "w": 200, "h": 400 }
+        }
+      ],
+      "camera": { "type": "slow-zoom", "from": 1.0, "to": 1.05 }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "watermark",
+      "description": "Gold square 64x64 with 'RS' monogram, fixed top-right",
+      "position": { "x": 968, "y": 48 },
+      "zLayer": 15
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.5 },
+    "edgeBlur": { "intensity": 35 }
+  }
+}

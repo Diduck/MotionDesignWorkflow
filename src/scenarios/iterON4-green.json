@@ -1,0 +1,186 @@
+{
+  "id": "IterON4Green",
+  "design": "olive-network",
+  "duration": 144,
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "script": "Solar energy is booming. 30% cheaper than coal. Power your future.",
+  "improvements_applied": [
+    "BIBLE rule 17: overlap-clean transitions (no blobs) — olive-network metadata",
+    "BIBLE rule 18: center-aligned layout for all scenes",
+    "BIBLE rule 19: visual-text gap ≤ 200px enforced in every scene",
+    "BIBLE rule 20: scene exit completes (opacity 0) before next scene enter — no ghosting",
+    "BIBLE rule 21: lower-third decorative filler in each scene",
+    "BIBLE rule 22: hero visuals ≥ 400px (upgraded to 500-700px per rule 25)",
+    "BIBLE rule 23: (reserved)",
+    "BIBLE rule 24: no text-only scenes — all scenes have SVG hero visual",
+    "BIBLE rule 25: hero geometric SVG ≥ 500-700px",
+    "BIBLE rule 26: camera open gradient-first, content fades in from frame 2",
+    "BIBLE rule 27: signature checklist — orange/white text hierarchy, horizontal underline rule, vertical accent line, concentric circle badge",
+    "BIBLE rule 28: text shadow exact 2px 3px 6px rgba(0,0,0,0.5)"
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "name": "Hook — Solar Booming",
+      "start": 0,
+      "end": 47,
+      "duration_frames": 48,
+      "layout": "center-aligned, SunSVG above text stack, gap ≤ 200px",
+      "camera": {
+        "open": "gradient-first frame 0, content fade-in starts frame 2 (rule 26)",
+        "during": "noise2D wander + gentle zoom 1.0→1.06",
+        "exit": "opacity 0 by frame 47, blur-accelerate over last 4 frames"
+      },
+      "text": {
+        "setup": "Solar energy is",
+        "accent": "BOOMING",
+        "style": "accent: orange #F97316 bold, setup: white — text-shadow: 2px 3px 6px rgba(0,0,0,0.5) (rule 28)",
+        "hierarchy": "orange/white per rule 27"
+      },
+      "visuals": [
+        {
+          "type": "SunSVG",
+          "desc": "Radial sun with 12 rays emanating outward, warm yellow-orange gradient fill, rays animated with staggered wipe-in from center",
+          "size": "600x600",
+          "position": "center x=540 y=480",
+          "z_layer": "Z2",
+          "animation": "rays wipe-in staggered, core scale 0→1 with spring"
+        },
+        {
+          "type": "horizontal-underline-rule",
+          "desc": "White 2px line wipes left-to-right under accent text BOOMING, full width 80% of screen",
+          "position": "below accent text, y≈1100",
+          "z_layer": "Z3",
+          "animation": "scaleX 0→1 eased, frames 8-16 (rule 27)"
+        },
+        {
+          "type": "bar-chart-growth",
+          "desc": "3 ascending bars representing solar adoption growth YoY, olive-green fill with orange top cap, labeled '2022', '2023', '2024'",
+          "size": "500x200",
+          "position": "center x=540 y=1300",
+          "z_layer": "Z2",
+          "animation": "bars grow from 0 height with spring, staggered 4f each"
+        }
+      ],
+      "lowerFiller": {
+        "desc": "Thin horizontal progress line at y=1700 + 3 olive circle dots spaced 60px apart at y=1750",
+        "z_layer": "Z1",
+        "rule": "BIBLE rule 21"
+      }
+    },
+    {
+      "id": "S2",
+      "name": "Stat — 30% Cheaper",
+      "start": 48,
+      "end": 95,
+      "duration_frames": 48,
+      "layout": "center-aligned, CostComparisonSVG above badge+text, gap ≤ 200px",
+      "camera": {
+        "open": "gradient-first, content fade-in from frame 2 relative to scene start (frame 50 absolute), rule 26",
+        "during": "noise2D wander + zoom 1.0→1.08",
+        "exit": "opacity 0 by frame 95, blur-accelerate over last 4 frames"
+      },
+      "text": {
+        "setup": "cheaper than coal",
+        "accent": "30%",
+        "style": "accent: orange #F97316 bold large, setup: white — text-shadow: 2px 3px 6px rgba(0,0,0,0.5) (rule 28)",
+        "hierarchy": "orange/white per rule 27"
+      },
+      "visuals": [
+        {
+          "type": "CostComparisonSVG",
+          "desc": "Two vertical bars side-by-side: COAL bar (dark grey, taller ~500px) and SOLAR bar (olive-green with orange top, ~350px). Labels below each bar. Difference bracket with '30% less' annotation.",
+          "size": "520x500",
+          "position": "center x=540 y=450",
+          "z_layer": "Z2",
+          "animation": "both bars grow from 0 with spring, coal bar first then solar bar delayed 8f"
+        },
+        {
+          "type": "concentric-circle-badge",
+          "desc": "Three concentric circles (olive stroke, decreasing opacity outward) centered on badge. Inner circle filled olive. Center text '30%' in orange bold. Badge overlaps bottom of chart.",
+          "size": "180x180",
+          "position": "center x=540 y=900",
+          "z_layer": "Z3",
+          "animation": "scale 0→1 spring pop, circles stroke-draw staggered (rule 27)"
+        },
+        {
+          "type": "vertical-accent-line",
+          "desc": "Thin 2px orange vertical line left of text block, height 120px, wipes top-to-bottom",
+          "position": "x=240 y=1050",
+          "z_layer": "Z3",
+          "animation": "scaleY 0→1 eased frames 12-20 (rule 27)"
+        }
+      ],
+      "lowerFiller": {
+        "desc": "Horizontal rule at y=1620 width 70% + two pill labels 'SOLAR' and 'COAL' at y=1680",
+        "z_layer": "Z1",
+        "rule": "BIBLE rule 21"
+      }
+    },
+    {
+      "id": "S3",
+      "name": "CTA — Power Your Future",
+      "start": 96,
+      "end": 143,
+      "duration_frames": 48,
+      "layout": "center-aligned, SolarPanelNetwork hub-spoke above text, gap ≤ 200px",
+      "camera": {
+        "open": "gradient-first, content fade-in from frame 2 relative to scene start (frame 98 absolute), rule 26",
+        "during": "noise2D wander + zoom 1.0→1.10",
+        "exit": "none — final scene, hold on last frame"
+      },
+      "text": {
+        "setup": "Power your",
+        "accent": "FUTURE",
+        "style": "accent: orange #F97316 bold large, setup: white — text-shadow: 2px 3px 6px rgba(0,0,0,0.5) (rule 28)",
+        "hierarchy": "orange/white per rule 27"
+      },
+      "visuals": [
+        {
+          "type": "SolarPanelNetworkSVG",
+          "desc": "Hub-and-spoke layout: central hub circle (olive fill, sun icon inside) with 6 spoke nodes arranged in a hexagonal pattern. Each node shows a solar panel icon. Connector lines animate from hub outward with spring. Nodes pulse gently.",
+          "size": "600x600",
+          "position": "center x=540 y=450",
+          "z_layer": "Z2",
+          "animation": "hub appears frame 2, connector lines draw outward staggered 4f each, nodes pop in with spring scale 0→1"
+        },
+        {
+          "type": "horizontal-underline-rule",
+          "desc": "Orange 2px line wipes left-to-right under accent text FUTURE",
+          "position": "below accent text, y≈1250",
+          "z_layer": "Z3",
+          "animation": "scaleX 0→1 eased frames 10-18 (rule 27)"
+        }
+      ],
+      "lowerFiller": {
+        "desc": "3 small solar-icon dots at y=1700 spaced 80px apart, fade in staggered",
+        "z_layer": "Z1",
+        "rule": "BIBLE rule 21"
+      }
+    }
+  ],
+  "transitions": {
+    "S1→S2": "Camera blur overlap last 4 frames of S1 (f44-f47) / first 0 frames of S2 — S1 exits opacity 0 by f47, S2 starts opacity 0 at f48 fades in (NO blob per rule 17, rule 20)",
+    "S2→S3": "Camera blur overlap last 4 frames of S2 (f92-f95) — S2 exits opacity 0 by f95, S3 starts opacity 0 at f96 fades in (NO blob per rule 17, rule 20)"
+  },
+  "thread": {
+    "type": "energy-counter",
+    "desc": "Small counter top-right showing 'kWh saved' incrementing across scenes: 0→1M→∞",
+    "tier": "B"
+  },
+  "signature_elements_checklist": {
+    "rule": "BIBLE rule 27",
+    "orange_white_text_hierarchy": true,
+    "horizontal_underline_rule": "S1 (white), S3 (orange)",
+    "vertical_accent_line": "S2 left of text block",
+    "concentric_circle_badge": "S2 with '30%' center"
+  },
+  "palette": {
+    "primary_bg": "#1A1F0E",
+    "olive": "#6B7C3A",
+    "accent_orange": "#F97316",
+    "white": "#FFFFFF",
+    "coal_grey": "#4A4A4A"
+  }
+}

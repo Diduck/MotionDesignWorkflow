@@ -1,0 +1,79 @@
+{
+  "id": "GSLoop5Legacy",
+  "title": "Build Something Eternal",
+  "design": "glass-shatter",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "script": "Your legacy isn't what you build. It's what survives you. Build something eternal.",
+  "iterationNotes": "Iteration 5: HARD S5 cleanup (BIBLE 3x fix), text ON shapes, diagonal beam opacity 0.7-0.85, S5 center-aligned, 15+ SVG paths per character",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — Your legacy",
+      "start": 0,
+      "end": 36,
+      "elements": [
+        { "type": "shape", "description": "Green horizontal band", "position": { "y": 780 }, "size": { "w": 1080, "h": 200 } },
+        { "type": "text", "content": "Your", "font": { "size": 110, "weight": 900 }, "color": "#1a1a1a", "position": { "x": 180, "y": 140 } },
+        { "type": "text", "content": "legacy", "font": { "size": 90, "weight": 900 }, "color": "#888888", "position": { "x": 180, "y": 270 } },
+        { "type": "image-svg", "description": "Ancient pillar / column — detailed SVG 20+ paths, grayscale, editorial style", "position": { "x": "center", "y": 350 }, "size": { "w": 400, "h": 650 } },
+        { "type": "text", "content": "LEGACY", "note": "Repeated 3x on green band — editorial pattern", "positions": [{"x":180,"y":810},{"x":480,"y":800},{"x":740,"y":820}] },
+        { "type": "body-filler", "positions": [{"x":620,"y":380,"w":380},{"x":80,"y":1500,"w":420}] },
+        { "type": "pendulum-lines" }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Speech — isn't what you build",
+      "start": 32,
+      "end": 64,
+      "elements": [
+        { "type": "shape", "description": "Green speech triangle" },
+        { "type": "image-svg", "description": "Hammer and chisel — sculptor tools, detailed SVG 15+ paths", "position": { "x": 100, "y": 250 }, "size": { "w": 350, "h": 450 } },
+        { "type": "text", "content": "isn't", "color": "#F2A0B7", "note": "Drop-cap: i is #1a1a1a, rest pink. ON triangle", "position": { "x": 420, "y": 620 } },
+        { "type": "text", "content": "what you", "color": "#ffffff", "note": "ON triangle, inside wide part", "position": { "x": 420, "y": 700 } },
+        { "type": "text", "content": "build.", "color": "#ffffff", "font": { "size": 64, "weight": 900 }, "position": { "x": 450, "y": 780 } }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Impact — IT'S WHAT SURVIVES",
+      "start": 60,
+      "end": 84,
+      "elements": [
+        { "type": "shape", "description": "Green diagonal beam — MAX 600px wide, 1200px tall, opacity 0.8", "size": { "w": 600, "h": 1200 } },
+        { "type": "image-svg", "description": "Hourglass — halftone print style, detailed SVG 20+ paths", "position": { "x": 480, "y": 300 }, "size": { "w": 450, "h": 500 } },
+        { "type": "text", "content": "IT'S WHAT", "font": { "size": 72, "weight": 900 }, "position": { "x": 100, "y": 1300 }, "note": "Must be visible, NOT hidden by beam" },
+        { "type": "text", "content": "SURVIVES", "font": { "size": 90, "weight": 900 }, "color": "#F2A0B7", "position": { "x": 100, "y": 1400 } }
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "Reversal + Shatter — you",
+      "start": 80,
+      "end": 128,
+      "elements": [
+        { "type": "shape", "description": "Green circle 500px", "position": "center at y=700" },
+        { "type": "text-cascade", "words": ["survives", "YOU."], "note": "Text ON circle, centered inside", "positions": "circle-center-relative" },
+        { "type": "magnifying-glasses", "count": 2 },
+        { "type": "shatter", "trigger": "fl=36", "fragments": 55 }
+      ]
+    },
+    {
+      "id": "S5",
+      "label": "Resolution — Build something eternal",
+      "start": 120,
+      "end": 144,
+      "layout": "CENTER-ALIGNED per iter1 fix",
+      "elements": [
+        { "type": "text", "content": "Build", "position": "centered y=780" },
+        { "type": "text", "content": "something", "position": "centered y=860" },
+        { "type": "text", "content": "eternal.", "font": { "size": 72, "weight": 900 }, "position": "centered y=940" },
+        { "type": "decoration", "description": "Underline swoosh" },
+        { "type": "text", "content": "— Leave your mark.", "font": "Playfair italic 28px" }
+      ]
+    }
+  ]
+}

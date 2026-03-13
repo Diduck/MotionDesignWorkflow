@@ -1,0 +1,180 @@
+{
+  "id": "CsIter1Sleep",
+  "title": "Sleep Destroys Memory",
+  "design": "clinical-scan",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Brain reveal",
+      "start": 0,
+      "end": 48,
+      "bg": "#d8ece6",
+      "elements": [
+        {
+          "type": "ai-image",
+          "description": "3D rendered brain model, side profile view, fully desaturated grey (#8a8a8a), photorealistic high-detail sculpt, soft diffuse studio lighting from top-left, subtle ambient occlusion in sulci, matte surface with slight SSS, sage-mint gradient background #d8ece6, isolated, clinical medical illustration style, 8k resolution",
+          "position": { "x": 650, "y": 500 },
+          "size": { "w": 700, "h": 700 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "your",
+          "style": "prefix",
+          "font": { "family": "Inter", "weight": 600, "size": 36, "style": "italic" },
+          "color": "#1a2a2a",
+          "position": { "x": 180, "y": 750 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 6 }
+        },
+        {
+          "type": "text",
+          "content": "Brain",
+          "style": "hero-headline",
+          "font": { "family": "Inter", "weight": 900, "size": 120, "style": "italic" },
+          "color": "#1a2a2a",
+          "position": { "x": 180, "y": 800 },
+          "animation": { "technique": "KineticLine", "spring": "elastic", "delay": 8 }
+        },
+        {
+          "type": "shape",
+          "description": "Grid background, thin lines 40px spacing, rgba(150,180,170,0.08)",
+          "zLayer": 0
+        },
+        {
+          "type": "svg-path",
+          "description": "2 sinusoidal flowing curves, stroke #2ee8a5, opacity 0.35, strokeWidth 2px",
+          "zLayer": 1
+        }
+      ],
+      "camera": { "type": "slow-push", "zoom": { "from": 1.0, "to": 1.05, "duration": 48 } }
+    },
+    {
+      "id": "S2",
+      "label": "Without Sleep - Scan",
+      "start": 44,
+      "end": 100,
+      "bg": "#d8ece6",
+      "elements": [
+        {
+          "type": "ai-image",
+          "description": "Same brain model, positioned right side",
+          "position": { "x": 700, "y": 450 },
+          "size": { "w": 650, "h": 650 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "without sleep",
+          "style": "concept-label",
+          "font": { "family": "Inter", "weight": 700, "size": 48, "style": "italic" },
+          "color": "#2ee8a5",
+          "position": { "x": 180, "y": 600 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 4 }
+        },
+        {
+          "type": "text",
+          "content": "> memory fades",
+          "style": "bullet",
+          "font": { "family": "Inter", "weight": 400, "size": 28, "style": "italic" },
+          "color": "#1a2a2a",
+          "position": { "x": 180, "y": 700 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 14, "stagger": 17 }
+        },
+        {
+          "type": "text",
+          "content": "> focus breaks",
+          "style": "bullet",
+          "font": { "family": "Inter", "weight": 400, "size": 28, "style": "italic" },
+          "color": "#1a2a2a",
+          "position": { "x": 180, "y": 750 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 31, "stagger": 17 }
+        },
+        {
+          "type": "text",
+          "content": "> neurons disconnect",
+          "style": "bullet",
+          "font": { "family": "Inter", "weight": 400, "size": 28, "style": "italic" },
+          "color": "#1a2a2a",
+          "position": { "x": 180, "y": 800 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 48, "stagger": 17 }
+        },
+        {
+          "type": "shape",
+          "description": "Dashed navy circle r=100, stroke #1a1a4e, strokeWidth 3, dashArray 12,8 — overlapping brain frontal lobe",
+          "zLayer": 4
+        },
+        {
+          "type": "shape",
+          "description": "Mint glow radial gradient #00f5a0 center to transparent, r=95, pulse scale 1.0-1.03",
+          "zLayer": 2
+        }
+      ],
+      "camera": { "type": "static", "drift": "right 2px" }
+    },
+    {
+      "id": "S3",
+      "label": "Closing emphasis",
+      "start": 96,
+      "end": 144,
+      "bg": "#d8ece6",
+      "elements": [
+        {
+          "type": "ai-image",
+          "description": "Brain model centered, slightly zoomed",
+          "position": { "x": 540, "y": 500 },
+          "size": { "w": 700, "h": 700 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "sleep",
+          "style": "hero-headline",
+          "font": { "family": "Inter", "weight": 900, "size": 120, "style": "italic" },
+          "color": "#2ee8a5",
+          "position": { "x": 180, "y": 1400 },
+          "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 6 }
+        },
+        {
+          "type": "text",
+          "content": "protects your mind.",
+          "style": "subtitle",
+          "font": { "family": "Inter", "weight": 400, "size": 28, "style": "italic" },
+          "color": "#1a2a2a",
+          "position": { "x": 180, "y": 1540 },
+          "animation": { "technique": "Typewriter", "delay": 14 }
+        }
+      ],
+      "camera": { "type": "slow-push", "zoom": { "from": 1.0, "to": 1.03, "duration": 48 } }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "logo",
+      "content": "EM",
+      "font": { "family": "PlayfairDisplay", "weight": 400, "style": "italic", "size": 40 },
+      "color": "#2ee8a5",
+      "position": { "x": 756, "y": 154 }
+    },
+    {
+      "type": "watermark",
+      "content": "editmastery",
+      "font": { "family": "PlayfairDisplay", "weight": 400, "style": "italic", "size": 24 },
+      "color": "#2ee8a5",
+      "position": { "x": 540, "y": 1770 }
+    },
+    {
+      "type": "barcode",
+      "size": { "w": 120, "h": 40 },
+      "color": "#2a2a2a"
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.5 },
+    "edgeBlur": { "intensity": 30, "color": "rgba(180,200,190,0.4)" }
+  }
+}

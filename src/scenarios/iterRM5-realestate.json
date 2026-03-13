@@ -1,0 +1,39 @@
+{
+  "id": "IterRM5RealEstate",
+  "title": "Luxury Real Estate — Spaces That Define You",
+  "design": "rose-mask",
+  "fps": 24,
+  "duration": 6,
+  "totalFrames": 144,
+  "script": "Your home isn't shelter. It's a statement. Live beyond walls.",
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — Your home isn't shelter",
+      "startFrame": 0, "endFrame": 50,
+      "layout": "visual top-right DIAGONAL, text full-width BOTTOM",
+      "text": { "keyword": "HOME", "connector": "Your", "keyword2": "isn't SHELTER.", "reveal": "SplitReveal vertical", "position": "bottom y=1100-1450" },
+      "visual": { "type": "whole-mask, positioned top-right diagonal", "entrance": "swing from RIGHT" },
+      "camera": { "enter": "swing-right", "hold": "push-in + wander", "exit": "zoom-blur" }
+    },
+    {
+      "id": 2,
+      "label": "Development — It's a statement",
+      "startFrame": 46, "endFrame": 100,
+      "layout": "fragment-mask FULL-BLEED background, text CENTER overlaid",
+      "text": { "connector": "It's a", "keyword": "STATEMENT.", "reveal": "TextScramble", "position": "center y=700-950" },
+      "visual": { "type": "fragment-mask large background fill", "entrance": "zoom-out reveal" },
+      "camera": { "enter": "zoom-out 1.3->1.0", "hold": "wander", "exit": "zoom-blur" }
+    },
+    {
+      "id": 3,
+      "label": "CTA — Live beyond walls",
+      "startFrame": 96, "endFrame": 144,
+      "layout": "abstract sphere top-left, text bottom-right DIAGONAL",
+      "text": { "keyword": "LIVE", "connector": "beyond", "keyword2": "WALLS.", "reveal": "PerspectiveTilt", "position": "bottom-right x=400-1020, y=1000-1350" },
+      "visual": { "type": "porcelain sphere top-left", "entrance": "drop-UP from bottom" },
+      "camera": { "enter": "scale-up from bottom", "hold": "wander", "exit": "none" }
+    }
+  ],
+  "varietyVsRM4": "RM4 had center/left/center. RM5 has diagonal-right/fullbleed-center/diagonal-left. All 3 text reveals different from RM4. All 3 camera entrances different from RM4."
+}

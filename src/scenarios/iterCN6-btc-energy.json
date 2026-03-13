@@ -1,0 +1,72 @@
+{
+  "id": "IterCN6BtcEnergy",
+  "design": "crypto-narrator",
+  "duration": 6,
+  "fps": 24,
+  "totalFrames": 144,
+  "script": "One Bitcoin transaction uses more electricity than your house in a month.",
+  "scenes": [
+    {
+      "id": "S1",
+      "type": "mystery-opener",
+      "label": "Globe + Silhouette",
+      "startFrame": 0,
+      "endFrame": 48,
+      "duration": "2s",
+      "text": {
+        "words": ["One", "Bitcoin", "TRANSACTION"],
+        "emphasis": ["TRANSACTION"],
+        "y": 180
+      },
+      "elements": [
+        { "id": "globe", "type": "blue-globe", "size": "650px", "delay": 0, "note": "BRIGHT hero frame 0" },
+        { "id": "silhouette", "type": "silhouette-figure", "size": "520x950", "delay": 1, "note": "Detailed SVG CN4" }
+      ],
+      "camera": "slow push-in 1.0→1.03"
+    },
+    {
+      "id": "S2",
+      "type": "news-card",
+      "label": "Energy Card",
+      "startFrame": 48,
+      "endFrame": 100,
+      "duration": "2.17s",
+      "text": {
+        "words": ["uses", "more", "ELECTRICITY"],
+        "emphasis": ["ELECTRICITY"],
+        "y": 130
+      },
+      "elements": [
+        {
+          "id": "card",
+          "type": "news-card",
+          "size": "860x480",
+          "position": "center, y=400",
+          "content": { "headline": "BTC ENERGY COST", "photo": "lightning bolt placeholder SVG", "highlight": "ELECTRICITY" },
+          "delay": 1
+        },
+        { "id": "reflection", "type": "card-reflection" }
+      ],
+      "camera": "static after card settles",
+      "lowerFill": true,
+      "note": "CN4 fix: light rain + bokeh below card"
+    },
+    {
+      "id": "S3",
+      "type": "bold-statement",
+      "label": "House Statement",
+      "startFrame": 100,
+      "endFrame": 144,
+      "duration": "1.83s",
+      "text": {
+        "words": ["than", "your", "HOUSE", "in", "a", "MONTH"],
+        "emphasis": ["HOUSE", "MONTH"],
+        "y": 750,
+        "ghostWord": "ENERGY",
+        "ghostSize": "300px"
+      },
+      "camera": "subtle zoom 1.0→1.015",
+      "atmosphere": "glow + rain + ghost + bokeh"
+    }
+  ]
+}

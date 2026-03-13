@@ -1,0 +1,128 @@
+{
+  "id": "GHIter2Invest",
+  "title": "Why Smart Investors Buy Now",
+  "design": "golden-hustle",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Rising Chart",
+      "start": 0,
+      "end": 48,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Large ascending bar chart (6 bars) filling 60% of frame height. Bars in gold gradient with neon edge highlights. Each bar progressively taller left-to-right. Bars build progressively (scale Y from 0 to full). NOT a human figure — abstract data visualization.",
+          "position": { "x": 540, "y": 200 },
+          "size": { "w": 800, "h": 1100 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "SMART MONEY",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 130 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1050 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 6 },
+          "note": "TEXT OVERLAID ON BARS — at 55% from top, coexisting with the chart visual"
+        },
+        {
+          "type": "text",
+          "content": "MOVES FIRST",
+          "style": "accent-explode",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 110 },
+          "color": "#FFFFFF",
+          "position": { "x": 540, "y": 1200 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 14 }
+        }
+      ],
+      "camera": { "type": "static", "zoom": { "from": 1.0, "to": 1.06, "duration": 48 } }
+    },
+    {
+      "id": "S2",
+      "label": "3 Reasons Cards",
+      "start": 44,
+      "end": 96,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "transition": { "type": "blob-wipe", "duration": 16, "color": "#4A3D10" },
+      "elements": [
+        {
+          "type": "numbered-cards",
+          "count": 3,
+          "description": "3 numbered square cards 270x270, yellow neon border 6px, glow pulse, zigzag layout"
+        },
+        {
+          "type": "svg-complex",
+          "description": "Large upward arrow behind cards — geometric, gold outline with neon glow. Arrow fills 70% of frame. Abstract, not human.",
+          "position": { "x": 540, "y": 400 },
+          "size": { "w": 500, "h": 900 },
+          "zLayer": 1
+        },
+        {
+          "type": "text",
+          "content": "3 REASONS",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 120 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1400 },
+          "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 12 }
+        }
+      ],
+      "camera": { "type": "static" }
+    },
+    {
+      "id": "S3",
+      "label": "The Window Closes",
+      "start": 92,
+      "end": 144,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "transition": { "type": "blob-wipe", "duration": 16, "color": "#4A3D10" },
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Large circular clock face with gold rim, neon highlights, hands moving. Clock fills 50% of frame width. Surrounded by gold radial lines. Abstract metaphor for time running out.",
+          "position": { "x": 540, "y": 300 },
+          "size": { "w": 600, "h": 600 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "ACT NOW",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 140 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1100 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 8 }
+        },
+        {
+          "type": "text",
+          "content": "OR LOSE",
+          "style": "accent-explode",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 140 },
+          "color": "#D43030",
+          "position": { "x": 540, "y": 1280 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 16 }
+        }
+      ],
+      "camera": { "type": "slow-zoom", "from": 1.0, "to": 1.1, "duration": 52 }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "rising-bar",
+      "description": "Gold progress bar at bottom that fills left-to-right across all scenes. S1: 33%, S2: 66%, S3: 100%. Spatial transformation of the frame.",
+      "position": { "x": 0, "y": 1800 },
+      "zLayer": 15
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.55 },
+    "edgeBlur": { "intensity": 35, "color": "rgba(10,8,0,0.6)" }
+  }
+}

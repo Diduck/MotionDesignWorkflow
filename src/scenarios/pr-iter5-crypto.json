@@ -1,0 +1,177 @@
+{
+  "id": "PrIter5Crypto",
+  "title": "Crypto — Stop Trading, Start Building",
+  "design": "pitch-reel",
+  "duration": 144,
+  "fps": 24,
+  "resolution": { "width": 1080, "height": 1920 },
+  "textLayout": "varied",
+  "decorationDensity": "minimal",
+
+  "script": "Stop trading your time for money. Build systems that pay you while you sleep. One asset. Infinite leverage.",
+
+  "palette": {
+    "bg_light": "#f2ede6",
+    "bg_dark": "#0a0a0a",
+    "accent": "#e02020",
+    "white": "#ffffff",
+    "tx_dark": "#1a1a1a",
+    "subtle": "#c0bcb6",
+    "blob_dark": "#3a3a3a"
+  },
+
+  "varietyNote": "PR-ITER4 RULE: Each scene uses a DIFFERENT layout, animation direction, and blob config. No two scenes look the same.",
+
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook-stop",
+      "type": "Dark-SingleWord",
+      "background": "DARK",
+      "frameRange": [0, 48],
+      "notes": "BREAK THE PATTERN: Start with DARK (not cream). Single massive word 'STOP' fills the frame, then smaller text fades in below. Layout: single-word. Animation: scale-in. Blobs: single massive right edge.",
+      "layout": "single-word",
+      "text": {
+        "heroWord": "STOP",
+        "heroSize": 280,
+        "subtext": "trading your time for money",
+        "subtextSize": 45,
+        "accentColor": "#e02020"
+      },
+      "ghost": {
+        "word": "TIME",
+        "size": 400,
+        "opacity": 0.12,
+        "color": "#ffffff",
+        "position": "bottom-right, partially off-screen"
+      },
+      "visual": {
+        "type": "organic-blobs",
+        "blobs": [
+          { "position": "right-edge", "size": 700, "offscreen": "55%", "color": "#3a3a3a" }
+        ]
+      },
+      "animations": {
+        "heroEntry": "scale-in from 4x to 1x, slam spring, f 0-8",
+        "subtextEntry": "fade-through (opacity only, no motion), f 12-20",
+        "blobIdle": "noise2D ±5px continuous",
+        "transition": "hard-cut at f 48"
+      },
+      "zLayers": {
+        "Z0": "Ghost 'TIME' 400px white opacity 0.12",
+        "Z1": "Vignette + red glow behind STOP",
+        "Z2": "Single massive blob right edge",
+        "Z3": "STOP (280px, red) + subtext (45px, white) — anchored",
+        "Z4": "Bokeh 3 red circles"
+      }
+    },
+
+    {
+      "id": 2,
+      "name": "cream-systems",
+      "type": "Light-DashedContainer",
+      "background": "LIGHT",
+      "frameRange": [48, 96],
+      "notes": "Layout: dashed-container. Text inside a dashed rectangle with cursor icon. Animation: left-slide (text slides from left). Blobs: reverse diagonal (top-left + bottom-right).",
+      "layout": "dashed-container",
+      "text": {
+        "containerWords": ["Build", "systems", "that", "pay you"],
+        "accentWord": "systems",
+        "accentColor": "#e02020",
+        "outsideText": "while you sleep",
+        "outsideSize": 50
+      },
+      "ghost": {
+        "word": "BUILD",
+        "size": 350,
+        "opacity": 0.04,
+        "color": "#1a1a1a",
+        "position": "top-left, partially off-screen"
+      },
+      "visual": {
+        "type": "organic-blobs",
+        "blobs": [
+          { "position": "top-left", "size": 480, "offscreen": "40%", "color": "#000000" },
+          { "position": "bottom-right", "size": 520, "offscreen": "45%", "color": "#000000" }
+        ]
+      },
+      "animations": {
+        "containerEntry": "dashed rectangle draws in (stroke-dashoffset animation), f 2-10",
+        "textEntry": "left-slide stagger, each word slides from x=-100 to x=0, stagger 3f, f 4-16",
+        "accentSlam": "color-reveal ghost-pink→red, f 10-18",
+        "cursorIcon": "appears at bottom-right of container, f 16",
+        "outsideText": "fade-through below container, f 20-26",
+        "blobIdle": "noise2D ±5px continuous",
+        "transition": "hard-cut at f 96"
+      },
+      "zLayers": {
+        "Z0": "Ghost 'BUILD' 350px opacity 0.04",
+        "Z1": "Grain + dots subtle",
+        "Z2": "2 blobs reverse diagonal",
+        "Z3": "Dashed container + text + cursor icon — anchored",
+        "Z4": "Bokeh 4 cream circles"
+      }
+    },
+
+    {
+      "id": 3,
+      "name": "cream-leverage",
+      "type": "Light-SplitTwo",
+      "background": "LIGHT",
+      "frameRange": [96, 144],
+      "notes": "Layout: split-two. Small setup text top-center, massive accent word bottom-center. Animation: reveal-cascade (words at different positions). Blobs: three small scattered.",
+      "layout": "split-two",
+      "text": {
+        "topLine": { "words": ["One asset."], "size": 55, "weight": 400, "color": "#888888", "y": 500 },
+        "bottomLine": { "word": "Infinite", "size": 160, "weight": 900, "color": "#1a1a1a", "y": 850 },
+        "accentLine": { "word": "LEVERAGE", "size": 180, "weight": 900, "color": "#e02020", "y": 1020 }
+      },
+      "ghost": {
+        "word": "∞",
+        "size": 500,
+        "opacity": 0.04,
+        "color": "#1a1a1a",
+        "position": "center, partially off-screen"
+      },
+      "visual": {
+        "type": "organic-blobs",
+        "blobs": [
+          { "position": "top-right", "size": 280, "offscreen": "50%", "color": "#000000" },
+          { "position": "bottom-left", "size": 320, "offscreen": "55%", "color": "#1a1a1a" },
+          { "position": "bottom-right", "size": 250, "offscreen": "60%", "color": "#000000" }
+        ]
+      },
+      "animations": {
+        "topFade": "fade-through, f 2-8",
+        "bottomSlam": "scale-in 2x→1x slam spring, f 8-14",
+        "accentReveal": "split-reveal (text splits from center outward) + color-reveal, f 14-22",
+        "blobIdle": "noise2D ±5px continuous",
+        "zoomHold": "slow zoom 1→1.04 over full scene for energy",
+        "transition": "end (final scene)"
+      },
+      "zLayers": {
+        "Z0": "Ghost '∞' 500px opacity 0.04",
+        "Z1": "Grain + dots",
+        "Z2": "3 small blobs scattered",
+        "Z3": "Split-two text layout — anchored",
+        "Z4": "Bokeh 5 cream circles"
+      }
+    }
+  ],
+
+  "thread": {
+    "element": "leverage-meter",
+    "description": "Small bar that grows from 10% (S1) to 50% (S2) to 100% (S3) — visual representation of leverage building",
+    "position": "bottom-left corner, 60px from edges"
+  },
+
+  "timing": {
+    "totalFrames": 144,
+    "totalSeconds": 6,
+    "scenes": [
+      { "scene": 1, "frameIn": 0,  "frameOut": 48,  "durationFrames": 48 },
+      { "scene": 2, "frameIn": 48, "frameOut": 96,  "durationFrames": 48 },
+      { "scene": 3, "frameIn": 96, "frameOut": 144, "durationFrames": 48 }
+    ]
+  }
+}

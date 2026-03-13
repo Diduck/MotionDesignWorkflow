@@ -1,0 +1,164 @@
+{
+  "id": "Iter1Hustle",
+  "title": "3 Money Habits",
+  "design": "golden-hustle",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 192,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Thinker",
+      "start": 0,
+      "end": 48,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "elements": [
+        {
+          "type": "silhouette",
+          "description": "Flat-vector businessman silhouette in thinker pose, black fill, yellow neon edge (#FFE44D) 4px stroke on suit contours, sitting on golden pedestal",
+          "position": { "x": 540, "y": 300 },
+          "size": { "w": 600, "h": 1100 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "STOP LOSING",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 130 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1400 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 6 }
+        },
+        {
+          "type": "svg",
+          "description": "Red jagged downward chart line, stroke #D43030, 6px",
+          "animation": { "technique": "PathFollower", "spring": "heavy", "duration": 36 },
+          "zLayer": 1
+        }
+      ],
+      "camera": { "type": "static", "zoom": { "from": 1.0, "to": 1.05, "duration": 48 } }
+    },
+    {
+      "id": "S2",
+      "label": "Numbered Cards",
+      "start": 44,
+      "end": 96,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "elements": [
+        {
+          "type": "numbered-cards",
+          "count": 3,
+          "description": "3 numbered square cards 270x270, yellow neon border 6px, glow pulse, zigzag layout",
+          "animation": { "technique": "StaggerGrid", "spring": "snappy", "stagger": 3 }
+        },
+        {
+          "type": "illustration",
+          "description": "Semi-transparent hourglass behind cards, gold/dark palette",
+          "aiPrompt": "flat vector illustration, hourglass with golden sand, black and gold monochrome palette, golden neon edge highlight, dark olive background, minimalist geometric style, transparent background",
+          "position": { "x": 540, "y": 960 },
+          "size": { "w": 400, "h": 600 },
+          "zLayer": 1
+        },
+        {
+          "type": "text",
+          "content": "MONEY HABITS",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 120 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1450 },
+          "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 12 }
+        }
+      ],
+      "camera": { "type": "static" }
+    },
+    {
+      "id": "S3",
+      "label": "Habit 1 - Character Scene",
+      "start": 92,
+      "end": 148,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "transition": { "type": "blob-wipe", "duration": 12, "color": "#4A3D10" },
+      "elements": [
+        {
+          "type": "silhouette",
+          "description": "Standing businessman with money flying around, neon gold edge glow, full body",
+          "position": { "x": 540, "y": 250 },
+          "size": { "w": 500, "h": 1100 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "PAY YOURSELF",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 130 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1400 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 8 }
+        },
+        {
+          "type": "text",
+          "content": "FIRST",
+          "style": "accent-explode",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 160 },
+          "color": "#FFFFFF",
+          "position": { "x": 540, "y": 1550 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 14 }
+        },
+        {
+          "type": "svg",
+          "description": "Neon spiral orbiting character's hand, #FFE44D stroke 3px, drop-shadow glow",
+          "animation": { "technique": "OrbitMotion", "speed": 3 },
+          "zLayer": 3
+        }
+      ],
+      "camera": { "type": "slow-zoom", "from": 1.0, "to": 1.15, "duration": 56 }
+    },
+    {
+      "id": "S4",
+      "label": "Habit 2 - Metaphor",
+      "start": 144,
+      "end": 192,
+      "bg": "linear-gradient(180deg, #E8C832 0%, #1A1500 100%)",
+      "transition": { "type": "blob-wipe", "duration": 12, "color": "#4A3D10" },
+      "elements": [
+        {
+          "type": "illustration",
+          "description": "Power drill illustration pushing through resistance, gold/black",
+          "aiPrompt": "flat vector illustration, power drill tool, black and gold monochrome palette, golden neon edge highlight on outlines, dark olive background, minimalist geometric style, transparent background, bold silhouette",
+          "position": { "x": 540, "y": 500 },
+          "size": { "w": 450, "h": 450 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "STAY CONSISTENT",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 120 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1400 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 10 }
+        },
+        {
+          "type": "smoke-wisps",
+          "description": "3-5 sinusoidal white strands rising from drill",
+          "zLayer": 3
+        }
+      ],
+      "camera": { "type": "static" }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "counter",
+      "description": "Habit number counter 1/3, 2/3, 3/3 evolving across scenes",
+      "position": { "x": 920, "y": 120 },
+      "zLayer": 15
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.55 },
+    "edgeBlur": { "intensity": 35, "color": "rgba(10,8,0,0.6)" }
+  }
+}

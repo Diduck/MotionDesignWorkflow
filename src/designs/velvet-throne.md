@@ -33,8 +33,10 @@ A monochromatic purple looping narrative with flat-vector silhouette illustratio
 - **Color:** `#ffffff`
 - **Letter-spacing:** `-0.5px`
 - **Line-height:** `1.15–1.2`
-- **Position:** Top quarter of viewport, left-aligned, `~8% left margin` (≈86px)
+- **Position:** **TOP QUARTER of viewport** (y ≈ 250–400px at 1080w), left-aligned, `left: 86px` (≈8% margin). **⚠ OVERRIDE BIBLE lower-third** — this template's text is ABOVE the illustration, not below.
 - **Case:** Sentence case
+
+**Why top-quarter:** The Pinterest reference clearly shows captions in the upper 25% of the frame. The illustrations are center-to-lower positioned. Text ABOVE illustration creates a reading hierarchy where the eye sees the statement first, then the visual reinforcement below. This is the defining editorial choice of velvet-throne.
 
 **Why Inter:** Geometric sans-serif with tight optical metrics at bold weights. The negative letter-spacing tightens the wordmark-like captions against the dark background, creating editorial authority. Matches the visual language of Notion, Linear, and Ramp brand videos.
 
@@ -257,3 +259,99 @@ Z6  Grain overlay
 - The zoom-pan transition can be wrapped in a reusable `useZoomPanTransition(frame, exitStart, { scaleTo: 2.5, panX: -400 })` hook for DRY implementation across scenes
 - All SVG illustrations should be imported as React components or rendered via `<Img>` with pre-generated PNGs on transparent backgrounds
 - For the looping structure, use Remotion's `loop()` utility or manually offset `useCurrentFrame()` with modulo on `cycleFrames = 264`
+
+### ⚠ SVG Illustration Sizing (VT-ITER1 lesson)
+
+The Pinterest reference illustrations are LARGE — covering 55-65% of the viewport height.
+
+**Mandatory sizing:**
+- Main figure SVG: `height: 960-1100px` (50-57% of 1920). The `viewBox` should be spacious (e.g., `0 0 600 800`)
+- Figure + pedestal/support: `height: 1100-1200px` (57-63% of 1920)
+- Position: center of viewport (`top: 350-500px`), not pushed up to y=200
+- The figure must visually dominate the scene — the text caption is a small supporting element
+
+**SVG Volume Requirements:**
+- Every object (throne, desk, lightbulb) needs **3 shade layers** minimum: dark face, base face, light face
+- Pedestal steps must be in **isometric 3D** (trapezoidal risers, not flat bars)
+- Use `linearGradient` on surfaces for lighting direction
+- Edge highlight strokes (1.5px, `highlight` color) on light-catching edges only
+
+### ⚠ Text Position (VT-ITER1 lesson)
+
+Caption text goes in **TOP QUARTER** (y ≈ 250-400px), NOT lower-third.
+- `left: 86px` (8% margin)
+- `fontSize: 45-57px`
+- Single line or short phrase only
+- Text appears ABOVE the illustration, creating statement→visual reading flow
+
+### ⚠ Composition Variety (VT-ITER3 lesson)
+
+The template describes a STYLE, not a fixed layout. Each new video MUST vary its compositions.
+Do NOT always put "centered figure + text above" in every scene. Mix from this pool:
+
+| Composition | When to use | Example |
+|---|---|---|
+| **Centré monumental** | Opening power scene | Figure on throne, centered, stairs below |
+| **Figure + objet derrière** | Conceptual/struggle scene | Thinker on lightbulb, clock behind worker |
+| **Tiers gauche/droit** | Action scenes | Worker at desk (left 30%), clock fills right |
+| **Interaction objet** | Emotional weight | Figure sitting ON a fallen object |
+| **Vue plongeante** | Dominance/oppression | Figure seen from slight top-down, platform visible |
+
+**Rule:** 3 scenes = 3 DIFFERENT compositions. Never repeat the same layout.
+
+### ⚠ SVG Path Complexity (VT-ITER3 lesson)
+
+Our SVG figures look like stick-figures. The reference shows volumetric silhouettes with real proportions.
+
+**Minimum requirements per body part:**
+- **Torso**: Use cubic Bézier curves (`C`) for shoulder curve, waist taper, hip flare. Min 200 chars in `d`.
+- **Legs**: Thigh taper → knee bend → calf curve → ankle narrow. Not rectangles. Min 150 chars per leg.
+- **Arms**: Shoulder cap → bicep curve → elbow → forearm taper. Min 120 chars per arm.
+- **Head**: Proper oval with jaw definition, not a circle. Include neck.
+
+### ⚠ Contextual Props (VT-ITER3 lesson)
+
+Every scene needs a MAJOR supporting object that the figure interacts with spatially:
+- Object covers min 40% viewport height (768px)
+- Object is thematically linked to the scene's message
+- Figure sits ON, stands BEFORE, or is DWARFED BY the object
+- Never a figure floating alone on gradient background
+
+### ⚠ Ground Plane (VT-ITER4 lesson)
+
+Every scene MUST have visual grounding — the reference always has a floor or shadow:
+- S1: stair treads provide the ground
+- S2: lightbulb rests on a surface
+- S3: desk and chair create the ground plane
+
+Use floor shadow ellipses, platform edges, or horizon lines. Bottom 20% must NOT be empty gradient.
+
+### ⚠ Text Reveal (VT-ITER4 lesson)
+
+For velvet-throne captions (short, 3-6 words):
+- Use `charGap: 0` (instant reveal) or simple opacity fade
+- DO NOT use `charGap: 1+` which makes text unreadable during animation
+- The reference shows text appearing clean and complete, not scrambled
+
+### ⚠ Figure Limb Thickness (VT-ITER4 lesson)
+
+The reference silhouettes have THICK, recognizable body proportions:
+- Torso width at shoulders: ≥ 100px (not 60px stick)
+- Arms: ≥ 30px wide at bicep
+- Legs: ≥ 35px wide at thigh
+- Head: rx ≥ 35px (not tiny circles)
+
+### ⚠ Silhouette Backlight (VT-ITER5 lesson)
+
+The #0d0d1a silhouette on #0d0520 background is INVISIBLE without a backlight glow.
+The Pinterest reference solves this with a bright radial gradient BEHIND each figure.
+
+**For every scene:**
+- Add a `radialGradient` ellipse centered on the figure, color `#4a1a6b`, radius 150% of figure
+- This glow sits BEHIND the figure (Z0.5) creating a clear dark-on-light contrast
+- Opacity 0.6-0.8 — the figure must pop
+
+**Also: layer 3 gradients for depth:**
+1. Base ambient glow (entire scene, centered at 50% 55%)
+2. Figure-centered backlight (tighter, brighter)
+3. Bottom darkening gradient (grounds the composition)

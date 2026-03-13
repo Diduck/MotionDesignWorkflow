@@ -1,0 +1,167 @@
+{
+  "id": "IterAB1Cyber",
+  "title": "Cyber Shield Agency",
+  "design": "agency-bold",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Shield Intro",
+      "start": 0,
+      "end": 48,
+      "bg": "#0d1117",
+      "elements": [
+        {
+          "type": "illustration",
+          "description": "3D rendered shield icon with lock symbol, glossy blue and white, neon edge glow",
+          "aiPrompt": "3D rendered cybersecurity shield icon with padlock in center, glossy blue metallic material (#3a7bd5), white lock detail, emoji-style proportions, isolated transparent background, clean studio lighting, 512x512, PNG",
+          "position": { "x": 540, "y": 550 },
+          "size": { "w": 420, "h": 480 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "WE PROTECT",
+          "style": "headline-slam",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#ffffff",
+          "position": { "x": 540, "y": 1350 },
+          "animation": { "technique": "KineticLine", "spring": "slam", "delay": 4 }
+        },
+        {
+          "type": "text",
+          "content": "YOUR DATA",
+          "style": "accent",
+          "font": { "family": "Oswald", "weight": 700, "size": 120 },
+          "color": "#f5d616",
+          "position": { "x": 540, "y": 1480 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 10 }
+        },
+        {
+          "type": "svg",
+          "description": "Blueprint grid overlay, thin white lines at 40px intervals, opacity 0.08",
+          "zLayer": 1
+        },
+        {
+          "type": "svg",
+          "description": "Dot-matrix carbon fiber texture, subtle perforated grid",
+          "zLayer": 1
+        }
+      ],
+      "camera": { "type": "zoom-out-reveal", "from": 1.15, "to": 1.0 }
+    },
+    {
+      "id": "S2",
+      "label": "Secure Business",
+      "start": 44,
+      "end": 96,
+      "bg": "linear-gradient(180deg, #3a7bd5, #8ec5fc)",
+      "transition": { "type": "zoom-to-icon", "duration": 10, "target": "shield" },
+      "elements": [
+        {
+          "type": "illustration",
+          "description": "3D rendered server rack with green status LEDs, glossy plastic material",
+          "aiPrompt": "3D rendered server rack icon with green LED lights, glossy dark grey metallic material, two server units stacked, emoji-style cartoon proportions, isolated transparent background, clean studio lighting, 512x512, PNG",
+          "position": { "x": 540, "y": 500 },
+          "size": { "w": 400, "h": 500 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "SECURE YOUR",
+          "style": "headline-slam",
+          "font": { "family": "Oswald", "weight": 700, "size": 100 },
+          "color": "#ffffff",
+          "position": { "x": 540, "y": 1350 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 6 }
+        },
+        {
+          "type": "text",
+          "content": "BUSINESS",
+          "style": "accent",
+          "font": { "family": "Oswald", "weight": 700, "size": 130 },
+          "color": "#f5d616",
+          "position": { "x": 540, "y": 1500 },
+          "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 12 }
+        },
+        {
+          "type": "service-labels",
+          "labels": ["FIREWALL", "ENCRYPTION", "MONITORING"],
+          "style": "white-banner",
+          "position": { "x": 540, "y": 1050 },
+          "animation": { "technique": "MaskExpand", "spring": "snappy", "stagger": 4 }
+        }
+      ],
+      "camera": { "type": "static" }
+    },
+    {
+      "id": "S3",
+      "label": "Shield Future - CTA",
+      "start": 92,
+      "end": 144,
+      "bg": "linear-gradient(135deg, #b5d6c8, #e8c9b8)",
+      "transition": { "type": "diagonal-stripe-wipe", "duration": 7, "color": "#000000" },
+      "elements": [
+        {
+          "type": "illustration",
+          "description": "3D rendered globe with digital network lines, holographic blue glow",
+          "aiPrompt": "3D rendered Earth globe icon with glowing blue digital network lines connecting cities, holographic style, glossy transparent material, emoji-style proportions, isolated transparent background, clean studio lighting, 512x512, PNG",
+          "position": { "x": 540, "y": 500 },
+          "size": { "w": 450, "h": 450 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "SHIELD YOUR",
+          "style": "headline-slam",
+          "font": { "family": "Oswald", "weight": 700, "size": 100 },
+          "color": "#1a3a8a",
+          "position": { "x": 540, "y": 1350 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 8 }
+        },
+        {
+          "type": "text",
+          "content": "FUTURE",
+          "style": "accent-3d",
+          "font": { "family": "Oswald", "weight": 700, "size": 140 },
+          "color": "#f5d616",
+          "position": { "x": 540, "y": 1500 },
+          "animation": { "technique": "scale-explode", "spring": "slam", "delay": 14 }
+        },
+        {
+          "type": "counter",
+          "value": "99.9",
+          "suffix": "%",
+          "label": "UPTIME",
+          "position": { "x": 540, "y": 1050 },
+          "animation": { "technique": "CounterRoll", "duration": 24 }
+        }
+      ],
+      "camera": { "type": "slow-zoom", "from": 1.0, "to": 1.08 }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "watermark",
+      "description": "Gold square 64x64 with 'CS' monogram in navy, fixed top-right",
+      "position": { "x": 968, "y": 48 },
+      "zLayer": 15
+    },
+    {
+      "type": "shield-thread",
+      "description": "Small shield icon that persists across scenes, grows from 80px to 160px",
+      "position": { "x": 920, "y": 180 },
+      "zLayer": 10
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.5 },
+    "edgeBlur": { "intensity": 35 },
+    "dots": { "on": "dark-scenes" },
+    "ghost": { "on": "all" }
+  }
+}

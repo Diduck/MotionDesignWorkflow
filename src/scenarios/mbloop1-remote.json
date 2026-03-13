@@ -1,0 +1,291 @@
+{
+  "id": "MBLoop1Remote",
+  "title": "Why Remote Work Fails",
+  "design": "mono-blob",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Sounds Perfect",
+      "start": 0,
+      "end": 36,
+      "bg": "#f2f2f2",
+      "elements": [
+        {
+          "type": "blob",
+          "description": "Organic blob shape, #0a0a0a, filter blur(20px), positioned top-right corner, partially off-screen. Thread element: 280px diameter, will grow across scenes.",
+          "position": { "x": 850, "y": 150 },
+          "size": { "w": 280, "h": 280 },
+          "zLayer": 4
+        },
+        {
+          "type": "blob",
+          "description": "Secondary blob, #0a0a0a, filter blur(18px), bottom-left, partially off-screen",
+          "position": { "x": -60, "y": 1600 },
+          "size": { "w": 220, "h": 220 },
+          "zLayer": 0
+        },
+        {
+          "type": "bezier-curve",
+          "description": "Thick 14px black curved stroke spanning full width, decorative ground line",
+          "zLayer": 1,
+          "animation": { "technique": "CurvePathDraw", "spring": "heavy", "duration": 20 }
+        },
+        {
+          "type": "dot-grid",
+          "description": "Circular dot grid, #c8c8c8, 3px dots, 12px spacing, 350px diameter, behind text",
+          "position": { "x": 540, "y": 900 },
+          "zLayer": 1,
+          "animation": { "technique": "GridFadeIn", "spring": "gentle", "duration": 18 }
+        },
+        {
+          "type": "text",
+          "content": "Remote",
+          "style": "keyword",
+          "font": { "family": "Outfit", "weight": 800, "size": 88 },
+          "color": "#1a1a1a",
+          "position": { "x": 540, "y": 750 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 6, "from": "scale" }
+        },
+        {
+          "type": "text",
+          "content": "work sounds",
+          "style": "secondary",
+          "font": { "family": "Outfit", "weight": 300, "size": 48 },
+          "color": "#888888",
+          "position": { "x": 540, "y": 860 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 10, "from": "bottom" }
+        },
+        {
+          "type": "text",
+          "content": "PERFECT",
+          "style": "accent-keyword",
+          "font": { "family": "Outfit", "weight": 800, "size": 96 },
+          "color": "#1a1a1a",
+          "position": { "x": 540, "y": 960 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 14, "pulse": true }
+        }
+      ],
+      "camera": { "type": "zoom-out-reveal", "openScale": 1.12, "openBlur": 8, "openTranslateX": 40 }
+    },
+    {
+      "id": "S2",
+      "label": "Problem - Isolation Kills",
+      "start": 32,
+      "end": 72,
+      "bg": "#f2f2f2",
+      "elements": [
+        {
+          "type": "blob",
+          "description": "Thread blob GROWS to 450px, fragment separates (120px) — causality. Blur 22px.",
+          "position": { "x": 700, "y": 300 },
+          "size": { "w": 450, "h": 450 },
+          "zLayer": 4
+        },
+        {
+          "type": "blob",
+          "description": "Fragment blob broken from thread blob, 120px, drifts left",
+          "position": { "x": 350, "y": 200 },
+          "size": { "w": 120, "h": 120 },
+          "zLayer": 4
+        },
+        {
+          "type": "fine-line-grid",
+          "description": "Faint orthogonal grid, #e0e0e0, 20px spacing, 600x800px zone",
+          "position": { "x": 540, "y": 900 },
+          "zLayer": 0,
+          "animation": { "technique": "GridFadeIn", "spring": "gentle", "duration": 18 }
+        },
+        {
+          "type": "dashed-box",
+          "description": "Dashed border rectangle 8px dash, 6px gap, 2px stroke #1a1a1a, contains 'kills collaboration' text. Cursor arrow bottom-right.",
+          "position": { "x": 540, "y": 1100 },
+          "size": { "w": 600, "h": 200 },
+          "zLayer": 2,
+          "animation": { "technique": "DashedBoxTypeIn", "spring": "elastic", "delay": 18 }
+        },
+        {
+          "type": "text",
+          "content": "But",
+          "style": "secondary",
+          "font": { "family": "Outfit", "weight": 400, "size": 42 },
+          "color": "#888888",
+          "position": { "x": 540, "y": 700 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 4 }
+        },
+        {
+          "type": "text",
+          "content": "ISOLATION",
+          "style": "accent-keyword",
+          "font": { "family": "Outfit", "weight": 800, "size": 92 },
+          "color": "#1a1a1a",
+          "position": { "x": 540, "y": 820 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 10, "from": "bottom" }
+        },
+        {
+          "type": "text",
+          "content": "kills collaboration",
+          "style": "body-inside-box",
+          "font": { "family": "Outfit", "weight": 300, "size": 40 },
+          "color": "#888888",
+          "position": { "x": 540, "y": 1100 },
+          "animation": { "technique": "Typewriter", "delay": 22, "speed": 1.5 }
+        }
+      ],
+      "camera": { "type": "swing-in", "openScale": 1.10, "openBlur": 6, "openTranslateX": -35 }
+    },
+    {
+      "id": "S3",
+      "label": "Visual - Alone at Desk",
+      "start": 68,
+      "end": 108,
+      "bg": "#f2f2f2",
+      "elements": [
+        {
+          "type": "blob",
+          "description": "Thread blob EXPANDS to 600px CAGE shape around figure. Z0 backdrop, creates confinement feel. Blur 25px.",
+          "position": { "x": 540, "y": 600 },
+          "size": { "w": 600, "h": 600 },
+          "zLayer": 0
+        },
+        {
+          "type": "svg-illustration",
+          "description": "Flat monochrome black vector silhouette: person sitting at desk with laptop, slouched posture, alone. Pure #0a0a0a fill. Desk = rectangle, laptop = trapezoid, chair = simple arc. Person has minimal detail — faceless, slightly elongated proportions.",
+          "position": { "x": 540, "y": 500 },
+          "size": { "w": 500, "h": 600 },
+          "zLayer": 2,
+          "animation": { "technique": "FigureStaggerEntry", "spring": "snappy", "stagger": 4 }
+        },
+        {
+          "type": "bezier-curve",
+          "description": "Thick 14px black curved stroke as 'ground' line, figure sits on it",
+          "zLayer": 1,
+          "animation": { "technique": "CurvePathDraw", "spring": "heavy", "duration": 20 }
+        },
+        {
+          "type": "dot-grid",
+          "description": "Circular dot grid behind figure, 400px diameter",
+          "position": { "x": 540, "y": 550 },
+          "zLayer": 1
+        },
+        {
+          "type": "text",
+          "content": "without Structure",
+          "style": "mixed",
+          "font": { "family": "Outfit", "weight": 300, "size": 44 },
+          "color": "#888888",
+          "position": { "x": 540, "y": 1350 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 20, "keywordWeight": 800, "keywordColor": "#1a1a1a" }
+        },
+        {
+          "type": "text",
+          "content": "productivity Drops",
+          "style": "mixed-accent",
+          "font": { "family": "Outfit", "weight": 800, "size": 72 },
+          "color": "#1a1a1a",
+          "position": { "x": 540, "y": 1460 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 26 }
+        }
+      ],
+      "camera": { "type": "drop-in", "openScale": 1.08, "openBlur": 5, "openTranslateY": 30 }
+    },
+    {
+      "id": "S4",
+      "label": "Conclusion - Not Everyone Thrives Alone",
+      "start": 104,
+      "end": 144,
+      "bg": "#f2f2f2",
+      "elements": [
+        {
+          "type": "blob",
+          "description": "Thread blob RECEDES to 350px, moves to bottom-right corner. Mortality/retreat of isolation. Blur 20px.",
+          "position": { "x": 900, "y": 1500 },
+          "size": { "w": 350, "h": 350 },
+          "zLayer": 4
+        },
+        {
+          "type": "blob",
+          "description": "Small accent blob, top-left, 180px, blur 15px",
+          "position": { "x": -40, "y": 200 },
+          "size": { "w": 180, "h": 180 },
+          "zLayer": 0
+        },
+        {
+          "type": "dot-grid",
+          "description": "Circular dot grid expanding from center, 400px",
+          "position": { "x": 540, "y": 800 },
+          "zLayer": 1,
+          "animation": { "technique": "GridFadeIn", "spring": "gentle", "duration": 18 }
+        },
+        {
+          "type": "bezier-curve",
+          "description": "Thick curved stroke sweeping bottom-left to top-right",
+          "zLayer": 1,
+          "animation": { "technique": "CurvePathDraw", "spring": "heavy", "duration": 24 }
+        },
+        {
+          "type": "dashed-box",
+          "description": "Dashed border rectangle wrapping ALONE keyword, cursor arrow bottom-right, follow-through after word lands",
+          "position": { "x": 540, "y": 1400 },
+          "size": { "w": 420, "h": 160 },
+          "zLayer": 2,
+          "animation": { "technique": "DashedBoxTypeIn", "spring": "elastic", "delay": 20 }
+        },
+        {
+          "type": "text",
+          "content": "Not everyone",
+          "style": "secondary",
+          "font": { "family": "Outfit", "weight": 300, "size": 48 },
+          "color": "#888888",
+          "position": { "x": 540, "y": 1200 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 6, "from": "scale" }
+        },
+        {
+          "type": "text",
+          "content": "thrives",
+          "style": "keyword",
+          "font": { "family": "Outfit", "weight": 800, "size": 72 },
+          "color": "#1a1a1a",
+          "position": { "x": 540, "y": 1300 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 10 }
+        },
+        {
+          "type": "text",
+          "content": "ALONE",
+          "style": "accent-explode",
+          "font": { "family": "Outfit", "weight": 800, "size": 96 },
+          "color": "#1a1a1a",
+          "position": { "x": 540, "y": 1420 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 16, "screenShake": true }
+        }
+      ],
+      "camera": { "type": "static-with-drift", "openScale": 1.10, "openBlur": 6, "openTranslateX": 30 }
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "evolving-blob",
+      "description": "Main thread blob that transforms across scenes: S1=280px comfort bubble → S2=450px growing+fragmenting → S3=600px cage enclosing figure → S4=350px retreating. S-tier spatial transformation.",
+      "evolution": [
+        { "scene": "S1", "size": 280, "position": "top-right", "state": "comfort-bubble" },
+        { "scene": "S2", "size": 450, "position": "encroaching-center", "state": "growing-fragmenting" },
+        { "scene": "S3", "size": 600, "position": "backdrop-cage", "state": "enclosing" },
+        { "scene": "S4", "size": 350, "position": "bottom-right-retreat", "state": "receding" }
+      ],
+      "zLayer": "variable"
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.03 },
+    "vignette": { "intensity": 0.15 },
+    "edgeBlur": { "intensity": 20, "color": "rgba(0,0,0,0.3)" },
+    "ghost": { "text": "REMOTE", "opacity": 0.04, "color": "rgba(26,26,26,0.04)" },
+    "dots": { "color": "#c8c8c8", "count": 12 },
+    "bokeh": { "color": "#888888", "count": 5 },
+    "lightLeak": { "color": "#e0e0e0" },
+    "scanLineFlash": { "interval": 72 }
+  }
+}

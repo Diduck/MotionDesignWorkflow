@@ -1,0 +1,12 @@
+{
+  "id": "IterHT4Music",
+  "design": "halftone-editorial",
+  "duration": 144,
+  "fps": 24,
+  "script": "Music rewires your brain. Every note shapes thought. Rhythm builds emotion. Sound is power.",
+  "improvements_applied": [
+    "iter1: 10+ elements, aggressive sizing, corner decorations, EdgeBlur light-aware",
+    "iter2: ChromaticAberration 2.5, type bleed, layered shadows, dark scene density, narrative drift",
+    "iter3: type-wall lineHeight 0.85, scatter micro-labels, halftone r=3 op=0.5, photo-type overlap, dead-space audit"
+  ]
+}

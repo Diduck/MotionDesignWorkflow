@@ -1,0 +1,31 @@
+{
+  "id": "VtIter3Sleep",
+  "template": "velvet-throne",
+  "fps": 24,
+  "totalFrames": 144,
+  "duration": 6.0,
+  "script": "You sleep 5 hours. Your body keeps score. The bill always comes due.",
+  "scenes": [
+    {
+      "id": "S1",
+      "startFrame": 0,
+      "endFrame": 48,
+      "caption": "You sleep 5 hours",
+      "captionPosition": "top-quarter-y300"
+    },
+    {
+      "id": "S2",
+      "startFrame": 44,
+      "endFrame": 96,
+      "caption": "Your body keeps score",
+      "captionPosition": "top-quarter-y300"
+    },
+    {
+      "id": "S3",
+      "startFrame": 92,
+      "endFrame": 144,
+      "caption": "The bill always comes due",
+      "captionPosition": "top-quarter-y280"
+    }
+  ]
+}

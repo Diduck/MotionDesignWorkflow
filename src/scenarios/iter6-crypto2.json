@@ -1,0 +1,76 @@
+{
+  "id": "Iter6Crypto2",
+  "template": "crypto-narrator",
+  "duration": 192,
+  "fps": 24,
+  "topic": "The Silent Whale — How one anonymous wallet controls 3% of all Ethereum",
+  "scenes": [
+    {
+      "id": "s1",
+      "label": "Mystery Opener",
+      "in": 0,
+      "out": 55,
+      "text": ["Someone", "is watching", "every move"],
+      "visualElements": [
+        { "id": "silhouette", "type": "style-ref", "style": "mystery-silhouette-with-glowing-eyes" },
+        { "id": "globe", "type": "style-ref", "style": "luminous-sphere" }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "Data Reveal",
+      "in": 50,
+      "out": 100,
+      "text": ["One wallet", "holds", "$4,200,000,000"],
+      "visualElements": [
+        { "id": "eth-coin", "type": "ai-image" },
+        { "id": "chart-card", "type": "component", "style": "data-chart-card" }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "The Whale",
+      "in": 95,
+      "out": 145,
+      "text": ["They call him", "THE WHALE"],
+      "visualElements": [
+        { "id": "whale-silhouette", "type": "ai-image" }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "Statement",
+      "in": 140,
+      "out": 175,
+      "text": ["Nobody", "knows", "who."],
+      "visualElements": []
+    },
+    {
+      "id": "s5",
+      "label": "Loop Recap",
+      "in": 170,
+      "out": 192,
+      "text": ["Follow for", "Part 2"],
+      "visualElements": [
+        { "id": "globe-recap", "type": "style-ref", "style": "luminous-sphere" }
+      ]
+    }
+  ],
+  "imageAssets": [
+    {
+      "id": "eth-coin",
+      "prompt": "3D rendered Ethereum coin, metallic silver and blue, glowing edges, dark background, crypto token, realistic metal texture, studio lighting, isolated, transparent background",
+      "filename": "iter6-eth-coin.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "whale-silhouette",
+      "prompt": "Dark mysterious whale silhouette underwater, deep ocean blue, bioluminescent glow along body edges, particles floating, cinematic lighting, dark moody atmosphere, digital art, 4k",
+      "filename": "iter6-whale.png",
+      "width": 768,
+      "height": 768,
+      "removeBackground": false
+    }
+  ]
+}

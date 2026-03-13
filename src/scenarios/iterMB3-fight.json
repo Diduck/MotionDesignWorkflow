@@ -1,0 +1,45 @@
+{
+  "id": "IterMB3Fight",
+  "title": "Fight or Flight",
+  "design": "minimal-brain",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "workflowImprovements": "MB2: SVG line grid, hero with wider mass, text-hero coupling, accent zone above hero, faster camera open",
+  "scenes": [
+    {
+      "id": "S1", "label": "Title — Our Response", "start": 0, "end": 36,
+      "elements": [
+        { "type": "ghost-watermark", "content": "react", "size": 140 },
+        { "type": "hero-3d-object", "description": "Small grey shield/fist on pin, monochrome", "state": "small-mono", "size": { "w": 120, "h": 120 } },
+        { "type": "pin-needle" },
+        { "type": "text", "content": "our response" },
+        { "type": "text", "content": "splits into two" },
+        { "type": "text-accent", "content": "paths" },
+        { "type": "zigzag-decor" }
+      ]
+    },
+    {
+      "id": "S2", "label": "Fight — Aggressive/Bold/Direct", "start": 32, "end": 92,
+      "elements": [
+        { "type": "hero-3d-object", "description": "Large coral fist/shield, right-center, 900px wide, cropping right edge. Wide aspect SVG with glow halo for mass.", "state": "large-color", "size": { "w": 900 } },
+        { "type": "svg-line-grid", "side": "left", "opacity": 0.2, "note": "SVG lines not CSS" },
+        { "type": "accent-highlight-zone", "description": "Dashed circle 250px ABOVE hero (z=8), accent fill", "zLayer": 8 },
+        { "type": "bullet-list", "items": ["Aggressive", "Bold", "Direct"], "position": "left, close to hero" },
+        { "type": "bottom-label", "content": "fight" }
+      ]
+    },
+    {
+      "id": "S3", "label": "Flight — Cautious/Evasive/Quick", "start": 88, "end": 144,
+      "elements": [
+        { "type": "hero-3d-object", "description": "Large coral fist/shield, left-center, 900px, cropping left edge", "state": "large-color", "size": { "w": 900 } },
+        { "type": "svg-line-grid", "side": "right", "opacity": 0.2 },
+        { "type": "accent-highlight-zone", "zLayer": 8 },
+        { "type": "bullet-list", "items": ["Cautious", "Evasive", "Quick"], "position": "right-bottom, close to hero" },
+        { "type": "bottom-label", "content": "flight" }
+      ]
+    }
+  ],
+  "effects": { "grain": { "opacity": 0.03 }, "vignette": { "intensity": 0.35 }, "edgeBlur": { "intensity": 25 } }
+}

@@ -1,0 +1,141 @@
+{
+  "id": "IterAB5Ecom",
+  "title": "E-Commerce Conversion Boost",
+  "design": "agency-bold",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Boost Your Sales",
+      "start": 0,
+      "end": 48,
+      "bg": "#0d1117",
+      "mode": "A",
+      "elements": [
+        {
+          "type": "svg-icon",
+          "description": "Shopping cart SVG hero (350px) with accent stroke, upward arrow path animation",
+          "position": { "x": 365, "y": 280 },
+          "size": { "w": 350, "h": 350 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "BOOST",
+          "style": "hero-headline",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#ffffff",
+          "position": { "x": 180, "y": 1300 },
+          "animation": { "technique": "SplitReveal", "spring": "slam", "delay": 4 }
+        },
+        {
+          "type": "text",
+          "content": "YOUR SALES",
+          "style": "accent-headline",
+          "font": { "family": "Oswald", "weight": 700, "size": 130 },
+          "color": "#f5d616",
+          "position": { "x": 180, "y": 1440 },
+          "animation": { "technique": "ChromaticAberration+scale-explode", "spring": "slam", "delay": 10 }
+        },
+        {
+          "type": "underline-accent",
+          "width": 400,
+          "position": { "x": 180, "y": 1590 },
+          "delay": 14
+        },
+        {
+          "type": "tag",
+          "content": "E-COMMERCE SOLUTIONS",
+          "position": { "x": 180, "y": 1640 },
+          "delay": 16
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Data - Conversion Engine",
+      "start": 44,
+      "end": 96,
+      "bg": "#0d1117",
+      "mode": "A",
+      "elements": [
+        {
+          "type": "svg-chart",
+          "description": "Funnel/conversion chart — large SVG (50%+ height), 4 stages with decreasing widths, labels on each stage (VISITORS, LEADS, TRIALS, CUSTOMERS)",
+          "position": { "x": 108, "y": 120 },
+          "size": { "w": 864, "h": 960 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "CONVERSION",
+          "style": "hero-headline",
+          "font": { "family": "Oswald", "weight": 700, "size": 100 },
+          "color": "#ffffff",
+          "position": { "x": 180, "y": 1320 },
+          "animation": { "technique": "CharStagger", "spring": "snappy", "delay": 6 }
+        },
+        {
+          "type": "text",
+          "content": "ENGINE",
+          "style": "accent-headline",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#f5d616",
+          "position": { "x": 180, "y": 1440 },
+          "animation": { "technique": "SplitReveal", "spring": "elastic", "delay": 12 }
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "CTA - Shop Smarter",
+      "start": 92,
+      "end": 144,
+      "bg": "linear-gradient(180deg, #1a3a8a, #3a7bd5)",
+      "mode": "B",
+      "elements": [
+        {
+          "type": "svg-icon",
+          "description": "Shopping bag icon (120px) inline left of SHOP text",
+          "position": { "x": 180, "y": 750 },
+          "size": { "w": 120, "h": 120 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "SHOP",
+          "style": "hero-headline",
+          "font": { "family": "Oswald", "weight": 700, "size": 110 },
+          "color": "#ffffff",
+          "position": { "x": 320, "y": 770 },
+          "animation": { "technique": "SplitReveal", "spring": "slam", "delay": 8 }
+        },
+        {
+          "type": "text-in-pill",
+          "content": "SMARTER",
+          "font": { "family": "Oswald", "weight": 700, "size": 130 },
+          "color": "#f5d616",
+          "containerStyle": "pill (borderRadius 999px)",
+          "position": { "x": 320, "y": 910 },
+          "animation": { "technique": "RoundedContainer+scale-explode", "delay": 12 }
+        },
+        {
+          "type": "counter",
+          "value": "98%",
+          "label": "SATISFACTION",
+          "font": { "family": "Oswald", "weight": 900, "size": 96 },
+          "position": { "x": 440, "y": 1150 },
+          "animation": { "technique": "CounterRoll", "delay": 16, "duration": 24 }
+        },
+        {
+          "type": "decorative",
+          "description": "Dots and lines in lower zone y=1200-1800",
+          "zLayer": 1
+        }
+      ]
+    }
+  ]
+}

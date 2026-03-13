@@ -1,0 +1,108 @@
+{
+  "id": "IterLI1Fear",
+  "design": "leather-iris",
+  "script": "The fear of failure keeps you small",
+  "duration_frames": 144,
+  "fps": 24,
+  "duration_seconds": 6,
+  "thread_element": {
+    "type": "EyeIcon",
+    "description": "Red eye icon persists across scenes — starts as a thin slit in S1, opens partially in S2, fully open in S3",
+    "z_index": 15
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "label": "dark-fear-hook",
+      "frames": [0, 48],
+      "duration_s": 2,
+      "polarity": "DARK",
+      "background": "Black leather texture + heavy vignette + narrow center spotlight",
+      "camera": {
+        "enter": "zoom-out reveal (1.15→1) + blur 8→0",
+        "during": "micro-wander noise2D ±10px",
+        "exit": "accelerate blur 0→6, scale 1→0.95"
+      },
+      "z_layers": {
+        "Z0": "Ghost text 'FEAR' 350px, leather texture, dark_red_glow ambient",
+        "Z1": "3-4 floating outlined question marks, gray stroke, drifting with noise2D",
+        "Z2": "EyeIcon as thin slit (thread element, growing), centered upper area",
+        "Z3": "Text: 'the' small white above, 'fear' large red keyword slam, 'of' small white below",
+        "Z4": "Bokeh circles + floating dots (red-tinted)"
+      },
+      "text": [
+        { "word": "the", "size": 50, "weight": 400, "color": "#f0ece6", "entry": "fade+slideY", "delay_frames": 6 },
+        { "word": "fear", "size": 160, "weight": 900, "color": "#e03028", "entry": "scale-slam", "delay_frames": 10, "chromatic": true },
+        { "word": "of", "size": 50, "weight": 400, "color": "#f0ece6", "entry": "fade+slideY", "delay_frames": 16 }
+      ],
+      "visuals": [
+        { "name": "EyeIcon", "state": "thin-slit→half-open", "position": "center-upper (540, 400)", "size": "200x80" },
+        { "name": "QuestionMarks", "count": 4, "drift": "noise2D 2px 0.5Hz", "opacity": "0.3-0.6" },
+        { "name": "LeatherTexture", "opacity": 0.7 }
+      ],
+      "transition_in": "fade from black",
+      "transition_out": "hard cut + 2-frame white flash"
+    },
+    {
+      "id": 2,
+      "label": "light-failure",
+      "frames": [48, 96],
+      "duration_s": 2,
+      "polarity": "LIGHT",
+      "background": "Warm gray #d8d4ce + radial white spotlight + subtle vignette",
+      "camera": {
+        "enter": "swing-in lateral + blur 8→0",
+        "during": "micro-wander + slight zoom-in",
+        "exit": "accelerate blur + scale"
+      },
+      "z_layers": {
+        "Z0": "Ghost text 'FAIL' faint on light bg",
+        "Z1": "Asterisk ornaments top-right + bottom-left, rotating CW/CCW",
+        "Z2": "EyeIcon half-open (thread element, growing slightly), positioned upper-center",
+        "Z3": "Text: 'failure' large red keyword slam center",
+        "Z4": "Bokeh circles + dots"
+      },
+      "text": [
+        { "word": "failure", "size": 150, "weight": 900, "color": "#e03028", "entry": "scale-slam", "delay_frames": 6, "chromatic": true }
+      ],
+      "visuals": [
+        { "name": "EyeIcon", "state": "half-open", "position": "center-upper (540, 350)", "size": "250x110" },
+        { "name": "AsteriskOrnament", "count": 2, "positions": ["top-right", "bottom-left"], "rotation": "30deg/s" }
+      ],
+      "transition_in": "white flash settle to light bg",
+      "transition_out": "hard cut + 2-frame black flash"
+    },
+    {
+      "id": 3,
+      "label": "dark-keeps-small",
+      "frames": [96, 144],
+      "duration_s": 2,
+      "polarity": "DARK",
+      "background": "Black leather texture + narrow vertical spotlight + red ambient glow",
+      "camera": {
+        "enter": "drop-in vertical + blur 8→0",
+        "during": "slow zoom-in majestueux + wander",
+        "exit": "fade to black (final scene)"
+      },
+      "z_layers": {
+        "Z0": "Ghost text 'SMALL' 350px, leather texture, intense red glow",
+        "Z1": "Question marks floating, red dot array (6 dots arc above eye)",
+        "Z2": "EyeIcon fully open + LaserBeam extending downward (apex moment)",
+        "Z3": "Text: 'keeps you' small white, 'small' large red keyword slam",
+        "Z4": "Bokeh + dots + scan line flash"
+      },
+      "text": [
+        { "word": "keeps you", "size": 50, "weight": 400, "color": "#f0ece6", "entry": "typewriter", "delay_frames": 4 },
+        { "word": "small", "size": 170, "weight": 900, "color": "#e03028", "entry": "scale-slam", "delay_frames": 12, "chromatic": true }
+      ],
+      "visuals": [
+        { "name": "EyeIcon", "state": "fully-open + beam", "position": "center-upper (540, 350)", "size": "300x140" },
+        { "name": "LaserBeam", "extends": "from eye to bottom", "width": 80, "glow": true },
+        { "name": "RedDotArray", "count": 6, "arrangement": "arc above eye" },
+        { "name": "QuestionMarks", "count": 4, "drift": "noise2D" }
+      ],
+      "transition_in": "black flash settle to dark bg",
+      "transition_out": "fade to black (hold 24f)"
+    }
+  ]
+}

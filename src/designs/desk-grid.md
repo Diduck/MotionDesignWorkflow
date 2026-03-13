@@ -49,7 +49,7 @@
 
 | ID | Type | Description | Source method |
 |----|------|-------------|---------------|
-| `grid-bg` | background | White/cream grid paper (`#f0ede8`) with `#d8d5d0` grid lines at ~40px spacing; subtle filled dots (`#b0ada8`) at grid intersections; no border | **Canvas 2D** — draw in `useCurrentFrame()` with `ctx.strokeRect` grid + `ctx.fillRect` dots |
+| `grid-bg` | background | White/cream grid paper (`#f0ede8`) with `#d8d5d0` grid lines at ~40px spacing, **opacity 0.20** (must be CLEARLY VISIBLE); filled dots (`#b0ada8`) at grid intersections, **opacity 0.40**, radius 2px; no border. Grid must remain visible on ≥60% of frame after effects. | **SVG `<line>` elements** preferred over Canvas for crisp rendering |
 | `crimson-bg` | background | Deep crimson radial gradient `#8b1a1a` → `#4a0808`, used only in dramatic break scene | **CSS radial-gradient** in JSX style prop |
 
 ### Cards & Props
@@ -68,20 +68,65 @@
 | ID | Type | Description | Source method |
 |----|------|-------------|---------------|
 | `red-strings` | decoration | 2–3 red ribbon/string lines arcing across frame, ~4px width, slight bezier curve, color `#c43a2e`; endpoints near frame edges | **SVG `<path>` with animated `strokeDashoffset`** drawn via `PathFollower` toolkit |
-| `leaf-shadows` | overlay | Organic leaf/branch shadow silhouette overlay at opacity 0.12, slow ambient drift | AI gen prompt: *"Tropical leaf shadow projection on white surface, high contrast black silhouette, transparent PNG, overhead studio strobe light"* |
+| `leaf-shadows` | overlay | Organic leaf/branch shadow silhouette overlay at opacity **0.06-0.08** (VERY subtle), slow ambient drift, **blur(10px)** mandatory, complex bezier paths NOT ellipses | AI gen prompt: *"Tropical leaf shadow projection on white surface, high contrast black silhouette, transparent PNG, overhead studio strobe light"*. **If SVG fallback**: use `<path>` with 8-12 bezier control points per shadow, filter blur(10px), opacity 0.06 max |
 | `barcode` | detail | Small EAN-style barcode stamp on torn note corner, dark grey, editorial authenticity detail | **SVG barcode** generated as static asset, rendered via `<img>` |
 
 ### Typography as Visual Element
 
 | ID | Type | Description | Source method |
 |----|------|-------------|---------------|
-| `oversized-letter` | bg-typography | Single massive letterform (A–Z) behind content; Inter 900; 280–400px; `#3a3a3a` at 0.7 opacity; bleeds partially offscreen | **Handled in create-animation** |
+| `oversized-letter` | bg-typography | Single massive letterform (A–Z) behind content; Inter 900; 280–400px; **`#d0ccc4`** (close to bg color) at **0.04–0.06 opacity** (BARELY perceptible texture, squint test: must NOT be readable); bleeds partially offscreen. **INTERDIT** d'utiliser `#3a3a3a` ou toute couleur sombre. | **Handled in create-animation** |
 
 ### Product/Hero Renders
 
 | ID | Type | Description | Source method |
 |----|------|-------------|---------------|
 | `product-render` | hero-image | 3D product render floating at diagonal angle, realistic lighting, contact shadow on grid | AI gen prompt: *"[PRODUCT] 3D render, floating diagonal at 15 degree tilt, dramatic studio lighting from top-left, contact shadow below, pure white background, ultra-realistic product visualization, PNG"* — replace `[PRODUCT]` per project |
+
+---
+
+## Layout & Visual Hierarchy
+
+**Hero visual dominance** : le hero visuel (3D render, image AI, ou SVG complexe) est
+l'élément DOMINANT du frame. Il couvre **550-700px** en hauteur/largeur minimum.
+Le SVG `width` et `height` EXPLICITES dans le JSX doivent être ≥ 550px.
+
+**LEÇON ITÉRATION desk-grid 2** : un hero SVG de 380-420px est TROP PETIT.
+**LEÇON ITÉRATION desk-grid 4** : malgré la règle, les heroes font encore 300-400px.
+FORCER les dimensions dans le code : `<svg width={600} height={650} viewBox="0 0 600 650">`
+
+**Torn note = support, PAS le hero** : le torn note est un FOND décoratif derrière le hero.
+Il ne doit JAMAIS être plus grand que le hero. Si hero = 600px, note = 400px max.
+Le torn note n'apparaît PAS dans toutes les scènes — seulement S1 (hook) et optionnellement S2.
+
+**Vertical layout par scène** :
+```
+┌─────────────┐
+│  Props +     │ 0-300px  : props corners + oversized letter bg
+│  Oversized   │
+├─────────────┤
+│  HERO        │ 200-900px : hero visual (3D render, AI image)
+│  VISUAL      │ → 600-700px tall minimum, DOMINANT
+│  (+ note bg) │ → torn note BEHIND hero, smaller
+├─────────────┤
+│  TEXT         │ 1050-1500px : heading + accent text
+│  ZONE         │ → left-aligned ≥200px
+├─────────────┤
+│  Props +     │ 1500-1920px : bottom props, vignette
+│  Effects     │
+└─────────────┘
+```
+
+**Text sizing hierarchy (CONTRASTE EXTRÊME)** :
+- Keyword Inter 900 : **80-120px** (ex: "SCROLLING", "BURNED") — couleur accent `#d4382c`, DOMINE le frame
+- Connector Inter 300 italic / Playfair italic : **18-26px** (ex: "stop", "too fast.") — couleur muted `#666666`
+- Ratio obligatoire : keyword ≥ 3× connector size
+- Body Inter 400 : **20-28px** — si nécessaire
+
+**LEÇON ITÉRATION 3** : la référence Pinterest utilise un contraste EXTRÊME (ex: petit "the more" 20px + énorme "opportunit" 90px). Nos itérations avaient tout entre 36-64px = hiérarchie plate.
+
+**Props spacing** : les props (pen, clip, tape) sont aux 4 coins mais dans le SAFE ZONE
+(pas à y>1700 qui est hors frame avec camera wander). Range Y : 80-300px (top), 1400-1650px (bottom).
 
 ---
 
@@ -124,13 +169,15 @@ Apply in this layer order (bottom → top):
 
 | # | Effect | Params | Scene scope |
 |---|--------|--------|-------------|
-| 1 | `Grain` | `intensity: 0.04, size: 1.5` | All scenes — simulates paper grain |
-| 2 | `Ghost` | `opacity: 0.08, offset: 3` | Typewriter text only — printing imperfection offset |
-| 3 | `LightLeak` | `intensity: 0.06, position: "top-right"` | Grid desk scenes — warm light matching leaf shadow direction |
-| 4 | `Vignette` | `intensity: 0.15, radius: 0.85` | Grid scenes — subtle edge darkness |
-| 4b | `Vignette` | `intensity: 0.45, radius: 0.65` | Crimson break scene only — heavy cinematic vignette |
+| 1 | `Grain` | `intensity: 0.025, size: 1.5` | All scenes — simulates paper grain (LIGHT = low intensity) |
+| 2 | `Ghost` | `opacity: 0.06, offset: 3` | Typewriter text only — printing imperfection offset |
+| 3 | `LightLeak` | `intensity: 0.04, position: "top-right"` | Grid desk scenes — warm light matching leaf shadow direction |
+| 4 | `Vignette` | `intensity: 0.08, radius: 0.90` | Grid scenes — VERY subtle edge darkness (light template!) |
+| 4b | `Vignette` | `intensity: 0.35, radius: 0.70` | Crimson break scene only — cinematic vignette |
 
-**Not used in this template:** ChromaticAberration, ScanLineFlash, Dots, Bokeh, EdgeBlur (would conflict with the clean paper tactile aesthetic).
+**Not used in this template:** ChromaticAberration, ScanLineFlash, Dots, Bokeh, EdgeBlur (would conflict with the clean paper tactile aesthetic). **INTERDIT** = ne JAMAIS ajouter ces effets même si BIBLE.md les liste.
+
+**LEÇON ITÉRATION 3** : les anciennes valeurs (Grain 0.04, Vignette 0.15) assombrissaient le fond crème au point de le rendre gris. Ce template est CLAIR — les effets doivent être quasi-invisibles.
 
 ---
 

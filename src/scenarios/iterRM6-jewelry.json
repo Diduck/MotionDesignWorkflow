@@ -1,0 +1,36 @@
+{
+  "id": "IterRM6Jewelry",
+  "title": "Luxury Watches — Time You Can Touch",
+  "design": "rose-mask",
+  "fps": 24,
+  "duration": 6,
+  "totalFrames": 144,
+  "script": "Time doesn't wait. Neither should your wrist. Precision, worn.",
+  "scenes": [
+    {
+      "id": 1, "label": "Hook — Time doesn't wait",
+      "startFrame": 0, "endFrame": 50,
+      "layout": "visual BOTTOM-LEFT, text RIGHT-CENTER",
+      "text": { "keyword": "TIME", "connector": "doesn't", "keyword2": "WAIT.", "reveal": "CharStagger from=right", "position": "right-center x=500-1020, y=550-850" },
+      "visual": { "type": "whole-mask bottom-left", "entrance": "zoom-in from 0.3 to 1" },
+      "camera": { "enter": "zoom-in subtle 1.08->1.0", "hold": "push-in + wander", "exit": "zoom-blur" }
+    },
+    {
+      "id": 2, "label": "Development — Neither should your wrist",
+      "startFrame": 46, "endFrame": 100,
+      "layout": "HORIZONTAL SPLIT — visual top-half (profile), text bottom-half",
+      "text": { "connector": "Neither should your", "keyword": "WRIST.", "reveal": "GlitchSlice on keyword", "position": "bottom half y=1000-1400" },
+      "visual": { "type": "profile-mask fills top 50% (max 420px wide per RM4)", "entrance": "drop-down from top" },
+      "camera": { "enter": "drop-down", "hold": "wander", "exit": "zoom-blur" }
+    },
+    {
+      "id": 3, "label": "CTA — Precision, worn",
+      "startFrame": 96, "endFrame": 144,
+      "layout": "eye CENTER-RIGHT, text wrapping LEFT side",
+      "text": { "keyword": "PRECISION,", "connector": "", "keyword2": "WORN.", "reveal": "Typewriter + SplitReveal", "position": "left side x=60-500, y=600-1000" },
+      "visual": { "type": "volumetric eye center-right", "entrance": "swing from right" },
+      "camera": { "enter": "swing-right", "hold": "wander", "exit": "none" }
+    }
+  ],
+  "varietyVsRM5": "RM5 had diagonal/fullbleed/diagonal. RM6 has bottom-left+right-center / horizontal-split / eye-right+text-left. All new reveals (CharStagger-right, GlitchSlice, Typewriter). All new cameras (zoom-in, drop-down, swing-right)."
+}

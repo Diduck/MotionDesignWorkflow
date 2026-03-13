@@ -1,0 +1,53 @@
+{
+  "id": "CsIter7Mirror",
+  "title": "Mirror Neurons Build Empathy",
+  "design": "clinical-scan",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Mirror Neurons title",
+      "start": 0,
+      "end": 48,
+      "bg": "#d8ece6",
+      "elements": [
+        { "type": "ai-image", "description": "3D brain side profile, desaturated grey, clinical", "position": { "x": 650, "y": 480 }, "size": { "w": 600, "h": 600 }, "zLayer": 2 },
+        { "type": "text", "content": "your", "font": { "family": "Inter", "weight": 600, "size": 36, "style": "italic" }, "color": "#1a2a2a", "position": { "x": 180, "y": 720 }, "animation": { "technique": "SplitReveal", "delay": 6 } },
+        { "type": "text", "content": "Mirrors", "font": { "family": "Inter", "weight": 900, "size": 110, "style": "italic" }, "color": "#1a2a2a", "position": { "x": 180, "y": 770 }, "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 8 } }
+      ],
+      "camera": { "type": "slow-push", "zoom": { "from": 1.0, "to": 1.05 } }
+    },
+    {
+      "id": "S2",
+      "label": "Empathy detail - scan with bullets",
+      "start": 44,
+      "end": 100,
+      "bg": "#d8ece6",
+      "elements": [
+        { "type": "ai-image", "description": "Brain right side with premotor cortex highlighted", "position": { "x": 720, "y": 480 }, "size": { "w": 560, "h": 560 }, "zLayer": 2 },
+        { "type": "text", "content": "build empathy", "font": { "family": "Inter", "weight": 700, "size": 48, "style": "italic" }, "color": "#2ee8a5", "position": { "x": 180, "y": 550 }, "animation": { "technique": "SplitReveal", "delay": 4 } },
+        { "type": "text", "content": "> copy observed actions", "style": "bullet", "delay": 12 },
+        { "type": "text", "content": "> simulate feelings", "style": "bullet", "delay": 26 },
+        { "type": "text", "content": "> enable connection", "style": "bullet", "delay": 40 }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Closing - connect",
+      "start": 96,
+      "end": 144,
+      "bg": "#d8ece6",
+      "elements": [
+        { "type": "ai-image", "description": "Brain centered", "position": { "x": 540, "y": 480 }, "size": { "w": 620, "h": 620 }, "zLayer": 2 },
+        { "type": "text", "content": "connect", "font": { "family": "Inter", "weight": 900, "size": 110, "style": "italic" }, "color": "#2ee8a5", "position": { "x": 180, "y": 1350 }, "animation": { "technique": "CharStagger", "spring": "elastic", "delay": 6 } },
+        { "type": "text", "content": "through understanding.", "font": { "family": "Inter", "weight": 400, "size": 28, "style": "italic" }, "color": "#1a2a2a", "position": { "x": 180, "y": 1490 }, "animation": { "technique": "Typewriter", "delay": 14 } }
+      ]
+    }
+  ],
+  "improvements_applied": [
+    "CS-ITER1-6: All 13 accumulated rules — no new rules from iter6"
+  ]
+}

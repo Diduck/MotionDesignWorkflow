@@ -1,0 +1,64 @@
+{
+  "id": "iterCN3-dark-web",
+  "template": "crypto-narrator",
+  "duration": 6,
+  "fps": 24,
+  "totalFrames": 144,
+  "script": "The dark web is 500 times larger than the surface web",
+  "scenes": [
+    {
+      "id": "S1-transition-mascot",
+      "type": "character-scene",
+      "start": 0,
+      "end": 56,
+      "duration": 56,
+      "text": {
+        "words": ["The dark web", "is", "500 times", "larger"],
+        "emphasis": ["dark web", "500 times"]
+      },
+      "visuals": {
+        "hero": "blue-mascot (large, 350px) + coin stacks representing data layers",
+        "mascot": { "size": 350, "position": "center-upper" },
+        "coinStacks": "3 stacks growing tall, representing web layers"
+      },
+      "camera": "bounce-in, mascot elastic entrance",
+      "note": "CN2 fix: hero delay=1, text delay=4"
+    },
+    {
+      "id": "S2-comparison-bars",
+      "type": "data-viz",
+      "start": 52,
+      "end": 100,
+      "duration": 48,
+      "text": {
+        "words": ["than the", "surface", "web"],
+        "emphasis": ["surface"]
+      },
+      "visuals": {
+        "hero": "Two vertical bars — surface web (small) vs dark web (500x taller). Light streaks background.",
+        "bars": [
+          { "label": "Surface", "height": 80, "color": "GLOW" },
+          { "label": "Dark Web", "height": 500, "color": "GOLD", "overshoot": true }
+        ]
+      },
+      "camera": "slight upward pan as dark web bar grows",
+      "note": "CN2 fix: different scene type from prev iterations"
+    },
+    {
+      "id": "S3-black-breath-statement",
+      "type": "black-breath + statement",
+      "start": 96,
+      "end": 144,
+      "duration": 48,
+      "text": {
+        "lines": ["What lurks", "beneath", "the surface?"],
+        "accentLine": 2
+      },
+      "visuals": {
+        "atmospheric": "Fade from black (12f) then glow + ghost + rain",
+        "note": "CN1 fix: atmospheric density. CN2 fix: black breath adds drama variety"
+      },
+      "camera": "static during black, subtle zoom on statement"
+    }
+  ]
+}

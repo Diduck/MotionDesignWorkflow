@@ -1,0 +1,59 @@
+{
+  "id": "IterON2Remote",
+  "design": "olive-network",
+  "duration": 144,
+  "fps": 24,
+  "resolution": [1080, 1920],
+  "script": "Remote work is growing. 70% prefer hybrid. Build your team anywhere.",
+  "improvements_applied": [
+    "BIBLE rule 17: overlap-clean transitions (no blobs)",
+    "BIBLE rule 18: center-aligned layout for vectoriel",
+    "BIBLE rule 19: visual-text gap ≤ 200px"
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "name": "Hook — Remote Growing",
+      "start": 0,
+      "end": 50,
+      "layout": "center-aligned, visual+text stacked with ≤200px gap",
+      "text": { "setup": "Remote work is", "accent": "GROWING", "support": "" },
+      "visuals": [
+        { "type": "svg-globe-wifi", "desc": "Globe SVG with wifi waves emanating, center of screen", "size": "450x450", "position": "center y=400" },
+        { "type": "horizontal-rule", "desc": "White underline wipe below accent text" }
+      ],
+      "camera": { "open": "zoom-out-reveal FAST (rule 12)", "during": "wander", "exit": "blur-accelerate (4 frames)" }
+    },
+    {
+      "id": "S2",
+      "name": "Stat — 70% Hybrid",
+      "start": 46,
+      "end": 98,
+      "layout": "center-aligned, chart+text stacked",
+      "text": { "setup": "prefer hybrid", "accent": "70%", "support": "" },
+      "visuals": [
+        { "type": "svg-pie-chart", "desc": "Pie chart showing 70/30 split with cyan fill, center", "size": "400x400", "position": "center y=400" },
+        { "type": "icon-circles", "desc": "4 small work icons (laptop, coffee, office, home) around pie" }
+      ],
+      "camera": { "open": "slide-in FAST", "during": "wander + zoom", "exit": "blur-accelerate (4 frames)" }
+    },
+    {
+      "id": "S3",
+      "name": "CTA — Build Anywhere",
+      "start": 94,
+      "end": 144,
+      "layout": "center-aligned, network hub + text close",
+      "text": { "setup": "your team", "accent": "ANYWHERE", "support": "" },
+      "visuals": [
+        { "type": "svg-network-people", "desc": "Hub-spoke with person icons connected by green lines", "size": "500x500", "position": "center y=350" },
+        { "type": "pill-labels", "desc": "'NYC', 'London', 'Tokyo', 'Remote'" }
+      ],
+      "camera": { "open": "drop-in FAST", "during": "wander + zoom 1→1.12", "exit": "none (final)" }
+    }
+  ],
+  "thread": { "type": "connection-count", "desc": "Counter showing growing connections: 1→12→48", "tier": "B" },
+  "transitions": {
+    "S1→S2": "Camera blur overlap 4 frames (NO blob per rule 17)",
+    "S2→S3": "Camera blur overlap 4 frames (NO blob)"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "id": "GHIter5Ai",
+  "title": "AI Won't Replace You But...",
+  "design": "golden-hustle",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Brain with circuit lines",
+      "start": 0,
+      "end": 47,
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Large brain silhouette (600×700px) with circuit-board traces running through it. Gold neon outline, dark fill. Left hemisphere = organic brain folds (bezier curves), right hemisphere = geometric grid lines + dots (AI/tech). Glow halo behind. 3 concentric pulse rings radiating outward.",
+          "entrance": "INSTANT — opacity 0.7 at frame 0, spring to 1.0 over 6 frames (rule 23)",
+          "position": { "x": 540, "y": 250 },
+          "size": { "w": 600, "h": 700 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "AI WON'T",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 148 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 950 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 3 }
+        },
+        {
+          "type": "text",
+          "content": "REPLACE YOU",
+          "style": "accent-explode",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 128 },
+          "color": "#FFFFFF",
+          "position": { "x": 540, "y": 1120 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 10 }
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "label": "Blob transition 1→2",
+      "start": 34,
+      "end": 52,
+      "transition": {
+        "type": "blob-wipe",
+        "duration": 18,
+        "holdPercent": 0.10,
+        "points": 24,
+        "radiusVariation": 0.42,
+        "note": "Rule 26: hold phase only 10% = ~2 frames"
+      }
+    },
+    {
+      "id": "S2",
+      "label": "Content - Crosshair target / scope",
+      "start": 40,
+      "end": 95,
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Large crosshair/scope (550×550px). Concentric rings (3), crosshair lines, with a human silhouette icon in the center being targeted. Gold neon outline, dark fill. Center dot pulses. Scope rotates slowly (0.5deg/frame). Glow halo behind.",
+          "entrance": "delay=0 — ready before blob recedes (rule 28). Spring scale 0.85→1.0",
+          "position": { "x": 540, "y": 300 },
+          "size": { "w": 550, "h": 550 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "SOMEONE",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 148 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 980 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 0, "note": "Rule 28: delay=0 for non-hook scene" }
+        },
+        {
+          "type": "text",
+          "content": "USING AI WILL",
+          "style": "accent-explode",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 118 },
+          "color": "#D43030",
+          "position": { "x": 540, "y": 1160 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 10 }
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "label": "Blob transition 2→3",
+      "start": 82,
+      "end": 100,
+      "transition": {
+        "type": "blob-wipe",
+        "duration": 18,
+        "holdPercent": 0.10,
+        "points": 22,
+        "radiusVariation": 0.45
+      }
+    },
+    {
+      "id": "S3",
+      "label": "Payoff - Lightning bolt / power surge",
+      "start": 88,
+      "end": 143,
+      "elements": [
+        {
+          "type": "svg-complex",
+          "description": "Large lightning bolt (500×1000px) — zigzag shape, gold fill with dark stroke. Electric arcs branching from main bolt (4-5 smaller forks). Behind: upward arrows fading into background. Spark particles at bolt tip. Symbolizes power/speed of AI-equipped person.",
+          "entrance": "delay=0 — ready before blob recedes",
+          "position": { "x": 540, "y": 200 },
+          "size": { "w": 500, "h": 1000 },
+          "zLayer": 2
+        },
+        {
+          "type": "text",
+          "content": "ADAPT",
+          "style": "subtitle-burst",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 158 },
+          "color": "#F5D442",
+          "position": { "x": 540, "y": 1020 },
+          "animation": { "technique": "SplitReveal", "spring": "snappy", "delay": 0 }
+        },
+        {
+          "type": "text",
+          "content": "OR DIE",
+          "style": "accent-explode",
+          "font": { "family": "BebasNeue", "weight": 900, "size": 178 },
+          "color": "#D43030",
+          "position": { "x": 540, "y": 1200 },
+          "animation": { "technique": "scale-explode", "spring": "elastic", "delay": 10 }
+        }
+      ]
+    }
+  ],
+  "threadElements": [
+    {
+      "type": "circuit-node",
+      "description": "Small circuit node dots that accumulate: 1 node S1, 2 nodes S2, 3 nodes S3. Positioned top-center. Gold with pulse animation.",
+      "position": { "x": 540, "y": 60 },
+      "zLayer": 15
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.55 },
+    "edgeBlur": { "intensity": 35, "color": "rgba(10,8,0,0.6)" }
+  }
+}

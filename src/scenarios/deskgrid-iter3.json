@@ -1,0 +1,202 @@
+{
+  "id": "DeskGridIter3",
+  "title": "Why Startups Fail",
+  "design": "desk-grid",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "textLayout": "lower-third",
+  "decorationDensity": "rich",
+  "alignment": "center",
+  "transitionStyle": "overlap-clean",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — Rocket crashing",
+      "start": 0,
+      "end": 48,
+      "bg": "#f0ede8",
+      "elements": [
+        {
+          "type": "grid-paper",
+          "description": "SVG line grid on warm white, opacity 0.6, 40px spacing"
+        },
+        {
+          "type": "oversized-bg-letter",
+          "text": "FAIL",
+          "opacity": 0.06,
+          "rotation": -5,
+          "fontSize": 400
+        },
+        {
+          "type": "torn-note",
+          "description": "Torn paper note BEHIND hero, 400px max, zLayer 1, tilted -3deg, with tape strip at top",
+          "position": { "x": 540, "y": 500 },
+          "size": { "w": 380, "h": 300 }
+        },
+        {
+          "type": "hero-svg",
+          "description": "Rocket SVG — 650px tall, multi-gradient fills (radial+linear), 3 layers (fuselage, fins, exhaust), drop shadow filter, 40+ path points",
+          "position": { "x": 540, "y": 550 },
+          "size": { "h": 650 }
+        },
+        {
+          "type": "red-thumbtack",
+          "count": 2,
+          "positions": [{ "x": 350, "y": 200 }, { "x": 750, "y": 300 }]
+        },
+        {
+          "type": "red-string",
+          "description": "Elastic spring string between thumbtacks, strokeDashoffset animation",
+          "from": { "x": 350, "y": 200 },
+          "to": { "x": 750, "y": 300 }
+        },
+        {
+          "type": "organic-shadow",
+          "description": "3-4 leaf-shaped paths, elongated asymmetric with stem, opacity 0.03-0.04, blur 20-25px, max 180x70px each",
+          "count": 3
+        },
+        {
+          "type": "desk-prop-pen",
+          "description": "Ballpoint pen SVG with gradient fill, at top edge",
+          "position": { "x": 850, "y": 150 }
+        },
+        {
+          "type": "desk-prop-clip",
+          "description": "Paper clip SVG with metallic gradient",
+          "position": { "x": 200, "y": 1550 }
+        },
+        {
+          "type": "text-block",
+          "line1": "MOST STARTUPS",
+          "line2": "die in year one.",
+          "accentWord": "STARTUPS",
+          "position": { "y": 1100 }
+        }
+      ],
+      "camera": { "type": "open-spring-fast", "exit": "blur-accelerate" }
+    },
+    {
+      "id": "S2",
+      "label": "Reason 1 — No Market",
+      "start": 44,
+      "end": 96,
+      "bg": "#f0ede8",
+      "elements": [
+        {
+          "type": "grid-paper",
+          "description": "SVG line grid, opacity 0.6"
+        },
+        {
+          "type": "oversized-bg-letter",
+          "text": "ZERO",
+          "opacity": 0.06,
+          "rotation": 3,
+          "fontSize": 380
+        },
+        {
+          "type": "hero-svg",
+          "description": "Telescope SVG — 650px tall, brass/copper gradients, multi-layer (barrel, lens, tripod), drop shadow, 40+ points",
+          "position": { "x": 540, "y": 500 },
+          "size": { "h": 650 }
+        },
+        {
+          "type": "red-thumbtack",
+          "count": 2,
+          "positions": [{ "x": 280, "y": 160 }, { "x": 800, "y": 250 }]
+        },
+        {
+          "type": "red-string",
+          "from": { "x": 280, "y": 160 },
+          "to": { "x": 800, "y": 250 }
+        },
+        {
+          "type": "organic-shadow",
+          "count": 3
+        },
+        {
+          "type": "desk-prop-tape",
+          "description": "Washi tape strip with gradient, bottom area",
+          "position": { "x": 750, "y": 1500 }
+        },
+        {
+          "type": "text-block",
+          "line1": "NO MARKET",
+          "line2": "just assumptions.",
+          "accentWord": "MARKET",
+          "position": { "y": 1150 }
+        }
+      ],
+      "camera": { "type": "open-spring-fast", "exit": "blur-accelerate" }
+    },
+    {
+      "id": "S3",
+      "label": "Reason 2 — Burned Cash",
+      "start": 92,
+      "end": 144,
+      "bg": "#f0ede8",
+      "elements": [
+        {
+          "type": "grid-paper",
+          "description": "SVG line grid, opacity 0.6"
+        },
+        {
+          "type": "oversized-bg-letter",
+          "text": "BURN",
+          "opacity": 0.06,
+          "rotation": -4,
+          "fontSize": 420
+        },
+        {
+          "type": "hero-svg",
+          "description": "Burning money SVG — 650px tall, bill with flame gradients (orange/red radial), smoke wisps, ash particles, 40+ points",
+          "position": { "x": 540, "y": 500 },
+          "size": { "h": 650 }
+        },
+        {
+          "type": "red-thumbtack",
+          "count": 2,
+          "positions": [{ "x": 320, "y": 180 }, { "x": 770, "y": 280 }]
+        },
+        {
+          "type": "red-string",
+          "from": { "x": 320, "y": 180 },
+          "to": { "x": 770, "y": 280 }
+        },
+        {
+          "type": "organic-shadow",
+          "count": 4
+        },
+        {
+          "type": "desk-prop-clip",
+          "description": "Binder clip with gradient, top area",
+          "position": { "x": 180, "y": 120 }
+        },
+        {
+          "type": "text-block",
+          "line1": "BURNED CASH",
+          "line2": "too fast.",
+          "accentWord": "BURNED",
+          "position": { "y": 1150 }
+        }
+      ],
+      "camera": { "type": "open-spring-fast", "exit": "none" }
+    }
+  ],
+  "thread": {
+    "type": "failure-counter",
+    "description": "Small counter badge top-right showing reason number (1/2, 2/2) starting S2"
+  },
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.5 },
+    "edgeBlur": { "intensity": 30, "color": "rgba(20,18,14,0.4)" },
+    "ghost": { "color": "rgba(26,26,26,0.06)", "fontFamily": "Inter" },
+    "dots": { "color": "rgba(26,26,26,0.06)" },
+    "bokeh": { "color": "rgba(26,26,26,0.04)" },
+    "lightLeak": { "color": "#f5e6d0" },
+    "scanLineFlash": true,
+    "chromaticAberration": { "onAccentWords": true }
+  }
+}

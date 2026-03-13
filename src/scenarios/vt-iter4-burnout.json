@@ -1,0 +1,87 @@
+{
+  "id": "VtIter4Burnout",
+  "design": "velvet-throne",
+  "fps": 24,
+  "durationFrames": 144,
+  "durationSec": 6,
+  "hook": "Burnout is not a badge of honor",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Flame",
+      "frames": [0, 47],
+      "composition": "interaction",
+      "caption": {
+        "text": "Burnout is not\na badge of honor",
+        "position": { "x": 86, "y": 280 },
+        "enterFrame": 3,
+        "enterType": "CharStagger"
+      },
+      "illustration": {
+        "subject": "Businesswoman standing inside a giant match that is burning from the top — she IS the match stick, flames consuming her from above",
+        "prop": "Giant match (height 1100px) — match head at top with flame shapes, matchstick body surrounds the figure",
+        "enterType": "scale-fade",
+        "enterFrames": [0, 12]
+      },
+      "background": {
+        "gradient": "radial-gradient(ellipse at 50% 40%, #4a1a6b, #2a0845, #0d0520)",
+        "element": "Scattered ember particles rising upward, small circles with glow"
+      },
+      "transition": { "type": "zoom-pan-dolly", "scaleTo": 2.5, "panX": -400, "frames": [38, 47] }
+    },
+    {
+      "id": "S2",
+      "label": "Puppet",
+      "frames": [48, 95],
+      "composition": "figure-objet-derriere",
+      "caption": {
+        "text": "You're running on fumes",
+        "position": { "x": 86, "y": 300 },
+        "enterFrame": 52,
+        "enterType": "CharStagger"
+      },
+      "illustration": {
+        "subject": "Business figure slumped forward like a marionette with cut strings, massive battery behind them showing 3% remaining",
+        "prop": "Giant battery (height 900px) behind figure, nearly empty with red sliver at bottom",
+        "enterType": "scale-fade",
+        "enterFrames": [48, 60]
+      },
+      "background": {
+        "gradient": "radial-gradient(ellipse at 55% 55%, #3d1566, #1a0a3d, #0d0520)",
+        "element": "Faint EKG/heartbeat line across mid-frame, flatline trailing off"
+      },
+      "transition": { "type": "zoom-pan-dolly", "scaleTo": 2.2, "panX": -300, "frames": [86, 95] }
+    },
+    {
+      "id": "S3",
+      "label": "Rebuild",
+      "frames": [96, 143],
+      "composition": "tiers-gauche",
+      "caption": {
+        "text": "Rest is not retreat.\nIt's strategy.",
+        "position": { "x": 540, "y": 320 },
+        "enterFrame": 102,
+        "enterType": "CharStagger"
+      },
+      "illustration": {
+        "subject": "Figure seated cross-legged on a crescent moon, meditating, small plants growing from the moon surface",
+        "prop": "Giant crescent moon (width 700px) — figure sits in the inner curve, plants sprouting",
+        "enterType": "slide-up-fade",
+        "enterFrames": [96, 110]
+      },
+      "background": {
+        "gradient": "radial-gradient(ellipse at 40% 50%, #4a1a6b, #2a0845, #1a0530)",
+        "element": "Soft star dots scattered, gentle pulse animation"
+      },
+      "transition": { "type": "zoom-pan-dolly", "scaleTo": 2.0, "panX": -200, "frames": [134, 143] }
+    }
+  ],
+  "threadElement": {
+    "name": "flame-to-glow",
+    "description": "S1: bright destructive flame on match head. S2: flame reduced to weak flicker on battery corner. S3: flame transformed into warm gentle glow around moon — same shape, different meaning."
+  },
+  "effects": {
+    "vignette": { "intensity": 0.6, "radius": 0.7 },
+    "grain": { "intensity": 0.15, "size": 1.5 }
+  }
+}

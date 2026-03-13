@@ -1,0 +1,105 @@
+{
+  "id": "Iter3Crypto",
+  "title": "The Hidden Power of Compound Interest",
+  "design": "crypto-narrator",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 192,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Mystery Opener — Globe + Silhouette",
+      "start": 0,
+      "end": 56,
+      "bg": "radial-gradient(ellipse at 50% 20%, #1a2340, #0a0e1a)",
+      "elements": [
+        {
+          "type": "silhouette",
+          "description": "Head + shoulders + torso silhouette, V-neck suit, glowing slit-eyes, blue edge-glow aura",
+          "position": { "x": 540, "y": 400 },
+          "size": { "w": 450, "h": 550 }
+        },
+        {
+          "type": "globe",
+          "description": "Luminous blue CSS sphere with white continent outlines, partially cropped at bottom, continuous rotateY",
+          "position": { "x": 540, "y": 1200 },
+          "size": { "diameter": 800 }
+        },
+        {
+          "type": "word-reveal",
+          "words": ["What if", "your money", "could", "grow", "while you", "sleep?"],
+          "emphasisWords": ["money", "grow", "sleep"],
+          "position": { "y": "15%" }
+        }
+      ],
+      "camera": { "type": "slow-push", "scale": [1.0, 1.03], "duration": 56 }
+    },
+    {
+      "id": "S2",
+      "label": "Mascot + Coin Stacks",
+      "start": 52,
+      "end": 100,
+      "bg": "radial-gradient(ellipse at 50% 20%, #1a2340, #0a0e1a)",
+      "elements": [
+        {
+          "type": "mascot",
+          "description": "Blue sphere mascot with dot-eyes and arc smile, breathing animation",
+          "position": { "x": 540, "y": 500 },
+          "size": { "diameter": 200 }
+        },
+        {
+          "type": "coin-stacks",
+          "description": "3 gold coin stacks growing upward, cylindrical texture",
+          "positions": [{ "x": 250, "y": 900 }, { "x": 540, "y": 800 }, { "x": 830, "y": 850 }]
+        },
+        {
+          "type": "word-reveal",
+          "words": ["Compound interest", "is the", "8th wonder", "of the world"],
+          "emphasisWords": ["8th wonder", "world"]
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Price Chart Card",
+      "start": 96,
+      "end": 152,
+      "bg": "radial-gradient(ellipse at 50% 20%, #1a2340, #0a0e1a)",
+      "elements": [
+        {
+          "type": "chart-card",
+          "description": "Rounded-rect card with exponential growth curve, price counter, blue gradient fill",
+          "animation": { "technique": "PerspectiveTilt", "spring": "snappy" }
+        },
+        {
+          "type": "counter",
+          "from": 1000,
+          "to": 1000000,
+          "prefix": "$",
+          "animation": { "technique": "CounterRoll", "duration": 48 }
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "Bold Statement",
+      "start": 148,
+      "end": 192,
+      "bg": "#0a0e1a",
+      "elements": [
+        {
+          "type": "text-statement",
+          "lines": ["Start now.", "Time is", "your greatest", "asset."],
+          "emphasisLine": 3,
+          "animation": { "technique": "SplitReveal", "stagger": 5 }
+        }
+      ]
+    }
+  ],
+  "effects": {
+    "grain": { "opacity": 0.04 },
+    "vignette": { "intensity": 0.7, "innerRadius": "40%" },
+    "blueGlowAura": { "color": "#40b0ff", "blur": 60, "opacity": 0.3 }
+  }
+}

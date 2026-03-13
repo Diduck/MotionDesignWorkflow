@@ -53,14 +53,21 @@
 
 ### 1. Grid Background
 - **Type:** CSS pattern — created in code
-- **Spec:** Repeating square grid, `90px` cells at 1080w (60px at 720w × 1.5). Lines `#e8e4e0`, `1px` stroke on `#f5f2ee` BG.
-- **On inverted scenes:** Grid lines become `#7a1525` on `#8b1a2b` BG (slightly darker than BG, barely visible).
-- **Z-index:** 0
+- **Implementation:** The grid is a **floating rectangular element** (~450×550px), NOT a full-bleed background. It's positioned compositionally (center-right or center-left) and creates a textural accent zone. The rest of the background is clean off-white `#f5f2ee`.
+- **Spec:** Dense crosshatch grid, `30px` cells at 1080w. Lines `#d0ccc6` (darker than BG for visibility), `1px` stroke, contained within a rectangular div. The grid must be CLEARLY VISIBLE — not a subtle hint.
+- **On inverted scenes:** Grid can be full-bleed with lines `#7a1525` on `#8b1a2b` BG (exception: the inversion scene uses full grid for impact).
+- **Z-index:** 1 (sits between background and content)
 - **Remotion impl:**
   ```tsx
-  backgroundImage: `repeating-linear-gradient(#e8e4e0 0 1px, transparent 1px 90px),
-                    repeating-linear-gradient(90deg, #e8e4e0 0 1px, transparent 1px 90px)`,
-  backgroundSize: '90px 90px',
+  // Floating grid element (NOT full-bleed):
+  <div style={{
+    position: 'absolute',
+    width: 450, height: 550,
+    right: 200, top: 350,
+    backgroundImage: `repeating-linear-gradient(#e8e4e0 0 1px, transparent 1px 90px),
+                      repeating-linear-gradient(90deg, #e8e4e0 0 1px, transparent 1px 90px)`,
+    backgroundSize: '90px 90px',
+  }} />
   ```
 
 ### 2. Diagonal Light Overlay
@@ -276,3 +283,47 @@ One scene, exactly once: entire palette inverts (`#f5f2ee` BG → `#8b1a2b`, dar
 - Star-burst motif repeats — limit to 1–2 per scene maximum to avoid visual fatigue
 - Photo scenes shift aesthetic — use sparingly (max 2–3 in 30s) and always crossfade in/out
 - No face/speaker on screen — purely text-driven, plan for caption/hook strength
+
+---
+
+## ⚠ MANDATORY — Visual Asset Requirements
+
+**Despite being "typography-first", every scene MUST have at least one visual hero asset.**
+
+The reference video uses 3D objects, product renders, and photographic elements (mask, chess piece, lightbulb, butterfly, AE icon, trees) alongside the text in EVERY scene. Text alone = amateur.
+
+### Per-scene visual checklist:
+- **Text-grid scene:** 1 product render OR 3D object (300-500px) placed to interact with text staircase. Text wraps around the visual, not isolated from it.
+- **Photo scene:** Full-bleed photo with text overlay (as documented).
+- **Inverted scene:** MUST still have at least 1 accent visual (150-300px) — color inversion alone is not enough. Add a silhouette, icon, or small object that reads well on the maroon background (cream/white fill).
+
+### Visual types for this template:
+- 3D rendered objects (chess pieces, masks, geometric forms)
+- Product renders (logos, devices, branded items)
+- Botanical/organic elements (trees, leaves, flowers)
+- Small accent objects (butterfly, lightbulb, pen)
+- The floating grid rectangle itself (decorative, NOT the hero)
+
+### Spatial relationship text ↔ visual:
+- Text on LEFT, visual on RIGHT (most common)
+- Visual BEHIND text but partially clipped by grid element
+- Visual ABOVE text, creating top-down reading flow
+- Visual OVERLAPS the floating grid rectangle by ≥30% — grid is Z1, visual is Z2, the occlusion creates depth
+- NEVER: text and visual in completely separate halves with no overlap
+- NEVER: visual placed entirely outside the grid area — they must interact spatially
+
+### Bottom-third fill (y=1300-1800):
+- Every scene MUST have at least 1 element in the bottom third
+- Options: star-burst corner piece, accent visual, diagonal light tail, dot cluster, curved S-line endpoint
+- The bottom third should never be empty warm-white void
+
+### Accent size minimums:
+- Accent SVG: ≥200px width/height in code (renders ~180px+ with spring)
+- On inverted scenes: hero ≥350px (20-30% bigger than on light bg to compensate contrast loss)
+- Text accents (numbers, labels): fontSize ≥42px
+
+### Effects intensity for this template (light/editorial mood):
+- Vignette: `0.15-0.25` (very subtle — clean edges)
+- EdgeBlur: `15-25` (gentle darkening, not heavy)
+- Grain: `0.03-0.04` (paper texture, not film noise)
+- Bokeh: `opacity 0.02` (barely visible warmth)

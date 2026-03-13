@@ -1,0 +1,77 @@
+{
+  "id": "GSLoop2Fear",
+  "title": "Fear Is Not Your Enemy",
+  "design": "glass-shatter",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "duration": 144,
+  "script": "Fear is not your enemy. Comfort is. The greatest risk is never taking one.",
+  "iterationNotes": "Applying iter1 fixes: text ON shapes, diagonal beam max 600px wide, S5 center-aligned, higher SVG detail",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — Fear is not",
+      "start": 0,
+      "end": 36,
+      "elements": [
+        { "type": "shape", "description": "Green horizontal band", "position": { "y": 780 }, "size": { "w": 1080, "h": 200 } },
+        { "type": "text", "content": "Fear", "font": { "size": 110, "weight": 900 }, "color": "#1a1a1a", "position": { "x": 180, "y": 140 } },
+        { "type": "text", "content": "is not", "font": { "size": 72, "weight": 700 }, "color": "#888888", "position": { "x": 180, "y": 270 } },
+        { "type": "image-svg", "description": "Man with hands up defensive pose, detailed SVG 20+ paths", "position": { "x": "center", "y": 350 }, "size": { "w": 500, "h": 700 } },
+        { "type": "text", "content": "FEAR", "note": "Repeated 3x on green band — editorial pattern", "positions": [{"x":200,"y":810},{"x":480,"y":800},{"x":720,"y":820}] },
+        { "type": "body-filler", "positions": [{"x":600,"y":380,"w":380},{"x":80,"y":1500,"w":420}] },
+        { "type": "pendulum-lines" }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Speech — your enemy",
+      "start": 32,
+      "end": 64,
+      "elements": [
+        { "type": "shape", "description": "Green speech triangle" },
+        { "type": "image-svg", "description": "Profile silhouette detailed" },
+        { "type": "text", "content": "your", "color": "#F2A0B7", "note": "Drop-cap: y is #1a1a1a, rest pink. ON triangle", "position": { "x": 420, "y": 620 } },
+        { "type": "text", "content": "enemy.", "color": "#ffffff", "note": "ON triangle, inside wide part", "position": { "x": 450, "y": 700 } }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Impact — COMFORT IS",
+      "start": 60,
+      "end": 84,
+      "elements": [
+        { "type": "shape", "description": "Green diagonal beam — MAX 600px wide, 1200px tall", "size": { "w": 600, "h": 1200 } },
+        { "type": "image-svg", "description": "Halftone pillow/couch illustration", "position": { "x": 480, "y": 350 }, "size": { "w": 450, "h": 450 } },
+        { "type": "text", "content": "COMFORT IS", "font": { "size": 72, "weight": 900 }, "position": { "x": 100, "y": 1350 }, "note": "Must be visible, NOT hidden by beam" }
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "Reversal + Shatter — greatest risk",
+      "start": 80,
+      "end": 128,
+      "elements": [
+        { "type": "shape", "description": "Green circle 500px", "position": "center at y=700" },
+        { "type": "text-cascade", "words": ["Greatest", "RISK"], "note": "Text ON circle, centered inside", "positions": "circle-center-relative" },
+        { "type": "magnifying-glasses", "count": 2 },
+        { "type": "shatter", "trigger": "fl=36", "fragments": 55 }
+      ]
+    },
+    {
+      "id": "S5",
+      "label": "Resolution — never taking one",
+      "start": 120,
+      "end": 144,
+      "layout": "CENTER-ALIGNED per iter1 fix",
+      "elements": [
+        { "type": "text", "content": "Never", "position": "centered y=780" },
+        { "type": "text", "content": "taking", "position": "centered y=860" },
+        { "type": "text", "content": "one.", "font": { "size": 72, "weight": 900 }, "position": "centered y=940" },
+        { "type": "decoration", "description": "Underline swoosh" },
+        { "type": "text", "content": "— Take the leap.", "font": "Playfair italic 28px" }
+      ]
+    }
+  ]
+}

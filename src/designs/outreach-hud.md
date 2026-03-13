@@ -267,7 +267,9 @@ the aggressive typography scale and VHS aesthetic will feel incongruent.
 ## Implementation Notes for create-animation
 
 1. Build the HUD overlay as a single `<HudLayer />` component rendered at z-index 4 across all
-   scenes — switching opacity between 0.12 (dark phase) and 0.06 (light phase).
+   scenes — switching opacity between 0.15 (dark phase) and 0.08 (light phase).
+   **CRITICAL (ITER-OH1):** Strokes must be ≥ 3px, opacity ≥ 0.15. Thinner/fainter = invisible at MP4 render.
+   Add `filter: drop-shadow(0 0 3px rgba(85,85,85,0.3))` to boost visibility.
 2. The palette inversion is a `backgroundColor` interpolate on the root wrapper div, not a layer
    swap. Keep both dark and light content mounted; use `opacity` to show/hide per phase.
 3. The circle mask is a `<div>` with `borderRadius: '50%'` and `overflow: 'hidden'` scaled by an
@@ -276,3 +278,42 @@ the aggressive typography scale and VHS aesthetic will feel incongruent.
    Vignette `opacity` to 0 when entering the light phase.
 5. For the talking head phase, use `<OffthreadVideo>` for the footage clip, place caption
    `CharStagger` components at y: 1600 px (lower-third at 1920 px height).
+6. **Cursor icons (ITER-OH1):** Size must be 80-120px (NOT 36px). Use the MIDDLE of the template
+   range. Cursors smaller than 60px are invisible at render.
+7. **Scene overlap crossfade (ITER-OH1):** Each scene MUST have `enterOp` (0→1 over 6f) and
+   `exitOp` (1→0 over 6f) opacity wrappers during overlap frames. Without this, both scenes
+   render at 100% opacity simultaneously = visual chaos.
+8. **Text positioning:** Text lives in BASSE zone (y: 1200-1800) per the template's scene structure.
+   The hero text at y=1300-1420, accent at y=1380-1500, support at y=1540-1620.
+9. **Palette inversion text sync (ITER-OH2):** When bg transitions dark→light, text color MUST
+   use `interpolateColors` on the SAME inputRange as bg. Dark text before light bg = invisible.
+   ```tsx
+   const bgColor = interpolateColors(fl, [INV_START, INV_START+12], ["#0a0a0f","#f4f0ea"]);
+   const txtColor = interpolateColors(fl, [INV_START, INV_START+12], ["#f4f0ea","#1a1a1a"]);
+   ```
+10. **Exit readability (ITER-OH2):** On last scene exit, if bg darkens, text must revert to light
+    color OR exit faster than bg (text opacity→0 in 4f, bg in 8f). Never dark-on-dark text.
+11. **Signature elements are a TOOLKIT (ITER-OH2):** The 6 signature elements (cursors, swoosh,
+    circle mask, chat bubbles, HUD overlay, bokeh dots) are NOT a fixed sequence. Each video
+    should pick 3-4 and place them in DIFFERENT scene positions. Vary text animations too
+    (alternate CharStagger, SplitReveal, TextScramble, KineticLine). Never repeat the same
+    choreo pattern between two videos using this template.
+12. **Hook frame 0 visibility (ITER-OH3):** Camera open scale max 1.15 (not 1.5), blur max 3px.
+    Start ghost/bokeh at opacity 0.4. The hook must be DEVINABLE at frame 0, not pure black.
+13. **Last frame residual (ITER-OH3):** Last scene exitOp clamps at 0.15 minimum, never full 0.
+    Pattern: `Math.max(exitOp, 0.15)` on final scene only.
+14. **Text zone VARIETY (ITER-OH3):** Text does NOT always go in BASSE. Alternate between:
+    - HAUTE (y=400-800) for aggressive hook scenes
+    - MÉDIANE (y=800-1200) for payoff/CTA scenes
+    - BASSE (y=1200-1800) for build/evidence scenes
+    Each video should use at least 2 different text zones across its 3 scenes.
+15. **Scene 1 enterOp = 1 (ITER-OH4):** The FIRST scene must NOT have enterOp fade-in (there's
+    no previous scene). Set `enterOp = 1` constant. The visual fade-in comes from camera open
+    only. Scenes 2+ keep their enterOp crossfade as normal.
+16. **Parent bg sync for last scene (ITER-OH4):** If the last scene uses palette inversion
+    (light bg), the parent `<AbsoluteFill>` backgroundColor must also transition to light.
+    Otherwise exitOp < 1 reveals dark parent bg behind light scene = dark-on-dark text.
+    Pattern: `const mainBg = frame >= INV_START ? interpolateColors(...) : BG_DARK;`
+17. **Headline overflow check (ITER-OH5):** Before assigning fontSize, verify:
+    `estimatedWidth = fontSize * 0.6 * charCount <= 880px`. If headline > 8 chars,
+    cap fontSize at 130px or use `transform: scale()` for dynamic fit.

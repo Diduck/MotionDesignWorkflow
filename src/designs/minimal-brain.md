@@ -59,13 +59,25 @@ watermark      :  14–16px  / Inter 700 / #1a1a1a
 Two render states of the same object used at different scales and saturation levels.
 
 - **Small / monochrome (~120×90px):** Desaturated studio render, sits atop a pin-needle element at center 50% / 45%. Slight float animation in idle state.
-- **Large / saturated (~550px wide):** Full-color render with subsurface scattering, partially cropped by frame edge (left or right depending on scene).
+- **Large / saturated (700-900px wide):** Full-color render with subsurface scattering, partially cropped by frame edge (left or right depending on scene). Must cover 40-60% of viewport dimension — 550px is TOO SMALL for visual impact.
 
 **Asset type: real photo / AI render**
 AI generation prompt:
 > "Photorealistic 3D render of an anatomically simplified human brain, studio product photography style, soft diffused lighting from upper-left, subtle ambient occlusion in the folds, very soft drop shadow (10px blur, 5% opacity), on pure white background, no outline strokes, smooth surfaces. Two versions: one fully desaturated grayscale (#7a7a7a base), one in warm coral pink (#e8706a primary, #c94f4a shadows, #f0918b highlights) with realistic subsurface scattering on the surface. PNG with transparency. Medical illustration meets product photography."
 
 For other objects (heart, molecule, atom, etc.), replace "human brain" with the target object and match the same render style and color states.
+
+**SVG fallback (when AI images unavailable):**
+If coding SVG instead of using AI renders, the SVG MUST have:
+- 3+ overlapping layers (base shape + detail texture + highlight rim)
+- Multiple gradients (radial for volume, linear for lighting direction)
+- Internal texture elements (5+ shapes: folds, craters, veins, etc.)
+- Rim/edge highlight (semi-transparent stroke simulating studio backlight)
+- `filter: drop-shadow(0px 10px 15px rgba(0,0,0,0.08))` for realistic lift
+- In "large" state: 700-900px, partially cropping off one edge of viewport
+- **Edge blending**: large state MUST have a mask-image gradient fade on the frame-edge side
+  `maskImage: "linear-gradient(to right, transparent 0%, black 8%, black 100%)"` (adjust direction per side)
+  This prevents the hard opaque block look — the hero blends into the white background at edges
 
 ---
 
@@ -93,10 +105,26 @@ Three keywords in Playfair Display 700 italic, each preceded by a solid dot (`�
 ---
 
 ### dot-grid-overlay
-Fine regular grid of dots (~2px radius, ~20px spacing) in `#c8c8c8`. Covers ~60% of viewport (the half opposite the brain). Opacity ~0.3–0.4. Adds clinical/graph-paper texture.
+**LINE grid with intersection dots** (graph-paper style) in `#c8c8c8`. Covers ~60-80% of viewport. Opacity ~0.2–0.3. Adds clinical/scientific paper texture.
 
-**Asset type: texture → creation method:**
-CSS `background: radial-gradient(circle, #c8c8c8 1px, transparent 1px); background-size: 20px 20px` on an absolute-positioned div, or use the `Dots` effect component with matching parameters.
+**Asset type: texture → creation method (SVG — CSS does NOT render reliably):**
+```tsx
+<svg width={W} height={H} style={{ position: "absolute", opacity: 0.2 }}>
+  {Array.from({ length: Math.ceil(H / 40) }, (_, i) => (
+    <line key={`h${i}`} x1={0} y1={i * 40} x2={W} y2={i * 40} stroke="#c8c8c8" strokeWidth={0.5} />
+  ))}
+  {Array.from({ length: Math.ceil(W / 40) }, (_, i) => (
+    <line key={`v${i}`} x1={i * 40} y1={0} x2={i * 40} y2={H} stroke="#c8c8c8" strokeWidth={0.5} />
+  ))}
+  {/* Intersection dots for scientific precision */}
+  {Array.from({ length: Math.ceil(H / 40) }, (_, r) =>
+    Array.from({ length: Math.ceil(W / 40) }, (_, c) => (
+      <circle key={`d${r}_${c}`} cx={c * 40} cy={r * 40} r={1.5} fill="#c8c8c8" />
+    ))
+  )}
+</svg>
+```
+The grid should cover most of the frame, not just one side. The intersection dots are critical — they differentiate a "technical/scientific" grid from a plain line overlay.
 
 ---
 
@@ -105,6 +133,24 @@ Large decorative arc in light grey gradient sweeping from one corner to its diag
 
 **Asset type: icon → handled in create-animation**
 Implementation: SVG `<path>` with cubic bezier filled with `linearGradient(#e0e0e0, transparent)`. Full height, ~200px wide. Position absolute, `zIndex` behind brain.
+
+---
+
+### accent-highlight-zone
+Geometric accent overlay on the hero object — NOT limited to detail scenes, use in ANY scene where the hero is prominent. The Pinterest reference uses a dashed circle to add a "scientific diagram" layering effect. Variants: dashed circle, arc segment, rotated square, bracket pair, crosshair.
+
+**MANDATORY**: at least 1 scene per video must include this overlay. It must animate INDEPENDENTLY of the hero (slow rotation, dash-offset crawl, scale pulse).
+
+**Asset type: icon → handled in create-animation**
+Implementation: SVG `<circle>` with `stroke-dasharray="12 8"`, `fill` with accent color at 0.10-0.20 opacity, `stroke` in accent or muted grey. Position overlapping the hero object. zIndex ABOVE hero (6-8). Animate with scale-in spring + continuous slow rotation (`rotate(${frame * 0.5}deg)`). Size ~200-400px diameter (60-120% of hero size).
+
+---
+
+### category-label
+Bold accent-colored label (24-32px, Inter 700, `#d4382c`) positioned directly ABOVE the bullet list in detail scenes. Shows the section name: "system-1", "fight", "active", etc. Creates a semantic anchor that connects the bullet traits to their category.
+
+**Asset type: text → handled in create-animation**
+Implementation: `<div>` with `fontSize:28, fontWeight:700, color:ACCENT, letterSpacing:2`. Position 20-40px above the first bullet item. Animates in with the scene (fade + slight slide-up).
 
 ---
 
@@ -219,6 +265,42 @@ Total cycle: **648 frames at 60fps = ~270 frames at 24fps ≈ 11.25 seconds**
 **Loop structure:** Cycle repeats for desired duration. For a 30s video at 24fps (720 frames), run ~2.7 cycles. Use `frame % 312` to loop.
 
 **Breathing room rule:** Never more than 3 text elements + brain visible simultaneously. Each scene uses the full white space as a compositional element, not as empty void to fill.
+
+**Bottom-zone fill (detail scenes):** In system1/system2 scenes, the bottom 20% of viewport (y=1550-1920) must NOT be empty. Add at minimum: a decorative label (watermark, source credit, category tag), a thin horizontal separator line, or a small repeating pattern. This prevents the "floating content" look.
+
+**Accent highlight zone (detail scenes):** Each detail scene should include a dashed-circle or region highlight overlay on the hero object, filled with accent color at 0.1-0.2 opacity. This adds the scientific "focus zone" feel from the Pinterest reference and increases visual density.
+
+### ⚠ COMPOSITION VARIATION — Le template n'est PAS un moule
+
+La scene structure ci-dessus est la structure de la RÉFÉRENCE Pinterest. C'est UN exemple,
+pas le seul layout permis. Chaque nouvelle vidéo DOIT varier sa composition.
+
+**Layouts alternatifs pour les scènes "detail" (system1/system2 equivalent) :**
+
+| Variant | Hero | Text | Quand utiliser |
+|---|---|---|---|
+| `asymmetric-classic` | Right/Left crop, 850px | Bullets opposite side | Référence originale — max 1 vidéo sur 3 |
+| `hero-background` | Centered, full-bleed, opacity 0.12-0.2 | Gros texte par-dessus, centered | Quand le texte est court (1-2 mots clés) |
+| `hero-bottom-anchor` | Ancré en bas (y=1200+), crop bottom | Texte en haut (y=200-600) | Pour inverser la gravité visuelle |
+| `hero-peek-top` | Dépasse du haut du frame (y=-200) | Texte au centre-bas (y=900-1200) | Pour créer du mystère, tension |
+| `split-diagonal` | Un côté d'une diagonale | Texte de l'autre côté | Pour comparaisons visuelles fortes |
+| `text-dominant` | Petit (300px), flottant en corner | Grand texte dominant (80-100px) | Quand le message texte est plus important |
+
+**Layouts alternatifs pour le titre (S1) :**
+
+| Variant | Description |
+|---|---|
+| `pin-center` | Classique : ghost text + hero on pin + sous-titre (référence) |
+| `text-first` | Grand titre typographique d'abord → hero apparaît ensuite en slide-in |
+| `hero-reveal` | Écran blanc → hero scale-up depuis le centre → texte apparaît autour |
+| `question-hook` | Question en gros (48-60px serif italic) → hero entre comme "réponse" |
+
+**Apparition du texte — varier les techniques :**
+- `stagger-up` : bullet fade + slide-up (classique, max 1/3 des vidéos)
+- `TextScramble` : lettres qui se mélangent puis se stabilisent (toolkit)
+- `SplitReveal` : mask horizontal qui révèle le texte (toolkit)
+- `KineticLine` : texte qui entre en glissant horizontalement (toolkit)
+- `scale-pop` : chaque mot scale de 0→1 avec spring (bon pour 1-2 mots)
 
 ---
 

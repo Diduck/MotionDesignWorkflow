@@ -1,0 +1,97 @@
+{
+  "id": "IterLI4Permission",
+  "template": "leather-iris",
+  "script": "Stop waiting for permission",
+  "duration": 144,
+  "fps": 24,
+  "format": { "width": 1080, "height": 1920 },
+  "polarity": "dark-dark-light",
+  "variety_notes": "ITER-LI4 applies STRUCTURAL VARIETY: different polarity pattern, text entries, eye placements, beam timing vs LI1-3",
+  "scenes": [
+    {
+      "id": 1,
+      "range": [0, 48],
+      "polarity": "dark",
+      "keyword": "permission",
+      "keywordY": 550,
+      "visual_coverage": 0.85,
+      "text": {
+        "connector": "you keep waiting for",
+        "keyword": "permission",
+        "alignment": "right",
+        "keyword_entry": "TextScramble",
+        "connector_entry": "fade-slide-right"
+      },
+      "eye": {
+        "variant": "peek-bottom-right",
+        "size": 320,
+        "note": "Eye peeks from bottom-right corner, only 40% visible"
+      },
+      "beam": {
+        "present": true,
+        "variant": "background-vertical-strip",
+        "note": "Beam already visible from frame 0 as faint bg element, not a reveal"
+      },
+      "question_marks": {
+        "variant": "single-giant",
+        "note": "One giant '?' (400px) as compositional focal point instead of many small"
+      },
+      "ghosts": ["ALLOW", "WAIT"]
+    },
+    {
+      "id": 2,
+      "range": [48, 96],
+      "polarity": "dark",
+      "keyword": "coming",
+      "keywordY": 900,
+      "visual_coverage": 0.80,
+      "text": {
+        "connector": "nobody is",
+        "keyword": "coming",
+        "alignment": "center",
+        "keyword_entry": "CharStagger-from-bottom",
+        "connector_entry": "CharStagger-from-top"
+      },
+      "eye": {
+        "variant": "mini-grid",
+        "count": 6,
+        "note": "6 mini-eyes (80px each) tiled in 2x3 grid instead of single large eye"
+      },
+      "beam": { "present": false },
+      "question_marks": {
+        "variant": "clustered-left",
+        "count": 4,
+        "note": "All question marks clustered on left side for asymmetric weight"
+      },
+      "ghosts": ["SAVE", "ALONE"]
+    },
+    {
+      "id": 3,
+      "range": [96, 144],
+      "polarity": "light",
+      "keyword": "NOW",
+      "keywordY": 850,
+      "visual_coverage": 0.85,
+      "text": {
+        "keyword": "NOW",
+        "connector": "so start",
+        "alignment": "center",
+        "keyword_entry": "scale-slam-first",
+        "connector_entry": "fade-in-above-after",
+        "note": "Keyword appears FIRST alone, connector fades in above 10 frames later"
+      },
+      "eye": {
+        "variant": "absent",
+        "note": "No eye icon — only horizontal red bar as remnant of beam energy"
+      },
+      "asterisks": {
+        "variant": "four-corners",
+        "count": 4,
+        "note": "Asterisks in all 4 corners instead of just diagonal pair"
+      },
+      "ghosts": ["GO", "BEGIN"]
+    }
+  ],
+  "globalEffects": ["grain", "vignette", "edge-blur", "scan-line-flash"],
+  "colorTransitions": ["dark→dark@48 (black flash)", "dark→light@96 (white flash)"]
+}
