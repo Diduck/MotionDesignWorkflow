@@ -341,6 +341,23 @@ centrés horizontalement. Le centre est x=540.
 Pour un élément de largeur W centré : `left = 540 - W/2`.
 Pour un élément de largeur W avec marge gauche : `left = max(80, 540 - W/2)`.
 
+### ⚠ Accent text TOUJOURS dans le lower-third (y ≥ 1300)
+
+Dans un format 1080×1920, le texte d'accent DOIT être dans le tiers inférieur :
+- Setup text : `top: 1300`
+- Accent word : `top: 1350-1420`
+- Support text : `top: 1560-1620`
+
+JAMAIS de texte accent au milieu (y=800-900) — ça laisse le bottom 60% vide.
+Les visuels (images, shapes, silhouettes) occupent le haut et le centre (y=120-1200).
+Le texte est EN DESSOUS des visuels, dans le lower-third.
+
+### ⚠ Color flash doit PERSISTER après impact
+
+Le pattern `cFlash < 1 ? colorA : colorB` est FAUX si colorA est le default et colorB est le highlight.
+Après le flash, la couleur doit RESTER sur le highlight (neon/accent).
+Pattern correct : `fl >= flashFrame ? NEON : TX` (une fois allumé, reste allumé).
+
 ### ⚠ Headline text — safe zone renforcée
 
 Le texte headline (72px+) est GRAND et dépasse facilement le cadre quand la caméra
