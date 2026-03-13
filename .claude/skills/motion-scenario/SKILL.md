@@ -356,6 +356,61 @@ V1 utilise: layout=[centered,split,centered] camera=[zoom-out,swing,drop]
 → V2 DOIT utiliser des choix DIFFÉRENTS sur au moins 5/7 axes
 ```
 
+## Phase 4b : CONTINUITÉ NARRATIVE — OBLIGATOIRE
+
+### Le scénario JSON doit inclure un champ `continuity` au top level :
+
+```json
+"continuity": {
+  "threadElement": {
+    "id": "growing-circle",
+    "description": "Un cercle qui commence petit en S1 (80px), grossit en S2 (300px), explose en particules en S3",
+    "scenes": ["S1", "S2", "S3"],
+    "evolution": {
+      "S1": { "type": "circle", "size": 80, "position": {"x": 540, "y": 960}, "color": "accent" },
+      "S2": { "type": "circle", "size": 300, "position": {"x": 540, "y": 600}, "color": "accent", "addRings": true },
+      "S3": { "type": "particles", "count": 30, "origin": {"x": 540, "y": 600}, "color": "accent" }
+    }
+  },
+  "transformations": [
+    { "frame": 70, "from": "small-circle", "to": "medium-circle", "type": "scale-morph", "duration": 8 },
+    { "frame": 142, "from": "medium-circle", "to": "particle-burst", "type": "explode", "duration": 6 }
+  ],
+  "interactions": [
+    { "frame": 14, "trigger": "accent-text-lands", "effect": "circle-shakes", "description": "Quand ÉCHOUENT atterrit, le cercle vibre 4 frames" },
+    { "frame": 26, "trigger": "image-reaches-center", "effect": "bars-start-growing", "description": "Quand l'image atteint y=500, les barres commencent à pousser" },
+    { "frame": 50, "trigger": "circle-reaches-300px", "effect": "text-gets-pushed-down", "description": "Le cercle grandissant pousse le texte vers le bas de 50px" }
+  ],
+  "sceneTransitions": [
+    { "from": "S1", "to": "S2", "type": "morph-through", "description": "Le cercle de S1 grandit et DEVIENT le fond de S2. Le bg shift graduel." },
+    { "from": "S2", "to": "S3", "type": "explosion", "description": "Le cercle de S2 explose, les fragments deviennent les particules de S3." }
+  ]
+}
+```
+
+### Types de fil rouge possibles :
+
+| Fil rouge | Description | Exemple |
+|-----------|-------------|---------|
+| **Objet qui grandit** | Un shape qui évolue frame par frame | Cercle 80→300→explosion |
+| **Personnage qui agit** | Une silhouette qui change de pose | Assis → debout → marche |
+| **Graphique qui se construit** | Data qui s'accumule scène après scène | 1 barre → 3 barres → courbe complète |
+| **Compteur qui monte** | Un chiffre qui progresse | 0% → 50% → 100% |
+| **Path qui se dessine** | Une trajectoire continue | Ligne qui traverse les 3 scènes |
+| **Élément qui se fragmente** | Un objet qui se décompose | Objet entier → fissuré → explosé |
+
+### Types d'interactions obligatoires (≥3 par animation) :
+
+| Type | Mécanisme | Implémentation |
+|------|-----------|---------------|
+| **Push** | A déplace B | Position de B = f(progress de A) |
+| **Squash** | A écrase B | Scale Y de B diminue quand A arrive |
+| **Attract** | A attire B | Position de B interpole vers A |
+| **Explode** | A disperse B[] | Positions de B[] = rayon croissant depuis A |
+| **Morph** | A devient B | borderRadius/path/color interpolés |
+| **Trigger** | A déclenche B | B commence quand A atteint un seuil |
+| **React** | A secoue quand B impacte | Shake/pulse de A quand B land |
+
 ## Phase 5 : Validation
 
 - [ ] Chaque scène a un `storyboard` de 8-12 entrées
@@ -370,6 +425,11 @@ V1 utilise: layout=[centered,split,centered] camera=[zoom-out,swing,drop]
 - [ ] Safe zone respectée (left≥80, right≥80, top≥120, bottom≥120)
 - [ ] Max 3 blocs texte, max 8 mots par scène
 - [ ] Un seul rôle "accent" par scène
+- [ ] **`continuity.threadElement`** défini — 1 élément traverse ≥2 scènes
+- [ ] **`continuity.transformations`** — ≥2 morphs dans l'animation
+- [ ] **`continuity.interactions`** — ≥3 interactions causales (A→B)
+- [ ] **Aucun élément n'apparaît "fini"** — tout se construit progressivement
+- [ ] **Transitions = morph** entre scènes, pas hard-cut
 
 ## Output
 

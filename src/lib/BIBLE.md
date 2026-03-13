@@ -33,6 +33,74 @@ Les visuels hero ne sont PAS toujours des images AI générées. Le type dépend
 
 ---
 
+## ⚠⚠⚠ PRINCIPE SUPRÊME — CONTINUITÉ NARRATIVE
+
+**Le problème #1 des animations générées par IA : ce sont des SLIDES, pas des ANIMATIONS.**
+
+Une animation n'est PAS :
+- 3 posters qui défilent avec des transitions
+- Des éléments qui pop in, restent 2 secondes, pop out
+- Des scènes indépendantes sans lien entre elles
+
+Une animation EST :
+- Un **récit visuel continu** où les éléments se transforment, évoluent, interagissent
+- Un **fil rouge** qui traverse les scènes (un objet, un personnage, un graphique qui évolue)
+- Des **interactions causales** : A pousse B, B se transforme en C, C explose en D
+
+### Les 5 règles de continuité
+
+#### 1. FIL ROUGE — Un élément persiste à travers les scènes
+Chaque animation DOIT avoir un élément qui existe dans ≥2 scènes.
+- S1: cercle petit → S2: cercle grossit → S3: cercle explose en particules
+- S1: silhouette assise → S2: silhouette se lève → S3: silhouette marche vers l'horizon
+- S1: graphique commence → S2: graphique se construit → S3: graphique atteint le sommet
+- **Implémentation** : le fil rouge est un composant React avec `useCurrentFrame()` global, positionné dans le parent (pas dans les scènes)
+
+#### 2. TRANSFORMATION — Les éléments ne disparaissent pas, ils deviennent autre chose
+Au lieu de : élément A exit → élément B enter
+Faire : élément A MORPHE en élément B
+- Cercle → carré (borderRadius interpolation)
+- Petit point → grande image (scale explosion)
+- Ligne → graphique (path morph)
+- Texte → image (text dissolves while image fades in AT SAME POSITION)
+- **JAMAIS** de hard-cut entre éléments. Le nouveau naît de l'ancien.
+
+#### 3. CAUSALITÉ — Les éléments se RÉPONDENT
+Au lieu de : A apparaît. B apparaît. C apparaît.
+Faire : A arrive → A POUSSE B → B TIRE C
+- Un objet qui tombe ÉCRASE le texte en dessous (squash)
+- Un chiffre qui grandit POUSSE les bordures du cadre
+- Une explosion PROJETTE les éléments autour
+- Un élément qui se rétracte ASPIRE les éléments voisins
+- **Implémentation** : les positions/scales/opacités d'un élément dépendent de l'état d'un AUTRE élément
+
+#### 4. CONSTRUCTION PROGRESSIVE — Rien n'apparaît "fini"
+Au lieu de : image pop in complète
+Faire : l'image se CONSTRUIT
+- Pixel par pixel (mosaic build)
+- Ligne par ligne (scan reveal)
+- Du centre vers l'extérieur (radial build)
+- Les pièces arrivent une par une et s'assemblent
+- Un graphique ne "pop" pas — ses barres poussent, sa courbe se dessine, ses labels arrivent en stagger
+
+#### 5. MÉMOIRE — Les scènes héritent des précédentes
+La scène 2 ne démarre PAS sur un écran vide.
+- Les derniers éléments de S1 sont les premiers de S2 (ils se transforment)
+- Le fond de S2 est une évolution du fond de S1 (couleur shift graduel, pas hard-cut)
+- Un personnage qui était à droite en S1 est maintenant à gauche en S2 (il a bougé PENDANT la transition)
+
+### Schéma de complexité minimum par animation
+
+| Aspect | Minimum requis | Exemple |
+|--------|---------------|---------|
+| Fil rouge | 1 élément dans ≥2 scènes | Cercle qui grossit S1→S3 |
+| Transformations | ≥2 morphs dans l'animation | Cercle→carré, ligne→courbe |
+| Interactions | ≥3 causalités (A→B) | Chute→squash, croissance→push, explosion→scatter |
+| Construction | ≥1 build progressif par scène | Bar chart qui pousse, path qui se dessine |
+| Transitions | Overlap 4-6 frames avec morph | Pas de hard-cut |
+
+---
+
 ## Les 7 principes fondamentaux
 
 ### 1. ANTICIPATION
