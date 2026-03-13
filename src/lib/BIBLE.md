@@ -341,6 +341,23 @@ centrés horizontalement. Le centre est x=540.
 Pour un élément de largeur W centré : `left = 540 - W/2`.
 Pour un élément de largeur W avec marge gauche : `left = max(80, 540 - W/2)`.
 
+### ⚠ Headline text — safe zone renforcée
+
+Le texte headline (72px+) est GRAND et dépasse facilement le cadre quand la caméra
+se déplace de -50px. Solution : `left: 100` minimum pour les headlines (pas 80).
+
+### ⚠ Image hero minimum si pas d'autre visuel majeur
+
+Si une scène n'a PAS de silhouette 1200px, PAS de globe 480px, PAS de blob 700px,
+alors l'image AI hero DOIT être ≥ 500px de côté. Une image 300-400px dans un
+cadre 1920px est TROP PETITE pour porter une scène seule.
+
+### ⚠ Effets de transition : durée de persistence
+
+Les shatter/explosion/dispersion doivent persister ≥ 30 frames (pas 20).
+Si les fragments disparaissent en 20 frames (0.8s) c'est trop rapide — le spectateur
+n'a pas le temps de voir l'effet. Diviser le shP par 30, pas par 20.
+
 ```
 ❌ Image top: 200, text top: 400  // Tout en haut, 60% du bas vide
 ✅ Image top: 460-560              // Juste au-dessus du centre optique
