@@ -1,0 +1,123 @@
+{
+  "id": "cerveau-fascinant",
+  "title": "Le cerveau humain est fascinant",
+  "format": { "width": 1080, "height": 1920, "fps": 24, "durationInFrames": 216 },
+  "designTemplate": "crypto-narrator",
+  "palette": { "bg": "#0a0e1a", "bgAlt": "#1a2340", "primary": "#2196F3", "gold": "#c8a832", "surface": "#142040", "glow": "#40b0ff", "text": "#ffffff", "textMuted": "#8899aa" },
+  "typography": { "primary": "Inter" },
+
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "startFrame": 0,
+      "endFrame": 72,
+      "background": { "type": "radial-gradient", "center": "50% 20%", "from": "#1a2340", "to": "#0a0e1a" },
+
+      "camera": {
+        "enter": { "from": { "scale": 1.12, "x": 0, "y": -40, "blur": 12 }, "spring": { "stiffness": 35, "damping": 18, "mass": 1.4 } },
+        "exit": { "direction": "up-right", "translate": 300, "blur": 18, "frames": 8 }
+      },
+
+      "storyboard": [
+        { "frame": 0, "description": "Dark background fades in. Camera descends (y=-40). Ghost 'NEURONES' 250px deep blue in Z0." },
+        { "frame": 3, "description": "Brain hemisphere SVG starts drawing. A large anatomical brain outline (neon blue glow, #40b0ff). Size 600×500px, centered at x=540, y=450. dashOffset draw-on over 24 frames. The brain has 8 sulci (wavy lines) that draw sequentially." },
+        { "frame": 8, "description": "Synapse particles: 12 tiny dots (4px) start pulsing inside the brain outline. They travel along random curved paths between sulci. Color: mix of #40b0ff and #c8a832. This gives the brain a 'thinking alive' feel." },
+        { "frame": 14, "description": "A neural network web (8 nodes + connecting lines) draws on at left side x=80-350. Nodes are small circles 20px with glow. Lines are thin 1px with pulse animation. This represents connections." },
+        { "frame": 18, "description": "Setup 'ton cerveau contient' at y=1320. Inter 300, 28px, muted." },
+        { "frame": 22, "description": "Counter rolls from 0 to 86 at y=1380. Inter 900, 120px, white. Next to it 'milliards' in Inter 300, 40px, gold." },
+        { "frame": 26, "description": "ACCENT 'NEURONES' at y=1500. Inter 900, 80px, glow blue. textShadow: 0 0 40px #40b0ff. Scale 1.8→1, spring(160/14). ChromaticAberration 0.5." },
+        { "frame": 64, "description": "Exit up-right." }
+      ],
+
+      "elements": [
+        { "id": "brain-outline", "type": "custom-svg", "layer": "Z2",
+          "position": { "x": 240, "y": 200 }, "size": { "w": 600, "h": 500 },
+          "description": "Anatomical brain cross-section in neon blue outline. 8 wavy sulci lines. dashOffset draw-on. filter: drop-shadow(0 0 12px #40b0ff).",
+          "motion": { "enter": "dashOffset full→0 over 24f from frame 3.", "during": "Gentle pulse: opacity 0.8+sine(fl*0.06)*0.15." } },
+        { "id": "synapse-particles", "type": "custom-component", "layer": "Z2",
+          "description": "12 tiny glowing dots (4px) traveling along curved paths inside brain outline. noise2D for random movement. Mix of blue and gold colors." },
+        { "id": "neural-network", "type": "custom-svg", "layer": "Z1",
+          "description": "8 nodes (20px circles) + connecting lines. Staggered draw-on. Glow effect." },
+        { "id": "counter-86", "type": "text", "content": "86 milliards", "role": "data", "reveal": "CounterRoll", "revealDelay": 22 },
+        { "id": "accent-neurones", "type": "text", "content": "NEURONES", "role": "accent", "reveal": "scale-glow", "revealDelay": 26 }
+      ]
+    },
+
+    {
+      "id": "S2-memory",
+      "startFrame": 68,
+      "endFrame": 144,
+      "background": { "type": "radial-gradient", "center": "50% 50%", "from": "#1a2340", "to": "#0a0e1a" },
+
+      "camera": {
+        "enter": { "from": { "scale": 1.1, "x": -50, "y": 0, "blur": 10 }, "spring": { "stiffness": 45, "damping": 20, "mass": 1.2 } },
+        "exit": { "direction": "down-left", "translate": 300, "blur": 16, "frames": 8 }
+      },
+
+      "storyboard": [
+        { "frame": 0, "description": "Camera from left (-50). Ghost '2.5' in Z0, gold tint." },
+        { "frame": 2, "description": "A horizontal bar chart starts growing. 4 bars at x=120, heights staggered. Widths: 300, 500, 200, 700px. Colors: surface, primary, gold, glow. Each bar slides right over 8 frames with 3-frame stagger. The tallest bar (700px) represents storage capacity." },
+        { "frame": 6, "description": "A glowing hard-drive icon (simplified cylinder + slot) appears at x=700, y=400. Size 250×180. Drawn in neon blue outline. Represents the comparison to digital storage." },
+        { "frame": 10, "description": "Inside the hard-drive, a counter rolls: '2.5' in gold 64px, then 'pétaoctets' in muted 24px below." },
+        { "frame": 16, "description": "3 small data cards appear staggered at right side. Each card is 200×100px, dark surface bg, thin glow border. Content: 'Photos: 2.5M', 'Videos: 300K heures', 'Texte: 4.7M livres'. Cards slide from right." },
+        { "frame": 22, "description": "Setup 'ta mémoire stocke' at y=1320. Inter 300, 28px, muted." },
+        { "frame": 26, "description": "ACCENT 'TOUT' at y=1420. Inter 900, 140px, white→gold flash. textShadow gold glow." },
+        { "frame": 56, "description": "Exit down-left." }
+      ],
+
+      "elements": [
+        { "id": "bar-chart", "type": "custom-component", "layer": "Z2",
+          "description": "4 horizontal bars staggered. Slide right to target widths. Colors alternate primary/gold." },
+        { "id": "hdd-icon", "type": "custom-svg", "layer": "Z2",
+          "position": { "x": 700, "y": 400 }, "size": { "w": 250, "h": 180 },
+          "description": "Simplified hard drive — cylinder with slot. Neon blue outline with glow." },
+        { "id": "data-cards", "type": "custom-component", "layer": "Z3",
+          "description": "3 small stat cards (200×100), dark bg, glow border, data text." },
+        { "id": "accent-tout", "type": "text", "content": "TOUT", "role": "accent", "reveal": "scale-glow", "revealDelay": 26 }
+      ]
+    },
+
+    {
+      "id": "S3-power",
+      "startFrame": 140,
+      "endFrame": 216,
+      "background": { "type": "radial-gradient", "center": "50% 60%", "from": "#1a2340", "to": "#0a0e1a" },
+
+      "camera": {
+        "enter": { "from": { "scale": 1.08, "x": 0, "y": 50, "blur": 10 }, "spring": { "stiffness": 30, "damping": 18, "mass": 1.5 } },
+        "exit": { "direction": "fade", "blur": 6, "frames": 16 }
+      },
+
+      "storyboard": [
+        { "frame": 0, "description": "Camera rises (y=50→0). Ghost 'INFINI' in Z0." },
+        { "frame": 2, "description": "An infinity symbol (∞) draws on at center, 500×250px. Neon blue stroke, 4px. Continuous loop animation — the stroke travels along the path perpetually. This is the HERO: a living, breathing infinity." },
+        { "frame": 6, "description": "Lightning bolt SVGs (3) appear staggered around the infinity. Small (60-80px), gold color, different rotations. They pulse with glow." },
+        { "frame": 12, "description": "ProgressRing appears at x=800, y=300. 120px. Draws to 100%. Color gold. Label inside: '∞' in 36px." },
+        { "frame": 16, "description": "Planet-like sphere (CSS radial-gradient) at x=200, y=400. 300px. Glow #40b0ff. Slow rotation. Represents the brain as a world." },
+        { "frame": 20, "description": "Setup 'son potentiel est' at y=1320." },
+        { "frame": 24, "description": "ACCENT 'INFINI' at y=1420. Inter 900, 120px, glow blue. Scale 1.8→1." },
+        { "frame": 28, "description": "Support 'et inexploré' types in at y=1560. Typewriter with blue cursor." },
+        { "frame": 60, "description": "Fade out over 16 frames." }
+      ],
+
+      "elements": [
+        { "id": "infinity-loop", "type": "custom-svg", "layer": "Z2",
+          "position": { "x": 290, "y": 500 }, "size": { "w": 500, "h": 250 },
+          "description": "Infinity symbol ∞. Neon blue 4px stroke with glow. Animated traveling stroke." },
+        { "id": "lightning-bolts", "type": "custom-svg", "layer": "Z2",
+          "description": "3 gold lightning bolts, 60-80px. Pulse glow." },
+        { "id": "brain-sphere", "type": "custom-component", "layer": "Z1",
+          "position": { "x": 200, "y": 400 }, "size": 300 },
+        { "id": "progress-100", "type": "ProgressRing", "layer": "Z2",
+          "position": { "x": 800, "y": 300 }, "size": 120 }
+      ]
+    }
+  ],
+
+  "divergenceCheck": {
+    "reveals": ["fade + CounterRoll + scale-glow", "slide-right + scale-glow", "draw-on + scale-glow + Typewriter"],
+    "heroVisuals": ["brain outline 600×500 + synapse particles + neural network", "bar chart + hard-drive icon + data cards", "infinity loop 500×250 + lightning bolts + brain sphere"],
+    "cameraEnter": ["descend (y=-40)", "swing-left (x=-50)", "rise (y=+50)"],
+    "cameraExit": ["up-right", "down-left", "fade"]
+  }
+}
