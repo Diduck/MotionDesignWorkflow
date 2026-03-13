@@ -341,6 +341,29 @@ centrés horizontalement. Le centre est x=540.
 Pour un élément de largeur W centré : `left = 540 - W/2`.
 Pour un élément de largeur W avec marge gauche : `left = max(80, 540 - W/2)`.
 
+### ⚠⚠⚠ DISTRIBUTION VERTICALE — La règle #1 la plus violée
+
+Le cadre fait 1920px de haut. Il y a 3 BANDES qui DOIVENT être remplies :
+
+| Bande | Y range | Contenu |
+|-------|---------|---------|
+| **HAUTE** | 120–700 | Visuel hero principal (cerveau, silhouette haut du corps, image AI) |
+| **MÉDIANE** | 700–1200 | Visuel secondaire OU extension du hero (jambes, graphique, cartes data) |
+| **BASSE** | 1200–1800 | Texte lower-third (setup + accent + support) + éléments décoratifs |
+
+**⚠ Si la bande MÉDIANE (700-1200) est vide, la scène est RATÉE.**
+
+Techniques pour remplir la bande médiane :
+- Silhouettes : la silhouette doit aller de y=200 à y=1300 (1100px = 57% du cadre)
+- Images AI : placer le hero plus bas (y=300-900 pas y=200-600)
+- Bar charts / graphs : étendre jusqu'à y=1000
+- Data cards : les empiler à partir de y=700
+- Éléments décoratifs : lignes, particules, shapes dans la bande médiane
+- Extension du hero : si le hero est en haut, ajouter un reflet, une ombre portée, ou un glow qui descend dans la bande médiane
+
+**FORMULE DE VÉRIFICATION :** Pour chaque scène, lister les Y de tous les éléments.
+Si aucun élément ne touche y=700-1200 → la scène est REJETÉE.
+
 ### ⚠ Accent text TOUJOURS dans le lower-third (y ≥ 1300)
 
 Dans un format 1080×1920, le texte d'accent DOIT être dans le tiers inférieur :
