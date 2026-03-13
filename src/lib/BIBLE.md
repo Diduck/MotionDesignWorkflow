@@ -13,7 +13,7 @@ Un design template NE PEUT JAMAIS overrider ces règles.
 6. **Ghost + Dots + Bokeh** — TOUJOURS (même si le template dit "No Bokeh")
 7. **LightLeak + ScanLineFlash** — TOUJOURS
 8. **ChromaticAberration sur mot accent** — TOUJOURS
-9. **Safe zone texte** : left≥140px (compensates camera wander+open translate), right≥80px, top≥120px, bottom≥120px — TOUJOURS. Sur texte left-aligned : left≥160px
+9. **Safe zone texte** : left≥180px (compensates camera wander 5px + open translate 40px + margin 80px + buffer), right≥80px, top≥120px, bottom≥120px — TOUJOURS. Sur texte left-aligned : left≥180px. Sur texte center-aligned : left≥100px
 10. **VISUAL-FIRST** : 60-70% visuels, 30-40% texte, min 3-5 visuels hero — TOUJOURS
 
 **Le template guide UNIQUEMENT** : palette, typo, style visuel (AI ou vectoriel).
@@ -110,6 +110,8 @@ Les thread elements (fil rouge, compteur, silhouette) vivent ABOVE les scènes. 
 5. **Position conflict check** : avant de coder, vérifier que les trajectoires x(frame) des thread elements ne se croisent pas
 6. **Contrast minimum** : sur fond sombre, les silhouettes SVG DOIVENT avoir un edge-highlight (stroke 1.5px couleur HL du template, opacity 0.3-0.5). Sans ça, elles sont INVISIBLES.
 7. **Thread elements font-size minimum** : compteur texte ≥ 28px, label ≥ 14px. En dessous = illisible à l'export vidéo 1080p
+8. **Thread hero visual minimum size** : le visuel hero thread (tasse, ring, cerveau, etc.) doit faire MIN 250px de large en S1, et GRANDIR à 400-600px en S3. Un hero de 120px = invisible, REJETÉ.
+9. **Camera open translate max = 40px** : au-delà, les éléments left-aligned sortent de la safe zone. Si oX=50 avant, réduire à 40 max. Coordonné avec left≥160px.
 
 ### Règle de remplissage BASSE (1200-1800)
 
