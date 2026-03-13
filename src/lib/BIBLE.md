@@ -111,7 +111,9 @@ Les thread elements (fil rouge, compteur, silhouette) vivent ABOVE les scènes. 
 6. **Contrast minimum** : sur fond sombre, les silhouettes SVG DOIVENT avoir un edge-highlight (stroke 1.5px couleur HL du template, opacity 0.3-0.5). Sans ça, elles sont INVISIBLES.
 7. **Thread elements font-size minimum** : compteur texte ≥ 28px, label ≥ 14px. En dessous = illisible à l'export vidéo 1080p
 8. **Thread hero visual minimum size** : le visuel hero thread (tasse, ring, cerveau, etc.) doit faire MIN 250px de large en S1, et GRANDIR à 400-600px en S3. Un hero de 120px = invisible, REJETÉ.
-9. **Camera open translate max = 40px** : au-delà, les éléments left-aligned sortent de la safe zone. Si oX=50 avant, réduire à 40 max. Coordonné avec left≥160px.
+9. **Camera open translate max = 40px** : au-delà, les éléments left-aligned sortent de la safe zone. Si oX=50 avant, réduire à 40 max. Coordonné avec left≥180px.
+10. **interpolate() inputRange MUST be ascending** : `[100,50,0]` = CRASH. Toujours inverser : `[0,50,100]` avec outputRange inversé. Erreur fréquente sur les valeurs qui décroissent (énergie, countdown, etc.).
+11. **Palette inversion** : quand le bg alterne dark→light→dark, les thread elements (ring, batterie, etc.) doivent adapter leur couleur automatiquement. Pas hardcoded — utiliser `isDark` boolean.
 
 ### Règle de remplissage BASSE (1200-1800)
 
