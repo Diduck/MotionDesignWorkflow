@@ -114,6 +114,11 @@ Les thread elements (fil rouge, compteur, silhouette) vivent ABOVE les scènes. 
 9. **Camera open translate max = 40px** : au-delà, les éléments left-aligned sortent de la safe zone. Si oX=50 avant, réduire à 40 max. Coordonné avec left≥180px.
 10. **interpolate() inputRange MUST be ascending** : `[100,50,0]` = CRASH. Toujours inverser : `[0,50,100]` avec outputRange inversé. Erreur fréquente sur les valeurs qui décroissent (énergie, countdown, etc.).
 11. **Palette inversion** : quand le bg alterne dark→light→dark, les thread elements (ring, batterie, etc.) doivent adapter leur couleur automatiquement. Pas hardcoded — utiliser `isDark` boolean.
+12. **Meilleur pattern de fil rouge = transformation spatiale du frame** : Un élément qui transforme physiquement l'espace du frame (eau qui monte, fissure qui s'ouvre, ombre qui envahit) est TOUJOURS plus impactant qu'un compteur ou une jauge. Exemples tier-list :
+    - **S-tier** : eau/fluide qui monte, fissure/crack qui s'étend, lumière qui envahit
+    - **A-tier** : objet qui grossit + change de couleur (batterie, ring), silhouette qui évolue
+    - **B-tier** : compteur/jauge seul, progress bar, texte qui change
+    Le fil rouge S-tier TRANSFORME le viewport. Le fil rouge B-tier est un overlay passif.
 
 ### Règle de remplissage BASSE (1200-1800)
 
