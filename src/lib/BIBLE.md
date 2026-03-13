@@ -13,7 +13,7 @@ Un design template NE PEUT JAMAIS overrider ces règles.
 6. **Ghost + Dots + Bokeh** — TOUJOURS (même si le template dit "No Bokeh")
 7. **LightLeak + ScanLineFlash** — TOUJOURS
 8. **ChromaticAberration sur mot accent** — TOUJOURS
-9. **Safe zone texte** : left≥80px, right≥80px, top≥120px, bottom≥120px — TOUJOURS
+9. **Safe zone texte** : left≥140px (compensates camera wander+open translate), right≥80px, top≥120px, bottom≥120px — TOUJOURS. Sur texte left-aligned : left≥160px
 10. **VISUAL-FIRST** : 60-70% visuels, 30-40% texte, min 3-5 visuels hero — TOUJOURS
 
 **Le template guide UNIQUEMENT** : palette, typo, style visuel (AI ou vectoriel).
@@ -98,6 +98,27 @@ La scène 2 ne démarre PAS sur un écran vide.
 | Interactions | ≥3 causalités (A→B) | Chute→squash, croissance→push, explosion→scatter |
 | Construction | ≥1 build progressif par scène | Bar chart qui pousse, path qui se dessine |
 | Transitions | Overlap 4-6 frames avec morph | Pas de hard-cut |
+
+### Règles anti-collision des thread elements
+
+Les thread elements (fil rouge, compteur, silhouette) vivent ABOVE les scènes. Ils doivent :
+
+1. **JAMAIS se chevaucher entre eux** : Si ringX ≈ brainX, décaler de 150px minimum
+2. **JAMAIS couvrir le texte accent** : thread elements doivent être dans HAUTE/MÉDIANE, texte dans BASSE
+3. **Z-ordering clair** : ring (z=15) > silhouette (z=10) > brain/image (z=5)
+4. **Sur fond clair** : ring stroke ≥ 4px, couleur avec contraste ratio ≥ 3:1, ajouter `filter: drop-shadow(0 0 2px rgba(0,0,0,0.15))` si besoin
+5. **Position conflict check** : avant de coder, vérifier que les trajectoires x(frame) des thread elements ne se croisent pas
+6. **Contrast minimum** : sur fond sombre, les silhouettes SVG DOIVENT avoir un edge-highlight (stroke 1.5px couleur HL du template, opacity 0.3-0.5). Sans ça, elles sont INVISIBLES.
+7. **Thread elements font-size minimum** : compteur texte ≥ 28px, label ≥ 14px. En dessous = illisible à l'export vidéo 1080p
+
+### Règle de remplissage BASSE (1200-1800)
+
+Le texte seul (2-3 lignes à y=1300-1500) ne suffit PAS à remplir la bande BASSE.
+Ajouter obligatoirement UN élément visuel dans la zone BASSE :
+- Barre de progression horizontale (y ≈ 1650)
+- Petites icônes/symbols alignés (y ≈ 1700)
+- Un "tag" ou "label" décoratif (y ≈ 1600)
+- Un separateur graphique (ligne, dots, zigzag) entre texte et bord inférieur
 
 ---
 
