@@ -4,7 +4,7 @@ import { EspaceInfini } from "./videos/EspaceInfini";
 import { CosmosInexplore } from "./videos/CosmosInexplore";
 import { AuDelaEtoiles } from "./videos/AuDelaEtoiles";
 import { MondesCachesV2 } from "./videos/MondesCachesV2";
-import { CerveauFascinant } from "./videos/CerveauFascinant";
+import { ModePlanete } from "./videos/ModePlanete";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -13,7 +13,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="CosmosInexplore" component={CosmosInexplore} durationInFrames={240} fps={24} width={1080} height={1920} />
       <Composition id="AuDelaEtoiles" component={AuDelaEtoiles} durationInFrames={240} fps={24} width={1080} height={1920} />
       <Composition id="MondesCachesV2" component={MondesCachesV2} durationInFrames={240} fps={24} width={1080} height={1920} />
-      <Composition id="CerveauFascinant" component={CerveauFascinant} durationInFrames={216} fps={24} width={1080} height={1920} />
+      <Composition id="ModePlanete" component={ModePlanete} durationInFrames={216} fps={24} width={1080} height={1920} />
     </>
   );
 };
