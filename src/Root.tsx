@@ -4,9 +4,9 @@ import { EspaceInfini } from "./videos/EspaceInfini";
 import { CosmosInexplore } from "./videos/CosmosInexplore";
 import { AuDelaEtoiles } from "./videos/AuDelaEtoiles";
 import { MondesCachesV2 } from "./videos/MondesCachesV2";
-import { Iter1GoldenHustle } from "./videos/Iter1GoldenHustle";
-import { Iter1CryptoNarrator } from "./videos/Iter1CryptoNarrator";
-import { Iter1GlassShatter } from "./videos/Iter1GlassShatter";
+import { Iter2GoldenHustle } from "./videos/Iter2GoldenHustle";
+import { Iter2CryptoNarrator } from "./videos/Iter2CryptoNarrator";
+import { Iter2GlassShatter } from "./videos/Iter2GlassShatter";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -15,9 +15,9 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="CosmosInexplore" component={CosmosInexplore} durationInFrames={240} fps={24} width={1080} height={1920} />
       <Composition id="AuDelaEtoiles" component={AuDelaEtoiles} durationInFrames={240} fps={24} width={1080} height={1920} />
       <Composition id="MondesCachesV2" component={MondesCachesV2} durationInFrames={240} fps={24} width={1080} height={1920} />
-      <Composition id="Iter1GoldenHustle" component={Iter1GoldenHustle} durationInFrames={216} fps={24} width={1080} height={1920} />
-      <Composition id="Iter1CryptoNarrator" component={Iter1CryptoNarrator} durationInFrames={216} fps={24} width={1080} height={1920} />
-      <Composition id="Iter1GlassShatter" component={Iter1GlassShatter} durationInFrames={216} fps={24} width={1080} height={1920} />
+      <Composition id="Iter2GoldenHustle" component={Iter2GoldenHustle} durationInFrames={216} fps={24} width={1080} height={1920} />
+      <Composition id="Iter2CryptoNarrator" component={Iter2CryptoNarrator} durationInFrames={216} fps={24} width={1080} height={1920} />
+      <Composition id="Iter2GlassShatter" component={Iter2GlassShatter} durationInFrames={216} fps={24} width={1080} height={1920} />
     </>
   );
 };

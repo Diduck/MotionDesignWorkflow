@@ -235,5 +235,5 @@ const Scene3:React.FC<{frame:number;fps:number}>=({frame,fps})=>{
     </AbsoluteFill>);
 };
 
-export const Iter1GoldenHustle:React.FC=()=>{const f=useCurrentFrame();const{fps}=useVideoConfig();return(
+export const Iter2GoldenHustle:React.FC=()=>{const f=useCurrentFrame();const{fps}=useVideoConfig();return(
   <AbsoluteFill style={{backgroundColor:BG_BOT}}><Scene1 frame={f} fps={fps}/><Scene2 frame={f} fps={fps}/><Scene3 frame={f} fps={fps}/></AbsoluteFill>);};

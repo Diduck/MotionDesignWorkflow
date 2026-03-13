@@ -294,7 +294,7 @@ const Scene2: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
           <div style={{ position: "absolute", left: 540 - 400, top: 450 }}>
             <NewsCard fl={fl} fps={fps} d={4} />
           </div>
-          <Mascot fl={fl} fps={fps} d={12} x={180} y={850} />
+          <Mascot fl={fl} fps={fps} d={12} x={280} y={820} />
         </div>
         <div style={{ position: "absolute", inset: 0 }}>
           <div style={{ position: "absolute", top: 1350, left: 80, right: 80, textAlign: "center", opacity: tOp }}>
@@ -410,7 +410,7 @@ const Scene3: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
   );
 };
 
-export const Iter1CryptoNarrator: React.FC = () => {
+export const Iter2CryptoNarrator: React.FC = () => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
   return (<AbsoluteFill style={{ backgroundColor: BG }}>
     <Scene1 frame={f} fps={fps} /><Scene2 frame={f} fps={fps} /><Scene3 frame={f} fps={fps} />
