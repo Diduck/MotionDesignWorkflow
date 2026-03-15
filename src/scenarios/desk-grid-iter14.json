@@ -1,0 +1,49 @@
+{
+  "id": "desk-grid-iter14",
+  "component": "DeskGridIter14",
+  "template": "desk-grid",
+  "fps": 24,
+  "durationInFrames": 144,
+  "width": 1080,
+  "height": 1920,
+  "subject": "dette technique / refactoring / santé projet",
+  "transcription": "La dette technique est comme le cholestérol. Un peu, c'est normal. Trop, ça tue le projet. Le refactoring est ton cardiologue.",
+  "imageAssets": [
+    {
+      "id": "stethoscope-code",
+      "prompt": "3D render of metallic stethoscope draped over laptop keyboard showing code, warm studio lighting, on graph paper",
+      "filename": "stethoscope-code-debt.png"
+    },
+    {
+      "id": "heart-circuit",
+      "prompt": "3D render of anatomical heart with circuit board patterns, glowing red, on dark crimson background, studio lighting",
+      "filename": "heart-circuit-refactoring.png"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "La DETTE technique — hero-top layout",
+      "frames": [0, 49],
+      "layout": "hero-top-text-bottom",
+      "accent": "DETTE",
+      "accentAnimation": "MaskExpand"
+    },
+    {
+      "id": "S2",
+      "label": "Trop, ça TUE le projet — asymmetric diagonal",
+      "frames": [47, 97],
+      "layout": "asymmetric-diagonal",
+      "accent": "TUE",
+      "accentAnimation": "CharStagger"
+    },
+    {
+      "id": "S3",
+      "label": "Le REFACTORING est ton cardiologue — crimson break",
+      "frames": [95, 144],
+      "layout": "crimson-break",
+      "accent": "REFACTORING",
+      "accentAnimation": "SplitReveal"
+    }
+  ]
+}
