@@ -1,0 +1,194 @@
+{
+  "name": "mono-blob-iter6",
+  "designTemplate": "mono-blob",
+  "transcript": "La lumière bleue de ton écran trompe ton horloge interne. Ton corps pense qu'il fait jour à minuit.",
+  "duration": 240,
+  "fps": 24,
+  "imageAssets": [
+    {
+      "id": "screen-face",
+      "prompt": "flat black silhouette of a person staring at a glowing smartphone screen, faceless minimal vector, side profile, white background",
+      "filename": "mono-blob-iter6-screen-face.png",
+      "width": 384,
+      "height": 384,
+      "removeBackground": true
+    },
+    {
+      "id": "body-clock",
+      "prompt": "flat black silhouette of a human body with a clock embedded in the chest, minimal vector style, faceless figure standing, white background",
+      "filename": "mono-blob-iter6-body-clock.png",
+      "width": 384,
+      "height": 512,
+      "removeBackground": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — Lumière bleue",
+      "startFrame": 0,
+      "endFrame": 82,
+      "layout": "hero-center-stacked",
+      "textReveal": "CharStagger from scale",
+      "visualElements": [
+        {
+          "type": "ai-image",
+          "id": "screen-face",
+          "props": {
+            "filename": "mono-blob-iter6-screen-face.png"
+          },
+          "zLayer": 2,
+          "entry": "scale-up snappy"
+        },
+        {
+          "type": "organicBlob",
+          "position": "top-left corner 55% off-screen",
+          "zLayer": 0,
+          "size": 320
+        },
+        {
+          "type": "organicBlob",
+          "position": "bottom-right corner 60% off-screen",
+          "zLayer": 4,
+          "size": 280
+        },
+        {
+          "type": "dotGridCircle",
+          "position": "behind image center",
+          "zLayer": 1,
+          "diameter": 360
+        }
+      ],
+      "text": [
+        {
+          "content": "lumière",
+          "role": "accent",
+          "weight": 800,
+          "size": 88
+        },
+        {
+          "content": "bleue",
+          "role": "accent",
+          "weight": 800,
+          "size": 88
+        },
+        {
+          "content": "de ton écran",
+          "role": "secondary",
+          "weight": 300,
+          "size": 40
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Problem — Horloge trompée",
+      "startFrame": 80,
+      "endFrame": 162,
+      "layout": "split-vertical-dashed-box-bottom",
+      "textReveal": "Typewriter",
+      "visualElements": [
+        {
+          "type": "dashedSelectionBox",
+          "position": "bottom half containing text",
+          "zLayer": 2
+        },
+        {
+          "type": "svg-hourglass",
+          "description": "Simple hourglass silhouette, flat black, 2px stroke, 180px tall",
+          "zLayer": 2,
+          "entry": "fade-in rotate-15"
+        },
+        {
+          "type": "organicBlob",
+          "position": "right edge 50% off-screen",
+          "zLayer": 4,
+          "size": 300
+        },
+        {
+          "type": "dotGridCircle",
+          "position": "top-left quadrant",
+          "zLayer": 1,
+          "diameter": 280
+        }
+      ],
+      "text": [
+        {
+          "content": "trompe",
+          "role": "accent",
+          "weight": 800,
+          "size": 84
+        },
+        {
+          "content": "ton",
+          "role": "connecting",
+          "weight": 400,
+          "size": 42
+        },
+        {
+          "content": "horloge interne",
+          "role": "secondary",
+          "weight": 300,
+          "size": 44
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Reveal — Jour à minuit",
+      "startFrame": 160,
+      "endFrame": 240,
+      "layout": "hero-bottom-image-top",
+      "textReveal": "SplitReveal vertical",
+      "visualElements": [
+        {
+          "type": "ai-image",
+          "id": "body-clock",
+          "props": {
+            "filename": "mono-blob-iter6-body-clock.png"
+          },
+          "zLayer": 2,
+          "entry": "ArcEntrance from top"
+        },
+        {
+          "type": "organicBlob",
+          "position": "bottom-left corner 45% off-screen",
+          "zLayer": 0,
+          "size": 340
+        },
+        {
+          "type": "organicBlob",
+          "position": "top-right corner 65% off-screen",
+          "zLayer": 4,
+          "size": 240
+        },
+        {
+          "type": "dotGridCircle",
+          "position": "behind body-clock image",
+          "zLayer": 1,
+          "diameter": 420
+        }
+      ],
+      "text": [
+        {
+          "content": "JOUR",
+          "role": "accent",
+          "weight": 800,
+          "size": 96
+        },
+        {
+          "content": "à",
+          "role": "connecting",
+          "weight": 400,
+          "size": 36
+        },
+        {
+          "content": "MINUIT",
+          "role": "accent",
+          "weight": 800,
+          "size": 96
+        }
+      ]
+    }
+  ]
+}

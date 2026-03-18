@@ -14,7 +14,7 @@ from pathlib import Path
 DEFAULT_OUTDIR = Path(__file__).resolve().parent.parent / "public" / "generated"
 
 
-def generate(prompt: str, filename: str, width: int = 512, height: int = 512, outdir: Path = DEFAULT_OUTDIR):
+def generate(prompt: str, filename: str, width: int = 384, height: int = 384, outdir: Path = DEFAULT_OUTDIR):
     out_path = outdir / filename
 
     if out_path.exists():
@@ -51,7 +51,7 @@ def generate(prompt: str, filename: str, width: int = 512, height: int = 512, ou
     ).images[0]
 
     outdir.mkdir(parents=True, exist_ok=True)
-    image.save(str(out_path))
+    image.save(str(out_path), format="PNG")
     size_kb = out_path.stat().st_size // 1024
     print(f"[gen] saved: {out_path} ({size_kb}KB)")
     return str(out_path)

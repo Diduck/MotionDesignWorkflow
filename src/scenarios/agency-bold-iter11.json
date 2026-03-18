@@ -1,0 +1,158 @@
+{
+  "name": "agency-bold-iter11",
+  "designTemplate": "agency-bold",
+  "transcript": "Le sommeil profond restructure ta mémoire. Chaque nuit, ton cerveau rejoue les moments clés de ta journée pour les ancrer.",
+  "duration": 240,
+  "fps": 24,
+  "imageAssets": [
+    {
+      "id": "moon-sleep",
+      "prompt": "3D rendered crescent moon icon with small Z letters floating nearby, glossy dark navy blue and gold material, emoji-style cartoon proportions, sleep symbol, isolated transparent background, clean studio lighting, 512x512, PNG",
+      "filename": "moon-sleep.png",
+      "width": 512,
+      "height": 512,
+      "removeBackground": true
+    },
+    {
+      "id": "brain-glow",
+      "prompt": "3D rendered human brain icon, glossy translucent blue and purple material, neural pathways glowing with soft white light pulses, emoji-style cartoon proportions, isolated transparent background, clean studio lighting, 512x512, PNG",
+      "filename": "brain-glow.png",
+      "width": 512,
+      "height": 512,
+      "removeBackground": true
+    },
+    {
+      "id": "anchor-lock",
+      "prompt": "3D rendered golden padlock icon with anchor-shaped keyhole, glossy metallic brass and yellow tones, emoji-style cartoon proportions, isolated transparent background, clean studio lighting, 512x512, PNG",
+      "filename": "anchor-lock.png",
+      "width": 512,
+      "height": 512,
+      "removeBackground": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — Sommeil profond",
+      "startFrame": 0,
+      "endFrame": 82,
+      "layout": "hero-top-center",
+      "textReveal": "CharStagger from scale",
+      "visualElements": [
+        {
+          "type": "ai-image",
+          "id": "moon-sleep",
+          "props": {
+            "filename": "moon-sleep.png"
+          },
+          "zLayer": 2,
+          "entry": "scale-up snappy"
+        },
+        {
+          "type": "dotMatrix",
+          "description": "Carbon-fiber dot pattern, 1px dots, 4px spacing, opacity 0.12, white on #0d1117 dark background",
+          "zLayer": 1
+        },
+        {
+          "type": "blueprintGrid",
+          "description": "SVG line grid at 40px intervals, stroke #ffffff, strokeWidth 0.5, opacity 0.08",
+          "zLayer": 1
+        }
+      ],
+      "text": [
+        {
+          "content": "SOMMEIL",
+          "role": "accent",
+          "weight": 800,
+          "size": 110
+        },
+        {
+          "content": "PROFOND",
+          "role": "secondary",
+          "weight": 700,
+          "size": 72
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Development — Cerveau rejoue",
+      "startFrame": 80,
+      "endFrame": 162,
+      "layout": "split-vertical-offset",
+      "textReveal": "TextScramble",
+      "visualElements": [
+        {
+          "type": "ai-image",
+          "id": "brain-glow",
+          "props": {
+            "filename": "brain-glow.png"
+          },
+          "zLayer": 2,
+          "entry": "ArcEntrance from left"
+        },
+        {
+          "type": "blueprintGrid",
+          "description": "SVG line grid at 40px intervals, stroke #ffffff, strokeWidth 0.5, opacity 0.08, over #1a3a8a navy background",
+          "zLayer": 1
+        },
+        {
+          "type": "diagonalShadow",
+          "description": "45-degree cast shadow on headline, x:4 y:4 per character, dark navy extending to frame edge",
+          "zLayer": 3
+        }
+      ],
+      "text": [
+        {
+          "content": "CERVEAU",
+          "role": "accent",
+          "weight": 800,
+          "size": 96
+        },
+        {
+          "content": "REJOUE",
+          "role": "secondary",
+          "weight": 700,
+          "size": 64
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Reveal — Ancrer",
+      "startFrame": 160,
+      "endFrame": 240,
+      "layout": "hero-bottom-text-above",
+      "textReveal": "KineticLine",
+      "visualElements": [
+        {
+          "type": "ai-image",
+          "id": "anchor-lock",
+          "props": {
+            "filename": "anchor-lock.png"
+          },
+          "zLayer": 2,
+          "entry": "slam-down"
+        },
+        {
+          "type": "dotMatrix",
+          "description": "Carbon-fiber dot pattern, 1px dots, 4px spacing, opacity 0.12, white on #0d1117 dark background",
+          "zLayer": 1
+        },
+        {
+          "type": "svg-bar",
+          "description": "Bottom accent banner bar, full width 1080px, 80px height, fill #f5d616 yellow",
+          "zLayer": 3
+        }
+      ],
+      "text": [
+        {
+          "content": "ANCRER",
+          "role": "accent",
+          "weight": 800,
+          "size": 120
+        }
+      ]
+    }
+  ]
+}

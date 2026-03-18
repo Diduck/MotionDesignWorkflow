@@ -85,7 +85,7 @@ export function generateImage(
 ): ImageGenResult {
   const outPath = path.join(OUT_DIR, filename);
   const staticPath = `generated/${filename}`;
-  const { width = 512, height = 512, force = false, backend = "local", removeBackground = "auto" } = opts;
+  const { width = 384, height = 384, force = false, backend = "local", removeBackground = "auto" } = opts;
 
   // Cache check
   if (!force && fs.existsSync(outPath)) {

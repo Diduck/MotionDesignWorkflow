@@ -12,7 +12,7 @@ CharStagger: text, delay=0, charGap=2, fontSize, fontWeight=900, fontFamily, col
 TextScramble: text, delay=0, duration=20, fontSize, fontWeight=900, fontFamily, color, scrambleColor?, charset?, style?
 Typewriter: text, delay=0, speed=1.5, fontSize, fontWeight=400, fontFamily, color, cursorColor?, style?
 SplitReveal: text, delay=0, fontSize, fontWeight=900, fontFamily, color, axis="horizontal"|"vertical", distance=40, springConfig?, style?
-KineticLine: words=[{text,speed,color?,bold?}], delay=0, fontSize, fontFamily, baseColor, direction="left"|"right", style?
+KineticLine: words=[{text, speed (REQUIRED number), color?, bold?}], delay=0, fontSize, fontFamily, baseColor, direction="left"|"right", style?
 CounterRoll: from=0, to, delay=0, duration=24, fontSize, fontWeight=900, fontFamily, color, suffix="", prefix="", style?
 PathFollower: children, curve=[x1,y1,cx1,cy1,cx2,cy2,x2,y2], delay=0, duration=24, autoRotate=false, easing?, style?
 ArcEntrance: children, delay=0, fromX=-200, fromY=100, curvature=0.5, springConfig?, style?
@@ -48,6 +48,54 @@ import { loadFont as loadFontName } from "@remotion/google-fonts/FontName";
 import { Grain, Vignette, EdgeBlur, Ghost, Dots, Bokeh, LightLeak, ChromaticAberration, ScanLineFlash } from "../lib/effects";
 import { sp, CharStagger, TextScramble, Typewriter, SplitReveal, KineticLine, CounterRoll, PathFollower, ArcEntrance, OrbitMotion, GlitchSlice, PerspectiveTilt, StaggerGrid, MaskExpand, WaveDistort, SPRINGS } from "../lib/toolkit";
 import type { SpringConfig } from "../lib/toolkit";
+
+## MANDATORY CAMERA WRAPPER PATTERN (copy this exactly into every component)
+
+```tsx
+// Camera wander — 4 axes driven by noise2D (MANDATORY)
+const wX = noise2D("wX", frame / 250, 0) * 18;
+const wY = noise2D("wY", 0, frame / 280) * 14;
+const wR = noise2D("wR", frame / 300, 0.5) * 0.7;
+const wZ = 1 + noise2D("wZ", frame / 350, 1) * 0.012;
+
+// Camera open spring — blur + scale resolving in 6-8 frames
+const camOpen = interpolate(frame, [0, 7], [0, 1], { extrapolateRight: "clamp" });
+const camBlur = interpolate(camOpen, [0, 1], [6, 0]);
+const camScale = interpolate(camOpen, [0, 1], [1.1, 1], { easing: Easing.out(Easing.cubic) });
+
+// 5 Z-layers with parallax multipliers
+const Z = [0.15, 0.3, 0.55, 0, -0.3]; // Z0 deep bg, Z1 mid bg, Z2 content, Z3 text anchored, Z4 foreground
+
+// Camera wrapper div (wraps ALL content in the main component)
+<div style={{
+  transform: `translate(${wX}px, ${wY}px) rotate(${wR}deg) scale(${wZ * camScale})`,
+  filter: `blur(${camBlur}px)`,
+  position: "absolute", inset: -120, width: 1320, height: 2160,
+}}>
+  {/* Z0 layer */}
+  <div style={{ transform: `translate(${wX * Z[0]}px, ${wY * Z[0]}px)` }}>
+    {/* deep bg elements */}
+  </div>
+  {/* Z1 layer */}
+  <div style={{ transform: `translate(${wX * Z[1]}px, ${wY * Z[1]}px)` }}>
+    {/* mid bg elements */}
+  </div>
+  {/* Z2 layer */}
+  <div style={{ transform: `translate(${wX * Z[2]}px, ${wY * Z[2]}px)` }}>
+    {/* content elements */}
+  </div>
+  {/* Z3 layer — text anchored (no parallax) */}
+  <div>
+    {/* text elements — safe zone: left/right >= 240px, top >= 320px */}
+  </div>
+  {/* Z4 layer — foreground bokeh */}
+  <div style={{ transform: `translate(${wX * Z[4]}px, ${wY * Z[4]}px)` }}>
+    {/* foreground decorative elements */}
+  </div>
+</div>
+```
+
+CRITICAL: If the output code does NOT contain noise2D camera wander + Z-layer parallax + camera open spring, it will be REJECTED.
 """
 
 EXAMPLE_SCENARIO = """{

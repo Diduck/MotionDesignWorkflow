@@ -12,6 +12,15 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Set
 
+# Load .env from project root
+_env_path = Path(__file__).resolve().parent.parent / ".env"
+if _env_path.exists():
+    for line in _env_path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip())
+
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -31,7 +40,17 @@ active_task: Optional[asyncio.Task] = None
 ws_clients: Set[WebSocket] = set()
 
 
+log_buffer: list = []
+MAX_LOG_BUFFER = 200
+
 async def broadcast(msg_type: str, data):
+    global ws_clients
+    # Buffer logs for polling fallback
+    if msg_type == "log":
+        log_buffer.append(data)
+        while len(log_buffer) > MAX_LOG_BUFFER:
+            log_buffer.pop(0)
+    # Push to WebSocket clients
     payload = json.dumps({"type": msg_type, "data": data})
     dead = set()
     for ws in ws_clients:
@@ -123,6 +142,12 @@ async def get_history():
     return []
 
 
+@app.get("/api/logs")
+async def get_logs(since: int = 0):
+    """Return logs from buffer. `since` = index to start from."""
+    return {"logs": log_buffer[since:], "total": len(log_buffer)}
+
+
 # ── Transcript endpoints ────────────────────────────────────────────────
 
 @app.get("/api/transcripts")
@@ -131,7 +156,8 @@ async def list_transcripts():
     return {
         "total": len(pool.transcripts),
         "available": pool.available_count(),
-        "sample": pool.transcripts[:5],
+        "priority": pool.priority_count(),
+        "sample": pool.priority[:3] if pool.priority else pool.pool[:3],
     }
 
 
@@ -179,6 +205,44 @@ async def get_render(design: str, iteration: int):
     return JSONResponse({"error": "not found"}, 404)
 
 
+# ── Workflow config & improvements ─────────────────────────────────────
+
+@app.get("/api/workflow-config")
+async def get_workflow_config():
+    config_path = Path(__file__).parent / "workflow-config.json"
+    if config_path.exists():
+        return json.loads(config_path.read_text(encoding="utf-8"))
+    return {}
+
+
+@app.get("/api/improvements")
+async def get_improvements():
+    config_path = Path(__file__).parent / "workflow-config.json"
+    if config_path.exists():
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        return config.get("improvements_log", [])
+    return []
+
+
+# ── Reports endpoints ──────────────────────────────────────────────────
+
+@app.get("/api/reports/{design}")
+async def get_reports(design: str):
+    reports_dir = Path(__file__).parent / "reports"
+    summary = reports_dir / f"{design}-summary.md"
+    if summary.exists():
+        return HTMLResponse(f"<pre>{summary.read_text(encoding='utf-8')}</pre>")
+    return JSONResponse({"error": "no reports yet"}, 404)
+
+
+@app.get("/api/reports/{design}/{iteration}")
+async def get_report(design: str, iteration: int):
+    report = Path(__file__).parent / "reports" / f"{design}-iter{iteration}.md"
+    if report.exists():
+        return HTMLResponse(f"<pre>{report.read_text(encoding='utf-8')}</pre>")
+    return JSONResponse({"error": "not found"}, 404)
+
+
 # ── System Check ────────────────────────────────────────────────────────
 
 @app.get("/api/system-check")
@@ -187,33 +251,31 @@ async def system_check():
 
     checks["python"] = {"ok": True, "version": sys.version.split()[0]}
 
-    for name, cmd in [
-        ("node", ["node", "--version"]),
-        ("npm", ["npm", "--version"]),
-        ("typescript", ["npx", "tsc", "--version"]),
-        ("remotion", ["npx", "remotion", "--version"]),
-    ]:
+    # On Windows, .cmd scripts need shell=True to be found by cmd.exe
+    def run_check(cmd_str):
         try:
-            r = subprocess.run(cmd, capture_output=True, text=True, timeout=15, cwd=str(PROJECT_ROOT))
-            checks[name] = {"ok": r.returncode == 0, "version": r.stdout.strip()[:60]}
+            r = subprocess.run(cmd_str, capture_output=True, text=True, timeout=15, shell=True, cwd=str(PROJECT_ROOT))
+            out = (r.stdout.strip() or r.stderr.strip() or "")[:60]
+            return {"ok": r.returncode == 0, "version": out, "output": out}
         except Exception as e:
-            checks[name] = {"ok": False, "error": str(e)[:60]}
+            return {"ok": False, "error": str(e)[:60], "output": ""}
 
-    try:
-        r = subprocess.run(["nvidia-smi", "--query-gpu=name,memory.total", "--format=csv,noheader"],
-                          capture_output=True, text=True, timeout=5)
-        checks["gpu"] = {"ok": r.returncode == 0, "info": r.stdout.strip()}
-    except Exception as e:
-        checks["gpu"] = {"ok": False, "error": str(e)[:60]}
+    checks["node"] = run_check("node --version")
+    checks["npm"] = run_check("npm --version")
+    checks["typescript"] = run_check("npx tsc --version")
+    r_check = run_check("npx remotion --version")
+    if not r_check["ok"] and "remotion" in r_check.get("output", "").lower():
+        r_check["ok"] = True
+        r_check["version"] = r_check["output"]
+    checks["remotion"] = r_check
+    checks["gpu"] = run_check("nvidia-smi --query-gpu=name,memory.total --format=csv,noheader")
+    if checks["gpu"].get("ok"):
+        checks["gpu"]["info"] = checks["gpu"].pop("version", "")
+    checks["ffmpeg"] = run_check("ffmpeg -version")
+    checks["claude_cli"] = run_check("claude --version")
 
-    try:
-        r = subprocess.run(["ffmpeg", "-version"], capture_output=True, text=True, timeout=5)
-        checks["ffmpeg"] = {"ok": r.returncode == 0, "version": r.stdout.split("\n")[0][:60] if r.stdout else ""}
-    except Exception as e:
-        checks["ffmpeg"] = {"ok": False, "error": str(e)[:60]}
-
-    api_key = os.environ.get("ANTHROPIC_API_KEY", "")
-    checks["anthropic_api"] = {"ok": bool(api_key), "note": "set" if api_key else "ANTHROPIC_API_KEY not set"}
+    # Anthropic API key not needed — we use Claude CLI
+    checks["claude_billing"] = {"ok": True, "version": "Uses Claude Code subscription"}
 
     total, used, free = shutil.disk_usage(str(PROJECT_ROOT))
     checks["disk"] = {"ok": free > 5_000_000_000, "free_gb": round(free / 1e9, 1)}

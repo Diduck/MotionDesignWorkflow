@@ -74,19 +74,20 @@ class MetaOrchestrator:
 
     async def _call_claude_cli(self, system: str, user: str) -> Optional[str]:
         """Call Claude via CLI (uses subscription)."""
-        import os
+        import os, shutil
         env = {**os.environ, "CLAUDECODE": ""}
+        claude_cmd = shutil.which("claude") or "claude"
+        full_prompt = f"SYSTEM INSTRUCTIONS:\n{system}\n\n---\n\nUSER REQUEST:\n{user}"
         try:
             proc = await asyncio.create_subprocess_exec(
-                "claude", "-p",
+                claude_cmd, "-p",
                 "--model", self.cli_model,
-                "--system-prompt", system[:10000],
                 stdin=asyncio.subprocess.PIPE,
                 stdout=asyncio.subprocess.PIPE,
                 stderr=asyncio.subprocess.PIPE,
                 env=env,
             )
-            stdout, stderr = await proc.communicate(input=user.encode("utf-8"))
+            stdout, stderr = await proc.communicate(input=full_prompt.encode("utf-8"))
             if proc.returncode == 0 and stdout:
                 return stdout.decode("utf-8").strip()
             await self.log("warn", f"CLI error: {stderr.decode()[:200]}")

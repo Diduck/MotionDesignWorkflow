@@ -7,3 +7,8 @@ public/generated/*.jpg
 references/pinterest/*.mp4
 references/pinterest/cookies.*
 .gen-*-tmp.mjs
+.tmp_*
+.claude/worktrees/
+auto-iterate/__pycache__/
+auto-iterate/server.log
+auto-iterate/state-*.json

@@ -276,6 +276,7 @@ import { OutreachHudIter9 } from "./videos/OutreachHudIter9";
 import { OutreachHudIter10 } from "./videos/OutreachHudIter10";
 import { PluginPromo, PluginPromoV2, PluginPromoV3, PluginPromoV4, PluginPromoV5 } from "./videos/PluginPromo";
 import { GrimoirePromo, GrimoirePromoV2, GrimoirePromoV3, GrimoirePromoV4, GrimoirePromoV5 } from "./videos/GrimoirePromo";
+import { MonoBlobIter6 } from "./videos/MonoBlobIter6";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -561,7 +562,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GrimoirePromoV2" component={GrimoirePromoV2} durationInFrames={392} fps={24} width={1920} height={1080} />
       <Composition id="GrimoirePromoV3" component={GrimoirePromoV3} durationInFrames={392} fps={24} width={1920} height={1080} />
       <Composition id="GrimoirePromoV4" component={GrimoirePromoV4} durationInFrames={392} fps={24} width={1920} height={1080} />
-      <Composition id="GrimoirePromoV5" component={GrimoirePromoV5} durationInFrames={392} fps={24} width={1920} height={1080} />
-    </>
+      <Composition id="GrimoirePromoV5" component={GrimoirePromoV5} durationInFrames={392} fps={24} width={1920} height={1080} />      <Composition id="MonoBlobIter6" component={MonoBlobIter6} durationInFrames={240} fps={24} width={1080} height={1920} />
+</>
   );
 };

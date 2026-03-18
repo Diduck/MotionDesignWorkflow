@@ -10,7 +10,10 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 
+import shutil
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+NPX_CMD = shutil.which("npx") or "npx"
 GENERATED_DIR = PROJECT_ROOT / "public" / "generated"
 SCENARIOS_DIR = PROJECT_ROOT / "src" / "scenarios"
 
@@ -52,7 +55,7 @@ def extract_image_assets(scenario: Dict) -> List[Dict]:
     return assets
 
 
-async def generate_images(scenario_path: str, backend: str = "local", force: bool = False) -> Dict:
+async def generate_images(scenario_path: str, backend: str = "local", force: bool = False, proc_tracker: list = None) -> Dict:
     """
     Generate all images for a scenario. Returns stats dict.
     Uses generate-assets.ts which handles caching internally.
@@ -75,7 +78,7 @@ async def generate_images(scenario_path: str, backend: str = "local", force: boo
         return {"ok": True, "generated": 0, "cached": cached, "total": len(assets)}
 
     # Run generate-assets.ts
-    cmd = ["npx", "ts-node", "scripts/generate-assets.ts", str(scenario_path), "--backend", backend]
+    cmd = [NPX_CMD, "ts-node", "scripts/generate-assets.ts", str(scenario_path), "--backend", backend]
     if force:
         cmd.append("--force")
 
@@ -85,7 +88,17 @@ async def generate_images(scenario_path: str, backend: str = "local", force: boo
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,
     )
-    stdout, stderr = await proc.communicate()
+    if proc_tracker is not None:
+        proc_tracker.append(proc)
+    try:
+        # 10 minutes timeout — FLUX model loading + generation can be slow
+        stdout, stderr = await asyncio.wait_for(proc.communicate(), timeout=600)
+    except asyncio.TimeoutError:
+        proc.kill()
+        return {"ok": False, "error": "Image generation timed out (10min)", "generated": 0, "cached": cached, "total": len(assets)}
+    finally:
+        if proc_tracker is not None and proc in proc_tracker:
+            proc_tracker.remove(proc)
 
     if proc.returncode != 0:
         return {

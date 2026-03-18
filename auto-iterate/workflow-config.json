@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "consecutive_failures_before_improve": 2,
+
+  "pipeline": [
+    {
+      "id": "transcript",
+      "handler": "pick_transcript",
+      "description": "Pick next transcript from pool",
+      "on_fail": "break"
+    },
+    {
+      "id": "scenario",
+      "handler": "generate_scenario",
+      "description": "Generate scenario JSON from transcript",
+      "on_fail": "rollback"
+    },
+    {
+      "id": "images",
+      "handler": "generate_images",
+      "description": "Generate AI images for scenario assets",
+      "params": { "backend": "local", "size": 384 },
+      "on_fail": "continue"
+    },
+    {
+      "id": "tsx",
+      "handler": "generate_tsx",
+      "description": "Generate TSX component from scenario + skeleton",
+      "params": {
+        "extra_rules": [],
+        "required_patterns": ["noise2D", "wX", "wY", "camOpen", "camBlur", "Grain", "Vignette"],
+        "forbidden_patterns": []
+      },
+      "on_fail": "rollback"
+    },
+    {
+      "id": "tsc_check",
+      "handler": "tsc_check_and_fix",
+      "description": "TypeScript type check + auto-fix attempt",
+      "on_fail": "rollback"
+    },
+    {
+      "id": "regex_score",
+      "handler": "regex_score",
+      "description": "Static regex analysis against BIBLE rubric",
+      "on_fail": "continue"
+    },
+    {
+      "id": "deep_review",
+      "handler": "deep_review",
+      "description": "Claude code review for BIBLE compliance",
+      "params": { "min_score": 30 },
+      "on_fail": "rollback"
+    },
+    {
+      "id": "diversity",
+      "handler": "diversity_check",
+      "description": "Check structural uniqueness vs previous iterations",
+      "params": { "max_similarity": 0.75 },
+      "on_fail": "rollback"
+    },
+    {
+      "id": "render",
+      "handler": "render_preview",
+      "description": "Render 12 preview frames + filmstrip",
+      "on_fail": "rollback"
+    },
+    {
+      "id": "aesthetic",
+      "handler": "aesthetic_critique",
+      "description": "Visual comparison vs Pinterest reference",
+      "params": { "min_score": 3 },
+      "on_fail": "rollback"
+    },
+    {
+      "id": "commit",
+      "handler": "commit",
+      "description": "Git commit accepted files"
+    },
+    {
+      "id": "report",
+      "handler": "write_report",
+      "description": "Write iteration report"
+    }
+  ],
+
+  "improvements_log": []
+}

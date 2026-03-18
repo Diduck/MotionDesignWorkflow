@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Auto-Iterate - Motion Design</title>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Google+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
 <style>
 :root {
@@ -15,8 +15,8 @@
   --red: #d93025; --red-light: #fce8e6; --red-bg: #f5c7c3;
   --yellow: #f9ab00; --yellow-light: #fef7e0;
   --purple: #9334e6; --purple-light: #f3e8fd;
-  --sans: 'Google Sans', 'Segoe UI', Roboto, sans-serif;
-  --mono: 'Google Sans Mono', 'Roboto Mono', monospace;
+  --sans: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Roboto Mono', 'Consolas', monospace;
   --shadow-1: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
   --shadow-2: 0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
   --radius: 12px;
@@ -311,11 +311,13 @@ button {
 <script>
 let ws=null, timerInterval=null, startTime=null, scoreHistory=[];
 
+let wsConnected=false;
 function connectWs(){
   const proto=location.protocol==='https:'?'wss':'ws';
   ws=new WebSocket(`${proto}://${location.host}/ws`);
+  ws.onopen=()=>{wsConnected=true};
   ws.onmessage=e=>{const m=JSON.parse(e.data);handleMsg(m.type,m.data)};
-  ws.onclose=()=>setTimeout(connectWs,2000);
+  ws.onclose=()=>{wsConnected=false;setTimeout(connectWs,2000)};
 }
 
 function handleMsg(type,data){
@@ -383,11 +385,21 @@ function updateStatus(d){
     const avgMin=Math.round(d.avg_iter_s/60);const etaMin=Math.round(d.eta_s/60);
     const etaH=Math.floor(etaMin/60);const etaM=etaMin%60;
     etaEl.textContent=`~${avgMin}min/iter | Finish at ${d.eta_time} (~${etaH}h${String(etaM).padStart(2,'0')} left)`;
-  }else if(d.state==='running'){etaEl.textContent='Estimating...';}else{etaEl.textContent='';}
+  }else if(d.state==='running'&&d.current_iter_elapsed_s>0){
+    const m=Math.floor(d.current_iter_elapsed_s/60);const s=d.current_iter_elapsed_s%60;
+    etaEl.textContent=`Current iteration: ${m}m${String(s).padStart(2,'0')}s (first run, ETA after completion)`;
+  }else if(d.state==='running'){etaEl.textContent='Starting...';}else{etaEl.textContent='';}
   const total=d.iteration_total||1;const current=d.history_count||0;
   document.getElementById('iterProgress').style.width=`${Math.round(current/total*100)}%`;
-  if(d.state==='running'){document.getElementById('btnStart').style.display='none';document.getElementById('btnStop').style.display='block';}
-  else{document.getElementById('btnStart').style.display='block';document.getElementById('btnStop').style.display='none';if(timerInterval){clearInterval(timerInterval);timerInterval=null;}}
+  if(d.state==='running'){
+    document.getElementById('btnStart').style.display='none';
+    document.getElementById('btnStop').style.display='block';
+    if(!timerInterval){startTime=startTime||Date.now();timerInterval=setInterval(updateTimer,1000);}
+  } else {
+    document.getElementById('btnStart').style.display='block';
+    document.getElementById('btnStop').style.display='none';
+    if(timerInterval){clearInterval(timerInterval);timerInterval=null;}
+  }
 }
 
 function updatePreview(d){
@@ -421,7 +433,7 @@ function updateExperiment(d){
   card.innerHTML=`<div class="exp-title">${d.id} <span class="tag ${cls}">${d.status}</span></div>
     <div class="exp-desc">${esc(d.description||'')}</div>
     <div class="exp-stats"><span>Before: ${d.before_avg?.toFixed(0)||'?'}%</span><span>After: ${d.after_avg?.toFixed(0)||'?'}%</span>
-    ${d.delta_pct!==undefined?`<span style="color:${d.delta_pct>=0?'var(--green)':'var(--red)';font-weight:500}">${d.delta_pct>=0?'+':''}${d.delta_pct}%</span>`:''}</div>`;
+    ${d.delta_pct!==undefined?`<span style="color:${d.delta_pct>=0?'var(--green)':'var(--red)'};font-weight:500">${d.delta_pct>=0?'+':''}${d.delta_pct}%</span>`:''}</div>`;
 }
 
 function drawChart(){
@@ -442,10 +454,14 @@ function drawChart(){
 }
 
 async function loadDesigns(){
-  const r=await fetch('/api/designs');const designs=await r.json();
-  document.getElementById('designSelect').innerHTML=designs.map(d=>`<option value="${d.name}">${d.name} (${d.iterations} iters)</option>`).join('');
-  const tr=await fetch('/api/transcripts');const td=await tr.json();
-  document.getElementById('transcriptsCount').textContent=`${td.available} transcripts available`;
+  try {
+    const r=await fetch('/api/designs');const designs=await r.json();
+    document.getElementById('designSelect').innerHTML=designs.map(d=>`<option value="${d.name}">${d.name} (${d.iterations} iters)</option>`).join('');
+  } catch(e) { console.error('designs fetch failed', e); }
+  try {
+    const tr=await fetch('/api/transcripts');const td=await tr.json();
+    document.getElementById('transcriptsCount').textContent=`${td.available} transcripts available`;
+  } catch(e) { console.error('transcripts fetch failed', e); }
 }
 
 async function startIteration(){
@@ -493,7 +509,31 @@ document.getElementById('designSelect').addEventListener('change',async e=>{
   exps.forEach(exp=>updateExperiment({...exp,status:exp.verdict||'unknown'}));
 });
 
-connectWs();loadDesigns();
+// Init with error handling
+loadDesigns().catch(e => {
+  console.error('Failed to load designs:', e);
+  document.getElementById('designSelect').innerHTML = '<option>Error loading designs</option>';
+});
+try { connectWs(); } catch(e) { console.error('WebSocket failed:', e); }
+
+// Fallback polling every 2s in case WebSocket doesn't connect
+let logCursor = 0;
+setInterval(async () => {
+  try {
+    const r = await fetch('/api/status');
+    const d = await r.json();
+    updateStatus(d);
+    // Poll logs only if WebSocket is down (fallback)
+    if (!wsConnected) {
+      const lr = await fetch(`/api/logs?since=${logCursor}`);
+      const ld = await lr.json();
+      if (ld.logs && ld.logs.length > 0) {
+        ld.logs.forEach(l => addLog(l));
+        logCursor = ld.total;
+      }
+    }
+  } catch(e) {}
+}, 2000);
 </script>
 </body>
 </html>
