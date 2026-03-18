@@ -1,0 +1,59 @@
+{
+  "id": "agency-bold-iter9",
+  "designTemplate": "agency-bold",
+  "compositionName": "AgencyBoldIter9",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "L'effet Dunning-Kruger : les incompétents se surestiment, les experts se sous-estiment. La connaissance engendre le doute.",
+  "safeZone": { "left": 120, "right": 120, "top": 200, "bottom": 200 },
+  "textCondensed": {
+    "hook": "DUNNING-KRUGER",
+    "development": "SURESTIMENT",
+    "conclusion": "DOUTE = SAVOIR"
+  },
+  "imageAssets": [
+    {
+      "id": "mountain-peak",
+      "prompt": "3D rendered mountain peak with a small flag on top, dramatic volumetric lighting, golden flag against dark stormy sky, isolated floating mountain, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter9-mountain.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "mirror-reflection",
+      "prompt": "3D rendered ornate mirror showing a distorted reflection, gold frame with dark glass, surreal perspective illusion, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter9-mirror.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "scale-balance",
+      "prompt": "3D rendered justice scale balance with one side higher than other, golden metallic material, one side heavy one side light, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter9-scale.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-split-mirror",
+      "description": "Mountain peak LEFT-CENTER (400px). DUNNING-KRUGER text RIGHT. Dark bg. Camera: zoom-out. Zoom-to-icon exit.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "hero-top-right-text-left",
+      "description": "Mirror TOP-RIGHT (360px). SURESTIMENT text LEFT. Navy bg. Camera: swing-left. Zoom-to-icon exit.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S3-cta",
+      "frames": [96, 144],
+      "layout": "floating-center-text-wrap",
+      "description": "Scale CENTER floating (400px). DOUTE text wrapping below. Tags row. Dark bg. Camera: drop-top."
+    }
+  ]
+}

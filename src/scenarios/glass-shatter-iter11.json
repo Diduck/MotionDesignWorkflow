@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "title": "Soie d'Araignée — Ingénierie Naturelle",
+    "design": "glass-shatter-iter11",
+    "designTemplate": "glass-shatter",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 144,
+    "transcript": "La soie d'araignée est cinq fois plus résistante que l'acier à poids égal. Et elle est biodégradable. L'ingénierie naturelle bat tout.",
+    "imageSubject": "spider silk web, steel beam, biodegradable leaf",
+    "safeZone": { "leftCenter": 108, "leftAligned": 130, "right": 108, "top": 200, "bottom": 200 }
+  },
+  "imageAssets": [
+    {
+      "id": "silk",
+      "prompt": "Halftone dot-print illustration of intricate spider web with dewdrops, macro photography style, vintage newspaper print with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic --ar 1:1",
+      "filename": "glass-shatter-iter11-silk.png",
+      "removeBackground": true
+    },
+    {
+      "id": "steel",
+      "prompt": "Product photography of industrial steel I-beam cross section showing crystalline structure, dramatic side lighting, plain white background, ultra sharp, realistic material, monochrome, high contrast --ar 3:4",
+      "filename": "glass-shatter-iter11-steel.png",
+      "removeBackground": true
+    },
+    {
+      "id": "leaf",
+      "prompt": "Editorial fashion photography of decomposing skeleton leaf showing intricate vein network, macro, plain white studio background, high contrast, ultra sharp, monochrome --ar 1:1",
+      "filename": "glass-shatter-iter11-leaf.png",
+      "removeBackground": true
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "layout": "hero-LEFT + text-RIGHT + green band",
+      "heroWord": "SOIE",
+      "supportText": "d'araignée",
+      "bodyFiller": "Les fils de soie d'araignée surpassent l'acier en résistance. Un matériau microscopique aux propriétés extraordinaires.",
+      "lowerDecoration": "progress-line",
+      "pillLabels": ["SOIE", "5×ACIER", "BIO"]
+    },
+    {
+      "id": "S2",
+      "layout": "hero-FULLBLEED bg + centered overlay + diagonal beam",
+      "heroWord": "ACIER",
+      "supportText": "5 fois",
+      "bodyFiller": "La résistance à la traction de la soie dépasse celle de l'acier haute performance à masse égale.",
+      "lowerDecoration": "pill-labels"
+    },
+    {
+      "id": "S3",
+      "layout": "split-VERTICAL hero-top + text-bottom + triangle",
+      "heroWord": "BIO",
+      "supportText": "dégradable",
+      "bodyFiller": "Biodégradable, légère, flexible. La nature produit ce que l'industrie ne sait pas encore reproduire.",
+      "lowerDecoration": "dot-separator"
+    },
+    {
+      "id": "S4",
+      "layout": "circle-badge centered + word cascade + shatter",
+      "words": ["la nature", "bat", "TOUT"],
+      "heroWord": "NATUREL"
+    },
+    {
+      "id": "S5",
+      "layout": "clean centered punchline",
+      "heroWord": "Ingénierie",
+      "supportText": "naturelle",
+      "attribution": "—spider loop"
+    }
+  ]
+}

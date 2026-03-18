@@ -1,0 +1,67 @@
+{
+  "name": "mono-blob-iter1",
+  "designTemplate": "mono-blob",
+  "transcript": "La lumière bleue de ton écran trompe ton horloge interne. Ton corps pense qu'il fait jour à minuit.",
+  "duration": 240,
+  "fps": 24,
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — Lumière bleue",
+      "startFrame": 0,
+      "endFrame": 80,
+      "layout": "hero-top-center",
+      "textReveal": "CharStagger from scale",
+      "visualElements": [
+        { "type": "svg-phone-screen", "description": "SVG smartphone silhouette emitting radiating light rays upward, flat black, 600px, centered", "zLayer": 2, "entry": "scale-up snappy" },
+        { "type": "organicBlob", "position": "top-right corner 60% off-screen", "zLayer": 4, "size": 300 },
+        { "type": "organicBlob", "position": "bottom-left corner 50% off-screen", "zLayer": 0, "size": 350 },
+        { "type": "dotGridCircle", "position": "behind text block", "zLayer": 1, "diameter": 400 }
+      ],
+      "text": [
+        { "content": "lumière", "role": "accent", "weight": 800, "size": 84 },
+        { "content": "bleue", "role": "secondary", "weight": 300, "size": 48 },
+        { "content": "trompe", "role": "connecting", "weight": 400, "size": 36 }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Problem — Horloge trompée",
+      "startFrame": 78,
+      "endFrame": 160,
+      "layout": "split-horizontal-dashed-box",
+      "textReveal": "DashedBoxTypeIn",
+      "visualElements": [
+        { "type": "svg-clock-disrupted", "description": "SVG analog clock with chaotic hands, flat black silhouette, 500px", "zLayer": 2, "entry": "FigureStaggerEntry" },
+        { "type": "dashedSelectionBox", "position": "right side contains text", "zLayer": 2, "entry": "DashedBoxTypeIn" },
+        { "type": "bezierCurveStroke", "position": "bottom-left to top-right", "zLayer": 1, "entry": "CurvePathDraw 20f" },
+        { "type": "fineLineGrid", "position": "background", "zLayer": 0, "opacity": 0.1 },
+        { "type": "organicBlob", "position": "top-right 55% off-screen", "zLayer": 4, "size": 280 }
+      ],
+      "text": [
+        { "content": "horloge", "role": "accent", "weight": 800, "size": 78 },
+        { "content": "interne", "role": "secondary", "weight": 300, "size": 42 }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Reveal — Minuit",
+      "startFrame": 158,
+      "endFrame": 240,
+      "layout": "hero-bottom-text-above",
+      "textReveal": "WordCascadeReveal with keyword pulse",
+      "visualElements": [
+        { "type": "svg-crescent-moon", "description": "Large crescent moon SVG silhouette, flat black, 550px, anchored bottom", "zLayer": 2, "entry": "ArcEntrance from bottom" },
+        { "type": "dotGridCircle", "position": "behind moon center-bottom", "zLayer": 1, "diameter": 450 },
+        { "type": "bezierCurveStroke", "position": "horizontal ground line y=1400", "zLayer": 1, "entry": "CurvePathDraw" },
+        { "type": "organicBlob", "position": "bottom-left 65% off-screen", "zLayer": 0, "size": 320 },
+        { "type": "organicBlob", "position": "top-right 50% off-screen", "zLayer": 4, "size": 260 }
+      ],
+      "text": [
+        { "content": "jour", "role": "secondary", "weight": 300, "size": 42 },
+        { "content": "à", "role": "connecting", "weight": 400, "size": 32 },
+        { "content": "MINUIT", "role": "accent", "weight": 800, "size": 96, "scale": 2 }
+      ]
+    }
+  ]
+}

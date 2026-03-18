@@ -1,0 +1,73 @@
+{
+  "meta": {
+    "title": "Raconte une Histoire — Storytelling",
+    "design": "glass-shatter-iter3",
+    "designTemplate": "glass-shatter",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 144,
+    "transcript": "Le storytelling active cinq zones du cerveau. Les faits en activent deux. Raconte une histoire si tu veux qu'on retienne.",
+    "imageSubject": "open book with neural connections, illuminated brain, vintage microphone"
+  },
+  "imageAssets": [
+    {
+      "id": "open-book-neural",
+      "prompt": "Editorial fashion photography of an open book with glowing light rays emanating from pages, dramatic lighting, plain white studio background, high contrast, ultra sharp, monochrome --ar 3:4",
+      "filename": "glass-shatter-iter3-book.png",
+      "removeBackground": true,
+      "usage": "S1 hero — full-bleed book in Z0 background"
+    },
+    {
+      "id": "brain-zones",
+      "prompt": "Halftone dot-print illustration of a human brain seen from side with five highlighted regions, vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic --ar 1:1",
+      "filename": "glass-shatter-iter3-brain.png",
+      "removeBackground": true,
+      "usage": "S2 hero — brain with zones"
+    },
+    {
+      "id": "vintage-mic",
+      "prompt": "Product photography of a vintage microphone on a stand, chrome and black, dramatic side lighting, plain white background, ultra sharp, realistic material, monochrome, high contrast --ar 3:4",
+      "filename": "glass-shatter-iter3-mic.png",
+      "removeBackground": true,
+      "usage": "S3 hero — storytelling mic"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "STORYTELLING — cinq zones",
+      "startFrame": 0,
+      "endFrame": 36,
+      "layout": "full-bleed hero bg + text overlay (NEW — not used in iter1/iter2)"
+    },
+    {
+      "id": "S2",
+      "label": "Les faits — DEUX",
+      "startFrame": 32,
+      "endFrame": 60,
+      "layout": "hero-split-diagonal + CounterRoll data-viz"
+    },
+    {
+      "id": "S3",
+      "label": "RACONTE une histoire",
+      "startFrame": 56,
+      "endFrame": 80,
+      "layout": "circle-badge + hero-on-circle"
+    },
+    {
+      "id": "S4",
+      "label": "RETIENNE — shatter",
+      "startFrame": 76,
+      "endFrame": 124,
+      "layout": "large circle + word cascade + shatter"
+    },
+    {
+      "id": "S5",
+      "label": "une histoire",
+      "startFrame": 116,
+      "endFrame": 144,
+      "layout": "clean-center"
+    }
+  ]
+}

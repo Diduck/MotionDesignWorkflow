@@ -1,0 +1,67 @@
+{
+  "id": "outreach-hud-iter10",
+  "template": "outreach-hud",
+  "compositionId": "OutreachHudIter10",
+  "duration": 144,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "transcript": "Les champignons communiquent par signaux electriques sous terre. Un reseau fongique relie les arbres entre eux. Internet existait avant nous.",
+  "subject": "mushrooms / mycelium / fungal network",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "HOOK — signaux ÉLECTRIQUES",
+      "frames": [0, 50],
+      "textAlign": "left",
+      "zones": {
+        "A": { "y": "320-670", "content": "subtitle 'Les champignons' + HUD brackets" },
+        "B": { "y": "670-1120", "content": "LARGE mushroom SVG hero (600px), red swoosh diagonal" },
+        "C": { "y": "1120-1570", "content": "'signaux' text + accent 'ÉLECTRIQUES' 140px cyan + progress bar" },
+        "D": { "y": "1570-1840", "content": "lower-third monospace labels + HUD brackets" }
+      },
+      "textReveal": "CharStagger",
+      "signature": ["HUD", "swoosh", "cursors"]
+    },
+    {
+      "id": "S2",
+      "label": "BUILD — réseau FONGIQUE",
+      "frames": [48, 98],
+      "textAlign": "center",
+      "zones": {
+        "A": { "y": "320-670", "content": "'un réseau' headline center + ghost 'MYCELIUM'" },
+        "B": { "y": "670-1120", "content": "network diagram SVG 600px — 8 nodes with connections" },
+        "C": { "y": "1120-1570", "content": "'relie les ARBRES' + accent 'FONGIQUE' 140px red + comparison bar" },
+        "D": { "y": "1570-1840", "content": "cursor rain + micro-labels + HUD brackets" }
+      },
+      "textReveal": "SplitReveal",
+      "signature": ["cursors", "bokeh", "network"]
+    },
+    {
+      "id": "S3",
+      "label": "PAYOFF — Internet AVANT nous",
+      "frames": [95, 144],
+      "textAlign": "right",
+      "zones": {
+        "A": { "y": "320-670", "content": "'Internet existait' right-aligned + dashed circle accent" },
+        "B": { "y": "670-1120", "content": "circle mask portal — globe icon with network lines" },
+        "C": { "y": "1120-1570", "content": "accent 'AVANT nous.' 140px amber on cream + spectrum bar" },
+        "D": { "y": "1570-1840", "content": "lower-third maintained during inversion" }
+      },
+      "textReveal": "Typewriter",
+      "paletteInversion": true,
+      "signature": ["circleMask", "HUD", "bokeh"]
+    }
+  ],
+  "palette": {
+    "BG_DARK": "#0a0a0f",
+    "BG_LIGHT": "#f4f0ea",
+    "TX_LIGHT": "#f4f0ea",
+    "TX_DARK": "#1a1a1a",
+    "RED": "#e04428",
+    "CYAN": "#00c8ff",
+    "AMBER": "#cc8833",
+    "PINK": "#cc4488",
+    "HUD_GRAY": "#555555"
+  }
+}

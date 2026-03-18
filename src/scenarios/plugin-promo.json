@@ -1,0 +1,72 @@
+{
+  "id": "plugin-promo",
+  "title": "Productivity — Plugin Premiere Pro Promo 16:9",
+  "format": { "width": 1920, "height": 1080, "fps": 24, "durationFrames": 720 },
+  "design": "custom-light-saas",
+  "palette": {
+    "bg": "#f5f5f7",
+    "cardBg": "#262626",
+    "cardHeader": "#1E1E1E",
+    "accent": "#0D66D0",
+    "accentGlow": "#3b82f6",
+    "text": "#1d1d1f",
+    "textMuted": "#6e6e73",
+    "cardText": "#ffffff",
+    "cardTextMuted": "#94a3b8"
+  },
+  "reference": "Any Shake for Premiere Pro (YouTube oqY2zRMa2p8) — white bg, bold black text, floating metallic 3D shapes, clean SaaS promo style",
+  "scenes": [
+    {
+      "id": "hook",
+      "frames": [0, 120],
+      "layout": "center-hero-text",
+      "description": "Gros titre PRODUCTIVITY centré avec CharStagger elastic. Sous-titre AI-POWERED VIDEO EDITING avec TextScramble. 6 formes 3D métalliques (cubes, diamants, sphères) flottantes autour du texte avec rotation perspective et parallax. Style Any Shake.",
+      "textReveal": "char-stagger + text-scramble",
+      "heroType": "kinetic-typography + floating-3d-shapes"
+    },
+    {
+      "id": "smart-cut",
+      "frames": [118, 264],
+      "layout": "hero-right-text-left",
+      "description": "Carte Smart Cut dark UI en perspective 3D depuis la droite. Titre SMART CUT en bold. Grid d'intentions IA visible. Texte: L'IA analyse. Vous validez. Floating particles accent blue.",
+      "textReveal": "char-stagger-left",
+      "heroType": "ui-card-perspective"
+    },
+    {
+      "id": "montage",
+      "frames": [262, 408],
+      "layout": "center-cards-fan",
+      "description": "4 cartes empilées se déploient en éventail perspective. Features: Auto-cuts, Sous-titres, B-rolls, Motion Design. Titre TOUT-EN-UN en bottom. Chaque carte a une feature highlight différente.",
+      "textReveal": "char-stagger-scale",
+      "heroType": "multi-card-3d-fan"
+    },
+    {
+      "id": "propriete",
+      "frames": [406, 528],
+      "layout": "hero-left-text-right",
+      "description": "Carte Propriété MOGRT editor en perspective 3D depuis la gauche. Color picker, font controls visibles. Titre ÉDITEUR MOGRT. Texte: Modifiez vos titres en temps réel.",
+      "textReveal": "char-stagger-right",
+      "heroType": "ui-card-perspective"
+    },
+    {
+      "id": "export",
+      "frames": [526, 624],
+      "layout": "center-converge",
+      "description": "3 format icons (9:16, 1:1, 16:9) convergent vers le centre avec spring. Titre EXPORT MULTI-FORMAT. Texte: Un clic. Tous les formats.",
+      "textReveal": "char-stagger",
+      "heroType": "format-icons-converge"
+    },
+    {
+      "id": "cta",
+      "frames": [622, 720],
+      "layout": "center-hero-text",
+      "description": "Mini cartes convergent, PRODUCTIVITY revient en grand. Bouton CTA glow pulse ESSAYER GRATUITEMENT. Badge FOR ADOBE PREMIERE PRO.",
+      "textReveal": "char-stagger-scale",
+      "heroType": "converging-elements + cta-button"
+    }
+  ],
+  "continuity": {
+    "filRouge": "Les cartes UI dark flottent sur fond blanc — contraste premium. Formes 3D métalliques persistent en Z4 à travers les scènes.",
+    "transitions": "overlap-clean 2-4 frames, blur+opacity exit"
+  }
+}

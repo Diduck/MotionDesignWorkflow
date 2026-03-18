@@ -11,9 +11,9 @@ Un design template NE PEUT JAMAIS overrider ces règles.
 4. **5 Z-layers avec parallax** (0.15, 0.3, 0.55, 0, -0.3) — TOUJOURS
 5. **Grain + Vignette + EdgeBlur** — TOUJOURS (même si le template dit "No Grain"). MAIS le template peut spécifier des valeurs MINIMALES (grain 0.01, vignette 0.08, edgeBlur 3/0.06). Les valeurs du template SONT les valeurs à utiliser — ne jamais appliquer les defaults BIBLE si le template spécifie ses propres valeurs. Pour les designs "clean white" (gallery, minimal), les valeurs proches de zéro sont valides tant qu'elles sont > 0.
 6. **Ghost + Dots + Bokeh** — TOUJOURS (même si le template dit "No Bokeh")
-7. **LightLeak + ScanLineFlash** — TOUJOURS
-8. **ChromaticAberration sur mot accent** — TOUJOURS
-9. **Safe zone texte** : left≥180px (compensates camera wander 5px + open translate 40px + margin 80px + buffer), right≥80px, top≥120px, bottom≥120px — TOUJOURS. Sur texte left-aligned : left≥180px. Sur texte center-aligned : left≥100px
+7. **LightLeak + ScanLineFlash** — TOUJOURS, **SAUF si le template les interdit explicitement** dans sa section "Do not use" ou "Effects Stack". Si le template dit "Do not use: LightLeak" → NE PAS UTILISER LightLeak pour ce template. Le template peut RESTREINDRE des effets mais ne peut pas ajouter des effets non-BIBLE. Avant de coder, TOUJOURS lire la section "Effects Stack" / "Do not use" du template `.md`.
+8. **ChromaticAberration sur mot accent** — TOUJOURS, **SAUF si le template l'interdit explicitement**. Si interdit, remplacer par : gold/accent `textShadow` multi-layer (`0 0 60px ACCENT60, 0 0 120px ACCENT30, 0 0 200px ACCENT15`) + scale explosion 2.2→1 + screen shake. Le traitement accent reste FORT même sans ChromaticAberration.
+9. **Safe zone texte** : left≥120px RÉEL, right≥120px RÉEL, top≥200px RÉEL, bottom≥200px RÉEL — TOUJOURS. **⚠ MATH AVEC `inset: -120`** : le conteneur camera utilise `inset: -120` ce qui décale toutes les coordonnées de 120px. Pour obtenir 120px de marge réelle depuis le bord du frame, les positions DANS le conteneur inset doivent être : `left ≥ 240` (120 marge + 120 inset), `top ≥ 320` (200 marge + 120 inset). Pattern obligatoire : `const ML = 240; const MR = 240; const MT = 320; const MB = 320;` (marges DANS le conteneur inset:-120). Toute position texte utilise ces constantes. Un texte à `left: 180` dans un conteneur `inset: -120` = 60px réel du bord = **VIOLATION**.
 10. **VISUAL-FIRST** : 60-70% visuels, 30-40% texte, min 3-5 visuels hero — TOUJOURS
 11. **FIGURES HUMAINES = AI IMAGE** : les silhouettes/personnages humains dans les templates "mixte" ou "image AI" DOIVENT être des images AI générées (AnimatedImage), JAMAIS des SVG hand-coded. Les SVG hand-coded produisent TOUJOURS des bonhommes bâtons. Seuls les templates "vectoriel" pur peuvent utiliser des silhouettes SVG abstraites/géométriques.
 12. **Camera open FAST** : le spring d'ouverture de caméra doit résoudre en 6-8 frames (0.25-0.33s). La scène doit être LISIBLE dès frame 4. Config : `{ stiffness: 120, damping: 18, mass: 0.8 }`. Blur ouverture max = 4px (pas 8). L'ancien `{ stiffness: 60, damping: 14, mass: 1.5 }` est TROP LENT.
@@ -243,6 +243,77 @@ ghost + "what" commençant). Sur les réseaux sociaux, la première 0.5s décide
 - Frame 3-6 (0.1-0.25s) : le texte principal doit déjà avoir commencé à apparaître
 - Les éléments décoratifs (barcode, zigzag) doivent apparaître frame 0-3, pas après frame 4+
 - Si le layout est question-hook : la question doit être LISIBLE à frame 6 (0.25s)
+
+### ⚠⚠ FRAME 0 BRIGHTNESS — Hero visible SANS spring (ITER-CN11)
+
+**LEÇON ITÉRATION crypto-narrator 7-11** : sur 5 itérations consécutives, frame 0 était quasi-noire.
+Le `contentOp` qui ramp de 0→1 + le spring `openBlur` + le hero qui part de `scale(0.85)` =
+tout est invisible pendant 4-6 frames. Le viewer TikTok a déjà scrollé.
+
+**Règle ABSOLUE — Frame 0 Hero Brightness** :
+- Le hero visuel principal DOIT avoir `opacity ≥ 0.7` dès frame 0, **INDÉPENDAMMENT** du contentOp et du camera open
+- Le contentOp doit démarrer à `0.6` minimum (pas 0), ramper vers 1 entre frames 2-6
+- Le `openBlur` initial doit être MAX `3px` (pas 8-12px) — le contenu doit être RECONNAISSABLE même flou
+- Le hero a sa PROPRE entrée indépendante : `opacity: interpolate(fl, [0, 3], [0.7, 1])` — il ne dépend PAS du spring pour être visible
+- **Test** : extraire frame 0 et frame 3. Si le hero n'est pas identifiable → REJETÉ
+
+**Pattern obligatoire** :
+```tsx
+// contentOp commence à 0.6, pas 0
+const contentOp = interpolate(fl, [0, 6], [0.6, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+// Hero indépendant du spring — visible dès frame 0
+const heroOp = interpolate(fl, [0, 3], [0.7, 1], { extrapolateRight: "clamp" });
+// openBlur max 3px
+const openBlur = interpolate(openP, [0, 0.15, 1], [3, 1, 0], { extrapolateRight: "clamp" });
+```
+
+### ⚠⚠ TEMPLATE SIGNATURE ELEMENTS — Obligatoires (ITER-CN11)
+
+**LEÇON ITÉRATION crypto-narrator 7-11** : sur 5 itérations, AUCUN élément signature du template
+(coins Bitcoin, news card, chart card, comparison bars) n'a été implémenté. Le résultat ressemble
+à un template générique dark-blue, pas au "Dark Crypto Narrator" de la référence Pinterest.
+
+**Règle ABSOLUE** :
+1. **AVANT de coder**, lire la section "Elements & Assets" du template `.md`
+2. Lister TOUS les éléments signature du template (styles visuels distinctifs)
+3. Au minimum **2 éléments signature sur 3 scènes** doivent être présents
+4. Les éléments signature sont les STYLES VISUELS du template (globe lumineux, silhouette mystérieuse, etc.), adaptés au SUJET de la transcription
+5. Si le scénario JSON ne mentionne aucun élément signature → **REJETER le scénario**
+
+**Exemple** : template crypto-narrator a [globe, silhouette, coins, news-card, chart-card, comparison-bars].
+Pour une vidéo sur "la lumière bleue", utiliser au minimum : globe (lumière) + silhouette (personne) + chart (données).
+Le SUJET change, le STYLE VISUEL du template reste.
+
+### ⚠⚠ VERTICAL FILL AUDIT — Zero zone vide >400px (ITER-CN11)
+
+**LEÇON ITÉRATION crypto-narrator 7-11** : chaque itération avait 700-800px de vide dans la zone basse.
+Le contenu était concentré dans y=200-1000, laissant y=1000-1720 en noir pur.
+
+**Règle ABSOLUE — Audit vertical AVANT de coder** :
+Pour chaque scène, vérifier que les 4 quarts verticaux ont du contenu :
+
+| Quart | Zone | Minimum requis |
+|-------|------|----------------|
+| Q1 | y=0-480 | Ghost text OU header déco OU hero top |
+| Q2 | y=480-960 | Hero visuel principal (300-600px) |
+| Q3 | y=960-1440 | Texte accent + support OU hero extension |
+| Q4 | y=1440-1920 | Déco lower-third (dots, labels, rain, separator) à opacity ≥0.4 |
+
+**Minimum 3 quarts sur 4 occupés** par scène. Si Q4 est vide → ajouter obligatoirement :
+- Light rain / streaks (8-12, opacity 0.08-0.15)
+- Micro-labels décoratifs (monospace, 10-12px, uppercase, opacity 0.4-0.6)
+- Thin separator line (1-2px, gradient, opacity 0.3-0.5)
+- Bokeh particles supplémentaires concentrées en zone basse
+
+### ⚠⚠ BOKEH MINIMUM COUNT — 8 en dark, 6 en light (ITER-CN11)
+
+**LEÇON ITÉRATION crypto-narrator 7-11** : Bokeh à n=4-5 est INVISIBLE sur fond sombre.
+La référence Pinterest montre 8-12 particules lumineuses en foreground.
+
+**Règle** :
+- Templates dark (bg < #333) : `<Bokeh n={8}` minimum, idéal 10-12
+- Templates light (bg > #ccc) : `<Bokeh n={6}` minimum
+- Les particules en Z4 doivent avoir `filter: "blur(3px)"` et opacity visible (>0.1)
 
 ### ⚠ GEOMETRIC ACCENT OVERLAY — Forme géométrique sur le hero
 
@@ -509,7 +580,7 @@ const useCamera = (frame: number, seed: string) => ({
   wX: noise2D(`${seed}X`, frame * 0.012, 0) * 5,       // axe X obligatoire
   wY: noise2D(`${seed}Y`, frame * 0.01, 0.5) * 4,      // axe Y obligatoire
   wR: noise2D(`${seed}R`, frame * 0.008, 0.2) * 0.25,   // rotation recommandé
-  wZ: 1 + Math.sin(frame * 0.05) * 0.002,                // scale recommandé
+  wZ: 1 + noise2D(`${seed}Z`, frame * 0.05, 0.7) * 0.003, // scale — noise2D PAS Math.sin (organique, pas périodique)
 });
 ```
 

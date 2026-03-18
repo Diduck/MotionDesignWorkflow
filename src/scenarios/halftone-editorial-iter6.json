@@ -1,0 +1,18 @@
+{
+  "name": "halftone-editorial-iter6",
+  "designTemplate": "halftone-editorial",
+  "duration": 192,
+  "fps": 24,
+  "transcript": "Le design n'est pas de la décoration. C'est un système de décision visuelle. Chaque pixel a une intention.",
+  "condensed": {
+    "hook": "DESIGN | pas décoration",
+    "problem": "SYSTÈME | décision visuelle",
+    "cta": "INTENTION | chaque pixel"
+  },
+  "imageAssets": [
+    { "id": "design-grid", "prompt": "Clean design system grid layout on white background showing organized typography hierarchy and color swatches. Bright studio photography, editorial magazine style. Clear contrast against white background, dark elements visible.", "usage": "hero S1", "size": "512x512" },
+    { "id": "blueprint", "prompt": "Architectural blueprint of modern building with red annotation marks and measurement lines. Well-lit, bright overhead shot on white desk, editorial photography. High contrast dark lines on light background.", "usage": "B&W photo S2", "size": "512x512" },
+    { "id": "pixel-grid", "prompt": "Extreme closeup of design software interface showing pixel grid with cursor tool. Bright screen, well-lit workspace. Editorial magazine photography, sharp detail, high contrast.", "usage": "B&W photo S2", "size": "512x512" },
+    { "id": "dark-eye-detail", "prompt": "Single human eye in extreme closeup with grid overlay reflecting in iris. Dramatic single spotlight on dark background, moody atmospheric. Sharp detail, high contrast.", "usage": "dark S3", "size": "512x512" }
+  ]
+}

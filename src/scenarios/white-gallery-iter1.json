@@ -1,0 +1,76 @@
+{
+  "id": "white-gallery-iter1",
+  "title": "Bon Logo — White Gallery Iter1",
+  "designTemplate": "white-gallery",
+  "fps": 24,
+  "totalFrames": 144,
+  "transcription": "Un bon logo fonctionne en noir et blanc, à 16 pixels, et retourné. Si ça marche encore, c'est un bon logo.",
+  "imageAssets": [
+    {
+      "id": "logo-mark",
+      "prompt": "Minimal geometric logo mark, abstract diamond shape, matte navy blue (#1a1a5e), 3D rendered, sharp edges, floating on pure white void background, soft contact shadow rgba(0,0,0,0.15), no environment, studio void",
+      "usage": "S1 hero object"
+    },
+    {
+      "id": "pixel-grid-logo",
+      "prompt": "Minimalist 4x4 pixel grid forming an abstract logo shape, black and white only, 3D rendered blocks, isometric view, floating on pure white void background, soft contact shadow, clean studio lighting",
+      "usage": "S2 hero object"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "16 pixels — noir et blanc",
+      "startFrame": 0,
+      "endFrame": 72,
+      "layout": "C — Diagonal Balance",
+      "camera": {
+        "enter": { "from": { "scale": 1.08, "x": -30, "blur": 4 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "type": "blur-fade", "startFrame": 60, "duration": 12 }
+      },
+      "elements": [
+        { "type": "ghost", "text": "LOGO", "fontSize": 350, "x": 80, "y": 150 },
+        { "type": "grid", "x": 200, "y": 250, "w": 700, "h": 750, "opacity": 0.5 },
+        { "type": "light-beam", "angle": 135 },
+        { "type": "starburst", "color": "#c9a84c", "size": 800, "position": "bottom-left", "x": -300, "y": 950 },
+        { "type": "hero-object", "id": "logo-mark", "description": "Geometric diamond logo mark SVG, navy, 550px", "x": 520, "y": 250, "size": 550 },
+        { "type": "decorative-arc", "delay": 8, "x": 50, "y": 500 },
+        {
+          "type": "text-block",
+          "lines": [
+            { "text": "16px", "role": "accent", "fontSize": 140, "fontWeight": 900, "color": "#1a1a5e", "delay": 4 },
+            { "text": "noir et blanc", "role": "secondary", "fontSize": 80, "fontWeight": 700, "fontStyle": "italic", "color": "#0a0a0a", "delay": 10 }
+          ],
+          "position": { "x": 180, "y": 860 }
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Bon logo",
+      "startFrame": 68,
+      "endFrame": 144,
+      "layout": "D — Full-Width Statement",
+      "camera": {
+        "enter": { "from": { "scale": 1.06, "x": 25, "blur": 4 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } }
+      },
+      "elements": [
+        { "type": "ghost", "text": "BON", "fontSize": 280, "x": -20, "y": 220 },
+        { "type": "grid", "x": 100, "y": 100, "w": 820, "h": 800, "opacity": 0.5 },
+        { "type": "light-beam", "angle": 142 },
+        { "type": "starburst", "color": "#0a0a0a", "size": 780, "position": "top-right", "x": 650, "y": -280 },
+        { "type": "hero-object", "id": "pixel-grid-logo", "description": "Pixel grid logo in isometric 3D, 500px", "x": 540, "y": 850, "size": 600 },
+        { "type": "decorative-arc", "delay": 10, "x": 500, "y": 350 },
+        {
+          "type": "text-block",
+          "lines": [
+            { "text": "si ça marche", "role": "connector", "fontSize": 60, "fontWeight": 400, "fontStyle": "italic", "color": "#0a0a0a", "delay": 6 },
+            { "text": "BON", "role": "accent", "fontSize": 150, "fontWeight": 900, "color": "#c9a84c", "delay": 12 },
+            { "text": "logo", "role": "secondary", "fontSize": 90, "fontWeight": 700, "fontStyle": "italic", "color": "#0a0a0a", "delay": 16 }
+          ],
+          "position": { "x": 180, "y": 340 }
+        }
+      ]
+    }
+  ]
+}

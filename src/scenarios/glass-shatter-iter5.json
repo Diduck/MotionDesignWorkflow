@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Chantier Permanent — Regeneration",
+    "design": "glass-shatter-iter5",
+    "designTemplate": "glass-shatter",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 144,
+    "transcript": "Ton foie se regenere en 300 jours. Ton squelette en 10 ans. Ton corps est un chantier permanent qui ne s'arrete jamais.",
+    "imageSubject": "anatomical liver, bone reconstruction, dividing cells"
+  },
+  "imageAssets": [
+    {
+      "id": "liver-anatomy",
+      "prompt": "Halftone dot-print illustration of a human liver anatomical diagram with visible lobes and vascular structure, vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic, medical illustration --ar 1:1",
+      "filename": "glass-shatter-iter5-liver.png",
+      "removeBackground": true,
+      "usage": "S1 hero — liver center-dominant"
+    },
+    {
+      "id": "bone-rebuild",
+      "prompt": "Product photography of a cross-section of human bone showing internal trabecular structure and marrow, dramatic lighting, plain white background, ultra sharp, realistic material, monochrome, high contrast --ar 3:4",
+      "filename": "glass-shatter-iter5-bone.png",
+      "removeBackground": true,
+      "usage": "S2 hero — bone cross-section"
+    },
+    {
+      "id": "cell-division",
+      "prompt": "Editorial fashion photography of a glass sphere containing abstract cell division imagery, mitosis, dramatic lighting, plain white studio background, high contrast, ultra sharp, monochrome --ar 1:1",
+      "filename": "glass-shatter-iter5-cells.png",
+      "removeBackground": true,
+      "usage": "S3 hero — cell division fullbleed bg"
+    }
+  ]
+}

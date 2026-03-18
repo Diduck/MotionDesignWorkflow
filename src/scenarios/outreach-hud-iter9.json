@@ -1,0 +1,74 @@
+{
+  "id": "outreach-hud-iter9",
+  "template": "outreach-hud",
+  "component": "OutreachHudIter9",
+  "duration": 144,
+  "fps": 24,
+  "transcription": "La temperature de couleur change ta perception. Lumiere chaude, tu te detends. Lumiere froide, tu te concentres. Les architectes le savent.",
+  "subject": "color temperature / light / warm vs cold",
+  "palette": {
+    "BG_DARK": "#0a0a0f",
+    "BG_LIGHT": "#f4f0ea",
+    "TX_LIGHT": "#f4f0ea",
+    "TX_DARK": "#1a1a1a",
+    "RED": "#e04428",
+    "CYAN": "#00c8ff",
+    "AMBER": "#cc8833",
+    "PINK": "#cc4488",
+    "HUD_GRAY": "#555555"
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "HOOK — light bulb + '2700K' cyan",
+      "frames": [0, 50],
+      "layout": "LEFT-ALIGNED, hero centered spanning top-middle, text MÉDIANE (y=700-900)",
+      "hero": "Large light bulb SVG (700px, warm amber glow) CENTERED at viewport x=540 (CSS cx=660)",
+      "text": "lumière CHAUDE → accent '2700K' (cyan)",
+      "textReveal": "CharStagger",
+      "accentColor": "CYAN",
+      "signature": ["swoosh", "HUD"],
+      "notes": "S1 enterOp=1. Bulb visible f0 at 0.6 opacity. Bright '2700K' text at f0 (fontSize>=82, opacity 0.85). Below bulb: warm gradient bar + 'chaude' label + HUD brackets. Lower-third: progress dots + monospace label."
+    },
+    {
+      "id": "S2",
+      "label": "BUILD — sun vs snowflake split + 'tu te CONCENTRES'",
+      "frames": [48, 98],
+      "layout": "CENTER-ALIGNED, HAUTE (y=300-400, CSS top=420-520), heroes split left/right at y=400-800",
+      "hero": "Warm sun icon LEFT (400px, amber) vs cold snowflake icon RIGHT (400px, cyan), both at viewport y=400-800",
+      "text": "tu te CONCENTRES",
+      "textReveal": "SplitReveal",
+      "accentColor": "RED",
+      "signature": ["cursors", "bokeh"],
+      "notes": "Comparison bar warm|cold gradient below icons. Cursor rain + micro-labels lower-third."
+    },
+    {
+      "id": "S3",
+      "label": "PAYOFF — building icon + palette inversion + 'le SAVENT.'",
+      "frames": [95, 144],
+      "layout": "RIGHT-ALIGNED, BASSE (y=1200-1400, CSS top=1320-1520)",
+      "hero": "Building/architecture icon inside circle mask",
+      "text": "le SAVENT.",
+      "textReveal": "Typewriter",
+      "accentColor": "AMBER",
+      "signature": ["inversion", "circleMask", "HUD"],
+      "notes": "Circle mask fl=2. Palette inversion dark→light. Above text: dashed circle accent. Last frame residual 0.15."
+    }
+  ],
+  "fixes": [
+    "Frame 0 BRIGHT: text >=80px opacity 0.8+ accent color + SVG visible at f0",
+    "10% margins with inset+wander: left/right CSS >=246, top CSS >=330",
+    "No TextScramble — CharStagger, SplitReveal, Typewriter only",
+    "Scene exit before enter — max 1-2f overlap. S3 circle mask fl=2",
+    "SVG strokes >=4px, solid cores >=10px, recognizable objects (no abstract, no humans)",
+    "Ghost text opacity >=0.08 (dark), >=0.10 (light)",
+    "Cursor opacity >=0.25",
+    "Headline overflow: fontSize*0.6*charCount <= 840px; accent >=140px",
+    "Exit blur <= 15px",
+    "Camera drift BOUNDED: Math.sin only",
+    "Content distributed across 3 vertical bands — NO dead zone >400px",
+    "Hero centered at viewport x≈540 (CSS cx≈660)",
+    "Lower-third decorative filler in ALL scenes",
+    "No human SVG silhouettes (Rule 11)"
+  ]
+}

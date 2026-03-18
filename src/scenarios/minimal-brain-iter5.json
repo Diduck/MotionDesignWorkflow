@@ -1,0 +1,12 @@
+{
+  "name": "minimal-brain-iter5",
+  "designTemplate": "minimal-brain",
+  "transcript": "Le taux de rebond moyen d'un site web est de 47%. La moitié de tes visiteurs partent sans rien faire. L'above-the-fold est roi.",
+  "imageAssets": [
+    {
+      "id": "website-bounce",
+      "prompt": "Photorealistic 3D render of a minimalist browser window floating at an angle showing an abstract website layout with clean geometric shapes, studio product photography style, soft diffused lighting from upper-left, the browser has a glowing cursor arrow about to click away, on pure white background, no outline strokes, clean modern UI design. PNG with transparency."
+    }
+  ],
+  "corrections_final": "S_new START = S_old END - 3 (full dead frame elimination), exit at END-2, contentOp [0,2], left≥180, transformOrigin center, ghost x≥40, maskImage radial, dotgrid 0.25/0.8/r2"
+}

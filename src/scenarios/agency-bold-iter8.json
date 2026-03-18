@@ -1,0 +1,59 @@
+{
+  "id": "agency-bold-iter8",
+  "designTemplate": "agency-bold",
+  "compositionName": "AgencyBoldIter8",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Le storytelling active cinq zones du cerveau. Les faits en activent deux. Raconte une histoire si tu veux qu'on retienne.",
+  "safeZone": { "left": 120, "right": 120, "top": 200, "bottom": 200 },
+  "textCondensed": {
+    "hook": "5 ZONES",
+    "development": "FAITS = 2 ZONES",
+    "conclusion": "RACONTE UNE HISTOIRE"
+  },
+  "imageAssets": [
+    {
+      "id": "brain-light",
+      "prompt": "3D rendered human brain with five glowing neon zones highlighted in different colors, dark background, translucent material showing neural pathways, dramatic studio lighting, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter8-brain.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "book-glow",
+      "prompt": "3D rendered open book with pages glowing golden light emanating from them, magical storytelling concept, floating sparkles, dark background, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter8-book.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "speaker-silhouette",
+      "prompt": "3D rendered silhouette of a speaker at podium with concentric sound waves radiating outward in blue and gold, minimalist design, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter8-speaker.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-right-text-overlap",
+      "description": "Brain RIGHT (420px). 5 ZONES counter LEFT. Dark bg. Camera: swing-right. Zoom-to-icon exit.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "text-dominant-hero-corner",
+      "description": "FAITS giant text center. Book small bottom-right corner (280px). Navy gradient bg. Camera: zoom-out. Zoom-to-icon exit.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S3-cta",
+      "frames": [96, 144],
+      "layout": "hero-center-strip-below",
+      "description": "Speaker CENTER (400px). RACONTE text strip below. White-bg service labels. Dark bg. Camera: scale-pop."
+    }
+  ]
+}

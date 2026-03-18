@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Dunning-Kruger — Doute et Expertise",
+    "design": "glass-shatter-iter9",
+    "designTemplate": "glass-shatter",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 144,
+    "transcript": "L'effet Dunning-Kruger : les incompétents se surestiment, les experts se sous-estiment. La connaissance engendre le doute.",
+    "imageSubject": "confidence graph, expertise curve, doubt mirror",
+    "safeZone": { "left": 108, "right": 108, "top": 192, "bottom": 192 }
+  },
+  "imageAssets": [
+    {
+      "id": "graph",
+      "prompt": "Halftone dot-print illustration of a confidence versus competence graph with a dramatic peak and valley curve, vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic --ar 1:1",
+      "filename": "glass-shatter-iter9-graph.png",
+      "removeBackground": true
+    },
+    {
+      "id": "expert",
+      "prompt": "Editorial fashion photography of a person standing at the summit of knowledge looking down with uncertainty, plain white studio background, high contrast, ultra sharp, monochrome --ar 1:1",
+      "filename": "glass-shatter-iter9-expert.png",
+      "removeBackground": true
+    },
+    {
+      "id": "mirror",
+      "prompt": "Product photography of an ornate hand mirror reflecting a distorted self-image, dramatic side lighting, plain white background, ultra sharp, realistic material, monochrome, high contrast --ar 3:4",
+      "filename": "glass-shatter-iter9-mirror.png",
+      "removeBackground": true
+    }
+  ]
+}

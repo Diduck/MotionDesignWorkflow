@@ -1,0 +1,15 @@
+{
+  "name": "golden-hustle-iter5",
+  "designTemplate": "golden-hustle",
+  "compositionId": "GoldenHustleIter5",
+  "duration": 240,
+  "fps": 24,
+  "transcript": "Le cerveau traite les images 60 000 fois plus vite que le texte. Montre, ne dis pas. C'est neurologique, pas stylistique.",
+  "heroType": "svg-complex",
+  "imageAssets": [],
+  "scenes": [
+    { "id": 1, "label": "Hook — Eye absorbing images + 60000x", "startFrame": 0, "endFrame": 84, "layout": "hero-left-large+text-right" },
+    { "id": 2, "label": "Content — Brain + MONTRE", "startFrame": 76, "endFrame": 170, "layout": "hero-center-dominant" },
+    { "id": 3, "label": "Punch — Neural net + NEUROLOGIQUE", "startFrame": 166, "endFrame": 240, "layout": "hero-top-large+text-bottom-left" }
+  ]
+}

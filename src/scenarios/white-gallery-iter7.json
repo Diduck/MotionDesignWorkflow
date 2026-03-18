@@ -1,0 +1,7 @@
+{"id":"white-gallery-iter7","designTemplate":"white-gallery","fps":24,"totalFrames":144,
+"transcription":"Ton intestin produit 95% de ta sérotonine. Le bonheur commence dans ton ventre. Pas dans ta tête.",
+"imageAssets":[
+{"id":"gut-bacteria","prompt":"Microscopic view of gut bacteria, photorealistic 3D render, colorful probiotics organisms, organic shapes, centered filling 85% of frame, pure white void background, soft shadow, studio lighting","usage":"S1 hero"},
+{"id":"smiley-pill","prompt":"Single yellow smiley face pill capsule, photorealistic 3D render, glossy surface, centered filling 75% of frame, pure white void background, soft contact shadow, studio lighting","usage":"S2 hero"},
+{"id":"brain-small","prompt":"Human brain, photorealistic 3D render, pink-gray tones, centered filling 70% of frame, white background, soft shadow","usage":"secondary"}
+]}

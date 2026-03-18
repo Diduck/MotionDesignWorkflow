@@ -1,0 +1,15 @@
+{
+  "name": "golden-hustle-iter4",
+  "designTemplate": "golden-hustle",
+  "compositionId": "GoldenHustleIter4",
+  "duration": 240,
+  "fps": 24,
+  "transcript": "Trois couleurs suffisent pour un brand. Plus de cinq et tu dilues ton identité. La contrainte force la cohérence.",
+  "heroType": "svg-complex",
+  "imageAssets": [],
+  "scenes": [
+    { "id": 1, "label": "Hook — Giant 3 + swatches", "startFrame": 0, "endFrame": 84, "layout": "full-bleed-stat" },
+    { "id": 2, "label": "Content — 5 swatches dissolving", "startFrame": 76, "endFrame": 170, "layout": "hero-diagonal" },
+    { "id": 3, "label": "Punch — Constraint = coherence", "startFrame": 162, "endFrame": 240, "layout": "text-as-hero-stacked" }
+  ]
+}

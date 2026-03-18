@@ -1,0 +1,151 @@
+{
+  "name": "pitch-reel-iter1",
+  "designTemplate": "pitch-reel",
+  "transcription": "L'eau représente soixante pourcent de ton corps. Mais tu n'en bois jamais assez. C'est le nutriment le plus négligé.",
+  "subject": "eau / hydratation / fluide",
+  "duration": 240,
+  "fps": 24,
+  "imageAssets": [
+    {
+      "id": "water-droplet",
+      "prompt": "Photorealistic 3D crystal-clear water droplet, large perfect sphere shape with visible light refraction and rainbow caustics inside, soft blue-cyan tint, studio lighting with bright specular highlights on surface, transparent background, PNG with transparency, product render style, ultra detailed",
+      "outputPath": "public/generated/pitch-reel-iter1-water-drop.png"
+    },
+    {
+      "id": "water-glass",
+      "prompt": "Photorealistic 3D tall elegant glass of pure sparkling water, condensation droplets on the outside surface, two ice cubes floating, cool blue cyan light refracting through water, transparent background, PNG with transparency, product render style, studio lighting",
+      "outputPath": "public/generated/pitch-reel-iter1-water-glass.png"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook-water-sixty",
+      "timeRange": "0-59",
+      "frameRange": [0, 59],
+      "background": "#f2ede6",
+      "layout": "left-heavy",
+      "camera": {
+        "enter": { "from": { "scale": 1.5, "x": -120, "y": 60 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "right-up", "frames": 4 },
+        "shake": { "triggerFrame": 12, "intensity": 8, "decay": 10 }
+      },
+      "elements": [
+        { "type": "blob", "path": "BLOB_A", "size": 550, "position": { "x": 680, "y": -150 }, "color": "#000000", "note": "top-right, partially off-screen" },
+        { "type": "blob", "path": "BLOB_B", "size": 450, "position": { "x": 750, "y": 1400 }, "color": "#000000", "note": "bottom-right, partially off-screen" },
+        { "type": "image", "id": "water-droplet", "position": { "x": 620, "y": 480 }, "size": 380, "motion": { "enter": "arc-entrance from right, elastic spring", "during": "float Y ±8px sin" } },
+        { "type": "progress-ring", "value": 60, "size": 180, "position": { "x": 700, "y": 1200 }, "color": "#e02020" }
+      ],
+      "text": [
+        { "content": "L'EAU", "style": "hero", "size": 130, "weight": 900, "color": "#1a1a1a", "position": { "x": 120, "y": 480 }, "animation": "slide-from-left stagger", "delay": 3 },
+        { "content": "60%", "style": "accent", "size": 160, "weight": 900, "color": "#e02020", "position": { "x": 120, "y": 640 }, "animation": "slam-scale 2.5→1", "delay": 10 },
+        { "content": "de ton corps", "style": "support", "size": 55, "weight": 600, "color": "#888888", "position": { "x": 120, "y": 830 }, "animation": "fade-up", "delay": 16 }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Cream bg visible. Camera open spring begins (scale 1.5, blur, translate)." },
+        { "frame": 2, "description": "Black blobs at right edges enter with slight shift. Ghost text 'EAU' fades in Z0." },
+        { "frame": 3, "description": "'L'EAU' slides in from left, word by word, Inter 900 130px." },
+        { "frame": 8, "description": "Water droplet image enters via arc-entrance from right. Size 380px at x=620,y=480." },
+        { "frame": 10, "description": "'60%' slam-scales from 2.5x to 1x. Red color. Screen shake triggers at frame 12." },
+        { "frame": 16, "description": "'de ton corps' fades up (Inter 600, 55px, #888). Progress ring draws at bottom." },
+        { "frame": 48, "description": "Full layout holds. All elements visible. Float idle on droplet." },
+        { "frame": 56, "description": "Camera exit begins. Blur + translate right-up over 4 frames." }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "problem-never-enough",
+      "timeRange": "57-119",
+      "frameRange": [57, 119],
+      "background": "#0a0a0a",
+      "layout": "single-word",
+      "camera": {
+        "enter": { "from": { "scale": 1.6, "x": 100, "y": -80 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "left-down", "frames": 4 },
+        "shake": { "triggerFrame": 8, "intensity": 10, "decay": 10 }
+      },
+      "elements": [
+        { "type": "blob", "path": "BLOB_C", "size": 500, "position": { "x": -200, "y": 400 }, "color": "#3a3a3a", "note": "left edge, visible on dark bg" },
+        { "type": "red-backglow", "size": 300, "position": { "x": 540, "y": 850 }, "color": "rgba(224,32,32,0.3)" },
+        { "type": "expanding-rings", "count": 3, "position": { "x": 540, "y": 900 }, "color": "rgba(255,255,255,0.05)" }
+      ],
+      "text": [
+        { "content": "tu n'en bois", "style": "connector", "size": 50, "weight": 600, "color": "#888888", "position": "center-x, y=650", "animation": "fade-in", "delay": 2 },
+        { "content": "JAMAIS", "style": "accent-hero", "size": 180, "weight": 900, "color": "#ffffff", "position": "center-x, y=780", "animation": "scale 3→1 slam spring", "delay": 6 },
+        { "content": "assez", "style": "support", "size": 55, "weight": 400, "color": "#888888", "position": "center-x, y=1000", "animation": "fade-up", "delay": 14 }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Dark bg. Camera swings in from right (scale 1.6, x=100)." },
+        { "frame": 2, "description": "'tu n'en bois' fades in, connector text, center. Grey blob at left edge." },
+        { "frame": 6, "description": "'JAMAIS' slam-scales from 3x to 1x. White 180px. Red backglow expands behind." },
+        { "frame": 8, "description": "Screen shake on JAMAIS impact. Chromatic aberration flash." },
+        { "frame": 14, "description": "'assez' fades up below. Expanding rings pulse out from center." },
+        { "frame": 50, "description": "Hold. Float idle. Backglow pulsates." },
+        { "frame": 58, "description": "Camera exit left-down. 4 frames blur+translate." }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "fact-nutrient-neglected",
+      "timeRange": "117-179",
+      "frameRange": [117, 179],
+      "background": "#f2ede6",
+      "layout": "dashed-container",
+      "camera": {
+        "enter": { "from": { "scale": 1.4, "x": 0, "y": -100 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "down-right", "frames": 4 },
+        "shake": { "triggerFrame": 14, "intensity": 7, "decay": 10 }
+      },
+      "elements": [
+        { "type": "blob", "path": "BLOB_B", "size": 600, "position": { "x": -250, "y": 200 }, "color": "#000000", "note": "single massive blob filling left edge" },
+        { "type": "dashed-container", "position": { "x": 200, "y": 550 }, "width": 680, "height": 500, "borderColor": "#1a1a1a" },
+        { "type": "image", "id": "water-glass", "position": { "x": 80, "y": 1250 }, "size": 280, "motion": { "enter": "scale-up elastic", "during": "float Y ±6px" } }
+      ],
+      "text": [
+        { "content": "le nutriment", "style": "support", "size": 55, "weight": 700, "color": "#1a1a1a", "position": "inside-container, y=620", "animation": "scale-in", "delay": 4 },
+        { "content": "le plus", "style": "connector", "size": 50, "weight": 600, "color": "#888888", "position": "inside-container, y=720", "animation": "scale-in", "delay": 7 },
+        { "content": "NÉGLIGÉ", "style": "accent", "size": 110, "weight": 900, "color": "#e02020", "position": "inside-container, y=810", "animation": "color-reveal ghost-pink→red", "delay": 10 }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Cream bg. Camera drops in from top (y=-100)." },
+        { "frame": 2, "description": "Massive black blob at left edge. Dashed container rectangle draws in." },
+        { "frame": 4, "description": "'le nutriment' scales in (0→1) inside container." },
+        { "frame": 7, "description": "'le plus' scales in below." },
+        { "frame": 10, "description": "'NÉGLIGÉ' color-reveals from ghost pink (#f5c8c8) to red (#e02020). Screen shake at 14." },
+        { "frame": 18, "description": "Water glass image enters from bottom with scale-up." },
+        { "frame": 50, "description": "Hold. Glass floats idle." },
+        { "frame": 58, "description": "Camera exit down-right." }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "cta-essential",
+      "timeRange": "177-239",
+      "frameRange": [177, 239],
+      "background": "#0a0a0a",
+      "layout": "split-two",
+      "camera": {
+        "enter": { "from": { "scale": 1.7, "x": 0, "y": 120 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "zoom-out", "frames": 6 },
+        "shake": { "triggerFrame": 10, "intensity": 9, "decay": 12 }
+      },
+      "elements": [
+        { "type": "blob", "path": "BLOB_A", "size": 450, "position": { "x": 700, "y": 1300 }, "color": "#3a3a3a" },
+        { "type": "red-backglow", "size": 350, "position": { "x": 540, "y": 850 }, "color": "rgba(224,32,32,0.35)" },
+        { "type": "s-curve-ribbon", "width": 80, "color": "#c0bcb6", "opacity": 0.15 }
+      ],
+      "text": [
+        { "content": "c'est", "style": "connector", "size": 55, "weight": 400, "color": "#888888", "position": "center-x, y=600", "animation": "fade-in", "delay": 2 },
+        { "content": "ESSENTIEL", "style": "accent-hero", "size": 140, "weight": 900, "color": "#ffffff", "position": "center-x, y=780", "animation": "split-reveal horizontal + chromatic", "delay": 8 }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Dark bg. Camera zooms in from 1.7x scale, y=120 (from below)." },
+        { "frame": 2, "description": "'c'est' fades in, connector. S-curve ribbon visible at 15% opacity." },
+        { "frame": 8, "description": "'ESSENTIEL' split-reveals (horizontal split joins). White 140px. Red backglow expands." },
+        { "frame": 10, "description": "Screen shake on impact. Chromatic aberration on ESSENTIEL." },
+        { "frame": 20, "description": "Hold. Grey blob at bottom-right. Backglow pulsates." },
+        { "frame": 52, "description": "Camera slow zoom-out. Scale decreases. Gentle fade." }
+      ]
+    }
+  ]
+}

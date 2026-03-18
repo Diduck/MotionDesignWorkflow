@@ -1,0 +1,170 @@
+{
+  "id": "grid-burst-iter1",
+  "designTemplate": "grid-burst",
+  "title": "Stress & Hippocampe",
+  "duration": 242,
+  "fps": 24,
+
+  "imageAssets": [
+    {
+      "id": "crumbling-brain",
+      "prompt": "Cinematic close-up of a human brain sculpture made of cracked clay being compressed by invisible force, fractures spreading across surface, warm amber side lighting against dark moody background, shallow depth of field, editorial photography, dramatic shadows, high contrast, vertical crop 9:16",
+      "outputPath": "generated/gb-iter1-brain.png"
+    },
+    {
+      "id": "stressed-person",
+      "prompt": "Cinematic portrait of a person pressing temples with both hands in deep stress, dark moody office environment with single warm desk lamp, blue-teal shadows, film grain, shallow depth of field f/1.8, editorial stock photography style, desaturated slightly, vertical crop 9:16",
+      "outputPath": "generated/gb-iter1-stress.png"
+    },
+    {
+      "id": "brain-scan",
+      "prompt": "Abstract medical visualization of a shrinking brain scan, warm red and cream color palette, translucent layers showing volume reduction, scientific editorial aesthetic, clean off-white background with subtle grid texture, minimal and elegant, vertical crop 9:16",
+      "outputPath": "generated/gb-iter1-scan.png"
+    }
+  ],
+
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "type": "text-grid",
+      "startFrame": 0,
+      "endFrame": 62,
+      "layout": "image-right-text-left",
+      "text": {
+        "lines": [
+          { "content": "Le stress", "role": "subhead", "color": "#2d2d2d", "fontSize": 72, "indent": 0 },
+          { "content": "chronique", "role": "headline", "color": "#a8192e", "fontSize": 108, "indent": 50 },
+          { "content": "RÉTRÉCIT", "role": "accent", "color": "#a8192e", "fontSize": 144, "indent": 100 }
+        ],
+        "position": { "x": 90, "y": 320, "stagger": 7 }
+      },
+      "elements": [
+        { "type": "grid-rect", "position": { "x": 520, "y": 280 }, "size": { "w": 450, "h": 600 } },
+        { "type": "ai-image", "assetId": "crumbling-brain", "position": { "x": 480, "y": 350 }, "size": 420, "entrance": "scale-rotate", "z": 2 },
+        { "type": "star-burst", "corner": "top-right", "color": "#a8192e", "size": 380 },
+        { "type": "star-burst", "corner": "bottom-left", "color": "#2d2d2d", "size": 280 },
+        { "type": "diagonal-light" },
+        { "type": "curved-s-line", "from": { "x": 200, "y": 100 }, "to": { "x": 300, "y": 1800 } }
+      ],
+      "camera": {
+        "enter": { "from": { "scale": 1.15, "x": -60, "y": 30 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "right-up", "x": 350, "y": -200 },
+        "shake": { "triggerFrame": 14, "intensity": 8 }
+      },
+      "storyboard": [
+        { "frame": 0, "description": "Grid bg + diagonal light visible. Camera opens from left." },
+        { "frame": 2, "description": "'Le stress' fades in at top-left, indent 0." },
+        { "frame": 4, "description": "Brain sculpture image starts scale-rotate entrance at x=480, y=350, 420px." },
+        { "frame": 9, "description": "'chronique' fades in, indent +50px, red serif italic." },
+        { "frame": 14, "description": "ACCENT 'RÉTRÉCIT' explodes in. Scale 2.2→1, ChromaticAberration. Screen shake." },
+        { "frame": 16, "description": "Star-burst top-right scales in with elastic spring." },
+        { "frame": 20, "description": "Curved S-line begins draw-on animation." },
+        { "frame": 22, "description": "Star-burst bottom-left scales in." },
+        { "frame": 54, "description": "White flash transition begins (8fr)." }
+      ]
+    },
+    {
+      "id": "S2-photo",
+      "type": "photo",
+      "startFrame": 60,
+      "endFrame": 134,
+      "layout": "fullbleed-photo-text-overlay",
+      "text": {
+        "lines": [
+          { "content": "ton", "role": "body", "color": "#f4f0ea", "fontSize": 48 },
+          { "content": "HIPPOCAMPE", "role": "accent", "color": "#e8192c", "fontSize": 96 },
+          { "content": "Littéralement.", "role": "subhead", "color": "#ffffff", "fontSize": 60 }
+        ],
+        "position": { "x": 90, "y": 400, "stagger": 8 }
+      },
+      "elements": [
+        { "type": "ai-image", "assetId": "stressed-person", "fullbleed": true, "kenBurns": { "zoomFrom": 1.0, "zoomTo": 1.07, "panX": -30, "panY": 15 }, "z": 0 },
+        { "type": "scrim", "gradient": "linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.7) 100%)" }
+      ],
+      "camera": {
+        "enter": { "from": { "scale": 1.1, "x": 60, "y": -20 }, "spring": { "stiffness": 110, "damping": 20, "mass": 0.9 } },
+        "exit": { "direction": "left-down", "x": -300, "y": 250 },
+        "shake": { "triggerFrame": 10, "intensity": 6 }
+      },
+      "storyboard": [
+        { "frame": 0, "description": "Crossfade from S1. Full-bleed moody photo with Ken Burns zoom." },
+        { "frame": 3, "description": "'ton' fades in upper-left, cream color." },
+        { "frame": 10, "description": "ACCENT 'HIPPOCAMPE' explodes in bright red, ChromaticAberration + shake." },
+        { "frame": 18, "description": "'Littéralement.' fades in below, white italic." },
+        { "frame": 66, "description": "Exit begins with blur + translate." }
+      ]
+    },
+    {
+      "id": "S3-inverted",
+      "type": "inverted",
+      "startFrame": 132,
+      "endFrame": 182,
+      "layout": "centered-inverted",
+      "text": {
+        "lines": [
+          { "content": "ton cerveau", "role": "subhead", "color": "#f4f0ea", "fontSize": 72 },
+          { "content": "perd du", "role": "body", "color": "#f4f0ea", "fontSize": 54 },
+          { "content": "VOLUME", "role": "accent", "color": "#f4f0ea", "fontSize": 144 }
+        ],
+        "position": { "x": "center", "y": 650, "stagger": 7 }
+      },
+      "elements": [
+        { "type": "inverted-bg", "color": "#8b1a2b" },
+        { "type": "grid-overlay", "lineColor": "#7a1525" },
+        { "type": "star-burst", "corner": "top-left", "color": "#f4f0ea", "size": 350 },
+        { "type": "star-burst", "corner": "bottom-right", "color": "#f4f0ea", "size": 300 }
+      ],
+      "camera": {
+        "enter": { "from": { "scale": 1.12, "x": 0, "y": -50 }, "spring": { "stiffness": 130, "damping": 16, "mass": 0.7 } },
+        "exit": { "direction": "down", "x": 0, "y": 300 },
+        "shake": { "triggerFrame": 14, "intensity": 10 }
+      },
+      "storyboard": [
+        { "frame": 0, "description": "HARD CUT to deep maroon #8b1a2b background. Grid lines in darker red." },
+        { "frame": 2, "description": "Cream star-bursts already scaling in at top-left and bottom-right." },
+        { "frame": 4, "description": "'ton cerveau' fades in centered, cream color." },
+        { "frame": 11, "description": "'perd du' fades in below." },
+        { "frame": 14, "description": "ACCENT 'VOLUME' explodes in — max emphasis. Scale 2.5→1, shake, ChromaticAberration." },
+        { "frame": 42, "description": "Exit begins." }
+      ]
+    },
+    {
+      "id": "S4-conclusion",
+      "type": "text-grid",
+      "startFrame": 180,
+      "endFrame": 242,
+      "layout": "image-top-text-bottom",
+      "text": {
+        "lines": [
+          { "content": "gère ta", "role": "body", "color": "#6b6560", "fontSize": 54 },
+          { "content": "CHARGE", "role": "headline", "color": "#a8192e", "fontSize": 120 },
+          { "content": "mentale.", "role": "subhead", "color": "#2d2d2d", "fontSize": 84, "indent": 60 }
+        ],
+        "position": { "x": 90, "y": 1050, "stagger": 7 }
+      },
+      "elements": [
+        { "type": "grid-rect", "position": { "x": 180, "y": 200 }, "size": { "w": 500, "h": 650 } },
+        { "type": "ai-image", "assetId": "brain-scan", "position": { "x": 220, "y": 250 }, "size": 460, "entrance": "parallax-rise", "z": 2 },
+        { "type": "star-burst", "corner": "bottom-left", "color": "#a8192e", "size": 320 },
+        { "type": "diagonal-light" },
+        { "type": "curved-s-line", "from": { "x": 800, "y": 300 }, "to": { "x": 700, "y": 1700 } }
+      ],
+      "camera": {
+        "enter": { "from": { "scale": 1.12, "x": 40, "y": 80 }, "spring": { "stiffness": 100, "damping": 20, "mass": 0.9 } },
+        "exit": { "direction": "fade", "scale": 0.95, "blur": 6 },
+        "shake": { "triggerFrame": 10, "intensity": 7 }
+      },
+      "storyboard": [
+        { "frame": 0, "description": "White flash transition from S3. Grid bg returns." },
+        { "frame": 2, "description": "Brain scan image rises in from bottom (parallax-rise). Size 460px at x=220, y=250." },
+        { "frame": 5, "description": "Grid rectangle visible behind image." },
+        { "frame": 7, "description": "'gère ta' fades in below image, gray color." },
+        { "frame": 10, "description": "ACCENT 'CHARGE' explodes. Scale 2.2→1, ChromaticAberration, shake." },
+        { "frame": 17, "description": "'mentale.' fades in, indented +60px." },
+        { "frame": 22, "description": "Curved S-line draw-on from right side." },
+        { "frame": 24, "description": "Star-burst bottom-left scales in." },
+        { "frame": 52, "description": "Fade out begins." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "agency-bold-iter5",
+  "designTemplate": "agency-bold",
+  "compositionName": "AgencyBoldIter5",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "La sueur est inodore. Ce sont les bactéries sur ta peau qui produisent l'odeur en digérant les protéines.",
+  "textCondensed": {
+    "hook": "SUEUR = inodore",
+    "development": "BACTÉRIES — digestion des protéines",
+    "conclusion": "ODEUR — le vrai coupable"
+  },
+  "imageAssets": [
+    {
+      "id": "sweat-drop",
+      "prompt": "3D rendered glossy water droplet icon, crystal clear with slight blue tint, dramatic studio lighting with caustic reflections, representing pure sweat, emoji-style clean proportions, isolated transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter5-sweat.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "bacteria-cluster",
+      "prompt": "3D rendered colorful bacteria microbes cluster, green and purple rod-shaped and spherical bacteria, microscope view aesthetic, glossy cartoon style, slightly menacing but scientific, isolated transparent background, studio lighting, 512x512, PNG",
+      "filename": "agency-bold-iter5-bacteria.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "protein-molecule",
+      "prompt": "3D rendered protein molecule structure, folded chain in blue and gold colors, molecular biology illustration, glossy scientific render, ribbon diagram style, isolated transparent background, clean studio lighting, 512x512, PNG",
+      "filename": "agency-bold-iter5-protein.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-center-float-text-below",
+      "description": "Sweat drop floating center (400px) with radial glow. INODORE accent below. Dark bg. Ghost 'PURE' at y=400. Zoom-to-icon exit.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "hero-right-large-text-left",
+      "description": "Bacteria cluster RIGHT (420px). BACTÉRIES text LEFT with protein icon inline (120px). Navy-blue gradient bg. Ghost 'MICRO' at y=650. Zoom-to-icon exit.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S3-cta",
+      "frames": [96, 144],
+      "layout": "split-horizontal-top-bottom",
+      "description": "Protein molecule TOP half (350px). ODEUR accent BOTTOM half. Outline service labels. Dark bg. Ghost 'SKIN' at y=350."
+    }
+  ]
+}

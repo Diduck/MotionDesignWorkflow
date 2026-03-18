@@ -1,0 +1,122 @@
+{
+  "id": "desk-grid-iter11",
+  "designTemplate": "desk-grid",
+  "component": "DeskGridIter11",
+  "file": "desk-grid-iter11",
+  "subject": "croissance/startup/écoute",
+  "transcription": "En trois ans, cette boîte est passée de zéro à quarante millions. Le secret ? Ils ont ignoré le marché et écouté leurs utilisateurs.",
+  "totalFrames": 144,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+
+  "fixes_applied": [
+    "contentOp starts at 0.4 (frame 1 visible) — from iter6",
+    "White text (#f4f0ea) on crimson — from iter6",
+    "Content in ALL 3 zones: top (y=192-600), mid (y=600-1200), bottom (y=1200-1728) — ALL scenes",
+    "Connector text within 30px of accent, min 26px — from iter7",
+    "Grid paper opacity 0.30 — from iter7",
+    "ALL text VISIBLE — accent delay ≤ START+16 — from iter8",
+    "SVG icons min 120px on dark bg — from iter8",
+    "Camera wander 4 axes (noise2D), 5 Z-layers, parallax [0.15,0.3,0.55,0,-0.3] — from iter9",
+    "Grain 0.025, Vignette 0.08 (0.35 crimson) — from iter9",
+    "ChromaticAberration on accent words — from iter9",
+    "Ribbon wipe opacity ≥ 0.90 — from iter10",
+    "inset: -120 on camera wrapper — from iter10",
+    "Safe margins: left≥108, right≤972, top≥192, bottom≤1728",
+    "Layout DIFFERENT from iter6-10: hero-top-full-bleed / split-vertical / crimson-break"
+  ],
+
+  "imageAssets": [
+    {
+      "id": "rocket-growth",
+      "filename": "rocket-growth-chart.png",
+      "prompt": "Top-down flat-lay photo of a small rocket figurine next to an exponential growth chart printed on grid paper, dramatic studio lighting from top-left, warm light, ultra sharp, product photography style, transparent background PNG, 3D render feel",
+      "width": 700,
+      "height": 700
+    },
+    {
+      "id": "ear-listen",
+      "filename": "ear-listen-user.png",
+      "prompt": "Close-up minimal illustration of a stylized ear with sound waves radiating, modern editorial style, on white background, warm studio lighting, PNG with transparent background, flat-lay product photography, ultra sharp",
+      "width": 600,
+      "height": 600
+    }
+  ],
+
+  "scenes": [
+    {
+      "id": "S1",
+      "title": "de ZÉRO à 40M",
+      "concept": "croissance explosive — hero-top-full-bleed, rocket/chart image, CounterRoll numbers",
+      "frames": [0, 49],
+      "layout": "hero-top-full-bleed: AI image rocket+chart fills top 700px. Giant '0→40M' CounterRoll centered. Timeline dots bottom.",
+      "background": "grid paper cream #f0ede8",
+      "camera": {
+        "open": { "from": "TOP", "x": 0, "y": -80, "scale": 1.08, "blur": 3 },
+        "exit": { "direction": "DOWN-RIGHT", "x": 200, "y": 300, "scale": 1.1 },
+        "spring": { "stiffness": 130, "damping": 20, "mass": 0.7 }
+      },
+      "elements": [
+        { "id": "grid-bg", "layer": "Z0", "type": "svg-grid", "opacity": 0.30 },
+        { "id": "oversized-G", "layer": "Z0", "char": "G", "size": 420, "color": "#d0ccc4", "opacity": 0.04, "x": -60, "y": 80 },
+        { "id": "rocket-hero", "layer": "Z2", "type": "AnimatedImage", "src": "generated/rocket-growth-chart.png", "x": 190, "y": 192, "width": 700, "height": 700, "entrance": "arc-entrance", "delay": 2, "float": true, "shadow": true, "notes": "Hero top full-bleed, dominant 700px" },
+        { "id": "connector-en-trois-ans", "layer": "Z3", "type": "text", "content": "en trois ans", "technique": "fade-slide-up", "delay": 6, "x": 108, "y": 900, "fontSize": 28, "fontWeight": 300, "color": "#666666", "fontStyle": "italic", "notes": "above counter roll, within 30px" },
+        { "id": "counter-roll", "layer": "Z3", "type": "counter-roll", "content": "0→40M", "technique": "CounterRoll", "delay": 14, "x": 108, "y": 940, "fontSize": 110, "fontWeight": 900, "color": "#d4382c", "notes": "Giant accent — delay ≤ START+16=16. ChromaticAberration." },
+        { "id": "de-zero", "layer": "Z3", "type": "text", "content": "de zéro", "technique": "fade-slide", "delay": 8, "x": 108, "y": 1070, "fontSize": 26, "fontWeight": 300, "color": "#666666", "fontStyle": "italic" },
+        { "id": "timeline-dots", "layer": "Z3", "type": "timeline-dots", "y": 1300, "notes": "Bottom zone: 3 milestone dots with years" },
+        { "id": "lower-filler-s1", "layer": "Z3", "type": "annotation", "y": 1550, "notes": "croissance label + thin bar" }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Ignoré le MARCHÉ",
+      "concept": "anti-intuitive — split-vertical: big X left over marché, checkmark right for utilisateurs, red strings",
+      "frames": [47, 97],
+      "layout": "grid paper, split-vertical: left half big X + MARCHÉ text crossed out, right half checkmark + UTILISATEURS, oversized M bg, red string connecting",
+      "background": "grid paper cream #f0ede8",
+      "camera": {
+        "open": { "from": "LEFT", "x": -100, "y": 0, "scale": 1.05, "blur": 3 },
+        "exit": { "direction": "UP", "x": 0, "y": -300, "scale": 1.08 },
+        "spring": { "stiffness": 110, "damping": 17, "mass": 0.9 }
+      },
+      "elements": [
+        { "id": "grid-bg-s2", "layer": "Z0", "opacity": 0.30 },
+        { "id": "oversized-M", "layer": "Z0", "char": "M", "size": 420, "color": "#d0ccc4", "opacity": 0.04, "x": 300, "y": 80 },
+        { "id": "red-strings-s2", "layer": "Z1", "type": "red-strings", "paths": ["M540 380 C680 480, 700 620, 540 720", "M-40 900 C280 860, 760 980, 1120 900"], "delay": 8 },
+        { "id": "big-X-left", "layer": "Z2", "type": "svg-x-cross", "x": 108, "y": 380, "size": 200, "color": "#d4382c", "notes": "Big X SVG 200px crossing out MARCHÉ" },
+        { "id": "checkmark-right", "layer": "Z2", "type": "svg-check", "x": 640, "y": 380, "size": 180, "color": "#1a1a1a", "notes": "Checkmark right side, 180px min" },
+        { "id": "marche-text", "layer": "Z3", "type": "text", "content": "le marché", "technique": "Typewriter", "delay": 6, "x": 108, "y": 620, "fontSize": 56, "fontWeight": 900, "color": "#1a1a1a", "notes": "Left half. Typewriter entrance. Crossed out feel." },
+        { "id": "accent-MARCHE", "layer": "Z3", "type": "text-accent", "content": "MARCHÉ", "technique": "Typewriter", "delay": 14, "x": 108, "y": 690, "fontSize": 88, "fontWeight": 900, "color": "#d4382c", "notes": "delay ≤ START+16=63. ChromaticAberration." },
+        { "id": "utilisateurs-right", "layer": "Z3", "type": "text", "content": "UTILISATEURS", "technique": "CharStagger from=right", "delay": 14, "x": 570, "y": 700, "fontSize": 52, "fontWeight": 900, "color": "#1a1a1a", "notes": "Right half, CharStagger from right — different entrance" },
+        { "id": "mid-divider", "layer": "Z3", "type": "vertical-divider", "x": 540, "y": 350, "height": 600, "notes": "Thin vertical line splitting frame mid-zone" },
+        { "id": "status-mid-s2", "layer": "Z3", "type": "status-bars", "y": 1200, "notes": "Mid-zone content" },
+        { "id": "lower-filler-s2", "layer": "Z3", "type": "annotation", "y": 1480, "notes": "le secret label + italic" }
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Écouté leurs UTILISATEURS",
+      "concept": "écoute — crimson break, ear/headphone image, SplitReveal UTILISATEURS large",
+      "frames": [95, 144],
+      "layout": "crimson break: AI ear image top-center. White UTILISATEURS large centered. Status bars bottom.",
+      "background": "crimson gradient #8b1a1a → #4a0808",
+      "camera": {
+        "open": { "from": "BOTTOM", "x": 0, "y": 100, "scale": 1.06, "blur": 3 },
+        "exit": { "direction": "FADE", "scale": 0.96, "blur": 6 },
+        "spring": { "stiffness": 110, "damping": 18, "mass": 0.9 }
+      },
+      "elements": [
+        { "id": "crimson-bg", "layer": "Z0", "type": "radial-gradient", "from": "#8b1a1a", "to": "#4a0808" },
+        { "id": "oversized-U", "layer": "Z0", "char": "U", "size": 420, "color": "#3a0808", "opacity": 0.08, "x": -40, "y": 80 },
+        { "id": "red-strings-s3", "layer": "Z1", "type": "red-strings", "paths": ["M-40 1140 C380 1100, 720 1220, 1130 1140"], "delay": 10 },
+        { "id": "ear-image", "layer": "Z2", "type": "AnimatedImage", "src": "generated/ear-listen-user.png", "x": 240, "y": 200, "width": 600, "height": 600, "entrance": "scale-rotate", "delay": 2, "float": true, "shadow": true, "notes": "Ear/listening hero top-center, 600px" },
+        { "id": "connector-ecoute", "layer": "Z3", "type": "text", "content": "ils ont écouté leurs", "technique": "fade-slide-up", "delay": 6, "x": 108, "y": 860, "fontSize": 28, "fontWeight": 300, "color": "#f4f0ea", "fontStyle": "italic", "notes": "White on crimson. Within 30px above UTILISATEURS." },
+        { "id": "accent-UTILISATEURS", "layer": "Z3", "type": "text-accent", "content": "UTILISATEURS", "technique": "SplitReveal", "delay": 14, "x": 108, "y": 900, "fontSize": 72, "fontWeight": 900, "color": "#f4f0ea", "notes": "White on crimson. SplitReveal horizontal. delay ≤ START+16=111. ChromaticAberration." },
+        { "id": "connector-below", "layer": "Z3", "type": "text", "content": "pas le marché.", "technique": "SplitReveal", "delay": 10, "x": 108, "y": 990, "fontSize": 28, "fontWeight": 300, "color": "#f4f0ea", "fontStyle": "italic", "opacity": 0.8 },
+        { "id": "status-bars-s3", "layer": "Z3", "type": "status-bars", "y": 1200, "notes": "Mid-zone: user satisfaction metrics on crimson" },
+        { "id": "lower-filler-s3", "layer": "Z3", "type": "metric-row", "y": 1500, "notes": "ÉCOUTÉ label + thin bar + italic" }
+      ]
+    }
+  ]
+}

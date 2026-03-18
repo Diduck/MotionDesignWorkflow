@@ -1,0 +1,46 @@
+{
+  "name": "outreach-hud-iter3",
+  "designTemplate": "outreach-hud",
+  "compositionId": "OutreachHudIter3",
+  "durationFrames": 144,
+  "fps": 24,
+  "dimensions": { "width": 1080, "height": 1920 },
+  "transcript": "Le graphène est 200 fois plus résistant que l'acier et pèse presque rien. Un matériau d'un seul atome d'épaisseur.",
+  "condensedText": {
+    "hook": "200× plus RÉSISTANT",
+    "development": "pèse presque RIEN",
+    "conclusion": "un seul ATOME"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — 200× plus résistant",
+      "startFrame": 0,
+      "endFrame": 50,
+      "layout": "hexagonal graphene lattice SVG center + text CENTER-ALIGNED HAUTE (y=400-600)",
+      "textZone": "HAUTE",
+      "textAlign": "center",
+      "signatureElements": ["hudOverlay", "bokehDots"]
+    },
+    {
+      "id": 2,
+      "label": "Build — pèse presque rien",
+      "startFrame": 48,
+      "endFrame": 98,
+      "layout": "bar comparison SVG left + text RIGHT-ALIGNED MÉDIANE (y=900-1100)",
+      "textZone": "MÉDIANE",
+      "textAlign": "right",
+      "signatureElements": ["swooshCurve", "cursorIcons"]
+    },
+    {
+      "id": 3,
+      "label": "Payoff — un seul atome",
+      "startFrame": 95,
+      "endFrame": 144,
+      "layout": "palette inversion + circle mask + text CENTER BASSE (y=1200-1400)",
+      "textZone": "BASSE",
+      "textAlign": "center",
+      "signatureElements": ["paletteInversion", "circleMask", "hudOverlay"]
+    }
+  ]
+}

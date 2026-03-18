@@ -1,0 +1,61 @@
+{
+  "name": "halftone-editorial-iter3",
+  "designTemplate": "halftone-editorial",
+  "duration": 192,
+  "fps": 24,
+  "transcript": "Les couleurs chaudes avancent, les froides reculent. C'est la base de toute composition visuelle qui fonctionne.",
+  "condensed": {
+    "hook": "CHAUDES | avancent",
+    "problem": "FROIDES | reculent",
+    "cta": "COMPOSITION | fonctionne"
+  },
+  "imageAssets": [
+    {
+      "id": "warm-paint",
+      "prompt": "Overhead studio shot of artist paint palette with warm red orange yellow paint strokes on pure white background. Clean product photography, bright studio lighting, vivid warm colors. Shot with macro lens, commercial style. White background for compositing.",
+      "usage": "halftone hero — scene 1",
+      "size": "512x512"
+    },
+    {
+      "id": "cool-interior",
+      "prompt": "Interior of minimalist modern room with cool blue grey tones. Large window with blue sky, concrete walls, clean furniture. Well-lit bright natural light, slightly desaturated, film photography aesthetic. Editorial magazine style, muted cool tones.",
+      "usage": "B&W photo insert — scene 2",
+      "size": "512x512"
+    },
+    {
+      "id": "warm-interior",
+      "prompt": "Warm cozy interior with sunset golden hour light streaming through window. Warm wood furniture, amber tones, candles. Well-lit, slightly desaturated film photography aesthetic. Editorial magazine style, warm neutral tones, clearly visible details.",
+      "usage": "B&W photo insert — scene 2",
+      "size": "512x512"
+    },
+    {
+      "id": "color-wheel",
+      "prompt": "Elegant color wheel or color spectrum gradient disk on dark background. Clean graphic design element, smooth transitions between warm and cool colors. Studio product photography, centered, sharp detail.",
+      "usage": "dark scene visual — scene 3",
+      "size": "512x512"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Hook — Chaudes Avancent",
+      "frames": [0, 68],
+      "background": "#f0ece4",
+      "layout": "DIFFERENT: hero-center-large overlapping type from below, text rises through image"
+    },
+    {
+      "id": 2,
+      "name": "Statement — Froides Reculent",
+      "frames": [64, 132],
+      "background": "#f0ece4",
+      "layout": "DIFFERENT: diagonal split — warm photo top-left overlapping cool photo bottom-right, type runs diagonally between"
+    },
+    {
+      "id": 3,
+      "name": "Dark CTA — Composition",
+      "frames": [128, 192],
+      "background": "#0a0a0a",
+      "layout": "DIFFERENT: centered vertical stack — color wheel top, bracket frame + text center, FILLED bottom with quotes+labels"
+    }
+  ]
+}

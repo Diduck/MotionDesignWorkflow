@@ -1,0 +1,14 @@
+{
+  "id": "olive-network-iter6",
+  "designTemplate": "olive-network",
+  "title": "Posture et biochimie",
+  "transcript": "Ta posture change ta biochimie. Deux minutes debout, épaules ouvertes, et ton cortisol baisse de vingt pourcent.",
+  "duration": 144,
+  "fps": 24,
+  "safeZone": { "left": 108, "right": 972, "top": 192, "bottom": 1728 },
+  "scenes": [
+    { "id": "S1", "label": "Hook — posture SVG hero + text RIGHT", "layout": "text-over-visual", "start": 0, "end": 49 },
+    { "id": "S2", "label": "Develop — ProgressRing cortisol -20%", "layout": "full-bleed-stat", "start": 47, "end": 97 },
+    { "id": "S3", "label": "CTA — body-mind network (14 SVG icons, 160px hub)", "layout": "network full-canvas", "start": 95, "end": 144 }
+  ]
+}

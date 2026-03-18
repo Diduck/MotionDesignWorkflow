@@ -1,0 +1,84 @@
+{
+  "id": "outreach-hud-iter5",
+  "template": "outreach-hud",
+  "iteration": "5/5 (FINAL)",
+  "transcription": "La soie d'araignée est cinq fois plus résistante que l'acier à poids égal. Et elle est biodégradable. L'ingénierie naturelle bat tout.",
+  "subject": "Spider silk / natural engineering",
+  "duration": { "frames": 144, "fps": 24, "seconds": 6 },
+  "palette": {
+    "BG_DARK": "#0a0a0f",
+    "BG_LIGHT": "#f4f0ea",
+    "TX_LIGHT": "#f4f0ea",
+    "TX_DARK": "#1a1a1a",
+    "RED": "#e04428",
+    "CYAN": "#00c8ff",
+    "AMBER": "#cc8833",
+    "PINK": "#cc4488",
+    "HUD_GRAY": "#555555"
+  },
+  "typography": {
+    "headline": "Inter 900",
+    "subtitle": "Inter 400",
+    "hud": "JetBrainsMono 400"
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "range": [0, 50],
+      "hook": "5x plus RESISTANTE",
+      "text_zone": "MEDIANE (y=800-1000)",
+      "text_alignment": "RIGHT",
+      "text_reveal": "CharStagger",
+      "hero_visual": "Spider silk strands SVG — multiple bezier curves spreading from center outward like a web, drawn on progressively",
+      "signature": "swoosh + HUD",
+      "camera_enter": "spring from LEFT (openX=-60)",
+      "camera_exit": "accelerate RIGHT-UP"
+    },
+    {
+      "id": "S2",
+      "range": [48, 98],
+      "build": "BIODEGRADABLE",
+      "text_zone": "BASSE (y=1200-1400)",
+      "text_alignment": "LEFT",
+      "text_reveal": "SplitReveal",
+      "hero_visual": "Strength comparison bar — silk strand (cyan) vs steel beam (gray) with x5 multiplier label",
+      "signature": "cursor icons + bokeh",
+      "camera_enter": "spring from RIGHT (openX=80)",
+      "camera_exit": "accelerate DOWN-LEFT"
+    },
+    {
+      "id": "S3",
+      "range": [95, 144],
+      "payoff": "bat TOUT.",
+      "text_zone": "HAUTE (y=400-600)",
+      "text_alignment": "CENTER",
+      "text_reveal": "Typewriter",
+      "hero_visual": "Leaf/nature icon inside circle mask portal",
+      "signature": "palette inversion + circle mask + HUD",
+      "camera_enter": "spring from BOTTOM (openY=60)",
+      "camera_exit": "gentle (last scene)"
+    }
+  ],
+  "learnings_applied": [
+    "ITER-OH1: HUD strokes >=3px, cursors 80-120px",
+    "ITER-OH2: interpolateColors text sync",
+    "ITER-OH3: camera open scale max 1.15, blur 3px, last frame residual 0.15",
+    "ITER-OH4: S1 enterOp=1, parent bg sync",
+    "ITER-OH5: headline overflow check",
+    "Frame 0 BRIGHT visible content at 0.8+ opacity",
+    "Left margin >=180px, right margin >=160px",
+    "No TextScramble — only CharStagger, SplitReveal, KineticLine, Typewriter",
+    "Scene exit complete BEFORE next scene enter — max 1-2 frame overlap",
+    "SVG solid cores >=8-10px radius, stroke widths >=2.5px",
+    "Lower-third filler at y=1400-1700",
+    "Ghost text opacity 0.06+, cursor opacity >=0.25",
+    "Circle mask expand from fl=2"
+  ],
+  "layout_uniqueness": {
+    "iter1": "S1=left HAUTE, S2=left BASSE, S3=center MEDIANE",
+    "iter2": "S1=left MEDIANE, S2=left HAUTE, S3=center BASSE",
+    "iter3": "S1=center HAUTE, S2=right MEDIANE, S3=center BASSE",
+    "iter4": "S1=left BASSE, S2=center HAUTE, S3=right MEDIANE",
+    "iter5": "S1=right MEDIANE, S2=left BASSE, S3=center HAUTE"
+  }
+}

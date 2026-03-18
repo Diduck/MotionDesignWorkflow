@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Pixel Mort — Transistor Grillé",
+    "design": "glass-shatter-iter10",
+    "designTemplate": "glass-shatter",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 144,
+    "transcript": "Un pixel mort sur ton écran est un transistor grillé. Il y en a 8 millions sur un écran 4K. Un seul meurt, tu ne vois que lui.",
+    "imageSubject": "dead pixel screen, transistor circuit, 4K display grid",
+    "safeZone": { "left": 108, "right": 108, "top": 192, "bottom": 192 }
+  },
+  "imageAssets": [
+    {
+      "id": "screen",
+      "prompt": "Editorial fashion photography of a glowing screen with a single dead black pixel visible among millions of lit pixels, plain white studio background, high contrast, ultra sharp, monochrome --ar 1:1",
+      "filename": "glass-shatter-iter10-screen.png",
+      "removeBackground": true
+    },
+    {
+      "id": "transistor",
+      "prompt": "Halftone dot-print illustration of a magnified transistor circuit on a silicon wafer with one burnt element, vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic --ar 1:1",
+      "filename": "glass-shatter-iter10-transistor.png",
+      "removeBackground": true
+    },
+    {
+      "id": "grid",
+      "prompt": "Product photography of a 4K display pixel grid in extreme macro showing RGB sub-pixel arrangement, dramatic side lighting, plain white background, ultra sharp, realistic material, monochrome, high contrast --ar 3:4",
+      "filename": "glass-shatter-iter10-grid.png",
+      "removeBackground": true
+    }
+  ]
+}

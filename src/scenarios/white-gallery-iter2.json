@@ -1,0 +1,76 @@
+{
+  "id": "white-gallery-iter2",
+  "title": "Confiance — White Gallery Iter2",
+  "designTemplate": "white-gallery",
+  "fps": 24,
+  "totalFrames": 144,
+  "transcription": "Le marché de l'attention est saturé. La seule monnaie qui reste, c'est la confiance. Et elle se construit lentement.",
+  "imageAssets": [
+    {
+      "id": "hourglass-trust",
+      "prompt": "Elegant brass hourglass with gold sand flowing, 3D rendered, photorealistic, polished metallic finish, warm golden tones, centered close-up filling 80% of frame, floating on pure white void background, soft contact shadow rgba(0,0,0,0.15), studio lighting",
+      "usage": "S1 hero object — trust/patience"
+    },
+    {
+      "id": "coin-stack",
+      "prompt": "Stack of 5 gold coins, 3D rendered, photorealistic, detailed embossed surface, warm brass metallic finish, slight angle view, centered close-up filling 70% of frame, floating on pure white void background, soft contact shadow, studio lighting",
+      "usage": "S2 hero object — value/currency"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Attention saturée — confiance",
+      "startFrame": 0,
+      "endFrame": 72,
+      "layout": "B — Text-Centered (editorial)",
+      "camera": {
+        "enter": { "from": { "scale": 1.08, "x": 30, "blur": 4 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "type": "blur-fade", "startFrame": 60, "duration": 12 }
+      },
+      "elements": [
+        { "type": "ghost", "text": "TRUST", "fontSize": 300, "x": -60, "y": 200 },
+        { "type": "grid", "x": 120, "y": 80, "w": 800, "h": 720, "opacity": 0.5 },
+        { "type": "light-beam", "angle": 130 },
+        { "type": "starburst", "color": "#c9a84c", "size": 800, "position": "top-right", "x": 640, "y": -280 },
+        { "type": "hero-object", "id": "hourglass-trust", "description": "Brass hourglass, 550px", "x": 100, "y": 1100, "size": 550 },
+        { "type": "decorative-arc", "delay": 6, "x": 400, "y": 600 },
+        {
+          "type": "text-block",
+          "position": { "x": 180, "y": 600 },
+          "lines": [
+            { "text": "l'attention", "role": "connector", "fontSize": 60, "fontWeight": 400, "fontStyle": "italic", "delay": 2 },
+            { "text": "CONFIANCE", "role": "accent", "fontSize": 130, "fontWeight": 900, "color": "#c9a84c", "delay": 8 },
+            { "text": "seule monnaie", "role": "secondary", "fontSize": 78, "fontWeight": 700, "fontStyle": "italic", "delay": 14 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Se construit lentement",
+      "startFrame": 68,
+      "endFrame": 144,
+      "layout": "E — Asymmetric Wrap (magazine)",
+      "camera": {
+        "enter": { "from": { "scale": 1.06, "x": -25, "blur": 4 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } }
+      },
+      "elements": [
+        { "type": "ghost", "text": "SLOW", "fontSize": 260, "x": 50, "y": 300 },
+        { "type": "grid", "x": 150, "y": 200, "w": 750, "h": 750, "opacity": 0.5 },
+        { "type": "light-beam", "angle": 145 },
+        { "type": "starburst", "color": "#1a1a5e", "size": 780, "position": "left-center", "x": -350, "y": 500 },
+        { "type": "hero-object", "id": "coin-stack", "description": "Gold coins stack, 500px", "x": 520, "y": 400, "size": 500 },
+        { "type": "decorative-arc", "delay": 8, "x": 80, "y": 350 },
+        {
+          "type": "text-block",
+          "position": { "x": 180, "y": 750 },
+          "lines": [
+            { "text": "se construit", "role": "connector", "fontSize": 58, "fontWeight": 400, "fontStyle": "italic", "delay": 4 },
+            { "text": "LENTEMENT", "role": "accent", "fontSize": 120, "fontWeight": 900, "color": "#1a1a5e", "delay": 10 }
+          ]
+        }
+      ]
+    }
+  ]
+}

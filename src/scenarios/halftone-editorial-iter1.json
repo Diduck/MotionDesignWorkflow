@@ -1,0 +1,130 @@
+{
+  "name": "halftone-editorial-iter1",
+  "designTemplate": "halftone-editorial",
+  "duration": 192,
+  "fps": 24,
+  "transcript": "Les algorithmes de recommandation te montrent ce que tu veux voir. Pas ce dont tu as besoin. C'est une cage dorée.",
+  "condensed": {
+    "hook": "CAGE | dorée | algorithmes",
+    "problem": "CE QUE TU VEUX | VOIR",
+    "cta": "BESOIN | pas ce qu'on te montre"
+  },
+  "imageAssets": [
+    {
+      "id": "cage-hero",
+      "prompt": "Overhead studio shot of a golden ornate birdcage on a pure white seamless background. Clean product photography, soft even lighting, no shadows, warm gold metallic finish. Shot with 85mm lens, commercial product photography style. Slight 15-degree rotation for dynamism. White background for easy compositing.",
+      "usage": "halftone hero product — scene 1",
+      "size": "512x512"
+    },
+    {
+      "id": "surveillance-room",
+      "prompt": "Interior of a minimalist modern surveillance room with multiple glowing screens showing data feeds. Candid moment, soft artificial light, slightly desaturated, film photography aesthetic. Shot on film camera, grain texture, editorial magazine style. Horizontal crop, muted neutral tones.",
+      "usage": "B&W photo insert — scene 2",
+      "size": "512x512"
+    },
+    {
+      "id": "phone-scroll",
+      "prompt": "Close-up of hands scrolling through a smartphone showing a social media feed in dim room. Moody atmospheric lighting, shallow depth of field, blue screen glow. Film photography aesthetic, slightly desaturated. Horizontal crop.",
+      "usage": "B&W photo insert — scene 2",
+      "size": "512x512"
+    },
+    {
+      "id": "dark-cage-broken",
+      "prompt": "Broken golden birdcage on dark background with dramatic single spotlight. Rim light on gold metal, broken bars suggesting escape. Dark dramatic photography, atmospheric moody lighting.",
+      "usage": "dark scene atmospheric — scene 3",
+      "size": "512x512"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Hook — Cage Dorée",
+      "frames": [0, 68],
+      "background": "#f0ece4",
+      "layout": "center-hero with peripheral decorations",
+      "storyboard": [
+        { "frame": 0, "description": "White flash intro, cream reveals beneath" },
+        { "frame": 2, "description": "Halftone dot pattern fades in behind center. UI chrome appears (header/footer)." },
+        { "frame": 4, "description": "Golden cage hero image scales in with elastic spring at center (x=340, y=480, 400px). Halftone dot backdrop circles behind." },
+        { "frame": 6, "description": "4 floating corner decorations appear with slow orbit rotation, extending past frame edges." },
+        { "frame": 8, "description": "Script italic 'dorée' appears left-aligned at y=420, dark forest green." },
+        { "frame": 12, "description": "ACCENT 'CAGE' explodes in scale 2.2→1 at y=900. ChromaticAberration. Screen shake." },
+        { "frame": 20, "description": "Teal banner slides in from left: 'ILS NE TE MONTRENT PAS' white bold inside." },
+        { "frame": 28, "description": "Micro-labels scatter: VOL.01, REF: 2026, SECT.A" },
+        { "frame": 50, "description": "Leaf shadows drift across cream background" }
+      ],
+      "elements": [
+        { "name": "halftoneHero", "type": "image", "asset": "cage-hero", "position": { "x": 340, "y": 480 }, "size": 400 },
+        { "name": "bannerReveal", "type": "banner", "text": "ILS NE TE MONTRENT PAS", "delay": 20 },
+        { "name": "accentWord", "type": "accent", "text": "CAGE", "position": { "y": 900 }, "delay": 12 },
+        { "name": "scriptAccent", "type": "script", "text": "dorée", "position": { "x": 180, "y": 420 }, "delay": 8 },
+        { "name": "floatingDecorations", "type": "corners", "count": 4 },
+        { "name": "uiChrome", "type": "ui", "header": "EDITORIAL", "counter": "00001" },
+        { "name": "microLabels", "type": "micro", "texts": ["VOL.01", "REF: 2026", "SECT.A"] }
+      ],
+      "camera": {
+        "enter": { "from": { "scale": 1.15, "x": -60, "y": 30 }, "spring": { "stiffness": 60, "damping": 22, "mass": 1.3 } },
+        "exit": { "direction": "right-up", "x": 350, "y": -200 },
+        "shake": { "triggerFrame": 12, "intensity": 8 }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Statement — Algorithmes",
+      "frames": [64, 132],
+      "background": "#f0ece4",
+      "layout": "overlap-collage type wall + photo stack right",
+      "storyboard": [
+        { "frame": 0, "description": "Ghost text 'CAGE' at 12% opacity as architectural backdrop" },
+        { "frame": 2, "description": "Giant type wall slams in from bottom: 'CE QUE' (180px), 'TU VEUX' (140px), 'VOIR' (200px). Tight line-height 0.85." },
+        { "frame": 6, "description": "2 B&W photo inserts stack right side with blue borders + chromatic shift. Overlapping headline by 30%." },
+        { "frame": 10, "description": "ACCENT keyword 'ALGORITHMES' overlaid on photo in green bold condensed." },
+        { "frame": 14, "description": "Script 'ce qu'on te montre' italic floats near photos" },
+        { "frame": 18, "description": "Leaf shadows multiple layers drift across background" },
+        { "frame": 22, "description": "Micro-labels: P.12, 36.7°N, SECT.B scattered" }
+      ],
+      "elements": [
+        { "name": "ghostText", "type": "ghost", "text": "CAGE", "opacity": 0.12 },
+        { "name": "typeWall", "type": "headlines", "lines": ["CE QUE", "TU VEUX", "VOIR"], "sizes": [180, 140, 200] },
+        { "name": "photoStack", "type": "photos", "assets": ["surveillance-room", "phone-scroll"], "bw": true },
+        { "name": "keywordOverlay", "type": "keyword", "text": "ALGORITHMES", "onPhoto": true, "delay": 10 },
+        { "name": "scriptAccent", "type": "script", "text": "ce qu'on te montre", "delay": 14 },
+        { "name": "leafShadows", "type": "overlay", "count": 3 }
+      ],
+      "camera": {
+        "enter": { "from": { "scale": 1.2, "x": 80, "y": 0 }, "spring": { "stiffness": 50, "damping": 20, "mass": 1.4 } },
+        "exit": { "direction": "left-down", "x": -350, "y": 250 },
+        "shake": { "triggerFrame": 10, "intensity": 6 }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Dark CTA — Besoin",
+      "frames": [128, 192],
+      "background": "#0a0a0a",
+      "layout": "dark centered banner + bracket frame + atmospheric photo",
+      "storyboard": [
+        { "frame": 0, "description": "Crossfade light→dark over 8 frames. Broken cage atmospheric BG fades in." },
+        { "frame": 4, "description": "White bracket frame corners draw inward from edges" },
+        { "frame": 8, "description": "Teal banner slides in: 'PAS CE DONT TU AS' white bold" },
+        { "frame": 14, "description": "ACCENT 'BESOIN' explodes scale 2.2→1. ChromaticAberration + shake." },
+        { "frame": 20, "description": "Script 'une cage dorée' italic appears below" },
+        { "frame": 24, "description": "Bokeh particles drift. Radial glow center." },
+        { "frame": 40, "description": "Hold with subtle float. All elements visible." }
+      ],
+      "elements": [
+        { "name": "atmosphericBg", "type": "image", "asset": "dark-cage-broken", "fullbleed": true },
+        { "name": "bracketFrame", "type": "brackets", "drawIn": true, "delay": 4 },
+        { "name": "bannerReveal", "type": "banner", "text": "PAS CE DONT TU AS", "delay": 8 },
+        { "name": "accentWord", "type": "accent", "text": "BESOIN", "delay": 14 },
+        { "name": "scriptAccent", "type": "script", "text": "une cage dorée", "delay": 20 },
+        { "name": "bokehParticles", "type": "bokeh", "count": 12 }
+      ],
+      "camera": {
+        "enter": { "from": { "scale": 1.3, "x": 0, "y": -80 }, "spring": { "stiffness": 45, "damping": 18, "mass": 1.5 } },
+        "exit": { "direction": "fade", "scale": 0.94, "blur": 6 },
+        "shake": { "triggerFrame": 14, "intensity": 6 }
+      }
+    }
+  ]
+}

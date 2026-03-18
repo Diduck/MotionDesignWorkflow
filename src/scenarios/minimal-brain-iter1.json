@@ -1,0 +1,232 @@
+{
+  "name": "minimal-brain-iter1",
+  "designTemplate": "minimal-brain",
+  "transcript": "La procrastination n'est pas de la paresse. C'est une stratégie d'évitement émotionnel. Tu fuis l'inconfort, pas la tâche.",
+  "durationFrames": 240,
+  "fps": 24,
+  "scenes": [
+    {
+      "id": "S1-hook-question",
+      "label": "Hook — Question-reveal",
+      "startFrame": 0,
+      "endFrame": 82,
+      "layout": "question-hook",
+      "description": "Big italic question 'Paresse ?' top-center, then hero door SVG scales up from center as the 'answer'. Ghost text 'fuite' behind. Pin-needle absent (varied from template). Zigzag in top-right only.",
+      "camera": {
+        "enter": { "from": { "scale": 1.12, "x": 0, "y": 60 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "right-up", "x": 350, "y": -200 }
+      },
+      "elements": [
+        {
+          "type": "ghost-watermark",
+          "content": "fuite",
+          "position": { "x": -60, "y": 350 },
+          "size": 140,
+          "font": "Inter 900",
+          "color": "#d5d5d5"
+        },
+        {
+          "type": "hero-door-svg",
+          "description": "Complex SVG: ajar door with warm light spilling through crack, gradients + shadows. Represents emotional avoidance / flight.",
+          "position": { "x": 290, "y": 400 },
+          "size": { "width": 500, "height": 650 },
+          "motion": {
+            "enter": "scale-up from 0.3 to 1, spring elastic, blur 8→0, starts frame 6",
+            "during": "float: sin(fl*0.04)*4 on Y, sin(fl*0.06)*1.5deg rotation",
+            "exit": "scale down + blur"
+          }
+        },
+        {
+          "type": "text-question",
+          "content": "Paresse ?",
+          "position": { "x": 100, "y": 200 },
+          "font": "Playfair Display 700 italic",
+          "size": 58,
+          "color": "#1a1a1a",
+          "motion": { "enter": "fade-in + slide-down 30px, frame 0" }
+        },
+        {
+          "type": "text-accent",
+          "content": "NON",
+          "position": { "x": 100, "y": 1150 },
+          "font": "Inter 900",
+          "size": 96,
+          "color": "#d4382c",
+          "motion": { "enter": "scale-explode 2.2→1, frame 14, ChromaticAberration + glow" }
+        },
+        {
+          "type": "text-support",
+          "content": "pas de la paresse",
+          "position": { "x": 100, "y": 1280 },
+          "font": "Inter 400",
+          "size": 28,
+          "color": "#1a1a1a",
+          "motion": { "enter": "TextScramble, frame 20, duration 18" }
+        },
+        {
+          "type": "accent-highlight-zone",
+          "description": "Dashed circle around door, rotating slowly",
+          "position": { "x": 340, "y": 500 },
+          "size": 380,
+          "color": "#d4382c",
+          "opacity": 0.12
+        }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Camera open spring. Ghost text 'fuite' visible at Z0. Question 'Paresse ?' fades in from top." },
+        { "frame": 6, "description": "Hero door SVG scales up from center with elastic spring. Dashed accent circle appears around it." },
+        { "frame": 14, "description": "'NON' explodes in at bottom with scale 2.2→1, ChromaticAberration, screen shake." },
+        { "frame": 20, "description": "'pas de la paresse' scrambles in via TextScramble below accent." },
+        { "frame": 74, "description": "Exit begins: camera accelerates right-up, all elements blur out." }
+      ]
+    },
+    {
+      "id": "S2-avoidance",
+      "label": "Problem — Hero-background layout",
+      "startFrame": 80,
+      "endFrame": 162,
+      "layout": "hero-background",
+      "description": "Hero door SVG centered full-bleed at opacity 0.12, text overlaid center. Category label 'évitement' in accent. Bullets: 'Émotionnel', 'Inconscient', 'Réflexe'. Dot-grid background with intersection dots. Swoosh curve on left.",
+      "camera": {
+        "enter": { "from": { "scale": 1.15, "x": 80, "y": 0 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "left-down", "x": -350, "y": 250 }
+      },
+      "elements": [
+        {
+          "type": "hero-door-svg-background",
+          "description": "Same door SVG but huge (900px), centered, opacity 0.12. Background presence.",
+          "position": { "x": 90, "y": 300 },
+          "size": { "width": 900, "height": 1100 },
+          "opacity": 0.12
+        },
+        {
+          "type": "category-label",
+          "content": "évitement",
+          "position": { "x": 100, "y": 600 },
+          "font": "Inter 700",
+          "size": 28,
+          "color": "#d4382c"
+        },
+        {
+          "type": "bullet-list",
+          "items": ["Émotionnel", "Inconscient", "Réflexe"],
+          "position": { "x": 100, "y": 680 },
+          "font": "Playfair Display 700 italic",
+          "size": 44,
+          "color": "#1a1a1a",
+          "motion": { "enter": "SplitReveal per item, stagger 7 frames" }
+        },
+        {
+          "type": "text-accent",
+          "content": "STRATÉGIE",
+          "position": { "x": 100, "y": 1050 },
+          "font": "Inter 900",
+          "size": 72,
+          "color": "#d4382c",
+          "motion": { "enter": "scale-explode 2→1, frame 16" }
+        },
+        {
+          "type": "dot-grid",
+          "coverage": "80%",
+          "style": "SVG line grid with intersection dots",
+          "spacing": 40,
+          "color": "#c8c8c8",
+          "opacity": 0.2
+        },
+        {
+          "type": "swoosh-curve",
+          "side": "left",
+          "color": ["#e0e0e0", "#d0d0d0"]
+        }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Camera enter from right. Door SVG background fades in at 12% opacity. Dot-grid and swoosh visible." },
+        { "frame": 4, "description": "Category label 'évitement' appears in red." },
+        { "frame": 8, "description": "First bullet 'Émotionnel' SplitReveal." },
+        { "frame": 15, "description": "Second bullet 'Inconscient' SplitReveal." },
+        { "frame": 16, "description": "'STRATÉGIE' scale-explode with ChromaticAberration." },
+        { "frame": 22, "description": "Third bullet 'Réflexe' SplitReveal." },
+        { "frame": 74, "description": "Exit: camera accelerates left-down." }
+      ]
+    },
+    {
+      "id": "S3-reveal",
+      "label": "Conclusion — Text-dominant layout",
+      "startFrame": 160,
+      "endFrame": 240,
+      "layout": "text-dominant",
+      "description": "Small hero door (300px) floating in top-right corner. Big text 'L'INCONFORT' centered as accent. Support 'pas la tâche' below. Ghost text 'fuis' behind. Zigzag bottom-left.",
+      "camera": {
+        "enter": { "from": { "scale": 1.1, "x": -60, "y": -80 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "fade", "scale": 0.94, "blur": 6 }
+      },
+      "elements": [
+        {
+          "type": "ghost-watermark",
+          "content": "fuis",
+          "position": { "x": -40, "y": 500 },
+          "size": 140,
+          "font": "Inter 900",
+          "color": "#d5d5d5"
+        },
+        {
+          "type": "hero-door-svg-small",
+          "description": "Small door 300px, top-right, slight float animation",
+          "position": { "x": 680, "y": 250 },
+          "size": { "width": 300, "height": 390 }
+        },
+        {
+          "type": "text-setup",
+          "content": "tu fuis",
+          "position": { "x": 100, "y": 750 },
+          "font": "Playfair Display 700 italic",
+          "size": 48,
+          "color": "#1a1a1a",
+          "motion": { "enter": "KineticLine slide-left, frame 2" }
+        },
+        {
+          "type": "text-accent",
+          "content": "L'INCONFORT",
+          "position": { "x": 100, "y": 860 },
+          "font": "Inter 900",
+          "size": 84,
+          "color": "#d4382c",
+          "motion": { "enter": "scale-explode 2.2→1, frame 10, ChromaticAberration + glow + shake" }
+        },
+        {
+          "type": "text-support",
+          "content": "pas la tâche.",
+          "position": { "x": 100, "y": 1000 },
+          "font": "Inter 400",
+          "size": 28,
+          "color": "#1a1a1a",
+          "motion": { "enter": "fade-slide-up, frame 18" }
+        },
+        {
+          "type": "zigzag-decor",
+          "position": "bottom-left",
+          "color": "#2a2a2a"
+        }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Camera enter from top-left. Ghost 'fuis' visible. Small door floats in top-right." },
+        { "frame": 2, "description": "'tu fuis' slides in from left via KineticLine." },
+        { "frame": 10, "description": "'L'INCONFORT' scale-explodes with full accent treatment. Screen shake." },
+        { "frame": 18, "description": "'pas la tâche.' fades up as final support text." },
+        { "frame": 72, "description": "Gentle fade exit: scale 0.94, blur 6." }
+      ]
+    }
+  ],
+  "imageAssets": [
+    {
+      "id": "door-avoidance",
+      "prompt": "Photorealistic 3D render of a wooden door slightly ajar with warm golden light spilling through the crack, studio product photography style, soft diffused lighting from upper-left, subtle ambient occlusion, very soft drop shadow, on pure white background, no outline strokes, smooth wood grain texture. The door is slightly old and worn, symbolizing avoidance. PNG with transparency. Medical illustration meets product photography.",
+      "usage": "Hero object — represents emotional avoidance / flight from discomfort"
+    }
+  ],
+  "layoutPlan": {
+    "S1": "question-hook — question top + hero center + accent bottom",
+    "S2": "hero-background — hero full-bleed faint + text overlay center",
+    "S3": "text-dominant — small hero corner + big accent text center"
+  }
+}

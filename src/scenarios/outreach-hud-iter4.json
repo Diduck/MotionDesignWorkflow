@@ -1,0 +1,85 @@
+{
+  "id": "outreach-hud-iter4",
+  "template": "outreach-hud",
+  "title": "Dette technique = cholestérol",
+  "transcription": "La dette technique est comme le cholestérol. Un peu, c'est normal. Trop, ça tue le projet. Le refactoring est ton cardiologue.",
+  "duration": 144,
+  "fps": 24,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "HOOK — comme le CHOLESTÉROL",
+      "frames": [0, 50],
+      "text": {
+        "setup": "comme le",
+        "accent": "CHOLESTÉROL",
+        "zone": "BASSE",
+        "align": "left",
+        "reveal": "CharStagger"
+      },
+      "visual": "EKG heartbeat monitor line (animated draw-on) spanning full width, danger zone red fill above threshold",
+      "signature": ["HUD", "swoosh-curve"],
+      "camera": {
+        "enter": "zoom-out from bottom-right",
+        "exit": "accelerate left-up"
+      },
+      "notes": "Frame 0 bright: EKG line visible at 0.8+ opacity through camera blur. Left margin ≥180px. fontSize 100 for 11-char accent."
+    },
+    {
+      "id": "S2",
+      "label": "BUILD — trop ça TUE",
+      "frames": [48, 98],
+      "text": {
+        "setup": "trop ça",
+        "accent": "TUE",
+        "zone": "HAUTE",
+        "align": "center",
+        "reveal": "SplitReveal"
+      },
+      "visual": "Debt meter / test tube SVG filling up with red, stacked code block lines",
+      "signature": ["bokeh", "cursor-icons"],
+      "camera": {
+        "enter": "swing-in from left",
+        "exit": "accelerate down-right"
+      },
+      "notes": "Center-aligned text at y=400-600. Debt meter fills up as tension builds."
+    },
+    {
+      "id": "S3",
+      "label": "PAYOFF — ton CARDIOLOGUE",
+      "frames": [95, 144],
+      "text": {
+        "setup": "ton",
+        "accent": "CARDIOLOGUE",
+        "zone": "MÉDIANE",
+        "align": "right",
+        "reveal": "Typewriter"
+      },
+      "visual": "Stethoscope/wrench hybrid icon inside circle mask, palette inversion",
+      "signature": ["palette-inversion", "circle-mask", "HUD"],
+      "camera": {
+        "enter": "drop-in from top",
+        "exit": "gentle fade (last scene, residual 0.15)"
+      },
+      "notes": "Right-aligned at right:160. Palette inversion dark→light. 'CARDIOLOGUE' 12 chars → fontSize 72 max. Circle mask starts expanding fl=2."
+    }
+  ],
+  "palette": {
+    "BG_DARK": "#0a0a0f",
+    "BG_LIGHT": "#f4f0ea",
+    "TX_LIGHT": "#f4f0ea",
+    "TX_DARK": "#1a1a1a",
+    "RED": "#e04428",
+    "CYAN": "#00c8ff",
+    "AMBER": "#cc8833",
+    "PINK": "#cc4488",
+    "HUD_GRAY": "#555555"
+  },
+  "typography": {
+    "headline": "Inter 900",
+    "subtitle": "Inter 400",
+    "hud": "JetBrainsMono 400"
+  },
+  "effects": ["Grain", "Vignette", "EdgeBlur", "LightLeak", "ScanLineFlash", "ChromaticAberration"],
+  "iter_fixes": ["ITER-OH1", "ITER-OH2", "ITER-OH3", "ITER-OH4", "ITER-OH5"]
+}

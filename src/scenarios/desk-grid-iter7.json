@@ -1,0 +1,76 @@
+{
+  "id": "desk-grid-iter7",
+  "designTemplate": "desk-grid",
+  "title": "Sérotonine — Le bonheur commence dans ton ventre",
+  "transcript": "Ton intestin produit 95% de ta sérotonine. Le bonheur commence dans ton ventre. Pas dans ta tête.",
+  "duration": 144,
+  "fps": 24,
+  "resolution": { "width": 1080, "height": 1920 },
+  "imageAssets": [
+    {
+      "id": "serotonin-molecule",
+      "prompt": "3D render of a serotonin molecule floating in soft warm light, translucent molecular bonds glowing amber and gold, on cream paper background, top-down flat-lay perspective, studio lighting, shallow DOF, transparent PNG",
+      "usage": "S1 hero — serotonin molecular structure",
+      "size": "650x650"
+    },
+    {
+      "id": "gut-biology",
+      "prompt": "Abstract macro photograph of intestinal villi tissue in warm pink and coral tones, scientific medical illustration style, soft studio lighting on white background, top-down view, transparent PNG",
+      "usage": "S3 hero — gut biology close-up",
+      "size": "600x600"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "label": "95% de ta sérotonine",
+      "frames": [0, 49],
+      "layout": "full-bleed-stat — giant number centered + hero top-right",
+      "description": "Layout FULL-BLEED STAT: Le chiffre 95% est GÉANT (200px+) centré au milieu du frame. Image AI serotonin-molecule en top-right, partiellement hors-cadre (600px). Torn note derrière le chiffre. Red strings diagonales. Props: paperclip bottom-left.",
+      "text": [
+        { "content": "95%", "style": "Inter 900", "size": 200, "color": "#d4382c", "effect": "CounterRoll animé de 0 à 95" },
+        { "content": "sérotonine", "style": "Playfair Display 400 italic", "size": 32, "color": "#666666" }
+      ],
+      "visualElements": [
+        { "type": "ai-image", "id": "serotonin-molecule", "size": 600, "position": "top-right, partially offscreen x=650 y=100", "entrance": "arc-entrance from right" },
+        { "type": "torn-note", "size": 380, "position": "behind stat text", "rotation": -2 },
+        { "type": "red-strings", "count": 2, "entrance": "diagonal from corners" },
+        { "type": "oversized-letter", "letter": "S", "opacity": 0.04 }
+      ]
+    },
+    {
+      "id": "S2-gut",
+      "label": "Le bonheur dans ton ventre",
+      "frames": [47, 97],
+      "layout": "text-over-visual — hero background full-bleed + text overlay",
+      "description": "Hero image gut-biology as FULL BLEED background at 30% opacity, tinted warm. Text centered LARGE: petit 'le bonheur' + ÉNORME 'VENTRE' en blanc. Crimson break background. Oversized 'V'.",
+      "text": [
+        { "content": "le bonheur", "style": "Inter 300 italic", "size": 26, "color": "#f4f0ea" },
+        { "content": "VENTRE", "style": "Inter 900", "size": 110, "color": "#f4f0ea", "effect": "CharStagger slam" }
+      ],
+      "visualElements": [
+        { "type": "ai-image", "id": "gut-biology", "size": "full-bleed", "position": "background, opacity 0.25, tint warm", "entrance": "ken-burns slow zoom" },
+        { "type": "oversized-letter", "letter": "V", "opacity": 0.05, "color": "#4a2020" }
+      ],
+      "background": "crimson-gradient"
+    },
+    {
+      "id": "S3-brain",
+      "label": "Pas dans ta tête",
+      "frames": [95, 144],
+      "layout": "hero-left-peek + text-right — hero peeks from left edge",
+      "description": "Back to grid desk. SVG brain diagram peeking from left edge (partially offscreen), crossed out with red X. Text right-aligned: petit 'pas dans' + ÉNORME 'TA TÊTE' barré en rouge. Fountain pen top-right. Tape bottom-left. Barcode.",
+      "text": [
+        { "content": "pas dans", "style": "Inter 400", "size": 24, "color": "#1a1a1a" },
+        { "content": "TA TÊTE", "style": "Inter 900", "size": 95, "color": "#d4382c", "effect": "Typewriter + strikethrough" }
+      ],
+      "visualElements": [
+        { "type": "svg-complex", "id": "brain-crossed", "description": "Simplified brain outline SVG with a large red X overlaid", "size": 700, "position": "left-peek, partially offscreen x=-200", "entrance": "slide-in from left" },
+        { "type": "fountain-pen", "position": "top-right" },
+        { "type": "tape-strip", "position": "bottom-left" },
+        { "type": "barcode", "position": "bottom-right" },
+        { "type": "oversized-letter", "letter": "T", "opacity": 0.04 }
+      ]
+    }
+  ]
+}

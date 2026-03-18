@@ -1,0 +1,7 @@
+{"id":"white-gallery-iter13","designTemplate":"white-gallery","fps":24,"totalFrames":144,
+"transcription":"Le storytelling active cinq zones du cerveau. Les faits en activent deux. Raconte une histoire si tu veux qu'on retienne.",
+"imageAssets":[
+{"id":"open-book","prompt":"Open hardcover book with pages fanning out, photorealistic 3D render, cream pages visible, centered filling 85% of frame, pure white void background, soft contact shadow, warm studio lighting","usage":"S1 hero"},
+{"id":"brain-glow","prompt":"Human brain with five glowing neural regions highlighted in gold, photorealistic 3D render, translucent brain showing active zones, centered filling 85% of frame, pure white void background, soft shadow","usage":"S2 hero"},
+{"id":"lightbulb","prompt":"Classic Edison lightbulb with warm filament glow, photorealistic 3D render, glass bulb, centered filling 60% of frame, white background, subtle warm glow","usage":"secondary"}
+]}

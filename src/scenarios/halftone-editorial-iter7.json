@@ -1,0 +1,12 @@
+{
+  "name": "halftone-editorial-iter7",
+  "designTemplate": "halftone-editorial",
+  "duration": 192, "fps": 24,
+  "transcript": "L'inflation n'est pas la hausse des prix. C'est la baisse de la valeur de ta monnaie. Nuance fondamentale.",
+  "imageAssets": [
+    { "id": "coins-stack", "prompt": "Stack of gold coins on white background with one coin falling. Clean product photography, bright studio lighting, high contrast gold on white. Commercial style.", "usage": "hero S1", "size": "512x512" },
+    { "id": "grocery-receipt", "prompt": "Close-up of grocery store receipt showing prices on white desk. Bright overhead lighting, editorial photography. Clear visible text and numbers.", "usage": "B&W S2", "size": "512x512" },
+    { "id": "wallet-empty", "prompt": "Open leather wallet showing emptiness inside on white surface. Bright studio photography, editorial magazine style. High contrast.", "usage": "B&W S2", "size": "512x512" },
+    { "id": "dark-currency", "prompt": "Single banknote crumpled on dark background with dramatic spotlight. Moody atmospheric lighting, high contrast.", "usage": "dark S3", "size": "512x512" }
+  ]
+}

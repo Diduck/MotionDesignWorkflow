@@ -65,11 +65,19 @@ Le design template guide **3 choses seulement** :
 Le template **NE guide JAMAIS** :
 - ❌ Camera (wander, open, exit, shake) → **TOUJOURS la BIBLE**
 - ❌ Parallax 5 Z-layers → **TOUJOURS la BIBLE**
-- ❌ Effects (Grain, Vignette, Bokeh, LightLeak) → **TOUJOURS la BIBLE**
-- ❌ ChromaticAberration sur mot accent → **TOUJOURS la BIBLE**
-- ❌ Ghost, Dots, ExpandingRing → **TOUJOURS la BIBLE**
+- ❌ Grain, Vignette, EdgeBlur → **TOUJOURS la BIBLE** (intensité peut varier)
+- ❌ Ghost, Dots, Bokeh → **TOUJOURS la BIBLE**
 
 Si le template dit "No Grain", "No Bokeh", "Static camera" → **IGNORE**. Applique la BIBLE.
+
+**⚠ EXCEPTION — Effets interdits par le template** :
+Le template PEUT interdire des effets spécifiques (LightLeak, ChromaticAberration, ScanLineFlash)
+dans sa section "Do not use" ou "Effects Stack". Si le template les interdit :
+1. **NE PAS importer** ces effets dans le TSX
+2. **NE PAS les utiliser** dans le post-process
+3. **Remplacer ChromaticAberration** par : gold/accent textShadow multi-layer + scale explosion
+4. **Remplacer LightLeak/ScanLineFlash** par : rien (le camera open fait le travail)
+5. Vérifier le champ `forbiddenEffects` du scénario JSON ou lire la section "Do not use" du template `.md`
 
 ## ⚠ RÈGLE FONDAMENTALE : VISUAL-FIRST, PAS TEXT-FIRST
 
@@ -111,14 +119,24 @@ La vidéo raconte par les **VISUELS**, pas par le texte. Le texte **accompagne**
 └─────────────────────────┘
 ```
 
-**Tout texte** doit respecter :
-- `left: 80` minimum (ou `paddingLeft: 80` sur le conteneur)
-- `right: 80` minimum (ou `paddingRight: 80` ou `width: 1080 - 160` centré)
-- `top: 120` minimum
-- `bottom: 120` minimum
+**Tout texte** doit respecter (marges RÉELLES depuis le bord du frame) :
+- `left: 120px` minimum réel
+- `right: 120px` minimum réel
+- `top: 200px` minimum réel
+- `bottom: 200px` minimum réel
 
-Pour du texte centré : `width: 920, marginLeft: 80` (pas `width: 1080`).
-Pour du texte aligné gauche : `left: 100, right: 100`.
+**⚠ CALCUL AVEC `inset: -120`** : le conteneur camera utilise `inset: -120`.
+Les coordonnées DANS le conteneur sont décalées de 120px.
+Pour obtenir 120px de marge réelle : la position dans le conteneur doit être `120 + 120 = 240`.
+
+**Pattern obligatoire** :
+```tsx
+const ML = 240; // left margin dans conteneur inset:-120 → 120px réel
+const MR = 240; // right margin
+const MT = 320; // top margin → 200px réel
+const MB = 320; // bottom margin → 200px réel
+```
+Utiliser ces constantes pour TOUTES les positions texte. Jamais `left: 80` directement.
 
 ## LE SQUELETTE OBLIGATOIRE — COPIE CE CODE
 
@@ -156,7 +174,7 @@ const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
   const wX = noise2D("c1x", fl * 0.015, 0) * 12;
   const wY = noise2D("c1y", fl * 0.012, 0.5) * 8;
   const wR = noise2D("c1r", fl * 0.01, 0.3) * 0.5;
-  const wZ = 1 + Math.sin(fl * 0.06) * 0.004;
+  const wZ = 1 + noise2D("c1z", fl * 0.05, 0.7) * 0.003; // ⚠ noise2D PAS Math.sin
 
   // Open — spring d'entrée (OBLIGATOIRE — varier stiffness/damping par scène)
   // ⚠ TRANSLATE MAX 40-120px ! Plus = texte hors écran. Le zoom fait le gros du travail.
@@ -165,7 +183,7 @@ const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
   const openX = interpolate(openP, [0, 1], [-80, 0], { extrapolateRight: "clamp", easing: eOut });
   const openY = interpolate(openP, [0, 1], [40, 0], { extrapolateRight: "clamp", easing: eOut });
   const openRot = interpolate(openP, [0, 1], [2, 0], { extrapolateRight: "clamp" });
-  const openBlur = interpolate(openP, [0, 0.15, 1], [12, 2, 0], { extrapolateRight: "clamp" });
+  const openBlur = interpolate(openP, [0, 0.15, 1], [3, 1, 0], { extrapolateRight: "clamp" }); // ⚠ MAX 3px — contenu reconnaissable même flou
 
   // Exit — accélération de sortie (OBLIGATOIRE — varier la direction par scène)
   const eP = interpolate(frame, [END - 8, END], [0, 1], {
@@ -266,14 +284,17 @@ const SceneN: React.FC<{ frame: number; fps: number }> = ({ frame, fps }) => {
           transform: `translate(${camX * -0.3}px, ${camY * -0.3}px)`,
           filter: "blur(3px)",
         }}>
-          <Bokeh f={fl} n={6} c={WHITE} sd="bk1" />
+          <Bokeh f={fl} n={8} c={WHITE} sd="bk1" /> {/* ⚠ n≥8 dark, n≥6 light */}
         </div>
 
       </div>
 
-      {/* POST-PROCESS — hors du conteneur caméra, TOUJOURS PRÉSENT */}
+      {/* POST-PROCESS — hors du conteneur caméra */}
+      {/* ⚠ LightLeak + ScanLineFlash : SAUF si template les interdit (vérifier forbiddenEffects) */}
+      {/* Si template les autorise : */}
       <LightLeak progress={llP} color={ACCENT} />
       <ScanLineFlash progress={llP} />
+      {/* Si template les INTERDIT : supprimer les 2 lignes ci-dessus */}
       <EdgeBlur />
       <Grain />
       <Vignette i={0.7} />
@@ -291,8 +312,8 @@ Si UN SEUL de ces éléments manque, le résultat sera médiocre :
 | # | Élément | Code | Manque = |
 |---|---------|------|----------|
 | 1 | `noise2D` wander XYR | `noise2D("c1x", fl*0.015, 0) * 12` | Caméra morte/fixe |
-| 2 | `wZ` micro-breathe | `1 + Math.sin(fl*0.06) * 0.004` | Pas de respiration |
-| 3 | Open spring blur→0 | `openBlur [12, 2, 0]` | Entrée plate |
+| 2 | `wZ` micro-breathe | `1 + noise2D("c1z", fl*0.05, 0.7) * 0.003` | Pas de respiration |
+| 3 | Open spring blur→0 | `openBlur [3, 1, 0]` (max 3px!) | Entrée plate |
 | 4 | Open spring scale | `openScale [1.15, 1]` (max 1.2) | Pas de zoom reveal |
 | 5 | Open spring translate | `openX [-80, 0]` (max 120) | Pas de mouvement d'entrée |
 | 6 | Exit accelerate+blur | `eP * 350, eB = eP * 20` | Sortie abrupte |
@@ -300,12 +321,12 @@ Si UN SEUL de ces éléments manque, le résultat sera médiocre :
 | 8 | Z0 Ghost + glow | `<Ghost>` + radial-gradient | Fond plat |
 | 9 | Z1 grille 13×22 | lignes svg opacity 0.04 | Pas de structure |
 | 10 | Z2 `<Dots>` | `n={18} sp={0.3}` | Pas de particules |
-| 11 | Z4 `<Bokeh>` | `n={6} filter="blur(3px)"` | Pas de foreground |
+| 11 | Z4 `<Bokeh>` | `n={8} filter="blur(3px)"` (≥8 dark, ≥6 light) | Pas de foreground |
 | 12 | Parallax 5 vitesses | 0.15, 0.3, 0.55, 0, -0.3 | Flat/amateur |
 | 13 | `<Grain />` | post-process | Image lisse numérique |
 | 14 | `<Vignette>` | post-process | Pas de focus central |
-| 15 | `<LightLeak>` + `<ScanLineFlash>` | sur entrée | Pas de punch cinéma |
-| 16 | Safe zone texte | left≥80, right≥80, top≥120 | Texte collé aux bords |
+| 15 | `<LightLeak>` + `<ScanLineFlash>` | sur entrée (SAUF si template interdit) | Pas de punch cinéma |
+| 16 | Safe zone texte | ML=240, MR=240, MT=320, MB=320 dans inset:-120 | Texte collé aux bords |
 | 17 | Visuels hero | AnimatedImage OU SVG **à l'échelle de la référence** en Z2 | Que du texte = pauvre |
 | 18 | Taille référence | Personnage ≥1056px height, Card ≥594px width, Globe ≥400px | Visuels minuscules |
 | 19 | Éléments signature template | body filler, mirror reflection, neon double-shadow, etc. | Template non reconnaissable |
@@ -329,6 +350,13 @@ Si UN SEUL de ces éléments manque, le résultat sera médiocre :
 | 3 | Scene overlap 4-6 frames (pas de coupe sèche) |
 | 4 | Directions exit/enter VARIÉES entre scènes |
 | 5 | **Max 3 blocs texte par scène, max 8 mots visibles** |
+| 6 | **Frame 0 hero visible** — opacity ≥0.7 dès frame 0, indépendant du spring |
+| 7 | **contentOp commence à 0.6** — `interpolate(fl, [0, 6], [0.6, 1])` |
+| 8 | **Vertical fill ≥70%** — contenu sur 3 quarts verticaux sur 4 minimum |
+| 9 | **Signature elements** — ≥2 éléments du template dans ≥2 scènes |
+| 10 | **Layouts variés** — 3 layoutTypes DIFFÉRENTS pour 3 scènes |
+| 11 | **Ghost opacity ≥0.12** — pas 0.025. Le ghost doit être LISIBLE |
+| 12 | **Template forbiddenEffects** — NE PAS importer/utiliser si le template les interdit |
 
 ## COMMENT VARIER LE CAMERA ENTER/EXIT ENTRE SCÈNES
 

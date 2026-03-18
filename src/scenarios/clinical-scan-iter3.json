@@ -1,0 +1,67 @@
+{
+  "id": "clinical-scan-iter3",
+  "designTemplate": "clinical-scan",
+  "compositionName": "ClinicalScanIter3",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "La gravité n'est pas une force. C'est une courbure de l'espace-temps. Einstein l'a prouvé. Newton avait tort, mais utile.",
+  "textCondensed": {
+    "hook": "COURBURE — pas une force",
+    "development": "ESPACE-TEMPS > courbure > masse > trajectoire",
+    "conclusion": "EINSTEIN — Newton utile, mais tort"
+  },
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-right-crop",
+      "description": "Warped spacetime grid SVG 700px right-side cropped. Ghost 'FORCE'. Text 'courbure' accent left with ChromaticAberration. Grid visible frame 0.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "WarpedGrid", "size": "700px", "position": "right-crop", "z": 2 },
+        { "type": "ghost-text", "text": "FORCE", "opacity": 0.10, "z": 0 },
+        { "type": "flowing-curves", "z": 1 },
+        { "type": "grid-bg", "z": 0 }
+      ],
+      "textElements": [
+        { "text": "courbure", "role": "accent", "reveal": "CharStagger-bottom", "fontSize": 100 },
+        { "text": "pas une force.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 28 }
+      ],
+      "camera": "drift-right"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "hero-center-bg-text-overlay",
+      "description": "Large planetary mass SVG 800px center as semi-transparent background. Text overlay with concept-label 'espace-temps' + 3 bullets. Dashed circle on mass center. Ghost 'MASSE'.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "PlanetaryMass", "size": "800px", "position": "center-bg", "z": 2 },
+        { "type": "dashed-circle", "position": "center", "z": 4 },
+        { "type": "mint-glow", "position": "center", "z": 2 },
+        { "type": "ghost-text", "text": "MASSE", "opacity": 0.10, "z": 0 }
+      ],
+      "textElements": [
+        { "text": "espace-temps", "role": "concept-label", "reveal": "CharStagger-scale", "fontSize": 52 },
+        { "text": "> courbure locale", "role": "bullet", "reveal": "Typewriter" },
+        { "text": "> masse déforme", "role": "bullet", "reveal": "Typewriter" },
+        { "text": "> trajectoire courbe", "role": "bullet", "reveal": "Typewriter" }
+      ],
+      "camera": "slow-zoom"
+    },
+    {
+      "id": "S3-conclusion",
+      "frames": [96, 144],
+      "layout": "hero-left-text-right",
+      "description": "Einstein portrait silhouette SVG 600px left-side. Text 'Einstein' accent right with TextScramble. Ghost 'E=mc²'. Dashed arc. Lower filler.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "EinsteinSilhouette", "size": "600px", "position": "left-crop", "z": 2 },
+        { "type": "dashed-arc", "position": "over-hero", "z": 4 },
+        { "type": "ghost-text", "text": "E=mc²", "opacity": 0.10, "z": 0 }
+      ],
+      "textElements": [
+        { "text": "Einstein", "role": "accent", "reveal": "TextScramble", "fontSize": 100 },
+        { "text": "Newton utile, mais tort.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 26 }
+      ],
+      "camera": "pan-left-slow"
+    }
+  ]
+}

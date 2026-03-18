@@ -1,0 +1,7 @@
+{"id":"white-gallery-iter9","designTemplate":"white-gallery","fps":24,"totalFrames":144,
+"transcription":"Les marques qui durent n'ont pas de logo tendance. Elles ont un symbole intemporel. La pomme. Le swoosh. Les arches dorées.",
+"imageAssets":[
+{"id":"golden-arches","prompt":"Abstract golden arch shape, photorealistic 3D render, polished gold metallic finish, simple M-like arch, centered filling 80% of frame, pure white void background, soft contact shadow, studio lighting","usage":"S1 hero"},
+{"id":"swoosh-shape","prompt":"Abstract curved swoosh shape, photorealistic 3D render, matte deep navy blue, dynamic curve, centered filling 80% of frame, pure white void background, soft shadow","usage":"S2 hero"},
+{"id":"apple-fruit","prompt":"Single red apple, photorealistic 3D render, glossy surface, centered filling 65% of frame, white background, soft shadow","usage":"secondary"}
+]}

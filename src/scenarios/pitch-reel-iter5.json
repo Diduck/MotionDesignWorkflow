@@ -1,0 +1,51 @@
+{
+  "id": "PitchReelIter5",
+  "design": "pitch-reel",
+  "duration": 240,
+  "fps": 24,
+  "subject": "risque/stress/planification financière",
+  "transcript": "Un plan financier sans scénario catastrophe n'est pas un plan. C'est un espoir. Le stress-test sépare les amateurs des pros.",
+  "scenes": [
+    {
+      "scene": 1,
+      "frames": [0, 59],
+      "bg": "cream",
+      "layout": "right-heavy",
+      "text": ["sans plan", "CATASTROPHE", "c'est fini"],
+      "visual": "Crash chart SVG (line up then red crash down)",
+      "blobs": ["top-left 500px", "bottom-center 350px"],
+      "3rdWave": ["RISQUE pill badge", "dashed vertical line"]
+    },
+    {
+      "scene": 2,
+      "frames": [57, 119],
+      "bg": "dark",
+      "layout": "full-bleed-stat",
+      "text": ["c'est un", "ESPOIR (giant, crossed out)"],
+      "visual": "Red strikethrough line animating across ESPOIR",
+      "blobs": ["right edge 500px"],
+      "3rdWave": ["warning triangle icon", "data dots"]
+    },
+    {
+      "scene": 3,
+      "frames": [117, 179],
+      "bg": "cream",
+      "layout": "left-aligned-cascade",
+      "text": ["stress-test", "SÉPARE", "amateurs / pros"],
+      "visual": "Shield/checkmark SVG right side",
+      "blobs": ["bottom-left 450px", "top-right 300px"],
+      "3rdWave": ["progress bar filling", "badge pills PLAN/TEST/PRO"]
+    },
+    {
+      "scene": 4,
+      "frames": [177, 239],
+      "bg": "dark",
+      "layout": "center-stack-impact",
+      "text": ["les", "PROS (with red glow)"],
+      "visual": "Red backglow expanding",
+      "blobs": ["top-right 400px"],
+      "3rdWave": ["grid", "red data points"],
+      "exit": "warm zoom-out with maintained glow"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"id":"white-gallery-iter12","designTemplate":"white-gallery","fps":24,"totalFrames":144,
+"transcription":"Un développeur senior écrit moins de code qu'un junior. Il supprime plus. La qualité, c'est ce que tu enlèves.",
+"imageAssets":[
+{"id":"keyboard-minimal","prompt":"Minimalist mechanical keyboard with few keys, photorealistic 3D render, white keycaps on white body, centered filling 85% of frame, pure white void background, soft contact shadow, clean studio lighting","usage":"S1 hero"},
+{"id":"eraser-large","prompt":"Large white eraser rubber, photorealistic 3D render, clean geometric shape with eraser shavings, centered filling 80% of frame, pure white void background, soft contact shadow, studio lighting","usage":"S2 hero"},
+{"id":"cursor-blink","prompt":"Text cursor blinking line, minimalist 3D render, thin black vertical line, centered filling 40% of frame, white background","usage":"secondary"}
+]}

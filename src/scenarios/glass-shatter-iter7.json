@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Noir Absolu — Rayonnement Cosmique",
+    "design": "glass-shatter-iter7",
+    "designTemplate": "glass-shatter",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 144,
+    "transcript": "Le noir absolu n'existe pas dans la nature. Même l'espace a un fond de rayonnement cosmique. Tout émet de la lumière.",
+    "imageSubject": "deep space darkness, cosmic radiation, light emission",
+    "safeZone": { "left": 108, "right": 108, "top": 192, "bottom": 192 }
+  },
+  "imageAssets": [
+    {
+      "id": "space",
+      "prompt": "Halftone dot-print illustration of deep space darkness with distant stars and nebula clouds, vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic --ar 1:1",
+      "filename": "glass-shatter-iter7-space.png",
+      "removeBackground": true
+    },
+    {
+      "id": "radiation",
+      "prompt": "Product photography of a cosmic microwave background radiation map rendered as a sculptural relief, dramatic side lighting, plain white background, ultra sharp, realistic material, monochrome, high contrast --ar 3:4",
+      "filename": "glass-shatter-iter7-radiation.png",
+      "removeBackground": true
+    },
+    {
+      "id": "light",
+      "prompt": "Editorial fashion photography of a beam of light piercing through absolute darkness revealing floating particles, plain white studio background, high contrast, ultra sharp, monochrome --ar 1:1",
+      "filename": "glass-shatter-iter7-light.png",
+      "removeBackground": true
+    }
+  ]
+}

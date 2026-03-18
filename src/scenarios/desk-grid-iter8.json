@@ -1,0 +1,80 @@
+{
+  "id": "desk-grid-iter8",
+  "designTemplate": "desk-grid",
+  "title": "Blockchain = Registre Immuable",
+  "transcript": "La blockchain n'a pas besoin de crypto. C'est un registre immuable. Elle peut tracer du fret, des diplômes, des votes.",
+  "duration": 144,
+  "fps": 24,
+  "resolution": { "width": 1080, "height": 1920 },
+  "imageAssets": [
+    {
+      "id": "chain-links-3d",
+      "prompt": "3D render of abstract interlocking chain links made of frosted glass and brushed steel, floating on cream paper background, top-down flat-lay perspective, warm studio lighting, shallow DOF, transparent PNG",
+      "usage": "S1 hero — chain links representing blockchain",
+      "size": "650x650"
+    },
+    {
+      "id": "ledger-book",
+      "prompt": "Top-down photograph of an open antique leather-bound ledger book with handwritten entries and stamps, warm sepia tones, on cream grid paper, flat-lay studio lighting, transparent PNG",
+      "usage": "S2 hero — ledger/registre visual",
+      "size": "600x600"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "label": "Pas besoin de crypto",
+      "frames": [0, 49],
+      "layout": "hero-right-large + text-left-stacked — hero bleeds right edge",
+      "description": "Chain links 3D hero on right side (650px, partially offscreen right). Text LEFT STACKED: petit 'pas besoin de' + ÉNORME 'CRYPTO' barré en noir. Torn note behind text. Red strings. Fountain pen top-left. Grid paper. Lower: progress bar + pill labels 'fret | diplômes | votes'.",
+      "text": [
+        { "content": "pas besoin de", "style": "Inter 300 italic", "size": 22, "color": "#666666" },
+        { "content": "CRYPTO", "style": "Inter 900", "size": 100, "color": "#d4382c", "effect": "CharStagger + strikethrough" }
+      ],
+      "visualElements": [
+        { "type": "ai-image", "id": "chain-links-3d", "size": 650, "position": "right-bleed x=550 y=250", "entrance": "arc-entrance from right" },
+        { "type": "torn-note", "size": 350, "position": "behind text left", "rotation": 2 },
+        { "type": "red-strings", "count": 2 },
+        { "type": "oversized-letter", "letter": "B", "opacity": 0.04 },
+        { "type": "fountain-pen", "position": "top-left" },
+        { "type": "pill-labels", "labels": ["fret", "diplômes", "votes"], "position": "y=1350" }
+      ]
+    },
+    {
+      "id": "S2-registre",
+      "label": "Un registre immuable",
+      "frames": [47, 97],
+      "layout": "text-over-visual — hero full-bleed bg + centered text",
+      "description": "Ledger book image as full-bleed background at 25% opacity on grid paper. Text CENTERED LARGE: petit 'un registre' + ÉNORME 'IMMUABLE'. SVG lock icon near text. Oversized 'R'. Red string diagonal. Lower: animated chain-link SVG strip across bottom.",
+      "text": [
+        { "content": "un registre", "style": "Playfair Display 400 italic", "size": 28, "color": "#1a1a1a" },
+        { "content": "IMMUABLE", "style": "Inter 900", "size": 100, "color": "#d4382c", "effect": "TextScramble → reveal" }
+      ],
+      "visualElements": [
+        { "type": "ai-image", "id": "ledger-book", "position": "background full-bleed, opacity 0.2", "entrance": "ken-burns" },
+        { "type": "svg-icon", "id": "lock", "size": 120, "position": "near text right" },
+        { "type": "oversized-letter", "letter": "R", "opacity": 0.04 },
+        { "type": "chain-strip", "position": "y=1300-1500, animated draw-on" }
+      ]
+    },
+    {
+      "id": "S3-trace",
+      "label": "Tracer fret, diplômes, votes",
+      "frames": [95, 144],
+      "layout": "crimson-break + 3-column list — dramatic bg with enumeration",
+      "description": "Crimson break background. THREE items listed vertically with icons: truck(fret), diploma(diplômes), ballot(votes). Each row: icon + word, staggered entrance. Oversized 'T'. Text WHITE on crimson. Lower: thin progress line.",
+      "text": [
+        { "content": "tracer", "style": "Inter 300 italic", "size": 24, "color": "#f4f0ea" },
+        { "content": "FRET", "style": "Inter 900", "size": 72, "color": "#f4f0ea" },
+        { "content": "DIPLÔMES", "style": "Inter 900", "size": 72, "color": "#f4f0ea" },
+        { "content": "VOTES", "style": "Inter 900", "size": 72, "color": "#f4f0ea" }
+      ],
+      "visualElements": [
+        { "type": "svg-icons", "ids": ["truck", "diploma", "ballot"], "size": 80, "position": "left of each word" },
+        { "type": "oversized-letter", "letter": "T", "opacity": 0.05, "color": "#4a2020" },
+        { "type": "progress-line", "position": "y=1500" }
+      ],
+      "background": "crimson-gradient"
+    }
+  ]
+}

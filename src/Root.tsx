@@ -270,7 +270,12 @@ import { MonoBlobIter3 } from "./videos/MonoBlobIter3";
 import { MonoBlobIter4 } from "./videos/MonoBlobIter4";
 import { MonoBlobIter5 } from "./videos/MonoBlobIter5";
 import { DeskGridIter14 } from "./videos/DeskGridIter14";
+import { DeskGridIter15 } from "./videos/DeskGridIter15";
 // import { OutreachHudIter8 } from "./videos/OutreachHudIter8";
+import { OutreachHudIter9 } from "./videos/OutreachHudIter9";
+import { OutreachHudIter10 } from "./videos/OutreachHudIter10";
+import { PluginPromo, PluginPromoV2, PluginPromoV3, PluginPromoV4, PluginPromoV5 } from "./videos/PluginPromo";
+import { GrimoirePromo, GrimoirePromoV2, GrimoirePromoV3, GrimoirePromoV4, GrimoirePromoV5 } from "./videos/GrimoirePromo";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -542,7 +547,21 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="GoldenHustleIter9" component={GoldenHustleIter9} durationInFrames={240} fps={24} width={1080} height={1920} />
       <Composition id="GoldenHustleIter10" component={GoldenHustleIter10} durationInFrames={240} fps={24} width={1080} height={1920} />
       <Composition id="DeskGridIter14" component={DeskGridIter14} durationInFrames={144} fps={24} width={1080} height={1920} />
+      <Composition id="DeskGridIter15" component={DeskGridIter15} durationInFrames={145} fps={24} width={1080} height={1920} />
       {/* <Composition id="OutreachHudIter8" component={OutreachHudIter8} durationInFrames={144} fps={24} width={1080} height={1920} /> */}
+      <Composition id="OutreachHudIter9" component={OutreachHudIter9} durationInFrames={144} fps={24} width={1080} height={1920} />
+      <Composition id="OutreachHudIter10" component={OutreachHudIter10} durationInFrames={144} fps={24} width={1080} height={1920} />
+      {/* 16:9 Plugin Promo */}
+      <Composition id="PluginPromo" component={PluginPromo} durationInFrames={456} fps={24} width={1920} height={1080} />
+      <Composition id="PluginPromoV2" component={PluginPromoV2} durationInFrames={456} fps={24} width={1920} height={1080} />
+      <Composition id="PluginPromoV3" component={PluginPromoV3} durationInFrames={456} fps={24} width={1920} height={1080} />
+      <Composition id="PluginPromoV4" component={PluginPromoV4} durationInFrames={456} fps={24} width={1920} height={1080} />
+      <Composition id="PluginPromoV5" component={PluginPromoV5} durationInFrames={456} fps={24} width={1920} height={1080} />
+      <Composition id="GrimoirePromo" component={GrimoirePromo} durationInFrames={392} fps={24} width={1920} height={1080} />
+      <Composition id="GrimoirePromoV2" component={GrimoirePromoV2} durationInFrames={392} fps={24} width={1920} height={1080} />
+      <Composition id="GrimoirePromoV3" component={GrimoirePromoV3} durationInFrames={392} fps={24} width={1920} height={1080} />
+      <Composition id="GrimoirePromoV4" component={GrimoirePromoV4} durationInFrames={392} fps={24} width={1920} height={1080} />
+      <Composition id="GrimoirePromoV5" component={GrimoirePromoV5} durationInFrames={392} fps={24} width={1920} height={1080} />
     </>
   );
 };

@@ -1,0 +1,118 @@
+{
+  "name": "leather-iris-iter1",
+  "designTemplate": "leather-iris",
+  "durationFrames": 240,
+  "fps": 24,
+  "totalDuration": "10s",
+  "transcription": "Ta voix change quand tu mens. Le micro-tremblement augmente. L'IA le détecte maintenant avec 94% de précision.",
+  "imageSubject": "voice/vibration/sound-wave detection — NOT an eye or iris",
+  "scenes": [
+    {
+      "id": 1,
+      "label": "dark-cold-open",
+      "frames": [0, 80],
+      "polarity": "DARK",
+      "layout": "center-hero-text-overlay",
+      "textContent": {
+        "connector": "ta voix",
+        "accent": "CHANGE",
+        "support": "quand tu mens"
+      },
+      "visualElements": [
+        "LeatherTexture (full, opacity 0.7)",
+        "EyeIcon as PEEKING from right edge (half visible, 350px, opening from slit)",
+        "SoundWave SVG (sinusoidal waveform, red, 600px wide, y=800, animating amplitude)",
+        "5 QuestionMarks floating (various sizes 140-220px)",
+        "RedDotArray semicircle arc above waveform",
+        "Ghost text 'VOICE' opacity 0.04, 350px",
+        "Red ambient glow behind waveform"
+      ],
+      "camera": {
+        "enter": { "from": { "x": -80, "y": 50, "scale": 1.15, "rotation": 2 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "right-up", "x": 400, "y": -250 }
+      },
+      "storyboard": [
+        { "frame": 0, "description": "Fade from black. Leather texture fades in. Spotlight from center-right." },
+        { "frame": 3, "description": "Eye peeks from right edge, slit opening slowly to half-open." },
+        { "frame": 6, "description": "SoundWave SVG draws on from left, red sinusoidal line." },
+        { "frame": 10, "description": "Connector 'ta voix' fades in top-left area, small 42px." },
+        { "frame": 16, "description": "ACCENT 'CHANGE' slams in center, scale 0→1, ChromaticAberration. Screen shake." },
+        { "frame": 22, "description": "'quand tu mens' typewriter below keyword." },
+        { "frame": 28, "description": "RedDotArray cascades in above the waveform." },
+        { "frame": 50, "description": "Question marks drift. Waveform amplitude increases. Eye pulses." },
+        { "frame": 70, "description": "Exit begins — scene slides right-up with blur." }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "light-detection",
+      "frames": [78, 160],
+      "polarity": "LIGHT",
+      "layout": "diagonal-split",
+      "textContent": {
+        "connector": "le micro-",
+        "accent": "TREMBLEMENT",
+        "support": "augmente"
+      },
+      "visualElements": [
+        "Spotlight radial gradient warm",
+        "2 Asterisk ornaments (top-right, bottom-left, rotating)",
+        "WaveformBars SVG (vertical bar spectrum, 400px wide, animated heights)",
+        "Ghost text 'DETECT' opacity 0.04",
+        "DotGrid subtle pattern",
+        "Diagonal accent line (top-left to bottom-right, thin)"
+      ],
+      "camera": {
+        "enter": { "from": { "x": 100, "y": -60, "scale": 1.1, "rotation": -1.5 }, "spring": { "stiffness": 100, "damping": 16, "mass": 0.9 } },
+        "exit": { "direction": "left-down", "x": -380, "y": 300 }
+      },
+      "storyboard": [
+        { "frame": 0, "description": "White flash 2 frames, settle to warm gray. Spotlight expands." },
+        { "frame": 4, "description": "WaveformBars appear from bottom, bars grow upward staggered." },
+        { "frame": 8, "description": "Connector 'le micro-' slides in from right, 42px." },
+        { "frame": 14, "description": "ACCENT 'TREMBLEMENT' CharStagger entrance, center, 110px, red." },
+        { "frame": 20, "description": "'augmente' SplitReveal below, dark text." },
+        { "frame": 30, "description": "Bars pulse rhythmically. Asterisks spin. Ghost text visible." },
+        { "frame": 72, "description": "Exit left-down with blur." }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "dark-apex-beam",
+      "frames": [158, 240],
+      "polarity": "DARK",
+      "layout": "right-aligned-text-beam",
+      "textContent": {
+        "connector": "l'IA détecte",
+        "accent": "94%",
+        "support": "de précision"
+      },
+      "visualElements": [
+        "LeatherTexture (full, opacity 0.7)",
+        "EyeIcon FULL OPEN centered (350px), iris pulsing",
+        "LaserBeam vertical from eye to bottom (80px wide, red glow)",
+        "ProgressRing 94% (250px, behind accent text, red arc)",
+        "Ghost text 'TRUTH' opacity 0.04",
+        "Question marks floating (3 large ones)",
+        "Red ambient glow intensified",
+        "Stamp label 'NO ESCAPE' at y=1650"
+      ],
+      "camera": {
+        "enter": { "from": { "x": 0, "y": 100, "scale": 1.2, "rotation": -2 }, "spring": { "stiffness": 80, "damping": 16, "mass": 1.2 } },
+        "exit": { "direction": "fade-scale", "scale": 0.94, "blur": 8 }
+      },
+      "storyboard": [
+        { "frame": 0, "description": "Black flash 2 frames. Leather fades in with red glow." },
+        { "frame": 4, "description": "Eye opens with IrisWipe (MaskExpand horizontal). Iris scales elastic." },
+        { "frame": 12, "description": "LaserBeam drops vertically from eye (scaleY 0→1, heavy spring)." },
+        { "frame": 16, "description": "Connector 'l'IA détecte' TextScramble, right-aligned." },
+        { "frame": 22, "description": "ACCENT '94%' CounterRoll from 0 + scale slam, ChromaticAberration. Screen shake." },
+        { "frame": 28, "description": "'de précision' fades below, small." },
+        { "frame": 35, "description": "ProgressRing arc draws to 94% behind the number." },
+        { "frame": 50, "description": "Beam pulses. Eye iris throbs. Red glow intensifies." },
+        { "frame": 70, "description": "Stamp 'NO ESCAPE' fades in at bottom." },
+        { "frame": 74, "description": "Gentle exit — scale down + blur fade." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "halftone-editorial-iter2",
+  "designTemplate": "halftone-editorial",
+  "duration": 192,
+  "fps": 24,
+  "transcript": "Un pixel sur ton écran contient trois sous-pixels : rouge, vert, bleu. Ton oeil fusionne les trois. La couleur n'existe pas.",
+  "condensed": {
+    "hook": "PIXEL | trois sous-pixels",
+    "problem": "COULEUR | n'existe pas",
+    "cta": "ROUGE VERT BLEU | ton oeil fusionne"
+  },
+  "imageAssets": [
+    {
+      "id": "pixel-macro",
+      "prompt": "Extreme macro photograph of LCD screen pixels showing RGB sub-pixels in vivid red green blue colors on white background. Clean product photography, bright studio lighting, crystal clear detail. Shot with macro lens, commercial photography style. White background for compositing.",
+      "usage": "halftone hero product — scene 1",
+      "size": "512x512"
+    },
+    {
+      "id": "eye-closeup",
+      "prompt": "Extreme closeup of a human eye iris with colorful light reflections. Bright well-lit studio portrait, vivid iris colors reflecting RGB light spectrum. Sharp detail, bright natural lighting, slightly desaturated film photography aesthetic. Editorial magazine style.",
+      "usage": "B&W photo insert — scene 2",
+      "size": "512x512"
+    },
+    {
+      "id": "screen-glow",
+      "prompt": "Person looking at bright colorful computer screen in bright modern workspace. Candid lifestyle moment, well-lit room with natural window light, slightly desaturated. Film photography aesthetic, editorial magazine style. Muted neutral tones, clearly visible details and textures.",
+      "usage": "B&W photo insert — scene 2",
+      "size": "512x512"
+    },
+    {
+      "id": "prism-light",
+      "prompt": "Glass prism splitting white light into rainbow spectrum on dark background. Dramatic single light source, vivid color dispersion, moody atmospheric lighting. Clean product photography, sharp detail.",
+      "usage": "dark scene atmospheric — scene 3",
+      "size": "512x512"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Hook — Pixel RGB",
+      "frames": [0, 68],
+      "background": "#f0ece4",
+      "layout": "DIFFERENT from iter1: hero-bottom + type-top, photos overlapping type",
+      "notes": "iter1 had center-hero layout. This one: giant type wall TOP filling 60% height, hero pixel image BOTTOM-RIGHT overlapping text"
+    },
+    {
+      "id": 2,
+      "name": "Statement — Couleur n'existe pas",
+      "frames": [64, 132],
+      "background": "#f0ece4",
+      "layout": "DIFFERENT from iter1: full-bleed photo BG + overlaid giant type, NOT sidebar photos",
+      "notes": "iter1 had sidebar photos. This one: photo fills 60% of frame as BG, type wall overlaps photo, keyword on dark scrim"
+    },
+    {
+      "id": 3,
+      "name": "Dark CTA — Fusion",
+      "frames": [128, 192],
+      "background": "#0a0a0a",
+      "layout": "DIFFERENT from iter1: split horizontal — prism left + bracket-framed text right",
+      "notes": "iter1 had centered banner+text. This one: asymmetric split with prism image left, bracket frame right with stacked text"
+    }
+  ]
+}

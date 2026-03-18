@@ -43,7 +43,7 @@ Tu prends une transcription/sous-titres bruts et tu produis une vidéo motion de
    - Le **développement** : visuel d'ambiance + data-viz + 1-2 mots
    - La **solution/CTA** : visuel positif + icône + 1 mot accent
 4. **Condense** : max 2-5 mots par scène. Le spectateur comprend par le VISUEL, pas le texte.
-5. **Safe zone** : tout texte à 80px min des bords gauche/droite, 120px min haut/bas
+5. **Safe zone** : tout texte à 120px min des bords gauche/droite, 200px min haut/bas (marges RÉELLES). Dans le code avec `inset:-120` : ML=240, MR=240, MT=320, MB=320
 
 ### Étape 2 — Créer le scénario
 
@@ -95,26 +95,37 @@ Voir section dans BIBLE.md pour les détails.
 **Les 15 non-négociables PAR SCÈNE** (si un seul manque → vidéo médiocre) :
 
 1. `noise2D` wander X, Y, rotation (import `@remotion/noise`)
-2. `wZ` micro-breathe (sin)
-3. Camera open spring: blur 15→0, scale 1.6→1, translate, rotation
+2. `wZ` micro-breathe (`noise2D`, PAS `Math.sin`)
+3. Camera open spring: blur 3→0 (max 3px!), scale 1.1→1, translate, rotation
 4. Camera exit accelerate: translate large, blur, scale, rotation
 5. `inset: -120` sur le conteneur camera
 6. Z0: `<Ghost>` text + glow radial (parallax 0.15x, blur 4px)
 7. Z1: grille SVG 13×22 lignes (parallax 0.3x, blur 1.5px)
 8. Z2: `<Dots>` particules + visuels du scénario (parallax 0.55x)
-9. Z3: texte sans parallax, mot accent avec `<ChromaticAberration>` + textShadow glow
-10. Z4: `<Bokeh>` foreground (parallax -0.3x inverse, blur 3px)
+9. Z3: texte sans parallax, mot accent avec `<ChromaticAberration>` + textShadow glow (**SAUF si template interdit ChromaticAberration** → gold glow + scale)
+10. Z4: `<Bokeh>` foreground (parallax -0.3x inverse, blur 3px) — **n≥8 dark, n≥6 light**
 11. Screen shake sur le mot accent (decay 10 frames)
 12. `<Grain />` post-process
 13. `<Vignette />` post-process
-14. `<LightLeak>` + `<ScanLineFlash>` sur entrée
+14. `<LightLeak>` + `<ScanLineFlash>` sur entrée (**SAUF si template les interdit**)
 15. `<EdgeBlur />` post-process
+16. **Frame 0 hero visible** — opacity ≥0.7 dès frame 0, indépendant du contentOp
+17. **contentOp commence à 0.6** — `interpolate(fl, [0,6], [0.6,1])`
+18. **Safe margins** — `ML=240, MR=240, MT=320, MB=320` (réel: 120px H, 200px V)
+19. **≥2 éléments signature** du template dans ≥2 scènes
+20. **3 layouts DIFFÉRENTS** pour 3 scènes — JAMAIS 3× le même
+21. **Vertical fill ≥70%** — 3 quarts sur 4 occupés, aucune zone >400px vide
+22. **Ghost opacity ≥0.12** — pas 0.025
 
 **Mot accent** toujours traité avec :
-- Scale 4→1 + blur 15→0 spring
-- `<ChromaticAberration intensity={chroma}>`
-- `textShadow: "0 0 80px ${ACCENT}60, 0 0 160px ${ACCENT}30"`
+- Scale 2.2→1 (max 2.5) + blur 12→0 spring
+- `<ChromaticAberration intensity={chroma}>` (si autorisé par template) OU gold textShadow multi-layer
+- `textShadow: "0 0 60px ${ACCENT}50, 0 0 120px ${ACCENT}25"`
 - Flash couleur WHITE→ACCENT sur 3 frames
+
+**⚠ AVANT de coder, vérifier le template `.md`** :
+- Section "Do not use" → ces effets sont INTERDITS
+- Si `LightLeak`/`ChromaticAberration`/`ScanLineFlash` interdits → NE PAS les importer
 
 Crée `src/videos/[NomPascalCase].tsx` et enregistre dans `src/Root.tsx`.
 
@@ -124,18 +135,33 @@ Crée `src/videos/[NomPascalCase].tsx` et enregistre dans `src/Root.tsx`.
 2. Vérifie Root.tsx — Composition enregistrée
 3. Vérifie BIBLE compliance :
    - 5 Z-layers ✓
-   - Camera wander ✓
+   - Camera wander (4 axes noise2D) ✓
    - Staging ✓
    - Follow-through ✓
-   - Easing ✓
+   - Easing (jamais linéaire) ✓
    - 2+ visuels par scène ✓
-4. **Vérifie divergence créative** :
+   - Ghost opacity ≥0.12 ✓
+   - Bokeh n≥8 (dark) / n≥6 (light) ✓
+   - wZ via noise2D (PAS Math.sin) ✓
+4. **Vérifie frame 0 brightness** :
+   - Hero visible à opacity ≥0.7 dès frame 0 ✓
+   - contentOp commence à 0.6 (pas 0) ✓
+   - openBlur max 3px ✓
+5. **Vérifie template compliance** :
+   - Effets interdits absents du code ✓ (vérifier section "Do not use" du template)
+   - ≥2 éléments signature du template présents ✓
+   - Safe margins : ML=240/MR=240/MT=320/MB=320 dans inset:-120 ✓
+6. **Vérifie divergence créative** :
    - Aucun text reveal en double ✓
    - Aucune entrance d'image identique entre scènes consécutives ✓
-   - Layouts tous différents ✓
+   - 3 layoutTypes DIFFÉRENTS pour 3 scènes ✓
    - Camera enter variés ✓
    - Images AI : sujets tous uniques ✓
-5. **Si animation d'une série** — lis les TSX existants du même sujet :
+7. **Vérifie vertical fill** :
+   - ≥3 quarts verticaux sur 4 occupés par scène ✓
+   - Aucune zone >400px vide ✓
+   - Zone basse (y>1440) a des éléments à opacity ≥0.4 ✓
+8. **Si animation d'une série** — lis les TSX existants du même sujet :
    - Vérifie qu'aucun layout/reveal/entrance/SVG n'est réutilisé
    - Le template donne le STYLE, pas la composition
 
@@ -207,7 +233,7 @@ Scène 3 (Solution) — L'IMAGE raconte :
 4. **Les tendances → graphes** — "ça baisse" → LineGraph descendant
 5. **Les concepts → images AI** — "cerveau" → image 3D de cerveau, pas le mot "CERVEAU"
 6. **Un seul mot accent par scène** — court, 1-2 mots maximum
-7. **Safe zone** — texte à 80px min des bords gauche/droite, 120px haut/bas
+7. **Safe zone** — texte à 120px min réel des bords gauche/droite, 200px haut/bas
 
 ## Output
 

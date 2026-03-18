@@ -1,0 +1,48 @@
+{
+  "name": "leather-iris-iter4",
+  "designTemplate": "leather-iris",
+  "durationFrames": 240,
+  "fps": 24,
+  "totalDuration": "10s",
+  "transcription": "Le biais de confirmation te fait chercher ce qui te donne raison. Tu ne cherches pas la vérité. Tu cherches la validation.",
+  "imageSubject": "bias/bubble/validation — filter bubble, echo chamber",
+  "iterationLearnings": [
+    "iter3: light scene hook lacked visual mass → bigger hero visual",
+    "iter3: beam always center-vertical → try diagonal variant",
+    "iter3: eye motif could follow spotlight → integrate"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "label": "dark-hook-bias",
+      "frames": [0, 60],
+      "polarity": "DARK",
+      "duration": "2.5s",
+      "notes": "Back to dark start. BIG eye (400px) as hero. 'BIAIS' left-aligned."
+    },
+    {
+      "id": 2,
+      "label": "light-truth-stat",
+      "frames": [58, 120],
+      "polarity": "LIGHT",
+      "duration": "2.6s",
+      "notes": "LARGE ProgressRing (400px) + asterisk constellation. 'VÉRITÉ' center CharStagger."
+    },
+    {
+      "id": 3,
+      "label": "dark-stamp-validation",
+      "frames": [118, 185],
+      "polarity": "DARK",
+      "duration": "2.8s",
+      "notes": "STAMP 'VALIDATION' GlitchSlice. DIAGONAL beam variant. FacelessFigure 0.25."
+    },
+    {
+      "id": 4,
+      "label": "light-soft-bulle",
+      "frames": [183, 240],
+      "polarity": "LIGHT",
+      "duration": "2.4s",
+      "notes": "'bulle' in accent_soft. Eye closing. Short contemplative finale."
+    }
+  ]
+}

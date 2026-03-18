@@ -1,0 +1,71 @@
+{
+  "id": "outreach-hud-iter8",
+  "template": "outreach-hud",
+  "component": "OutreachHudIter8",
+  "duration": 144,
+  "fps": 24,
+  "transcription": "Ton empreinte digitale est unique parmi huit milliards. Meme les jumeaux identiques ont des empreintes differentes. La nature ne copie jamais.",
+  "subject": "fingerprint / uniqueness / nature",
+  "palette": {
+    "BG_DARK": "#0a0a0f",
+    "BG_LIGHT": "#f4f0ea",
+    "TX_LIGHT": "#f4f0ea",
+    "TX_DARK": "#1a1a1a",
+    "RED": "#e04428",
+    "CYAN": "#00c8ff",
+    "AMBER": "#cc8833",
+    "PINK": "#cc4488",
+    "HUD_GRAY": "#555555"
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "HOOK — fingerprint whorl + '8 MILLIARDS'",
+      "frames": [0, 50],
+      "layout": "LEFT-ALIGNED, HAUTE (y=300-500, CSS top=420-620)",
+      "hero": "Giant fingerprint whorl SVG (600px, thick 5px strokes, recognizable)",
+      "text": "8 MILLIARDS",
+      "textReveal": "CharStagger",
+      "accentColor": "CYAN",
+      "signature": ["swoosh", "HUD"],
+      "notes": "S1 enterOp=1. Fingerprint visible f0 at 0.6 opacity. Left-aligned text with inset compensation left=228."
+    },
+    {
+      "id": "S2",
+      "label": "BUILD — twin silhouettes + 'empreintes DIFFERENTES'",
+      "frames": [48, 98],
+      "layout": "CENTER-ALIGNED, MEDIANE (y=800-1000, CSS top=920-1120)",
+      "hero": "Twin silhouette outlines with != symbol between them",
+      "text": "empreintes DIFFERENTES",
+      "textReveal": "SplitReveal",
+      "accentColor": "RED",
+      "signature": ["cursors", "bokeh"],
+      "notes": "Twin silhouettes enter staggered. != symbol pops between them."
+    },
+    {
+      "id": "S3",
+      "label": "PAYOFF — DNA helix + palette inversion + 'ne copie JAMAIS.'",
+      "frames": [95, 144],
+      "layout": "RIGHT-ALIGNED, BASSE (y=1300-1500, CSS top=1420-1620)",
+      "hero": "DNA helix icon inside circle mask",
+      "text": "ne copie JAMAIS.",
+      "textReveal": "Typewriter",
+      "accentColor": "AMBER",
+      "signature": ["inversion", "circleMask", "HUD"],
+      "notes": "Circle mask fl=2. Palette inversion dark->light. Last frame residual 0.15."
+    }
+  ],
+  "fixes": [
+    "Frame 0 BRIGHT: text >=80px opacity 0.8+ accent color + SVG visible at f0",
+    "10% margins with inset compensation: left>=228, right>=228, top>=312",
+    "No TextScramble",
+    "Scene exit before enter, max 1-2f overlap",
+    "SVG strokes >=4px, solid cores >=10px",
+    "Ghost text opacity >=0.08, cursor opacity >=0.25",
+    "Headline overflow: fontSize*0.6*charCount <= 840px",
+    "Exit blur <= 15px",
+    "Camera drift BOUNDED: Math.sin(fl * freq) * amp, NO fl * N",
+    "Lower-third decorative filler in ALL scenes (y=1400-1700 viewport)",
+    "Headlines accent >= 140px fontSize"
+  ]
+}

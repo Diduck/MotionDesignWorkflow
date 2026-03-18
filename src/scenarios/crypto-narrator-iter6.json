@@ -1,0 +1,14 @@
+{
+  "id": "crypto-narrator-iter6",
+  "designTemplate": "crypto-narrator",
+  "transcription": "Les algorithmes de recommandation te montrent ce que tu veux voir. Pas ce dont tu as besoin. C'est une cage dorée.",
+  "duration": 240,
+  "fps": 24,
+  "imageSubject": "algorithme/cage/filtre bulle",
+  "safeMargins": { "left": 120, "right": 120, "top": 200, "bottom": 200 },
+  "layoutPlan": {
+    "S1": "globe-center + golden cage bars descending (algo = prison visuelle) + word-by-word flex",
+    "S2": "split: left 'VEUX VOIR' vs right 'BESOIN' (green check vs red X) + silhouette bg with halo",
+    "S3": "hero-center giant golden birdcage SVG + 'CAGE DORÉE' accent overlay + mascot inside"
+  }
+}

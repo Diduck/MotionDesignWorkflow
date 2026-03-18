@@ -1,0 +1,47 @@
+{
+  "id": "OliveNetworkIter4",
+  "template": "olive-network",
+  "iteration": 4,
+  "subject": "confiance/competence/paradoxe",
+  "transcription": "L'effet Dunning-Kruger : les incompetents se surestiment, les experts se sous-estiment. La connaissance engendre le doute.",
+  "fps": 24,
+  "durationFrames": 144,
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook - Dunning-Kruger curve full background + text overlay",
+      "layout": "text-over-visual",
+      "start": 0,
+      "end": 51,
+      "accent": "CONFIANCE",
+      "impactFrame": 10,
+      "text": { "main": "L'effet Dunning-Kruger", "support": "la courbe de l'ignorance" },
+      "visual": "full-background DK curve (Y=confiance, X=competence)",
+      "signature": ["orange-white-text", "horizontal-rule"]
+    },
+    {
+      "id": "S2",
+      "label": "Problem - brain SVG anchored bottom, text top",
+      "layout": "hero-bottom",
+      "start": 49,
+      "end": 99,
+      "accent": "DOUTE",
+      "impactFrame": 12,
+      "text": { "main": "les incompetents se surestiment", "support": "les experts se sous-estiment" },
+      "visual": "large brain SVG bottom, question marks floating",
+      "signature": ["orange-white-text", "vertical-accent-line", "horizontal-rule"]
+    },
+    {
+      "id": "S3",
+      "label": "Resolution - concentric badge left + network right",
+      "layout": "split-vertical",
+      "start": 97,
+      "end": 144,
+      "accent": "SAVOIR",
+      "impactFrame": 16,
+      "text": { "main": "La connaissance", "support": "engendre le doute" },
+      "visual": "opaque blue badge left + 12-icon hub-spoke network right",
+      "signature": ["orange-white-text", "concentric-badge", "hub-and-spoke-network"]
+    }
+  ]
+}

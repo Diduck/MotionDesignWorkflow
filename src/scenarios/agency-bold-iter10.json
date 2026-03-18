@@ -1,0 +1,59 @@
+{
+  "id": "agency-bold-iter10",
+  "designTemplate": "agency-bold",
+  "compositionName": "AgencyBoldIter10",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Le cerveau traite les images 60 000 fois plus vite que le texte. Montre, ne dis pas. C'est neurologique, pas stylistique.",
+  "safeZone": { "left": 120, "right": 120, "top": 200, "bottom": 200 },
+  "textCondensed": {
+    "hook": "60 000x",
+    "development": "MONTRE, NE DIS PAS",
+    "conclusion": "NEUROLOGIQUE"
+  },
+  "imageAssets": [
+    {
+      "id": "eye-neural",
+      "prompt": "3D rendered human eye with glowing neural connections extending from iris, blue and gold bioluminescent pathways, dramatic close-up, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter10-eye.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "lightning-speed",
+      "prompt": "3D rendered golden lightning bolt with speed trail effect, electric energy crackling, dynamic motion blur, floating on dark background, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter10-lightning.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "brain-scan",
+      "prompt": "3D rendered brain scan MRI cross-section with highlighted visual cortex glowing in gold, medical hologram aesthetic, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter10-brainscan.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-diagonal-left",
+      "description": "Eye CENTER-LEFT diagonal (430px). 60000x counter RIGHT. Dark bg. Camera: swing-right. Zoom-to-icon exit.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "hero-bottom-right-text-left",
+      "description": "Lightning BOTTOM-RIGHT (350px). MONTRE NE DIS PAS text LEFT. Navy bg. Camera: drop-top. Zoom-to-icon exit.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S3-cta",
+      "frames": [96, 144],
+      "layout": "hero-center-zoom-text-above",
+      "description": "Brain scan CENTER (420px). NEUROLOGIQUE text above. Gradient service labels. Dark bg. Camera: zoom-out."
+    }
+  ]
+}

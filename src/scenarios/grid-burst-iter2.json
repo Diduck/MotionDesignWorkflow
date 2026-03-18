@@ -1,0 +1,61 @@
+{
+  "id": "grid-burst-iter2",
+  "designTemplate": "grid-burst",
+  "title": "Timing & Invention",
+  "duration": 242,
+  "fps": 24,
+
+  "imageAssets": [
+    {
+      "id": "paper-scroll",
+      "prompt": "Cinematic top-down view of an ancient Chinese paper scroll unrolling on a dark wooden desk, ink brush nearby, warm amber candlelight, shallow depth of field, rich textures, editorial photography, moody atmosphere, vertical crop 9:16",
+      "outputPath": "generated/gb-iter2-scroll.png"
+    },
+    {
+      "id": "gutenberg-press",
+      "prompt": "Dramatic close-up of an old Gutenberg printing press mechanism, metal type blocks, dark workshop environment, single beam of warm light illuminating the press, cinematic shallow depth of field, film grain, editorial stock photography, vertical crop 9:16",
+      "outputPath": "generated/gb-iter2-press.png"
+    },
+    {
+      "id": "hourglass-accent",
+      "prompt": "Elegant brass hourglass with red sand flowing, isolated on deep maroon background, warm rim lighting, soft reflections, product photography style, clean and minimal, vertical crop 9:16",
+      "outputPath": "generated/gb-iter2-hourglass.png"
+    },
+    {
+      "id": "world-change",
+      "prompt": "Flat vector illustration of a globe surrounded by floating open books and printed pages in warm red yellow brown cream palette, modern editorial illustration style, clean off-white background with subtle grid texture, vertical crop 9:16",
+      "outputPath": "generated/gb-iter2-world.png"
+    }
+  ],
+
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "type": "text-grid",
+      "startFrame": 0,
+      "endFrame": 62,
+      "layout": "image-center-text-overlay"
+    },
+    {
+      "id": "S2-photo",
+      "type": "photo",
+      "startFrame": 60,
+      "endFrame": 134,
+      "layout": "fullbleed-photo-text-lower"
+    },
+    {
+      "id": "S3-inverted",
+      "type": "inverted",
+      "startFrame": 132,
+      "endFrame": 182,
+      "layout": "centered-inverted-with-visual"
+    },
+    {
+      "id": "S4-conclusion",
+      "type": "text-grid",
+      "startFrame": 180,
+      "endFrame": 242,
+      "layout": "image-left-text-right"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "crypto-narrator-iter4",
+  "designTemplate": "crypto-narrator",
+  "transcription": "Les négociateurs du FBI utilisent le mirroring. Répéter les trois derniers mots de l'autre. Simple. Désarmant. Efficace.",
+  "duration": 240,
+  "fps": 24,
+  "imageSubject": "miroir/psychologie/influence",
+  "layoutPlan": {
+    "S1": "mirrored-composition (two silhouettes facing each other, text between) + globe bright frame 0",
+    "S2": "build-up (3 words stacking: Simple. Désarmant. Efficace.) — stagger reveal",
+    "S3": "hero-peek (silhouette peeks from right edge, 'MIRRORING' text large left)"
+  }
+}

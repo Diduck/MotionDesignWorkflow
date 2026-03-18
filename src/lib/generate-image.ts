@@ -199,7 +199,7 @@ function generateLocal(prompt: string, rawPath: string, w: number, h: number): v
 
   execSync(
     `python3 "${SCRIPT}" "${safePrompt}" "${path.basename(rawPath)}" --width ${w} --height ${h} --outdir "${path.dirname(safePath)}"`,
-    { stdio: "inherit", timeout: 120_000 },
+    { stdio: "inherit", timeout: 600_000 },
   );
 }
 

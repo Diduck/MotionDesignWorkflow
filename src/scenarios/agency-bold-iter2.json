@@ -1,0 +1,91 @@
+{
+  "id": "agency-bold-iter2",
+  "designTemplate": "agency-bold",
+  "compositionName": "AgencyBoldIter2",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Les startups qui pivotent survivent. Celles qui s'entêtent meurent. La flexibilité bat la vision à chaque fois.",
+  "textCondensed": {
+    "hook": "PIVOT ou mourir",
+    "development": "FLEXIBILITÉ > VISION",
+    "conclusion": "SURVIE — adapte-toi"
+  },
+  "imageAssets": [
+    {
+      "id": "pivot-arrow",
+      "prompt": "3D rendered glossy arrow icon making a sharp U-turn, vibrant blue and yellow color gradient, dramatic studio lighting with rim light, emoji-style cartoon proportions, dynamic angle showing momentum and direction change, isolated transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter2-pivot-arrow.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "gears-adapt",
+      "prompt": "3D rendered interlocking gears icon, glossy metallic blue and golden yellow, three gears of different sizes meshing together, cartoon-ish emoji style, slight motion blur suggesting rotation, isolated transparent background, clean studio lighting, 512x512, PNG",
+      "filename": "agency-bold-iter2-gears.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "growth-sprout",
+      "prompt": "3D rendered plant sprout growing through cracked concrete, glossy green leaves with golden sunlight highlights, resilience metaphor, emoji-style proportions, isolated transparent background, studio lighting, 512x512, PNG",
+      "filename": "agency-bold-iter2-sprout.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-right-text-left",
+      "description": "Pivot arrow 3D icon hero on the RIGHT (400px), bold PIVOT text LEFT. Dark bg. Ghost 'TURN'. Zoom-to-icon exit.",
+      "visualElements": [
+        { "type": "ai-image", "asset": "pivot-arrow", "size": "400px", "position": "right-center", "z": 2 },
+        { "type": "ghost-text", "text": "TURN", "z": 0 },
+        { "type": "blueprint-grid", "z": 1 },
+        { "type": "arc-decorator", "position": "around-hero", "z": 2 }
+      ],
+      "textElements": [
+        { "text": "PIVOT", "role": "accent", "reveal": "interpolate-fast", "fontSize": 120 },
+        { "text": "OU MOURIR", "role": "subtitle", "reveal": "CharStagger-bottom", "fontSize": 56 }
+      ],
+      "camera": "zoom-out-reveal",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S2-contrast",
+      "frames": [44, 100],
+      "layout": "split-diagonal",
+      "description": "Split screen: LEFT half dark (skull/cross = death), RIGHT half blue gradient (gears = adaptation). Text FLEXIBILITÉ center. Diagonal split line.",
+      "visualElements": [
+        { "type": "ai-image", "asset": "gears-adapt", "size": "350px", "position": "right-center", "z": 2 },
+        { "type": "svg-cross", "size": "200px", "position": "left-center", "z": 2 },
+        { "type": "ghost-text", "text": "ADAPT", "z": 0 },
+        { "type": "diagonal-split-line", "z": 1 }
+      ],
+      "textElements": [
+        { "text": "FLEXIBILITÉ", "role": "accent", "reveal": "TextScramble", "fontSize": 80 },
+        { "text": "> VISION", "role": "subtitle", "reveal": "CharStagger-right", "fontSize": 44 }
+      ],
+      "camera": "static-drift",
+      "exit": "diagonal-stripe-wipe"
+    },
+    {
+      "id": "S3-cta",
+      "frames": [96, 144],
+      "layout": "hero-center-large",
+      "description": "Sprout image center-large (500px), text 'SURVIE' overlaid below with 3D extrusion. Service labels. Dark bg.",
+      "visualElements": [
+        { "type": "ai-image", "asset": "growth-sprout", "size": "500px", "position": "center-upper", "z": 2 },
+        { "type": "service-labels", "items": ["PIVOT", "ADAPT", "GROW"], "z": 2 },
+        { "type": "ghost-text", "text": "GROW", "z": 0 },
+        { "type": "blueprint-grid", "z": 1 }
+      ],
+      "textElements": [
+        { "text": "SURVIE", "role": "accent", "reveal": "CharStagger-scale", "fontSize": 110 },
+        { "text": "ADAPTE-TOI", "role": "cta", "reveal": "KineticLine", "fontSize": 48 }
+      ],
+      "camera": "slow-zoom-in"
+    }
+  ]
+}

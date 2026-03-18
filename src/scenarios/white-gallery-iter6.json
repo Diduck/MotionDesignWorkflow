@@ -1,0 +1,7 @@
+{"id":"white-gallery-iter6","designTemplate":"white-gallery","fps":24,"totalFrames":144,
+"transcription":"La lumière bleue de ton écran trompe ton horloge interne. Ton corps pense qu'il fait jour à minuit.",
+"imageAssets":[
+{"id":"phone-bluelight","prompt":"Smartphone screen glowing bright blue light in darkness, photorealistic 3D render, the phone floating centered filling 80% of frame, pure white void background, soft contact shadow, dramatic studio lighting","usage":"S1 hero"},
+{"id":"clock-midnight","prompt":"Elegant analog clock showing midnight 12:00, photorealistic 3D render, brass and glass, centered filling 80% of frame, pure white void background, soft contact shadow, studio lighting","usage":"S2 hero"},
+{"id":"moon-small","prompt":"Crescent moon, photorealistic 3D render, silver glow, centered filling 60% of frame, white background, subtle glow halo","usage":"secondary"}
+]}

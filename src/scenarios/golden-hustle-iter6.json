@@ -1,0 +1,16 @@
+{
+  "name": "golden-hustle-iter6",
+  "designTemplate": "golden-hustle",
+  "compositionId": "GoldenHustleIter6",
+  "duration": 240,
+  "fps": 24,
+  "transcript": "Le jeûne intermittent active l'autophagie. Tes cellules recyclent leurs déchets. C'est le nettoyage interne de ton corps.",
+  "heroType": "svg-complex",
+  "imageAssets": [],
+  "safeZone": { "left": 108, "right": 108, "top": 192, "bottom": 192 },
+  "scenes": [
+    { "id": 1, "label": "Hook — Cell + AUTOPHAGIE", "startFrame": 0, "endFrame": 84, "layout": "hero-right+text-left-stacked" },
+    { "id": 2, "label": "Content — Recycle cycle + RECYCLENT", "startFrame": 76, "endFrame": 170, "layout": "hero-top-offset+text-bottom-right" },
+    { "id": 3, "label": "Punch — Body glow + NETTOYAGE", "startFrame": 162, "endFrame": 240, "layout": "hero-bg-fullbleed+text-center" }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "clinical-scan-iter2",
+  "designTemplate": "clinical-scan",
+  "compositionName": "ClinicalScanIter2",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Les abeilles communiquent par la danse. Huit en boucle pour indiquer la direction du pollen. C'est un GPS biologique.",
+  "textCondensed": {
+    "hook": "GPS biologique",
+    "development": "DANSE > huit en boucle > direction > pollen",
+    "conclusion": "COMMUNICATION — le code des abeilles"
+  },
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-center-large",
+      "description": "Honeycomb SVG hero large (700px) center-positioned, partially cropped at edges. Text 'GPS' accent bottom-left with chromatic aberration. Ghost 'DANSE' visible immediately. Grid visible from frame 0. Barcode top-right.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "HoneycombGrid", "size": "700px", "position": "center-crop", "z": 2 },
+        { "type": "ghost-text", "text": "DANSE", "opacity": 0.1, "z": 0 },
+        { "type": "flowing-curves", "z": 1 },
+        { "type": "grid-bg", "independent": true, "z": 0 }
+      ],
+      "textElements": [
+        { "text": "GPS", "role": "accent", "reveal": "SplitReveal", "fontSize": 120 },
+        { "text": "biologique", "role": "subtitle", "reveal": "CharStagger-right", "fontSize": 32 }
+      ],
+      "camera": "static-drift-right"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "hero-right-text-left",
+      "description": "Figure-eight dance path SVG right side (600px) with dashed circle highlight. Concept label 'danse' + 3 bullets left. Mint glow on dance path intersection. Lower-third progress dots.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "FigureEightDance", "size": "600px", "position": "right-center", "z": 2 },
+        { "type": "dashed-circle", "position": "over-hero-center", "z": 4 },
+        { "type": "mint-glow", "position": "over-hero-center", "z": 2 },
+        { "type": "ghost-text", "text": "POLLEN", "opacity": 0.1, "z": 0 },
+        { "type": "flowing-curves", "z": 1 },
+        { "type": "lower-filler", "name": "progress-dots", "z": 3 }
+      ],
+      "textElements": [
+        { "text": "danse", "role": "concept-label", "reveal": "SplitReveal", "fontSize": 52 },
+        { "text": "> huit en boucle", "role": "bullet", "reveal": "Typewriter", "stagger": 0 },
+        { "text": "> direction pollen", "role": "bullet", "reveal": "Typewriter", "stagger": 1 },
+        { "text": "> codage distance", "role": "bullet", "reveal": "Typewriter", "stagger": 2 }
+      ],
+      "camera": "subtle-pan-left"
+    },
+    {
+      "id": "S3-conclusion",
+      "frames": [96, 144],
+      "layout": "hero-split-diagonal",
+      "description": "Bee waggle SVG splits the frame diagonally (550px). Accent 'communication' with chromatic aberration. Ghost 'CODE'. Dashed arc overlay rotating. Lower filler thin line.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "BeeWaggle", "size": "550px", "position": "upper-right-diagonal", "z": 2 },
+        { "type": "dashed-arc", "position": "over-hero", "z": 4 },
+        { "type": "ghost-text", "text": "CODE", "opacity": 0.1, "z": 0 },
+        { "type": "flowing-curves", "z": 1 },
+        { "type": "lower-filler", "name": "thin-line", "z": 3 }
+      ],
+      "textElements": [
+        { "text": "communication", "role": "accent", "reveal": "TextScramble", "fontSize": 90 },
+        { "text": "le code des abeilles.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 26 }
+      ],
+      "camera": "slow-zoom-in"
+    }
+  ]
+}

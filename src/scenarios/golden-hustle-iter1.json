@@ -1,0 +1,210 @@
+{
+  "name": "golden-hustle-iter1",
+  "designTemplate": "golden-hustle",
+  "compositionId": "GoldenHustleIter1",
+  "duration": 240,
+  "fps": 24,
+  "transcript": "Trois règles pour pitcher : un problème clair, une solution simple, un chiffre qui frappe. Le reste, c'est du bruit.",
+  "textCondensed": {
+    "hook": "3 RÈGLES · PITCHER",
+    "content": "PROBLÈME · SOLUTION · CHIFFRE",
+    "punch": "LE RESTE · BRUIT"
+  },
+  "imageAssets": [
+    {
+      "id": "speaker-podium",
+      "prompt": "flat vector silhouette of confident speaker standing at podium, dramatic pose with one arm raised pointing upward, black silhouette body, neon gold edge highlight outline only on suit contours, dark gradient background, fashion illustration style, high detail, full body standing, transparent background",
+      "usage": "scene1-hero",
+      "size": "1024x1024"
+    },
+    {
+      "id": "microphone-gold",
+      "prompt": "flat vector illustration of vintage studio microphone on stand, black and gold monochrome palette, golden neon edge highlight on outlines, dark olive background, minimalist geometric style, no gradients, bold silhouette, transparent background, luxury feel",
+      "usage": "scene2-metaphor",
+      "size": "1024x1024"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — Speaker at podium",
+      "startFrame": 0,
+      "endFrame": 82,
+      "layout": "hero-center + text-overlay-waist",
+      "camera": {
+        "enter": { "from": { "scale": 1.15, "x": -60, "y": 30, "rotation": 2 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "right-up", "x": 350, "y": -200, "rotation": 2, "scale": 1.15 },
+        "shake": { "triggerFrame": 8, "intensity": 8, "decay": 10 }
+      },
+      "elements": [
+        {
+          "type": "silhouette-character",
+          "description": "Speaker at podium — confident pose, arm raised. Flat vector black fill with neon gold edge highlight.",
+          "position": { "x": 190, "y": 200 },
+          "size": { "width": 700, "height": 1300 },
+          "zLayer": 2,
+          "motion": {
+            "enter": "scale 0.85→1 spring snappy, opacity 0→1 over 4 frames",
+            "during": "breathe Y ±3px via sin(fl * 0.06)"
+          }
+        },
+        {
+          "type": "red-chart-line",
+          "description": "Jagged zigzag line from upper-left to lower-right, stroke #D43030",
+          "zLayer": 2,
+          "motion": {
+            "enter": "strokeDashoffset 100%→0 over 48 frames, delay 6"
+          }
+        },
+        {
+          "type": "subtitle-text",
+          "text": "3 RÈGLES",
+          "position": { "x": 540, "y": 1050 },
+          "fontSize": 108,
+          "fontFamily": "Bebas Neue",
+          "color": "#F5D442",
+          "zLayer": 3,
+          "motion": {
+            "enter": "fade-down from y-40 over 6 frames, delay 2"
+          }
+        },
+        {
+          "type": "accent-text",
+          "text": "PITCHER",
+          "position": { "x": 540, "y": 1180 },
+          "fontSize": 162,
+          "fontFamily": "Bebas Neue",
+          "color": "#F5D442",
+          "zLayer": 3,
+          "motion": {
+            "enter": "scale-explode 2.2→1 spring(220/13/1.1) + ChromaticAberration, delay 8"
+          }
+        }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Gold gradient BG visible. Speaker silhouette starts scale-in from center." },
+        { "frame": 2, "description": "'3 RÈGLES' fades down from y-40. Red chart line starts drawing." },
+        { "frame": 4, "description": "Speaker fully visible at 60% opacity, scaling to 100%." },
+        { "frame": 8, "description": "'PITCHER' explodes in — scale 2.2→1, ChromaticAberration, screen shake." },
+        { "frame": 18, "description": "All elements settled. Slow wander continues." },
+        { "frame": 74, "description": "Camera exit begins — accelerate right-up + blur." }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Content — 3 Rules Cards",
+      "startFrame": 78,
+      "endFrame": 168,
+      "layout": "cards-zigzag + text-cycling-overlay",
+      "camera": {
+        "enter": { "from": { "scale": 1.12, "x": 80, "y": 0, "rotation": -1.5 }, "spring": { "stiffness": 50, "damping": 20, "mass": 1.3 } },
+        "exit": { "direction": "left-down", "x": -350, "y": 250, "rotation": -2, "scale": 1.12 },
+        "shake": { "triggerFrame": 30, "intensity": 6, "decay": 10 }
+      },
+      "elements": [
+        {
+          "type": "numbered-card",
+          "numbers": [1, 2, 3],
+          "layout": "zigzag",
+          "positions": [
+            { "x": 270, "y": 350 },
+            { "x": 810, "y": 650 },
+            { "x": 270, "y": 950 }
+          ],
+          "size": { "width": 270, "height": 270 },
+          "zLayer": 2,
+          "motion": {
+            "enter": "stagger 3f apart, translateX ±160px + scale 0.3→1 spring snappy",
+            "during": "glow pulse sin(frame/48) * 0.15 + 0.35 on boxShadow opacity"
+          }
+        },
+        {
+          "type": "metaphor-illustration",
+          "description": "Vintage microphone illustration behind cards — gold/black flat vector",
+          "position": { "x": 440, "y": 300 },
+          "size": { "width": 500, "height": 700 },
+          "zLayer": 1,
+          "motion": {
+            "enter": "scale 0.9→1 + opacity 0→0.4 over 24 frames",
+            "during": "breathe scale ±0.5% via sin"
+          }
+        },
+        {
+          "type": "cycling-text",
+          "texts": ["PROBLÈME", "SOLUTION", "CHIFFRE"],
+          "timing": [0, 28, 56],
+          "position": { "x": 540, "y": 1300 },
+          "fontSize": 120,
+          "fontFamily": "Bebas Neue",
+          "color": "#F5D442",
+          "zLayer": 3
+        }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Scene enters from right. Microphone illustration fades in behind." },
+        { "frame": 4, "description": "Card 1 staggers in from left." },
+        { "frame": 7, "description": "Card 2 staggers in from right." },
+        { "frame": 10, "description": "Card 3 staggers in from left. 'PROBLÈME' text snaps in." },
+        { "frame": 28, "description": "'PROBLÈME' hard-cuts to 'SOLUTION'." },
+        { "frame": 56, "description": "'SOLUTION' hard-cuts to 'CHIFFRE' — screen shake on impact." },
+        { "frame": 82, "description": "Camera exit begins — accelerate left-down + blur." }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Punch — Le Bruit",
+      "startFrame": 164,
+      "endFrame": 240,
+      "layout": "hero-center-burst + text-over",
+      "camera": {
+        "enter": { "from": { "scale": 1.1, "x": 0, "y": -80, "rotation": 1 }, "spring": { "stiffness": 45, "damping": 18, "mass": 1.5 } },
+        "exit": { "direction": "fade-zoom", "x": 0, "y": 0, "rotation": 0, "scale": 0.94 },
+        "shake": { "triggerFrame": 10, "intensity": 10, "decay": 12 }
+      },
+      "elements": [
+        {
+          "type": "noise-burst",
+          "description": "Abstract noise/static burst shape — jagged circular explosion in gold neon, representing 'bruit' (noise). 650px diameter.",
+          "position": { "x": 540, "y": 700 },
+          "size": { "width": 650, "height": 650 },
+          "zLayer": 2,
+          "motion": {
+            "enter": "scale 0.5→1.1→1 spring elastic, rotation 15→0",
+            "during": "vibration sin(fl*0.8)*4px translateX, glow pulse"
+          }
+        },
+        {
+          "type": "subtitle-text",
+          "text": "LE RESTE",
+          "position": { "x": 540, "y": 1100 },
+          "fontSize": 90,
+          "fontFamily": "Bebas Neue",
+          "color": "#FFFFFF",
+          "zLayer": 3,
+          "motion": {
+            "enter": "fade-up from y+40, delay 4"
+          }
+        },
+        {
+          "type": "accent-text",
+          "text": "BRUIT",
+          "position": { "x": 540, "y": 1280 },
+          "fontSize": 162,
+          "fontFamily": "Bebas Neue",
+          "color": "#F5D442",
+          "zLayer": 3,
+          "motion": {
+            "enter": "scale-explode 2.2→1 spring(220/13/1.1) + ChromaticAberration, delay 10"
+          }
+        }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Scene drops in from top. Noise burst starts scaling in with rotation." },
+        { "frame": 4, "description": "'LE RESTE' fades up." },
+        { "frame": 10, "description": "'BRUIT' explodes in — scale 2.2→1, ChromaticAberration, screen shake." },
+        { "frame": 20, "description": "All settled. Noise burst vibrates continuously." },
+        { "frame": 68, "description": "Gentle fade-zoom exit begins." }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "halftone-editorial-iter5",
+  "designTemplate": "halftone-editorial",
+  "duration": 192,
+  "fps": 24,
+  "transcript": "Le whitespace n'est pas du vide. C'est de la respiration visuelle. Les meilleurs designs ont plus de blanc que de contenu.",
+  "condensed": {
+    "hook": "WHITESPACE | pas du vide",
+    "problem": "RESPIRATION | visuelle",
+    "cta": "DESIGN | plus de blanc"
+  },
+  "imageAssets": [
+    {
+      "id": "minimal-poster",
+      "prompt": "Minimalist design poster on white wall with lots of negative space. Single small elegant typography in center of large white area. Clean gallery exhibition style, bright natural light, editorial magazine photography. White background dominant.",
+      "usage": "halftone hero — scene 1",
+      "size": "512x512"
+    },
+    {
+      "id": "gallery-space",
+      "prompt": "Modern art gallery interior with white walls and single framed artwork. Lots of empty white space, clean minimal architecture. Bright natural light, well-lit, editorial magazine photography, slightly desaturated film aesthetic.",
+      "usage": "B&W photo insert — scene 2",
+      "size": "512x512"
+    },
+    {
+      "id": "book-spread",
+      "prompt": "Open luxury magazine spread showing minimal layout with lots of whitespace. Beautiful typography with generous margins. Overhead shot on clean desk, bright studio photography, editorial style.",
+      "usage": "B&W photo insert — scene 2",
+      "size": "512x512"
+    },
+    {
+      "id": "dark-minimal",
+      "prompt": "Single white square floating in dark space with dramatic spotlight from above. Minimal abstract composition, moody atmospheric lighting. Clean graphic design aesthetic.",
+      "usage": "dark scene visual — scene 3",
+      "size": "512x512"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Hook — Whitespace",
+      "frames": [0, 68],
+      "background": "#f0ece4",
+      "layout": "NEW: right-aligned asymmetric — hero photo right edge cropped, type wall left with generous whitespace between"
+    },
+    {
+      "id": 2,
+      "name": "Statement — Respiration",
+      "frames": [64, 132],
+      "background": "#f0ece4",
+      "layout": "NEW: full-bleed photo BG (gallery) with overlaid type — text centered on cream scrim band"
+    },
+    {
+      "id": 3,
+      "name": "Dark CTA — Design",
+      "frames": [128, 192],
+      "background": "#0a0a0a",
+      "layout": "Centered minimal — single hero visual top + text center + filled bottom"
+    }
+  ]
+}

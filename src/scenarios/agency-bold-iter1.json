@@ -1,0 +1,89 @@
+{
+  "id": "agency-bold-iter1",
+  "designTemplate": "agency-bold",
+  "compositionName": "AgencyBoldIter1",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Ta posture change ta biochimie. Deux minutes debout, épaules ouvertes, et ton cortisol baisse de vingt pourcent.",
+  "textCondensed": {
+    "hook": "POSTURE = POUVOIR",
+    "development": "-20% CORTISOL en 2 min",
+    "conclusion": "BIOCHIMIE — épaules ouvertes"
+  },
+  "imageAssets": [
+    {
+      "id": "power-pose",
+      "prompt": "3D rendered glossy human figure in confident power pose, arms wide open, shoulders back, dramatic side lighting, deep navy blue and golden yellow rim light, minimal studio backdrop, slightly stylized proportions, transparent background, 512x768, PNG",
+      "filename": "agency-bold-iter1-power-pose.png",
+      "width": 512,
+      "height": 768
+    },
+    {
+      "id": "cortisol-molecule",
+      "prompt": "3D rendered glossy molecular structure icon, hexagonal chemical bonds in blue and white, glowing golden accent highlights, scientific lab aesthetic, emoji-style cartoon proportions, isolated transparent background, clean studio lighting, 512x512, PNG",
+      "filename": "agency-bold-iter1-cortisol.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "spine-posture",
+      "prompt": "3D rendered human spine icon showing correct upright posture alignment, glossy plastic material, blue and white with golden vertebrae highlights, medical illustration style, emoji-like clean aesthetic, isolated transparent background, studio lighting, 512x512, PNG",
+      "filename": "agency-bold-iter1-spine.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "text-over-visual",
+      "description": "Power pose figure as large background visual (opacity 0.25), bold 'POSTURE' slam-in upper third with yellow accent, ghost text 'POWER'. Blueprint grid Z1. Dark bg #0d1117.",
+      "visualElements": [
+        { "type": "ai-image", "asset": "power-pose", "size": "900px", "position": "center-bg", "z": 2 },
+        { "type": "ghost-text", "text": "POWER", "z": 0 },
+        { "type": "blueprint-grid", "z": 1 },
+        { "type": "arc-decorator", "position": "around-text", "z": 2 }
+      ],
+      "textElements": [
+        { "text": "POSTURE", "role": "accent", "reveal": "interpolate-fast", "fontSize": 120 },
+        { "text": "= POUVOIR", "role": "subtitle", "reveal": "SplitReveal", "fontSize": 52 }
+      ],
+      "camera": "zoom-out-reveal"
+    },
+    {
+      "id": "S2-data",
+      "frames": [44, 100],
+      "layout": "full-bleed-stat",
+      "description": "Giant '-20%' counter roll center screen. Declining bar chart below (5 bars, last one gold accent short). 'CORTISOL' text label. Blue gradient bg. Dot-matrix texture.",
+      "visualElements": [
+        { "type": "bar-chart", "bars": 5, "direction": "declining", "size": "800x400", "position": "center-lower", "z": 2 },
+        { "type": "ai-image", "asset": "cortisol-molecule", "size": "150px", "position": "top-right-inline", "z": 2 },
+        { "type": "ghost-text", "text": "STRESS", "z": 0 },
+        { "type": "dot-matrix", "z": 1 }
+      ],
+      "textElements": [
+        { "text": "-20%", "role": "counter", "reveal": "CounterRoll", "fontSize": 140 },
+        { "text": "CORTISOL", "role": "accent", "reveal": "CharStagger-bottom", "fontSize": 64 }
+      ],
+      "camera": "static-drift"
+    },
+    {
+      "id": "S3-cta",
+      "frames": [96, 144],
+      "layout": "hero-bottom-peek",
+      "description": "Spine/posture icon peeks from bottom edge. '2 MIN' large text. 'BIOCHIMIE' accent word with chromatic aberration. Service label banners cascade. Dark bg.",
+      "visualElements": [
+        { "type": "ai-image", "asset": "spine-posture", "size": "400px", "position": "bottom-center-peek", "z": 2 },
+        { "type": "service-labels", "items": ["ÉPAULES", "CORTISOL", "POSTURE"], "z": 2 },
+        { "type": "ghost-text", "text": "CHANGE", "z": 0 },
+        { "type": "blueprint-grid", "z": 1 }
+      ],
+      "textElements": [
+        { "text": "BIOCHIMIE", "role": "accent", "reveal": "CharStagger-scale", "fontSize": 100 },
+        { "text": "2 MINUTES", "role": "counter-label", "reveal": "CounterRoll", "fontSize": 72 }
+      ],
+      "camera": "slow-zoom-in"
+    }
+  ]
+}

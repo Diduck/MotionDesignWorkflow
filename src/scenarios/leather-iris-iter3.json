@@ -1,0 +1,81 @@
+{
+  "name": "leather-iris-iter3",
+  "designTemplate": "leather-iris",
+  "durationFrames": 240,
+  "fps": 24,
+  "totalDuration": "10s",
+  "transcription": "Le perfectionnisme n'est pas un avantage. C'est une forme de peur. La peur d'être jugé imparfait.",
+  "imageSubject": "perfection/peur/jugement — cracked mirror, shattered perfection",
+  "iterationLearnings": [
+    "iter1: grain 0.06→0.15 FIXED",
+    "iter2: FacelessFigure SVG at 0.1 invisible → increase to 0.25+",
+    "iter2: no stamp/GlitchSlice moment → ADD dedicated stamp scene",
+    "iter2: even scene durations → asymmetric pacing",
+    "iter2: no white-transition flash → add 1s overblown flash"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "label": "light-hook-perfection",
+      "frames": [0, 50],
+      "polarity": "LIGHT",
+      "layout": "center-stat-with-figure",
+      "duration": "2.1s",
+      "textContent": {
+        "accent": "PERFECTION",
+        "support": "n'est pas un avantage"
+      },
+      "notes": "START WITH LIGHT (variation — iter1+2 both started dark)"
+    },
+    {
+      "id": 2,
+      "label": "dark-stamp-fear",
+      "frames": [48, 115],
+      "polarity": "DARK",
+      "duration": "2.8s",
+      "layout": "stamp-centered-glitch",
+      "textContent": {
+        "stamp": "PEUR",
+        "connector": "une forme de",
+        "accent": "PEUR"
+      },
+      "notes": "STAMP MOMENT with GlitchSlice — classified aesthetic. FacelessFigure at 0.25 opacity."
+    },
+    {
+      "id": 3,
+      "label": "white-transition-flash",
+      "frames": [113, 137],
+      "polarity": "FLASH",
+      "duration": "1s",
+      "layout": "overblown-white",
+      "notes": "Full white overblown, ghost figure barely visible. Palette inversion moment."
+    },
+    {
+      "id": 4,
+      "label": "dark-apex-beam-judged",
+      "frames": [135, 205],
+      "polarity": "DARK",
+      "duration": "2.9s",
+      "layout": "left-aligned-beam",
+      "textContent": {
+        "connector": "la peur d'être",
+        "accent": "JUGÉ",
+        "support": "imparfait"
+      },
+      "notes": "Eye FULL OPEN + diagonal beam variant. APEX."
+    },
+    {
+      "id": 5,
+      "label": "light-soft-close",
+      "frames": [203, 240],
+      "polarity": "LIGHT",
+      "duration": "1.5s",
+      "layout": "minimal-contemplative",
+      "textContent": {
+        "accent": "imparfait",
+        "accentColor": "#d86070"
+      },
+      "notes": "Short contemplative close in accent_soft. Eye closing."
+    }
+  ]
+}

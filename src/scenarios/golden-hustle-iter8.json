@@ -1,0 +1,60 @@
+{
+  "id": "GoldenHustleIter8",
+  "template": "golden-hustle",
+  "iteration": 8,
+  "subject": "fractales/patterns/nature — self-similar patterns repeating",
+  "transcript": "Les fractales sont partout : poumons, brocolis, côtes. La nature optimise avec un seul pattern répété à l'infini.",
+  "duration": 240,
+  "fps": 24,
+  "scenes": [
+    {
+      "id": "S1",
+      "range": [0, 84],
+      "layout": "hero-left-offset+text-right",
+      "hero": "Fractal tree SVG (branching recursive pattern, gold neon)",
+      "heroSize": 900,
+      "texts": [
+        { "text": "FRACTALES", "role": "label", "font": "Inter 300", "color": "TX_WHITE", "entrance": "spring" },
+        { "text": "PARTOUT", "role": "accent", "font": "Bebas Neue", "color": "TX_PRIMARY", "entrance": "CharStagger" }
+      ],
+      "accent_entrance": "CharStagger"
+    },
+    {
+      "id": "S2",
+      "range": [76, 170],
+      "layout": "hero-fullbleed-bg+text-center",
+      "hero": "Koch snowflake SVG (geometric fractal, large background)",
+      "heroSize": 950,
+      "texts": [
+        { "text": "UN SEUL", "role": "label", "font": "Inter 300", "color": "TX_WHITE", "entrance": "spring" },
+        { "text": "PATTERN", "role": "accent", "font": "Bebas Neue", "color": "TX_PRIMARY", "entrance": "SplitReveal" }
+      ],
+      "accent_entrance": "SplitReveal"
+    },
+    {
+      "id": "S3",
+      "range": [162, 240],
+      "layout": "hero-bottom-peek+text-top",
+      "hero": "Spiral fibonacci SVG (golden ratio spiral, nature)",
+      "heroSize": 950,
+      "texts": [
+        { "text": "À L'INFINI", "role": "label", "font": "Inter 300", "color": "TX_WHITE", "entrance": "spring" },
+        { "text": "RÉPÉTÉ", "role": "accent", "font": "Bebas Neue", "color": "TX_PRIMARY", "entrance": "scale-explode" }
+      ],
+      "accent_entrance": "scale-explode"
+    }
+  ],
+  "blob_transitions": [
+    { "startFrame": 72, "duration": 18, "from": "right" },
+    { "startFrame": 158, "duration": 18, "from": "left" }
+  ],
+  "palette": {
+    "BG_TOP": "#E8C832",
+    "BG_BOTTOM": "#1A1500",
+    "NEON": "#FFE44D",
+    "TX_PRIMARY": "#F5D442",
+    "TX_WHITE": "#FFFFFF",
+    "BLOB": "#4A3D10"
+  },
+  "fonts": ["Bebas Neue", "Inter"]
+}

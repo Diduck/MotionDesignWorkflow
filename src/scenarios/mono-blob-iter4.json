@@ -1,0 +1,87 @@
+{
+  "name": "mono-blob-iter4",
+  "designTemplate": "mono-blob",
+  "durationFrames": 240,
+  "fps": 24,
+  "resolution": { "w": 1080, "h": 1920 },
+  "transcription": "Chaque photo que tu prends avec ton téléphone contient des métadonnées GPS. Ta localisation exacte, horodatée, partageable.",
+  "imageSubject": "localisation GPS / métadonnées cachées / surveillance numérique",
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — MÉTADONNÉES",
+      "start": 0,
+      "end": 62,
+      "layout": "hero-full-bleed-bg-text-center",
+      "text": [
+        { "content": "chaque photo", "type": "secondary", "size": 38 },
+        { "content": "contient des", "type": "secondary", "size": 34 },
+        { "content": "MÉTADONNÉES", "type": "keyword", "size": 88 },
+        { "content": "GPS", "type": "keyword", "size": 96 }
+      ],
+      "visualElements": [
+        { "type": "svg-gps-pin-radar", "description": "GPS pin with radar rings pulsing, 600px", "zLayer": 2 },
+        { "type": "dotGridCircle", "diameter": 500, "zLayer": 1 },
+        { "type": "bezierCurveStroke", "zLayer": 1 },
+        { "type": "organicBlob", "position": "bottom-left", "zLayer": 4, "size": 340 },
+        { "type": "organicBlob", "position": "top-right", "zLayer": 0, "size": 310 }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Detail — LOCALISATION",
+      "start": 60,
+      "end": 122,
+      "layout": "split-horizontal-equal",
+      "text": [
+        { "content": "ta", "type": "secondary", "size": 36 },
+        { "content": "LOCALISATION", "type": "keyword", "size": 80 },
+        { "content": "exacte", "type": "secondary", "size": 40 }
+      ],
+      "visualElements": [
+        { "type": "svg-coordinate-grid", "description": "Map coordinate grid with crosshair, 550px", "zLayer": 2 },
+        { "type": "dashedSelectionBox", "zLayer": 2 },
+        { "type": "fineLineGrid", "zLayer": 0 },
+        { "type": "organicBlob", "position": "mid-right", "zLayer": 4, "size": 320 },
+        { "type": "organicBlob", "position": "bottom-center", "zLayer": 0, "size": 290 }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Impact — HORODATÉE",
+      "start": 120,
+      "end": 182,
+      "layout": "text-top-hero-bottom-large",
+      "text": [
+        { "content": "HORODATÉE", "type": "keyword", "size": 84 },
+        { "content": "chaque instant", "type": "secondary", "size": 38 }
+      ],
+      "visualElements": [
+        { "type": "svg-timestamp-clock", "description": "Digital clock with date/time metadata lines, 500px", "zLayer": 2 },
+        { "type": "dotGridCircle", "diameter": 450, "zLayer": 1 },
+        { "type": "bezierCurveStroke", "zLayer": 1 },
+        { "type": "organicBlob", "position": "top-left", "zLayer": 4, "size": 330 },
+        { "type": "organicBlob", "position": "mid-right", "zLayer": 0, "size": 300 }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "CTA — PARTAGEABLE",
+      "start": 180,
+      "end": 240,
+      "layout": "centered-stack-with-dashed-frame",
+      "text": [
+        { "content": "PARTAGEABLE", "type": "keyword", "size": 86 },
+        { "content": "tes données", "type": "secondary", "size": 36 },
+        { "content": "exposées", "type": "secondary", "size": 40 }
+      ],
+      "visualElements": [
+        { "type": "svg-share-network", "description": "Network of connected nodes spreading outward, 500px", "zLayer": 2 },
+        { "type": "dashedSelectionBox", "zLayer": 2 },
+        { "type": "fineLineGrid", "zLayer": 0 },
+        { "type": "organicBlob", "position": "bottom-right", "zLayer": 4, "size": 350 },
+        { "type": "organicBlob", "position": "top-center", "zLayer": 0, "size": 280 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "grid-burst-iter5",
+  "designTemplate": "grid-burst",
+  "title": "Béton Romain vs Moderne",
+  "duration": 242,
+  "fps": 24,
+  "imageAssets": [
+    {
+      "id": "roman-ruins",
+      "prompt": "Dramatic cinematic photograph of the Roman Colosseum at golden hour, warm amber sunlight, ancient stone texture, shallow depth of field, editorial photography, film grain, majestic and timeless, vertical crop 9:16",
+      "outputPath": "generated/gb-iter5-colosseum.png"
+    },
+    {
+      "id": "cracked-concrete",
+      "prompt": "Close-up of severely cracked modern concrete wall with deep fissures, cold gray tones, harsh fluorescent lighting, urban decay aesthetic, editorial photography, shallow depth of field, vertical crop 9:16",
+      "outputPath": "generated/gb-iter5-cracked.png"
+    },
+    {
+      "id": "volcanic-ash",
+      "prompt": "Pile of dark volcanic ash and pumice stones on deep maroon background, warm rim lighting, dramatic product photography, scattered particles floating, clean and minimal, vertical crop 9:16",
+      "outputPath": "generated/gb-iter5-ash.png"
+    },
+    {
+      "id": "roman-arch",
+      "prompt": "Flat vector illustration of a Roman stone arch with volcanic landscape in background, warm red yellow brown cream color palette, modern editorial illustration style, architectural cross-section showing volcanic concrete layers, clean off-white background, vertical crop 9:16",
+      "outputPath": "generated/gb-iter5-arch.png"
+    }
+  ]
+}

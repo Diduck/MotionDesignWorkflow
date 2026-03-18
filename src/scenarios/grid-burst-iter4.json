@@ -1,0 +1,29 @@
+{
+  "id": "grid-burst-iter4",
+  "designTemplate": "grid-burst",
+  "title": "Béton & CO2",
+  "duration": 242,
+  "fps": 24,
+  "imageAssets": [
+    {
+      "id": "concrete-texture",
+      "prompt": "Cinematic close-up of raw concrete texture with cracks and aggregate visible, warm amber side lighting, shallow depth of field, construction editorial photography, moody dark atmosphere, vertical crop 9:16",
+      "outputPath": "generated/gb-iter4-concrete.png"
+    },
+    {
+      "id": "factory-smoke",
+      "prompt": "Dramatic photograph of industrial factory smokestacks emitting white smoke against a warm orange sunset sky, silhouette style, editorial photography, shallow depth of field, film grain, pollution theme, vertical crop 9:16",
+      "outputPath": "generated/gb-iter4-factory.png"
+    },
+    {
+      "id": "industrial-silhouette",
+      "prompt": "Dark silhouette of a cement factory with cooling towers on deep maroon background, industrial minimal illustration, warm rim lighting outline, clean and stark, product photography style, vertical crop 9:16",
+      "outputPath": "generated/gb-iter4-industry.png"
+    },
+    {
+      "id": "construction-aerial",
+      "prompt": "Dramatic aerial view of a massive concrete construction site, cranes and scaffolding, warm golden hour lighting, cinematic shallow depth of field, editorial stock photography, moody and industrial, vertical crop 9:16",
+      "outputPath": "generated/gb-iter4-aerial.png"
+    }
+  ]
+}

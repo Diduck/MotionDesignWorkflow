@@ -1,0 +1,81 @@
+{
+  "id": "olive-network-iter2",
+  "designTemplate": "olive-network",
+  "title": "4 secondes d'attention",
+  "transcript": "Quatre secondes. C'est le temps que tu as pour capter l'attention. Après, le scroll continue. Sans toi.",
+  "duration": 144,
+  "fps": 24,
+  "imageSubject": "attention/temps/urgence — compteur, scroll, disparition",
+  "scenes": [
+    {
+      "id": "S1",
+      "name": "Hook — Countdown",
+      "start": 0,
+      "end": 49,
+      "layout": "full-bleed-stat (giant counter center)",
+      "elements": [
+        { "type": "countdownCounter", "description": "Giant '4' counter center screen (300px font), counts down 4→3→2→1→0 over 24f", "size": 300 },
+        { "type": "progressRing", "description": "Large ring around counter depleting from 100% to 0%", "size": 500 },
+        { "type": "horizontalRule", "description": "Signature white rule below counter" },
+        { "type": "textAccent", "text": "SECONDES", "description": "Orange accent below rule" },
+        { "type": "textSupport", "text": "pour capter", "description": "White support text" }
+      ],
+      "camera": {
+        "enter": { "from": { "x": 0, "y": -50, "scale": 1.15, "blur": 4, "rotation": 0.8 } },
+        "exit": { "direction": "down-right", "x": 200, "y": 350 },
+        "shake": { "triggerFrame": 8, "intensity": 9, "decay": 10 }
+      }
+    },
+    {
+      "id": "S2",
+      "name": "Develop — Scroll Death",
+      "start": 47,
+      "end": 97,
+      "layout": "hero-top (scroll SVG) + text-bottom diagonal",
+      "elements": [
+        { "type": "scrollPhoneSVG", "description": "Phone outline with scroll thumb moving down fast. Content cards sliding up and disappearing. 600px tall.", "size": 600 },
+        { "type": "verticalAccentLine", "description": "Signature vertical line left of text" },
+        { "type": "textAccent", "text": "SCROLL", "description": "Orange accent, rotated -5deg" },
+        { "type": "textSupport", "text": "continue", "description": "White support" },
+        { "type": "barChart", "description": "3 bars: 'Vu 100%', 'Lu 23%', 'Cliqué 2%' — data-viz comparatif" }
+      ],
+      "camera": {
+        "enter": { "from": { "x": 80, "y": 20, "scale": 1.1, "blur": 4, "rotation": -1.5 } },
+        "exit": { "direction": "left-up", "x": -350, "y": -150 },
+        "shake": { "triggerFrame": 14, "intensity": 7, "decay": 10 }
+      }
+    },
+    {
+      "id": "S3",
+      "name": "CTA — Sans toi",
+      "start": 95,
+      "end": 144,
+      "layout": "network full-canvas (attention network)",
+      "elements": [
+        { "type": "networkHub", "description": "Central blue hub with eye icon. 12 radial icons (eye, brain, clock, target, thumb, phone, heart, star, bolt, speaker, flag, diamond)", "iconCount": 12 },
+        { "type": "connectorLines", "description": "12 orthogonal connectors with right-angle bends" },
+        { "type": "concentricBadge", "description": "Concentric circle badge with '4s' label" },
+        { "type": "horizontalRule", "description": "Signature rule above text" },
+        { "type": "textAccent", "text": "SANS TOI", "description": "Orange accent" },
+        { "type": "pillLabels", "labels": ["urgence", "impact", "clarté"], "description": "3 pills staggered" }
+      ],
+      "camera": {
+        "enter": { "from": { "x": -40, "y": 60, "scale": 1.08, "blur": 4, "rotation": 1 } },
+        "exit": { "direction": "fade", "scale": 0.96, "blur": 6 },
+        "shake": { "triggerFrame": 16, "intensity": 8, "decay": 10 }
+      }
+    }
+  ],
+  "signatureChecklist": {
+    "orangeWhiteTwoTone": true,
+    "horizontalUnderlineRule": true,
+    "verticalAccentLine": true,
+    "concentricCircleBadge": true,
+    "hubAndSpokeNetwork": true
+  },
+  "layoutVariation": {
+    "S1": "full-bleed-stat (giant counter)",
+    "S2": "hero-top + bar-chart + text-bottom",
+    "S3": "network full-canvas"
+  }
+}

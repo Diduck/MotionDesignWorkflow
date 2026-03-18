@@ -411,6 +411,84 @@ V1 utilise: layout=[centered,split,centered] camera=[zoom-out,swing,drop]
 | **Trigger** | A déclenche B | B commence quand A atteint un seuil |
 | **React** | A secoue quand B impacte | Shake/pulse de A quand B land |
 
+## Phase 4c : ÉLÉMENTS SIGNATURE DU TEMPLATE — OBLIGATOIRE
+
+**AVANT de finaliser le JSON**, lire la section "Elements & Assets" du template `.md`.
+Chaque template a des **styles visuels signature** (pas des objets fixes — des TYPES visuels).
+
+### Checklist signature — ajouter au JSON top-level :
+
+```json
+"signatureElements": {
+  "required": ["globe-lumineux", "silhouette-mystérieuse"],
+  "optional": ["coins-metallic", "news-card", "chart-card"],
+  "present": {
+    "S1": ["globe-lumineux", "silhouette-mystérieuse"],
+    "S2": ["chart-card"],
+    "S3": ["globe-lumineux"]
+  }
+}
+```
+
+**Règles** :
+- Lister les éléments signature du template (section "Elements & Assets")
+- **≥2 éléments signature** doivent apparaître dans l'animation
+- **≥2 scènes sur 3** doivent contenir au moins 1 élément signature
+- Le SUJET de la transcription change, mais le STYLE VISUEL du template reste
+- Si aucun élément signature → **REJETER le scénario et recommencer**
+
+### Adaptation sujet → style :
+Le template dit "globe lumineux" ? Si la transcription parle de lumière → globe = source de lumière.
+Si elle parle de réseau → globe = réseau mondial. Le STYLE reste, le SENS s'adapte.
+
+## Phase 4d : AUDIT VERTICAL — Zero zone morte
+
+Avant de valider le JSON, vérifier la distribution verticale de CHAQUE scène.
+
+### Ajouter au JSON par scène :
+
+```json
+"verticalAudit": {
+  "Q1_0-480": ["ghost-text", "header-deco"],
+  "Q2_480-960": ["hero-globe-600px", "silhouette"],
+  "Q3_960-1440": ["accent-text", "support-text", "data-viz"],
+  "Q4_1440-1920": ["light-rain", "micro-label", "separator-line"]
+}
+```
+
+**Règles** :
+- **≥3 quarts sur 4** doivent avoir du contenu
+- **Aucune zone > 400px** ne doit être vide
+- Si Q4 est vide → ajouter : light rain, micro-labels (monospace 10-12px), ou separator line
+- Les éléments Q4 doivent être à **opacity ≥ 0.4** (pas 0.08 invisible)
+
+## Phase 4e : LAYOUT TYPE — Varier obligatoirement
+
+Chaque scène DOIT spécifier son layout type dans le JSON :
+
+```json
+"layoutType": "center-dominant|split-horizontal|split-vertical|text-hero-stacked|hero-background|diagonal"
+```
+
+**Règle** : aucun `layoutType` ne peut être répété dans une animation 3 scènes.
+- S1: `center-dominant` → S2: `split-horizontal` → S3: `text-hero-stacked` ✓
+- S1: `center-dominant` → S2: `center-dominant` → S3: `center-dominant` ✗ **REJETÉ**
+
+## Phase 4f : EFFETS AUTORISÉS — Vérifier le template
+
+Avant de lister les `postProcess`, lire la section "Effects Stack" / "Do not use" du template `.md`.
+
+```json
+"postProcess": ["grain(0.04)", "vignette(0.7)", "edgeBlur"],
+"forbiddenEffects": ["LightLeak", "ChromaticAberration", "ScanLineFlash"],
+"accentTreatment": "gold-glow-scale"
+```
+
+**Règles** :
+- Si le template dit "Do not use: X" → ajouter X dans `forbiddenEffects`
+- Si ChromaticAberration est interdit → `"accentTreatment": "gold-glow-scale"` (textShadow multi-layer + scale explosion)
+- Le code d'animation DOIT respecter `forbiddenEffects` — NE JAMAIS importer/utiliser ces effets
+
 ## Phase 5 : Validation
 
 - [ ] Chaque scène a un `storyboard` de 8-12 entrées
@@ -422,7 +500,7 @@ V1 utilise: layout=[centered,split,centered] camera=[zoom-out,swing,drop]
 - [ ] Backgrounds alternés dark/light/dark
 - [ ] Cameras variées entre scènes
 - [ ] Hero entrances variées entre scènes
-- [ ] Safe zone respectée (left≥80, right≥80, top≥120, bottom≥120)
+- [ ] Safe zone respectée (left réel ≥120px, right ≥120px, top ≥200px, bottom ≥200px)
 - [ ] Max 3 blocs texte, max 8 mots par scène
 - [ ] Un seul rôle "accent" par scène
 - [ ] **`continuity.threadElement`** défini — 1 élément traverse ≥2 scènes
@@ -430,6 +508,11 @@ V1 utilise: layout=[centered,split,centered] camera=[zoom-out,swing,drop]
 - [ ] **`continuity.interactions`** — ≥3 interactions causales (A→B)
 - [ ] **Aucun élément n'apparaît "fini"** — tout se construit progressivement
 - [ ] **Transitions = morph** entre scènes, pas hard-cut
+- [ ] **`signatureElements`** — ≥2 éléments signature du template, dans ≥2 scènes
+- [ ] **`verticalAudit`** — ≥3 quarts sur 4 occupés par scène, aucune zone >400px vide
+- [ ] **`layoutType`** — 3 layouts DIFFÉRENTS pour 3 scènes
+- [ ] **`forbiddenEffects`** — effets interdits du template listés
+- [ ] **Frame 0 hero** — le hero de S1 doit être spécifié comme visible dès frame 0 à opacity ≥0.7
 
 ## Output
 

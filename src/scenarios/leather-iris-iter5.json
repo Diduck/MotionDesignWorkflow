@@ -1,0 +1,48 @@
+{
+  "name": "leather-iris-iter5",
+  "designTemplate": "leather-iris",
+  "durationFrames": 240,
+  "fps": 24,
+  "totalDuration": "10s",
+  "transcription": "La première impression se forme en 50 millisecondes. Pas secondes. Millisecondes. Ton design doit parler avant le texte.",
+  "imageSubject": "speed/perception/instant — 50ms flash, eye blink speed",
+  "iterationLearnings": [
+    "iter4: finale scenes all same structure → vary",
+    "iter4: eye never used as transition device → IrisWipe between scenes",
+    "iter4: try 2 dark scenes consecutive before light release"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "label": "dark-hook-50ms",
+      "frames": [0, 55],
+      "polarity": "DARK",
+      "duration": "2.3s",
+      "notes": "Hook with '50' as massive number. Eye half-open. CounterRoll 0→50."
+    },
+    {
+      "id": 2,
+      "label": "dark-stamp-millisecondes",
+      "frames": [53, 110],
+      "polarity": "DARK",
+      "duration": "2.4s",
+      "notes": "SECOND DARK consecutive! 'MILLISECONDES' stamp GlitchSlice. Eye as IrisWipe TRANSITION on entry."
+    },
+    {
+      "id": 3,
+      "label": "light-design-speaks",
+      "frames": [108, 175],
+      "polarity": "LIGHT",
+      "duration": "2.8s",
+      "notes": "Release after double-dark. 'DESIGN' CharStagger. Large asterisk constellation."
+    },
+    {
+      "id": 4,
+      "label": "dark-finale-blackout",
+      "frames": [173, 240],
+      "polarity": "DARK",
+      "duration": "2.8s",
+      "notes": "DIFFERENT FINALE: full phrase assembly, eye beam as background, text bleeds edge. No accent_soft."
+    }
+  ]
+}

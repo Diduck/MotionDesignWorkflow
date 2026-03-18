@@ -1,0 +1,65 @@
+{
+  "id": "outreach-hud-iter6",
+  "template": "outreach-hud",
+  "component": "OutreachHudIter6",
+  "duration": 144,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "transcription": "Le sommeil profond restructure ta mémoire. Chaque nuit, ton cerveau rejoue les moments clés de ta journée pour les ancrer.",
+  "subject": "sleep/memory/brain restructuring",
+  "palette": {
+    "BG_DARK": "#0a0a0f",
+    "BG_LIGHT": "#f4f0ea",
+    "TX_LIGHT": "#f4f0ea",
+    "TX_DARK": "#1a1a1a",
+    "RED": "#e04428",
+    "CYAN": "#00c8ff",
+    "AMBER": "#cc8833",
+    "PINK": "#cc4488",
+    "HUD_GRAY": "#555555"
+  },
+  "typography": {
+    "heading": "Inter 900",
+    "body": "Inter 400",
+    "mono": "JetBrainsMono 400"
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "HOOK — chaque NUIT",
+      "frames": [0, 50],
+      "layout": "center-aligned, HAUTE zone (y=300-500)",
+      "hero": "crescent moon SVG (400px, recognizable sleep symbol)",
+      "text": { "hook": "chaque NUIT" },
+      "textReveal": "CharStagger",
+      "signature": "HUD + bokeh",
+      "camera": { "enter": "zoom-out + blur", "exit": "left-up" },
+      "notes": "Bright 'chaque nuit' text at frame 0 (fontSize>=80, opacity 0.8+, accent color). Moon SVG visible from frame 0."
+    },
+    {
+      "id": "S2",
+      "label": "BUILD — ton cerveau REJOUE",
+      "frames": [48, 98],
+      "layout": "left-aligned, MEDIANE zone (y=800-1000)",
+      "hero": "brain outline SVG (500px) with animated replay arrows",
+      "text": { "build": "ton cerveau REJOUE" },
+      "textReveal": "SplitReveal",
+      "signature": "red swoosh + cursor icons",
+      "camera": { "enter": "swing from right", "exit": "down-right" },
+      "notes": "Brain outline simple recognizable shape. Red swoosh diagonal."
+    },
+    {
+      "id": "S3",
+      "label": "PAYOFF — pour ANCRER",
+      "frames": [95, 144],
+      "layout": "center-aligned, BASSE zone (y=1300-1500)",
+      "hero": "key icon inside circle mask (memory anchoring)",
+      "text": { "payoff": "pour ANCRER." },
+      "textReveal": "Typewriter",
+      "signature": "palette inversion + circle mask + HUD",
+      "camera": { "enter": "from bottom", "exit": "gentle fade" },
+      "notes": "Circle mask fl=2. Palette inversion. Key icon = memory anchoring."
+    }
+  ]
+}

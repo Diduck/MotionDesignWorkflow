@@ -1,0 +1,89 @@
+{
+  "name": "mono-blob-iter5",
+  "designTemplate": "mono-blob",
+  "durationFrames": 240,
+  "fps": 24,
+  "resolution": { "w": 1080, "h": 1920 },
+  "transcription": "Tes os sont plus solides que le béton en compression. Cinq fois plus résistants, pour un cinquième du poids.",
+  "imageSubject": "os / structure osseuse / résistance / compression",
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — OS vs BÉTON",
+      "start": 0,
+      "end": 62,
+      "layout": "hero-bottom-overflow-text-center",
+      "text": [
+        { "content": "tes os", "type": "secondary", "size": 40 },
+        { "content": "plus SOLIDES", "type": "keyword", "size": 88 },
+        { "content": "que le béton", "type": "secondary", "size": 38 }
+      ],
+      "visualElements": [
+        { "type": "svg-bone-cross-section", "description": "Bone cross-section with internal structure, 600px", "zLayer": 2 },
+        { "type": "dotGridCircle", "diameter": 500, "zLayer": 1 },
+        { "type": "bezierCurveStroke", "zLayer": 1 },
+        { "type": "organicBlob", "position": "top-right", "zLayer": 4, "size": 340 },
+        { "type": "organicBlob", "position": "bottom-left", "zLayer": 0, "size": 300 }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Detail — COMPRESSION",
+      "start": 60,
+      "end": 122,
+      "layout": "text-left-aligned-hero-right",
+      "text": [
+        { "content": "en", "type": "secondary", "size": 34 },
+        { "content": "COMPRESSION", "type": "keyword", "size": 72 },
+        { "content": "résistance", "type": "secondary", "size": 38 },
+        { "content": "structurelle", "type": "secondary", "size": 36 }
+      ],
+      "visualElements": [
+        { "type": "svg-compression-force", "description": "Arrows pressing down on bone shape, stress lines, 500px", "zLayer": 2 },
+        { "type": "dashedSelectionBox", "zLayer": 2 },
+        { "type": "fineLineGrid", "zLayer": 0 },
+        { "type": "organicBlob", "position": "mid-left", "zLayer": 4, "size": 310 },
+        { "type": "organicBlob", "position": "top-center", "zLayer": 0, "size": 280 }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Stat — 5× RÉSISTANTS",
+      "start": 120,
+      "end": 182,
+      "layout": "full-bleed-stat-center",
+      "text": [
+        { "content": "5×", "type": "keyword", "size": 140 },
+        { "content": "plus", "type": "secondary", "size": 40 },
+        { "content": "RÉSISTANTS", "type": "keyword", "size": 76 }
+      ],
+      "visualElements": [
+        { "type": "svg-bar-comparison", "description": "Bar chart: bone 5x vs concrete 1x, 500px", "zLayer": 2 },
+        { "type": "dotGridCircle", "diameter": 450, "zLayer": 1 },
+        { "type": "bezierCurveStroke", "zLayer": 1 },
+        { "type": "organicBlob", "position": "bottom-right", "zLayer": 4, "size": 350 },
+        { "type": "organicBlob", "position": "top-left", "zLayer": 0, "size": 320 }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "CTA — 1/5 du POIDS",
+      "start": 180,
+      "end": 240,
+      "layout": "diagonal-text-with-hero-bg",
+      "text": [
+        { "content": "pour un", "type": "secondary", "size": 36 },
+        { "content": "cinquième", "type": "secondary", "size": 42 },
+        { "content": "du POIDS", "type": "keyword", "size": 86 }
+      ],
+      "visualElements": [
+        { "type": "svg-weight-scale", "description": "Scale/balance with feather vs concrete block, 550px", "zLayer": 2 },
+        { "type": "dashedSelectionBox", "zLayer": 2 },
+        { "type": "fineLineGrid", "zLayer": 0 },
+        { "type": "dotGridCircle", "diameter": 400, "zLayer": 1 },
+        { "type": "organicBlob", "position": "mid-right", "zLayer": 4, "size": 330 },
+        { "type": "organicBlob", "position": "bottom-center", "zLayer": 0, "size": 300 }
+      ]
+    }
+  ]
+}

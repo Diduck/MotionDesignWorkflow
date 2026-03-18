@@ -1,0 +1,14 @@
+{
+  "id": "olive-network-iter8",
+  "designTemplate": "olive-network",
+  "title": "Storytelling 5 zones cerveau",
+  "transcript": "Le storytelling active cinq zones du cerveau. Les faits en activent deux. Raconte une histoire si tu veux qu'on retienne.",
+  "duration": 144,
+  "fps": 24,
+  "safeZone": { "left": 200, "right": 880, "top": 192, "bottom": 1728 },
+  "scenes": [
+    { "id": "S1", "label": "Hook — Brain SVG 5 glowing zones", "layout": "text-over-visual", "start": 0, "end": 49 },
+    { "id": "S2", "label": "Develop — 5 vs 2 dual counters", "layout": "full-bleed-stat", "start": 47, "end": 97 },
+    { "id": "S3", "label": "CTA — story elements network (14 icons)", "layout": "network full-canvas", "start": 95, "end": 144 }
+  ]
+}

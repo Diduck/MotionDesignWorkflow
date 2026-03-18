@@ -1,0 +1,67 @@
+{
+  "id": "clinical-scan-iter5",
+  "designTemplate": "clinical-scan",
+  "compositionName": "ClinicalScanIter5",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "L'ADN humain mesure deux mètres de long. Replié dans un noyau de six micromètres. C'est l'origami le plus dense de l'univers.",
+  "textCondensed": {
+    "hook": "2 MÈTRES — dans 6 micromètres",
+    "development": "ADN > double hélice > repliement > densité",
+    "conclusion": "ORIGAMI — le plus dense de l'univers"
+  },
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-center-dominant",
+      "description": "DNA double helix SVG 750px center-dominant. Text '2M' accent below hero. Ghost 'HÉLICE'. Concrete recognizable object.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "DNAHelix", "size": "750px", "position": "center", "z": 2 },
+        { "type": "ghost-text", "text": "HÉLICE", "opacity": 0.10, "z": 0 },
+        { "type": "flowing-curves", "z": 1 },
+        { "type": "grid-bg", "z": 0 }
+      ],
+      "textElements": [
+        { "text": "2M", "role": "accent", "reveal": "CharStagger-scale", "fontSize": 150 },
+        { "text": "dans 6 micromètres.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 28 }
+      ],
+      "camera": "zoom-out-reveal"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "hero-right-text-left",
+      "description": "Chromatin fold SVG 650px right with multiple fold levels. CharStagger label 'repliement' + 3 bullets left. Dashed circle on fold center.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "ChromatinFold", "size": "650px", "position": "right-center", "z": 2 },
+        { "type": "dashed-circle", "position": "over-hero", "z": 4 },
+        { "type": "mint-glow", "position": "over-hero", "z": 2 },
+        { "type": "ghost-text", "text": "DENSE", "opacity": 0.10, "z": 0 }
+      ],
+      "textElements": [
+        { "text": "repliement", "role": "concept-label", "reveal": "CharStagger-scale", "fontSize": 52 },
+        { "text": "> double hélice", "role": "bullet" },
+        { "text": "> nucléosomes", "role": "bullet" },
+        { "text": "> chromosome", "role": "bullet" }
+      ],
+      "camera": "slow-zoom"
+    },
+    {
+      "id": "S3-conclusion",
+      "frames": [96, 144],
+      "layout": "hero-bottom-peek-text-top",
+      "description": "Origami-inspired folded structure SVG 600px bottom-peek. Text 'origami' accent top-center. Ghost 'UNIVERS'. Inverted layout vs previous iterations.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "OrigamiFold", "size": "600px", "position": "bottom-center-peek", "z": 2 },
+        { "type": "dashed-arc", "position": "over-hero", "z": 4 },
+        { "type": "ghost-text", "text": "UNIVERS", "opacity": 0.10, "z": 0 }
+      ],
+      "textElements": [
+        { "text": "origami", "role": "accent", "reveal": "TextScramble", "fontSize": 110 },
+        { "text": "le plus dense de l'univers.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 26 }
+      ],
+      "camera": "pan-up-slow"
+    }
+  ]
+}

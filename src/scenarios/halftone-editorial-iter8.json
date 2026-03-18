@@ -1,0 +1,12 @@
+{
+  "name": "halftone-editorial-iter8",
+  "designTemplate": "halftone-editorial",
+  "duration": 192, "fps": 24,
+  "transcript": "Le storytelling active cinq zones du cerveau. Les faits en activent deux. Raconte une histoire si tu veux qu'on retienne.",
+  "imageAssets": [
+    { "id": "open-book", "prompt": "Open hardcover book with pages fanning on white background. Bright studio photography, editorial style. High contrast dark book on white.", "usage": "hero S1", "size": "512x512" },
+    { "id": "brain-scan", "prompt": "Colorful brain MRI scan image showing active regions in red orange. Well-lit, bright, medical imaging style. Clear visible detail on neutral background.", "usage": "B&W S2", "size": "512x512" },
+    { "id": "audience-listen", "prompt": "Person listening intently at conference, focused expression. Bright natural light, well-lit venue. Editorial portrait photography, slightly desaturated.", "usage": "B&W S2", "size": "512x512" },
+    { "id": "dark-spotlight", "prompt": "Single microphone on stand under dramatic spotlight on dark stage. Moody atmospheric, high contrast light on dark.", "usage": "dark S3", "size": "512x512" }
+  ]
+}

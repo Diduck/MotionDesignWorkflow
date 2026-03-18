@@ -1,0 +1,29 @@
+{
+  "id": "grid-burst-iter3",
+  "designTemplate": "grid-burst",
+  "title": "Magnésium & Carence",
+  "duration": 242,
+  "fps": 24,
+  "imageAssets": [
+    {
+      "id": "magnesium-crystal",
+      "prompt": "Cinematic macro photograph of glowing magnesium crystals on a dark marble surface, warm amber rim lighting, shallow depth of field, sparkling mineral texture, editorial product photography, dramatic shadows, vertical crop 9:16",
+      "outputPath": "generated/gb-iter3-mineral.png"
+    },
+    {
+      "id": "chemistry-lab",
+      "prompt": "Dramatic moody photograph of a chemistry laboratory, glass beakers and flasks with colorful liquids, dark environment with warm single spotlight, shallow depth of field, film grain, scientific editorial photography, vertical crop 9:16",
+      "outputPath": "generated/gb-iter3-lab.png"
+    },
+    {
+      "id": "supplement-pill",
+      "prompt": "Single white magnesium supplement capsule on deep maroon background, soft warm rim lighting, clean product photography, subtle reflection below, minimal and elegant, vertical crop 9:16",
+      "outputPath": "generated/gb-iter3-pill.png"
+    },
+    {
+      "id": "body-enzymes",
+      "prompt": "Flat vector illustration of a human body silhouette with glowing enzyme reaction points highlighted in warm red yellow cream palette, modern scientific editorial style, clean off-white background, educational medical illustration, vertical crop 9:16",
+      "outputPath": "generated/gb-iter3-body.png"
+    }
+  ]
+}

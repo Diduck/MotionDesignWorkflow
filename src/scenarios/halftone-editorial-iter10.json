@@ -1,0 +1,12 @@
+{
+  "name": "halftone-editorial-iter10",
+  "designTemplate": "halftone-editorial",
+  "duration": 192, "fps": 24,
+  "transcript": "La typographie porte 95% du design web. Et pourtant, c'est la compétence la plus négligée chez les designers juniors.",
+  "imageAssets": [
+    { "id": "type-specimen", "prompt": "Typography specimen sheet showing various typefaces and weights on white paper. Bright overhead studio photography, editorial style. Clear visible letterforms.", "usage": "hero S1", "size": "512x512" },
+    { "id": "letterpress", "prompt": "Vintage letterpress printing blocks arranged in wooden tray. Well-lit, bright natural light. Editorial photography, rich detail and texture.", "usage": "B&W S2", "size": "512x512" },
+    { "id": "designer-screen", "prompt": "Designer working on typography layout on large bright monitor. Well-lit modern studio, editorial photography. Visible screen content, slightly desaturated.", "usage": "B&W S2", "size": "512x512" },
+    { "id": "dark-letter", "prompt": "Single large metal typographic letter A on dark background with dramatic rim light. Moody atmospheric, high contrast metallic on dark.", "usage": "dark S3", "size": "512x512" }
+  ]
+}

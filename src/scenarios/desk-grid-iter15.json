@@ -1,0 +1,133 @@
+{
+  "id": "desk-grid-iter15",
+  "template": "desk-grid",
+  "title": "DeskGridIter15 — Typographie / Design Web / Compétence",
+  "transcription": "La typographie porte 95% du design web. Et pourtant, c'est la compétence la plus négligée chez les designers juniors.",
+  "subject": "typographie / design web / compétence",
+  "componentName": "DeskGridIter15",
+  "fps": 24,
+  "totalFrames": 145,
+  "width": 1080,
+  "height": 1920,
+  "palette": {
+    "BG": "#f0ede8",
+    "SURFACE": "#e8e4dc",
+    "PRIMARY": "#1a1a1a",
+    "ACCENT": "#d4382c",
+    "MUTED": "#666666",
+    "GRID_LINE": "#d8d5d0",
+    "GRID_DOT": "#b0ada8",
+    "STRING_RED": "#c43a2e",
+    "CRIMSON": "#8b1a1a",
+    "CRIMSON_DEEP": "#4a0808",
+    "WHITE": "#f4f0ea"
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "frames": [0, 49],
+      "layout": "hero-top — large SVG typography showcase (Aa letters, serifs vs sans) centered top + TYPOGRAPHIE accent mid + connector + 95% stat",
+      "accent": "TYPOGRAPHIE",
+      "accentAnimation": "MaskExpand",
+      "accentSize": 110,
+      "connector": "porte 95% du design web",
+      "props": ["TornNote (behind SVG)", "Paperclip (top-right)"],
+      "zones": {
+        "top": "Typography SVG hero (Aa letters) y=200-700",
+        "mid": "TYPOGRAPHIE MaskExpand y=700-950",
+        "bottom": "'95%' oversized + progress bar + 5 dots y=1200-1720"
+      },
+      "camera": {
+        "open": "from top (openY -20px max), blur 0.3px max, scale 1.05",
+        "wander": "seed i15s1, 4 axes",
+        "exit": "to right (exitX +180), blur 5px"
+      },
+      "transitions": {
+        "out": "RibbonWipe start=39, duration=18, opacity=0.92"
+      }
+    },
+    {
+      "id": "S2",
+      "frames": [47, 97],
+      "layout": "asymmetric split — skill bars left + magnifying glass SVG right + NÉGLIGÉE CharStagger centered",
+      "accent": "NÉGLIGÉE",
+      "accentAnimation": "CharStagger from=scale",
+      "accentSize": 96,
+      "connector": "chez les designers juniors",
+      "props": ["FountainPen (diagonal bottom)", "TornNote (under skill bars)"],
+      "zones": {
+        "top": "Skill bars stack left (color theory 85%, layout 78%, UX 72%, typo 12% red) y=220-700",
+        "mid": "NÉGLIGÉE CharStagger + magnifying glass SVG right y=700-1100",
+        "bottom": "barcode + dots row + 'COMPÉTENCE' pill label y=1200-1720"
+      },
+      "camera": {
+        "open": "from left (openX -100px), blur 0.3px max",
+        "wander": "seed i15s2, 4 axes",
+        "exit": "scale punch out"
+      },
+      "transitions": {
+        "out": "RibbonWipe start=87, duration=18, opacity=0.92"
+      }
+    },
+    {
+      "id": "S3",
+      "frames": [95, 144],
+      "layout": "crimson break — crimson bg + eye SVG top + POURTANT SplitReveal + status bars + white strings",
+      "accent": "POURTANT",
+      "accentAnimation": "SplitReveal",
+      "accentSize": 96,
+      "connector": "c'est la plus importante",
+      "props": ["TornNote (white thumbtack)", "white strings instead of red"],
+      "zones": {
+        "top": "Eye SVG icon 500px centered y=200-720",
+        "mid": "POURTANT white SplitReveal y=720-920",
+        "bottom": "status bars (lisibilité, hiérarchie, émotion) + white dots + 'DESIGN JUNIOR' tag y=1100-1720"
+      },
+      "camera": {
+        "open": "from top (openY -20px), blur 0.3px max",
+        "wander": "seed i15s3, 4 axes",
+        "exit": "fade right"
+      },
+      "background": "radial-gradient(ellipse at 50% 40%, #8b1a1a 0%, #4a0808 100%)"
+    }
+  ],
+  "aiImages": [
+    {
+      "id": "typography-letters-study",
+      "prompt": "3D render of large serif letter A and sans-serif letter a side by side, golden lighting, on graph paper, typography study",
+      "filename": "typography-letters-study.png",
+      "fallback": "SVG typography showcase with Aa letters"
+    },
+    {
+      "id": "magnifying-glass-text",
+      "prompt": "3D render of magnifying glass examining tiny text on paper, warm studio lighting, macro",
+      "filename": "magnifying-glass-text.png",
+      "fallback": "SVG magnifying glass"
+    }
+  ],
+  "fixes": {
+    "A1": "Z3 text OUTSIDE camera wrapper",
+    "A2": "Camera wrapper inset:-120, SL=240, SR=240, ST=320, SB=1840",
+    "A3": "Z3 text uses screen-space coords: left>=120, right<=960, top>=200",
+    "B1": "contentOp starts at 0.90",
+    "B2": "openBlur max 0.3px",
+    "B3": "hero delay=0",
+    "B4": "openY max -20px",
+    "C1": "3-zone fill per scene",
+    "C2": "dots opacity>=0.5, status bars fontSize>=18 opacity>=0.8",
+    "C3": "no 400px+ empty band",
+    "D1": "Grain(0.025) + Vignette + EdgeBlur + Ghost + Dots + LightLeak",
+    "D2": "textShadow accent words (ChromaticAberration substitute)",
+    "E1": "GridPaper opacity=0.30 in S1+S2",
+    "E2": "TornNote every scene",
+    "E3": "FountainPen or Paperclip every scene",
+    "E4": "RedStrings every scene (white on crimson S3)",
+    "E5": "LeafShadows",
+    "F1": "RibbonWipe start=39 dur=18 S1->S2, start=87 dur=18 S2->S3",
+    "F2": "Stagger connector text entrances",
+    "G1": "3 different accents: TYPOGRAPHIE, NÉGLIGÉE, POURTANT",
+    "G2": "No Easing.linear",
+    "G3": "Camera wander 4 axes unique seeds",
+    "G4": "5 Z-layers parallax [0.15,0.3,0.55,0,-0.3]"
+  }
+}

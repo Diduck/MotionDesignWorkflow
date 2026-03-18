@@ -1,0 +1,38 @@
+{
+  "name": "golden-hustle-iter3",
+  "designTemplate": "golden-hustle",
+  "compositionId": "GoldenHustleIter3",
+  "duration": 240,
+  "fps": 24,
+  "transcript": "La vitamine D n'est pas une vitamine. C'est une hormone. Et le soleil est ton meilleur fournisseur.",
+  "textCondensed": {
+    "hook": "PAS UNE VITAMINE · VITAMINE D",
+    "content": "C'EST UNE · HORMONE",
+    "punch": "TON MEILLEUR · SOLEIL"
+  },
+  "imageAssets": [],
+  "heroType": "svg-complex",
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — Sun peek from bottom + VITAMINE D top",
+      "startFrame": 0,
+      "endFrame": 84,
+      "layout": "hero-bottom-peek + text-top"
+    },
+    {
+      "id": 2,
+      "label": "Content — Molecule left + HORMONE right",
+      "startFrame": 76,
+      "endFrame": 170,
+      "layout": "split-horizontal"
+    },
+    {
+      "id": 3,
+      "label": "Punch — Sun radiant bg + SOLEIL overlay",
+      "startFrame": 162,
+      "endFrame": 240,
+      "layout": "hero-center-bg + text-over"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "meta": {
+    "title": "Nuance Fondamentale — Inflation",
+    "design": "glass-shatter-iter2",
+    "designTemplate": "glass-shatter",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 144,
+    "transcript": "L'inflation n'est pas la hausse des prix. C'est la baisse de la valeur de ta monnaie. Nuance fondamentale.",
+    "imageSubject": "eroding currency, falling coins, tilting balance — editorial grayscale"
+  },
+  "imageAssets": [
+    {
+      "id": "eroding-coins",
+      "prompt": "Product photography of a stack of coins crumbling and eroding, dust particles falling, polished metal, plain white background, ultra sharp, realistic material, monochrome, high contrast --ar 3:4",
+      "filename": "glass-shatter-iter2-coins.png",
+      "usage": "S1 hero — eroding coins, large 550px"
+    },
+    {
+      "id": "falling-bill",
+      "prompt": "Halftone dot-print illustration of a banknote disintegrating into particles, vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic --ar 4:3",
+      "filename": "glass-shatter-iter2-bill.png",
+      "usage": "S2 hero — disintegrating bill halftone"
+    },
+    {
+      "id": "tilting-scale",
+      "prompt": "Product photography of a justice balance scale tilting heavily to one side, metallic, polished brass, plain white background, ultra sharp, realistic material, monochrome, high contrast --ar 1:1",
+      "filename": "glass-shatter-iter2-scale.png",
+      "usage": "S3 hero — tilting balance scale"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Inflation — pas la hausse des prix",
+      "startFrame": 0,
+      "endFrame": 36,
+      "layout": "hero-bottom-large + text-top-left"
+    },
+    {
+      "id": "S2",
+      "label": "BAISSE de la valeur",
+      "startFrame": 32,
+      "endFrame": 60,
+      "layout": "beam-diagonal + hero-right-large"
+    },
+    {
+      "id": "S3",
+      "label": "Ta monnaie",
+      "startFrame": 56,
+      "endFrame": 80,
+      "layout": "triangle-speech + hero-left-large"
+    },
+    {
+      "id": "S4",
+      "label": "NUANCE — shatter",
+      "startFrame": 76,
+      "endFrame": 124,
+      "layout": "circle-center + cascade + shatter"
+    },
+    {
+      "id": "S5",
+      "label": "fondamentale",
+      "startFrame": 116,
+      "endFrame": 144,
+      "layout": "clean-center"
+    }
+  ]
+}

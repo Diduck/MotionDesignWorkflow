@@ -1,0 +1,62 @@
+{
+  "compositionName": "ClinicalScanIter9",
+  "template": "clinical-scan",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 144,
+  "transcription": "L'effet Dunning-Kruger : les incompétents se surestiment, les experts se sous-estiment. La connaissance engendre le doute.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — Dunning-Kruger curve",
+      "startFrame": 0,
+      "endFrame": 48,
+      "hero": {
+        "type": "svg",
+        "subject": "Dunning-Kruger confidence curve (peak at Mt. Stupid, Valley of Despair, Slope of Enlightenment)",
+        "size": 700,
+        "position": { "x": 540, "y": 580 }
+      },
+      "text": {
+        "accent": "CONFIANCE",
+        "subtitle": "vs compétence.",
+        "position": { "left": 240, "top": 1050 }
+      }
+    },
+    {
+      "id": "S2",
+      "label": "Detail — two figures comparison",
+      "startFrame": 46,
+      "endFrame": 98,
+      "hero": {
+        "type": "svg",
+        "subject": "Two silhouette figures: left small confident (arms up), right tall humble (arms down, head bowed)",
+        "size": 650,
+        "position": { "x": 700, "y": 600 }
+      },
+      "text": {
+        "label": "Dunning-Kruger",
+        "bullets": ["> incompétents surestimés", "> experts sous-estimés", "> biais cognitif universel"],
+        "position": { "left": 240, "top": 400 }
+      }
+    },
+    {
+      "id": "S3",
+      "label": "Conclusion — knowledge = doubt",
+      "startFrame": 96,
+      "endFrame": 144,
+      "hero": {
+        "type": "svg",
+        "subject": "Large question mark morphing into a brain outline",
+        "size": 600,
+        "position": { "x": 540, "y": 1100 }
+      },
+      "text": {
+        "accent": "DOUTE",
+        "subtitle": "la connaissance engendre.",
+        "position": { "left": 240, "top": 400 }
+      }
+    }
+  ]
+}

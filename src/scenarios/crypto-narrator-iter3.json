@@ -1,0 +1,42 @@
+{
+  "id": "crypto-narrator-iter3",
+  "designTemplate": "crypto-narrator",
+  "transcription": "Un client satisfait en parle à trois personnes. Un client mécontent en parle à onze. L'asymétrie du bouche-à-oreille.",
+  "duration": 240,
+  "fps": 24,
+  "imageSubject": "réseau social/propagation/amplification",
+  "layoutPlan": {
+    "S1": "network-diagram (3 nodes radiating from center happy face) + globe LUMINEUX frame 0",
+    "S2": "full-bleed-stat (giant '11' counter + exploding network) — text bottom-right",
+    "S3": "text-over-visual (asymmetry concept — split diagonal, text overlaps)"
+  },
+  "scenes": [
+    {
+      "id": "S1-happy-3",
+      "label": "Happy Client → 3 People",
+      "start": 0,
+      "end": 84,
+      "layout": "network-diagram-center",
+      "description": "Globe lumineux visible frame 0 (bright anchor). Center: mascot happy face. 3 connector lines radiate out to 3 small circles. CounterRoll to 3. Word-by-word: 'satisfait' 'trois' emphasis.",
+      "camera": "slow-push-in"
+    },
+    {
+      "id": "S2-angry-11",
+      "label": "Angry Client → 11 People",
+      "start": 80,
+      "end": 164,
+      "layout": "full-bleed-stat",
+      "description": "Giant '11' fills center-screen. 11 small red-tinted circles explode outward from center. Silhouette bg in angry pose. Word-by-word bottom-right: 'mécontent' 'onze' emphasis.",
+      "camera": "subtle-zoom"
+    },
+    {
+      "id": "S3-asymmetry",
+      "label": "The Asymmetry",
+      "start": 160,
+      "end": 240,
+      "layout": "split-diagonal-text-over",
+      "description": "Frame split diagonally: left-top calm blue (3), right-bottom intense gold (11). Text 'ASYMÉTRIE' overlaps the diagonal split. Dashed accent circle. Word-by-word: 'asymétrie' 'bouche-à-oreille'.",
+      "camera": "drop-in"
+    }
+  ]
+}

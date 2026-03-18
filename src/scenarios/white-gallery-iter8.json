@@ -1,0 +1,7 @@
+{"id":"white-gallery-iter8","designTemplate":"white-gallery","fps":24,"totalFrames":144,
+"transcription":"Le silence entre les notes fait la musique. Miles Davis jouait moins de notes que les autres. C'était le plus expressif.",
+"imageAssets":[
+{"id":"trumpet-gold","prompt":"Jazz trumpet, photorealistic 3D render, polished brass gold finish, centered filling 85% of frame, pure white void background, soft contact shadow, dramatic studio lighting","usage":"S1 hero"},
+{"id":"vinyl-record","prompt":"Vinyl record LP, photorealistic 3D render, black grooves visible, centered filling 80% of frame, slightly angled, pure white void background, soft contact shadow","usage":"S2 hero"},
+{"id":"music-note","prompt":"Single eighth note musical symbol, 3D rendered, matte black, centered filling 60% of frame, white background, subtle shadow","usage":"secondary"}
+]}

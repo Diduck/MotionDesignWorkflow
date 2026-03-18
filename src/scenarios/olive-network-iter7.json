@@ -1,0 +1,14 @@
+{
+  "id": "olive-network-iter7",
+  "designTemplate": "olive-network",
+  "title": "Acier vs Diamant — flexion",
+  "transcript": "L'acier est plus résistant que le diamant en flexion. La dureté et la résistance sont deux choses différentes.",
+  "duration": 144,
+  "fps": 24,
+  "safeZone": { "left": 108, "right": 972, "top": 192, "bottom": 1728 },
+  "scenes": [
+    { "id": "S1", "label": "Hook — diamond vs steel split comparison", "layout": "split-horizontal", "start": 0, "end": 49 },
+    { "id": "S2", "label": "Develop — BarChart hardness vs resistance", "layout": "full-bleed-stat", "start": 47, "end": 97 },
+    { "id": "S3", "label": "CTA — material properties network (14 SVG icons)", "layout": "network full-canvas", "start": 95, "end": 144 }
+  ]
+}

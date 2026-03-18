@@ -1,0 +1,61 @@
+{
+  "id": "grid-burst-iter9",
+  "designTemplate": "grid-burst",
+  "title": "Dette technique — Le cholestérol du code",
+  "duration": 242,
+  "fps": 24,
+  "subject": "code/dette/santé du projet",
+  "transcript": "La dette technique est comme le cholestérol. Un peu, c'est normal. Trop, ça tue le projet. Le refactoring est ton cardiologue.",
+  "scenes": [
+    {
+      "id": "scene1",
+      "startFrame": 0,
+      "endFrame": 60,
+      "hook": "La dette technique est comme le cholestérol.",
+      "visual": "Dense tangled cables and wires in chaotic nest — overwhelming complexity, dust and grime"
+    },
+    {
+      "id": "scene2",
+      "startFrame": 60,
+      "endFrame": 120,
+      "hook": "Un peu, c'est normal. Trop, ça tue le projet.",
+      "visual": "Monitor showing clean, well-structured code with clear indentation — calm green syntax highlighting"
+    },
+    {
+      "id": "scene3",
+      "startFrame": 120,
+      "endFrame": 180,
+      "hook": "Le refactoring est ton cardiologue.",
+      "visual": "Stethoscope resting on laptop keyboard — medical care meets technology, diagnostic moment"
+    },
+    {
+      "id": "scene4",
+      "startFrame": 180,
+      "endFrame": 242,
+      "hook": "Refactorise avant que ça tue.",
+      "visual": "Split composition: chaotic messy desk vs ultra-clean minimal desk — stark before/after contrast"
+    }
+  ],
+  "imageAssets": [
+    {
+      "id": "gb-iter9-tangled-cables",
+      "prompt": "Dense tangled cables and ethernet wires in chaotic nest, overwhelming spaghetti complexity, dust and cable ties, dark industrial background, editorial photography style, high detail macro, desaturated with yellow cast, vertical 9:16 format",
+      "outputPath": "generated/gb-iter9-tangled-cables.png"
+    },
+    {
+      "id": "gb-iter9-clean-code",
+      "prompt": "Monitor screen displaying clean well-structured code, clear indentation and hierarchy, green syntax highlighting on dark IDE background, soft desk lamp light, editorial photography style, shallow depth of field, vertical 9:16 format",
+      "outputPath": "generated/gb-iter9-clean-code.png"
+    },
+    {
+      "id": "gb-iter9-stethoscope-laptop",
+      "prompt": "Medical stethoscope draped over open laptop keyboard, clinical white background, overhead flat lay, diagnostic metaphor, editorial photography style, medical product photography, sharp focus, vertical 9:16 format",
+      "outputPath": "generated/gb-iter9-stethoscope-laptop.png"
+    },
+    {
+      "id": "gb-iter9-messy-vs-clean-desk",
+      "prompt": "Split composition desk photo, one half chaotic mess with papers and cables everywhere, other half ultra-minimal clean organized workspace, stark contrast, editorial photography style, top-down overhead view, vertical 9:16 format",
+      "outputPath": "generated/gb-iter9-messy-vs-clean-desk.png"
+    }
+  ]
+}

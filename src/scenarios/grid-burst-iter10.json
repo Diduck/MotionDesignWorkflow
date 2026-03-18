@@ -1,0 +1,61 @@
+{
+  "id": "grid-burst-iter10",
+  "designTemplate": "grid-burst",
+  "title": "Whitespace — La respiration du design",
+  "duration": 242,
+  "fps": 24,
+  "subject": "espace négatif/minimalisme/design",
+  "transcript": "Le whitespace n'est pas du vide. C'est de la respiration visuelle. Les meilleurs designs ont plus de blanc que de contenu.",
+  "scenes": [
+    {
+      "id": "scene1",
+      "startFrame": 0,
+      "endFrame": 60,
+      "hook": "Le whitespace n'est pas du vide.",
+      "visual": "Minimal gallery wall with single small artwork floating in vast white expanse — dominant negative space"
+    },
+    {
+      "id": "scene2",
+      "startFrame": 60,
+      "endFrame": 120,
+      "hook": "C'est de la respiration visuelle.",
+      "visual": "Person breathing in open landscape, arms slightly spread, sky dominates frame — space gives freedom"
+    },
+    {
+      "id": "scene3",
+      "startFrame": 120,
+      "endFrame": 180,
+      "hook": "Les meilleurs designs…",
+      "visual": "Ultra-clean editorial layout on screen — one word, enormous margins, deliberate emptiness"
+    },
+    {
+      "id": "scene4",
+      "startFrame": 180,
+      "endFrame": 242,
+      "hook": "…ont plus de blanc que de contenu.",
+      "visual": "Zen garden raked sand with single stone at golden ratio point — silence made physical"
+    }
+  ],
+  "imageAssets": [
+    {
+      "id": "gb-iter10-minimal-gallery",
+      "prompt": "Minimal gallery white wall with single small artwork centered in vast empty white space, immaculate plaster, soft diffused natural light, editorial photography style, architectural photography, extreme negative space, vertical 9:16 format",
+      "outputPath": "generated/gb-iter10-minimal-gallery.png"
+    },
+    {
+      "id": "gb-iter10-breathing-space",
+      "prompt": "Person standing alone in vast open landscape, arms slightly open, expansive pale sky filling 80 percent of frame, sense of freedom and breath, editorial photography style, cinematic wide angle, muted tones, vertical 9:16 format",
+      "outputPath": "generated/gb-iter10-breathing-space.png"
+    },
+    {
+      "id": "gb-iter10-clean-layout",
+      "prompt": "Ultra-clean editorial magazine layout on screen, single word in elegant serif typeface, massive white margins, deliberate emptiness, soft backlight glow, editorial photography style, Swiss design aesthetic, vertical 9:16 format",
+      "outputPath": "generated/gb-iter10-clean-layout.png"
+    },
+    {
+      "id": "gb-iter10-zen-garden",
+      "prompt": "Japanese zen garden, perfectly raked white sand with precise parallel lines, single dark stone placed at golden ratio point, overhead view, editorial photography style, meditative silence, sharp detail, vertical 9:16 format",
+      "outputPath": "generated/gb-iter10-zen-garden.png"
+    }
+  ]
+}

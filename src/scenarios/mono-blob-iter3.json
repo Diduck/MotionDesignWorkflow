@@ -1,0 +1,88 @@
+{
+  "name": "mono-blob-iter3",
+  "designTemplate": "mono-blob",
+  "durationFrames": 240,
+  "fps": 24,
+  "resolution": { "w": 1080, "h": 1920 },
+  "transcription": "Un bon UX designer est invisible. Si tu remarques l'interface, c'est qu'elle a échoué.",
+  "imageSubject": "invisibilité / interface transparente / design UX",
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — INVISIBLE",
+      "start": 0,
+      "end": 62,
+      "layout": "text-right-heavy",
+      "text": [
+        { "content": "un bon", "type": "secondary", "size": 36 },
+        { "content": "UX", "type": "keyword", "size": 96 },
+        { "content": "designer", "type": "secondary", "size": 42 },
+        { "content": "est", "type": "secondary", "size": 34 },
+        { "content": "INVISIBLE", "type": "keyword", "size": 88 }
+      ],
+      "visualElements": [
+        { "type": "svg-transparent-screen", "description": "Phone wireframe dissolving into dots, 550px", "zLayer": 2 },
+        { "type": "dotGridCircle", "diameter": 480, "zLayer": 1 },
+        { "type": "bezierCurveStroke", "zLayer": 1 },
+        { "type": "organicBlob", "position": "top-right", "zLayer": 4, "size": 340 },
+        { "type": "organicBlob", "position": "bottom-left", "zLayer": 0, "size": 300 }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Problem — REMARQUES",
+      "start": 60,
+      "end": 122,
+      "layout": "hero-center-bg-text-overlay",
+      "text": [
+        { "content": "si tu", "type": "secondary", "size": 38 },
+        { "content": "REMARQUES", "type": "keyword", "size": 84 },
+        { "content": "l'interface", "type": "secondary", "size": 40 }
+      ],
+      "visualElements": [
+        { "type": "svg-cluttered-ui", "description": "Messy wireframe grid with arrows and boxes, 600px", "zLayer": 2 },
+        { "type": "dashedSelectionBox", "zLayer": 2 },
+        { "type": "fineLineGrid", "zLayer": 0 },
+        { "type": "organicBlob", "position": "mid-left", "zLayer": 4, "size": 320 },
+        { "type": "organicBlob", "position": "top-center", "zLayer": 0, "size": 280 }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Impact — ÉCHOUÉ",
+      "start": 120,
+      "end": 182,
+      "layout": "full-bleed-text-with-hero-bottom",
+      "text": [
+        { "content": "c'est qu'elle a", "type": "secondary", "size": 36 },
+        { "content": "ÉCHOUÉ", "type": "keyword", "size": 100 }
+      ],
+      "visualElements": [
+        { "type": "svg-broken-interface", "description": "Cracked screen with error X marks, 500px", "zLayer": 2 },
+        { "type": "dotGridCircle", "diameter": 420, "zLayer": 1 },
+        { "type": "bezierCurveStroke", "zLayer": 1 },
+        { "type": "organicBlob", "position": "bottom-right", "zLayer": 4, "size": 350 },
+        { "type": "organicBlob", "position": "top-left", "zLayer": 0, "size": 310 }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "Reflection — le bon DESIGN disparaît",
+      "start": 180,
+      "end": 240,
+      "layout": "centered-stack-minimal",
+      "text": [
+        { "content": "le meilleur", "type": "secondary", "size": 38 },
+        { "content": "DESIGN", "type": "keyword", "size": 92 },
+        { "content": "disparaît", "type": "secondary", "size": 40 }
+      ],
+      "visualElements": [
+        { "type": "svg-vanishing-interface", "description": "Clean interface dissolving into particles, 500px", "zLayer": 2 },
+        { "type": "dashedSelectionBox", "zLayer": 2 },
+        { "type": "fineLineGrid", "zLayer": 0 },
+        { "type": "organicBlob", "position": "mid-right", "zLayer": 4, "size": 300 },
+        { "type": "organicBlob", "position": "bottom-center", "zLayer": 0, "size": 330 }
+      ]
+    }
+  ]
+}

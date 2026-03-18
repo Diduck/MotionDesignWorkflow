@@ -1,0 +1,69 @@
+{
+  "id": "clinical-scan-iter7",
+  "designTemplate": "clinical-scan",
+  "compositionName": "ClinicalScanIter7",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Le storytelling active cinq zones du cerveau. Les faits en activent deux. Raconte une histoire si tu veux qu'on retienne.",
+  "textCondensed": {
+    "hook": "5 ZONES activées.",
+    "development": "STORYTELLING > imagination > émotion > mémoire",
+    "conclusion": "RETENIR — raconte une histoire."
+  },
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-right-crop",
+      "description": "Open book SVG hero-right-crop (x=780, y=600, 700px). Text left side. Ghost 'RÉCIT'. Accent '5 ZONES', subtitle 'activées.' Flowing curves visible.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "OpenBookHero", "size": "700px", "position": "right-crop (x=780, y=600)", "z": 2 },
+        { "type": "ghost-text", "text": "RÉCIT", "z": 0 },
+        { "type": "flowing-curves", "z": 1 },
+        { "type": "grid-bg", "z": 0 }
+      ],
+      "textElements": [
+        { "text": "5 ZONES", "role": "accent", "reveal": "ChromaticAberration+scale", "fontSize": 140, "position": "left:120, top:500" },
+        { "text": "activées.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 30, "position": "left:120, top:680" }
+      ],
+      "camera": "zoom-out-reveal (seed: i7c1)"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [46, 98],
+      "layout": "hero-center",
+      "description": "Brain map SVG hero-center (x=540, y=650, 650px) with lit-up regions and dashed circle. Label 'storytelling' via CharStagger, 3 bullets left. Ghost 'ZONES'.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "BrainMapHero", "size": "650px", "position": "center (x=540, y=650)", "z": 2 },
+        { "type": "dashed-circle", "position": "over-hero", "z": 4 },
+        { "type": "mint-glow", "position": "over-hero", "z": 2 },
+        { "type": "ghost-text", "text": "ZONES", "z": 0 },
+        { "type": "flowing-curves", "z": 1 }
+      ],
+      "textElements": [
+        { "text": "storytelling", "role": "concept-label", "reveal": "CharStagger", "fontSize": 52, "position": "left:120, top:350" },
+        { "text": "> imagination", "role": "bullet", "reveal": "Typewriter", "position": "left:120, top:460" },
+        { "text": "> émotion", "role": "bullet", "reveal": "Typewriter", "position": "left:120, top:520" },
+        { "text": "> mémoire", "role": "bullet", "reveal": "Typewriter", "position": "left:120, top:580" }
+      ],
+      "camera": "static-drift-left (seed: i7c2)"
+    },
+    {
+      "id": "S3-conclusion",
+      "frames": [96, 144],
+      "layout": "hero-left",
+      "description": "Two number comparison SVG hero-left (x=350, y=600, 600px) showing 5 vs 2. Text right side. Ghost 'HISTOIRE'. Accent 'RETENIR' via TextScramble, subtitle 'raconte une histoire.'",
+      "visualElements": [
+        { "type": "svg-hero", "name": "NumberComparisonHero", "size": "600px", "position": "left (x=350, y=600)", "z": 2 },
+        { "type": "dashed-arc", "position": "over-hero", "z": 4 },
+        { "type": "ghost-text", "text": "HISTOIRE", "z": 0 },
+        { "type": "flowing-curves", "z": 1 }
+      ],
+      "textElements": [
+        { "text": "RETENIR", "role": "accent", "reveal": "TextScramble", "fontSize": 110, "position": "left:550, top:400" },
+        { "text": "raconte une histoire.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 28, "position": "left:550, top:560" }
+      ],
+      "camera": "slow-zoom-in (seed: i7c3)"
+    }
+  ]
+}

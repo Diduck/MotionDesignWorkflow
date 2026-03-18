@@ -1,0 +1,61 @@
+{
+  "id": "grid-burst-iter7",
+  "designTemplate": "grid-burst",
+  "title": "Copywriting — Clarté radicale",
+  "duration": 242,
+  "fps": 24,
+  "subject": "mots/clarté/communication",
+  "transcript": "Le copywriting tue le bruit. Une phrase claire bat dix slides. Si tu ne peux pas le dire en huit mots, tu ne le comprends pas.",
+  "scenes": [
+    {
+      "id": "scene1",
+      "startFrame": 0,
+      "endFrame": 60,
+      "hook": "Le copywriting tue le bruit.",
+      "visual": "Vintage typewriter in dramatic side light — keys mid-strike, motion blur on hammers"
+    },
+    {
+      "id": "scene2",
+      "startFrame": 60,
+      "endFrame": 120,
+      "hook": "Une phrase claire bat dix slides.",
+      "visual": "Single sheet of paper with one bold sentence — all other lines crossed out in red"
+    },
+    {
+      "id": "scene3",
+      "startFrame": 120,
+      "endFrame": 180,
+      "hook": "Si tu ne peux pas le dire en huit mots…",
+      "visual": "Clean whiteboard with exactly 8 words written in thick marker — empty space dominant"
+    },
+    {
+      "id": "scene4",
+      "startFrame": 180,
+      "endFrame": 242,
+      "hook": "…tu ne le comprends pas.",
+      "visual": "Crumpled papers scattered on floor — one uncrumpled sheet with a single clear sentence at center"
+    }
+  ],
+  "imageAssets": [
+    {
+      "id": "gb-iter7-typewriter",
+      "prompt": "Vintage mechanical typewriter close-up, dramatic raking side light, keys mid-strike with motion blur, ink ribbon visible, shallow depth of field, editorial photography style, film grain, high contrast black and white, vertical 9:16 format",
+      "outputPath": "generated/gb-iter7-typewriter.png"
+    },
+    {
+      "id": "gb-iter7-paper-words",
+      "prompt": "Single sheet of white paper with one bold handwritten sentence, all other lines violently crossed out with red marker, isolated on dark surface, editorial photography style, stark contrast, top-down flat lay, vertical 9:16 format",
+      "outputPath": "generated/gb-iter7-paper-words.png"
+    },
+    {
+      "id": "gb-iter7-whiteboard",
+      "prompt": "Clean minimal whiteboard with exactly eight words written in thick black marker, massive negative space, soft studio light, editorial photography style, minimalist composition, vertical 9:16 format",
+      "outputPath": "generated/gb-iter7-whiteboard.png"
+    },
+    {
+      "id": "gb-iter7-crumpled-papers",
+      "prompt": "Crumpled paper balls scattered chaotically on dark floor, one flat uncrumpled sheet at center with a single clear sentence, spotlight effect, editorial photography style, overhead perspective, dramatic shadows, vertical 9:16 format",
+      "outputPath": "generated/gb-iter7-crumpled-papers.png"
+    }
+  ]
+}

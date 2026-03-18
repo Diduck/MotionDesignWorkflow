@@ -1,0 +1,95 @@
+{
+  "id": "clinical-scan-iter8",
+  "designTemplate": "clinical-scan",
+  "compositionName": "ClinicalScanIter8",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Ton intestin produit 95% de ta sérotonine. Le bonheur commence dans ton ventre. Pas dans ta tête.",
+  "cameraSeeds": { "s1": "i8c1", "s2": "i8c2", "s3": "i8c3" },
+  "ghosts": ["VENTRE", "NEURO", "JOIE"],
+  "marginFix": {
+    "note": "Camera wander + open translate shifts content up to 45px LEFT. Code values compensate.",
+    "left_code": 180,
+    "right_code": 120,
+    "top_code": 200,
+    "bottom_code": 200,
+    "watermark_top_max": 1700
+  },
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-left-large",
+      "description": "Serotonin molecule SVG hero at left (x=350, y=650, 700px wide). Text block right side. Ghost 'VENTRE'. Hook: 95% of serotonin made in gut = concrete fact.",
+      "hero": {
+        "name": "SerotoninMolecule",
+        "type": "svg",
+        "x": 350,
+        "y": 650,
+        "size": 700,
+        "description": "Serotonin molecule shape — hexagonal ring with NH2 and OH groups, animated electron orbit dots, mint accent bonds"
+      },
+      "textElements": [
+        { "text": "95%", "role": "accent", "reveal": "scale-explode + ChromaticAberration", "fontSize": 160, "position": { "left": 580, "top": 500 } },
+        { "text": "de sérotonine.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 28, "position": { "left": 580, "top": 680 } }
+      ],
+      "ghost": "VENTRE",
+      "camera": {
+        "seed": "i8c1",
+        "open": { "from": "left", "translateX": -60, "translateY": 30, "scale": 1.1, "stiffness": 120, "damping": 18, "mass": 0.8 },
+        "exit": { "direction": "right-up", "x": 350, "y": -200 },
+        "shake": { "triggerFrame": 4, "intensity": 8 }
+      }
+    },
+    {
+      "id": "S2-detail",
+      "frames": [46, 98],
+      "layout": "hero-bottom-center",
+      "description": "Gut cross-section SVG centered bottom (x=540, y=900, 650px). Text block top. Serotonin dots releasing from gut wall. Label 'sérotonine' via CharStagger. 3 bullets.",
+      "hero": {
+        "name": "GutCrossSection",
+        "type": "svg",
+        "x": 540,
+        "y": 900,
+        "size": 650,
+        "description": "Cross-section of gut tube: outer muscle wall (gray), inner mucosa (pink-green tint), enteroendocrine cells releasing serotonin dots (mint glowing circles) into lumen"
+      },
+      "textElements": [
+        { "text": "sérotonine", "role": "concept-label", "reveal": "CharStagger-scale", "fontSize": 52, "position": { "left": 180, "top": 250 } },
+        { "text": "> production intestinale", "role": "bullet", "reveal": "Typewriter", "delay": 10, "position": { "left": 180, "top": 360 } },
+        { "text": "> neurotransmetteur clé", "role": "bullet", "reveal": "Typewriter", "delay": 22, "position": { "left": 180, "top": 420 } },
+        { "text": "> humeur contrôlée", "role": "bullet", "reveal": "Typewriter", "delay": 34, "position": { "left": 180, "top": 480 } }
+      ],
+      "ghost": "NEURO",
+      "camera": {
+        "seed": "i8c2",
+        "open": { "from": "right", "translateX": 80, "translateY": 0, "scale": 1.06, "stiffness": 100, "damping": 20, "mass": 0.9 },
+        "exit": { "direction": "left-down", "x": -350, "y": 250 }
+      }
+    },
+    {
+      "id": "S3-conclusion",
+      "frames": [96, 144],
+      "layout": "hero-center-text-below",
+      "description": "Heart/smile SVG centered (x=540, y=650, 600px). Text below. TextScramble 'BONHEUR'. Conclusion: happiness starts in the gut.",
+      "hero": {
+        "name": "HeartSmile",
+        "type": "svg",
+        "x": 540,
+        "y": 650,
+        "size": 600,
+        "description": "Heart shape with gut-wave pattern inside, small smile arc at center, radiating mint glow lines outward, dashed orbit ring"
+      },
+      "textElements": [
+        { "text": "BONHEUR", "role": "accent", "reveal": "TextScramble + ChromaticAberration", "fontSize": 120, "position": { "left": 180, "top": 1050 } },
+        { "text": "commence dans ton ventre.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 26, "position": { "left": 180, "top": 1200 } }
+      ],
+      "ghost": "JOIE",
+      "camera": {
+        "seed": "i8c3",
+        "open": { "from": "bottom", "translateX": 0, "translateY": 120, "scale": 1.08, "stiffness": 90, "damping": 16, "mass": 1.0 },
+        "exit": { "direction": "fade-scale", "x": 0, "y": 0 }
+      }
+    }
+  ]
+}

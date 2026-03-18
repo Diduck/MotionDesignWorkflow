@@ -1,0 +1,69 @@
+{
+  "id": "clinical-scan-iter1",
+  "designTemplate": "clinical-scan",
+  "compositionName": "ClinicalScanIter1",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Le sommeil profond restructure ta mémoire. Chaque nuit, ton cerveau rejoue les moments clés de ta journée pour les ancrer.",
+  "textCondensed": {
+    "hook": "SOMMEIL profond",
+    "development": "MÉMOIRE > replay nocturne > tri sélectif > consolidation",
+    "conclusion": "ANCRAGE — chaque nuit renforce"
+  },
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-bottom-right-peek",
+      "description": "Wave/pillow SVG peeks from bottom-right, text upper-left. Ghost 'NUIT'. Flowing curves visible. Moon crescent decorative top-right.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "WavePillow", "size": "650px", "position": "bottom-right-peek", "z": 2 },
+        { "type": "ghost-text", "text": "NUIT", "z": 0 },
+        { "type": "flowing-curves", "z": 1 },
+        { "type": "grid-bg", "z": 0 }
+      ],
+      "textElements": [
+        { "text": "sommeil", "role": "accent", "reveal": "CharStagger-scale", "fontSize": 110 },
+        { "text": "profond", "role": "subtitle", "reveal": "Typewriter", "fontSize": 28 }
+      ],
+      "camera": "zoom-out-reveal"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "hero-left-text-right",
+      "description": "Constellation/neural SVG left side with dashed circle highlight. Concept label 'mémoire' + 3 bullets right. Mint glow on constellation.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "NeuralConstellation", "size": "560px", "position": "left-center", "z": 2 },
+        { "type": "dashed-circle", "position": "over-hero", "z": 4 },
+        { "type": "mint-glow", "position": "over-hero", "z": 2 },
+        { "type": "ghost-text", "text": "REPLAY", "z": 0 },
+        { "type": "flowing-curves", "z": 1 }
+      ],
+      "textElements": [
+        { "text": "mémoire", "role": "concept-label", "reveal": "SplitReveal", "fontSize": 48 },
+        { "text": "> replay nocturne", "role": "bullet", "reveal": "CharStagger-left", "stagger": 0 },
+        { "text": "> tri sélectif", "role": "bullet", "reveal": "CharStagger-left", "stagger": 1 },
+        { "text": "> consolidation", "role": "bullet", "reveal": "CharStagger-left", "stagger": 2 }
+      ],
+      "camera": "static-drift-left"
+    },
+    {
+      "id": "S3-conclusion",
+      "frames": [96, 144],
+      "layout": "hero-top-center-text-below",
+      "description": "Moon crescent SVG at top center, text 'ancrage' below with chromatic aberration. Ghost 'ANCRER'. Dashed arc overlay on moon.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "MoonCrescent", "size": "600px", "position": "top-center", "z": 2 },
+        { "type": "dashed-arc", "position": "over-hero", "z": 4 },
+        { "type": "ghost-text", "text": "ANCRER", "z": 0 },
+        { "type": "flowing-curves", "z": 1 }
+      ],
+      "textElements": [
+        { "text": "ancrage", "role": "accent", "reveal": "CharStagger-bottom", "fontSize": 110 },
+        { "text": "chaque nuit renforce.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 28 }
+      ],
+      "camera": "slow-zoom-in"
+    }
+  ]
+}

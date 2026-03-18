@@ -1,0 +1,7 @@
+{"id":"white-gallery-iter14","designTemplate":"white-gallery","fps":24,"totalFrames":144,
+"transcription":"Le sel renforce les saveurs sans en être une. Le design fonctionne pareil : les détails invisibles portent l'ensemble.",
+"imageAssets":[
+{"id":"salt-crystals","prompt":"Pile of coarse sea salt crystals close-up, photorealistic 3D render, translucent white crystals with light refraction, centered filling 85% of frame, pure white void background, soft contact shadow, macro studio lighting","usage":"S1 hero"},
+{"id":"magnifying-glass","prompt":"Elegant magnifying glass with brass frame, photorealistic 3D render, glass lens catching light, centered filling 80% of frame, pure white void background, soft contact shadow, studio lighting","usage":"S2 hero"},
+{"id":"pepper-grains","prompt":"Few black peppercorns scattered, photorealistic 3D render, dark spheres, centered filling 45% of frame, white background, subtle shadow","usage":"secondary"}
+]}

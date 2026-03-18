@@ -1,0 +1,32 @@
+{
+  "id": "olive-network-iter5",
+  "designTemplate": "olive-network",
+  "title": "Feng Shui = UX Design",
+  "transcript": "Le feng shui est de l'UX design pour l'espace physique. Flux de circulation, hiérarchie visuelle, points focaux. Même logique.",
+  "duration": 144,
+  "fps": 24,
+  "imageSubject": "espace/flux/organisation — flow arrows, room layout, focal points",
+  "scenes": [
+    {
+      "id": "S1",
+      "name": "Hook — Flow diagram (fullscreen arrows)",
+      "start": 0,
+      "end": 49,
+      "layout": "text-over-visual (flow arrows fullscreen)"
+    },
+    {
+      "id": "S2",
+      "name": "Develop — Hierarchy comparison (room vs screen)",
+      "start": 47,
+      "end": 97,
+      "layout": "split-horizontal (room layout left + screen wireframe right)"
+    },
+    {
+      "id": "S3",
+      "name": "CTA — Same logic, network of principles",
+      "start": 95,
+      "end": 144,
+      "layout": "network full-canvas (14 SVG labeled icons, 160px hub)"
+    }
+  ]
+}

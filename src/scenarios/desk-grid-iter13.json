@@ -1,0 +1,277 @@
+{
+  "id": "desk-grid-iter13",
+  "component": "DeskGridIter13",
+  "template": "desk-grid",
+  "fps": 24,
+  "durationInFrames": 144,
+  "width": 1080,
+  "height": 1920,
+  "subject": "storytelling/cerveau/mémoire",
+  "transcription": "Le storytelling active cinq zones du cerveau. Les faits en activent deux. Raconte une histoire si tu veux qu'on retienne.",
+  "imageAssets": [
+    {
+      "id": "brain-neural",
+      "prompt": "3D render of illuminated human brain with glowing neural pathways, on graph paper background, warm lighting, studio photography, scientific illustration",
+      "filename": "brain-neural-storytelling.png"
+    },
+    {
+      "id": "book-story",
+      "prompt": "vintage leather-bound book with golden light emanating from pages, on graph paper, warm tones, studio macro photography",
+      "filename": "book-story-golden.png"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "CINQ zones du cerveau — top hero brain",
+      "frames": [0, 49],
+      "layout": "top-hero-image",
+      "elements": [
+        {
+          "id": "grid-bg",
+          "type": "background",
+          "description": "Grid paper cream #f0ede8, grid lines 0.30 opacity"
+        },
+        {
+          "id": "oversized-letter-S",
+          "type": "bg-typography",
+          "letter": "S",
+          "size": 400,
+          "opacity": 0.05,
+          "zone": "Z0"
+        },
+        {
+          "id": "brain-neural-hero",
+          "type": "svg-visual",
+          "description": "Brain silhouette with 5 glowing neural zones, scientific illustration style",
+          "position": { "top": 200, "left": 120, "right": 120, "height": 500 },
+          "zone": "Z2",
+          "delay": 2
+        },
+        {
+          "id": "red-strings",
+          "type": "decoration",
+          "count": 2,
+          "zone": "Z1",
+          "delay": 8
+        },
+        {
+          "id": "connector-zones-cerveau",
+          "type": "text",
+          "content": "zones du cerveau",
+          "font": "Inter 300 italic",
+          "size": 26,
+          "color": "#666666",
+          "position": { "top": 770, "left": 120, "right": 120, "textAlign": "center" },
+          "animation": "fade-in",
+          "delay": 4,
+          "zone": "Z3"
+        },
+        {
+          "id": "hero-cinq",
+          "type": "text",
+          "content": "CINQ",
+          "font": "Inter 900",
+          "size": 160,
+          "color": "#d4382c",
+          "position": { "top": 810, "left": 120, "right": 120, "textAlign": "center" },
+          "animation": "MaskExpand",
+          "delay": 6,
+          "zone": "Z3"
+        },
+        {
+          "id": "brain-dots",
+          "type": "decoration",
+          "description": "5 labeled dots for 5 brain zones: emotions, vision, language, memory, motor",
+          "position": { "top": 1300, "left": 120 },
+          "zone": "Z2",
+          "delay": 10
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "faits DEUX — split comparison",
+      "frames": [47, 97],
+      "layout": "split-comparison",
+      "elements": [
+        {
+          "id": "grid-bg",
+          "type": "background",
+          "description": "Grid paper cream"
+        },
+        {
+          "id": "oversized-letter-F",
+          "type": "bg-typography",
+          "letter": "F",
+          "size": 380,
+          "opacity": 0.05,
+          "zone": "Z0"
+        },
+        {
+          "id": "storytelling-label",
+          "type": "text",
+          "content": "storytelling",
+          "font": "Inter 300",
+          "size": 24,
+          "color": "#d4382c",
+          "position": { "top": 380, "left": 140 },
+          "zone": "Z2",
+          "delay": 3
+        },
+        {
+          "id": "faits-label",
+          "type": "text",
+          "content": "faits",
+          "font": "Inter 300",
+          "size": 24,
+          "color": "#666666",
+          "decoration": "line-through",
+          "position": { "top": 380, "right": 200 },
+          "zone": "Z2",
+          "delay": 5
+        },
+        {
+          "id": "number-5-big",
+          "type": "text",
+          "content": "5",
+          "font": "Inter 900",
+          "size": 240,
+          "color": "#d4382c",
+          "position": { "top": 440, "left": 120 },
+          "zone": "Z2",
+          "delay": 2
+        },
+        {
+          "id": "number-2-big",
+          "type": "text",
+          "content": "2",
+          "font": "Inter 900",
+          "size": 240,
+          "color": "#888888",
+          "position": { "top": 440, "right": 120 },
+          "zone": "Z2",
+          "delay": 4
+        },
+        {
+          "id": "red-strings-mid",
+          "type": "decoration",
+          "description": "Red strings connecting left and right",
+          "zone": "Z1",
+          "delay": 6
+        },
+        {
+          "id": "connector-activent",
+          "type": "text",
+          "content": "zones activées",
+          "font": "Inter 300 italic",
+          "size": 24,
+          "color": "#666666",
+          "position": { "top": 770, "left": 120, "right": 120, "textAlign": "center" },
+          "animation": "fade-in",
+          "delay": 5,
+          "zone": "Z3"
+        },
+        {
+          "id": "hero-deux",
+          "type": "text",
+          "content": "DEUX",
+          "font": "Inter 900",
+          "size": 128,
+          "color": "#888888",
+          "animation": "CharStagger",
+          "animFrom": "left",
+          "position": { "top": 810, "left": 120, "right": 120, "textAlign": "center" },
+          "delay": 8,
+          "zone": "Z3"
+        },
+        {
+          "id": "progress-bars-compare",
+          "type": "status-bars",
+          "description": "Two bars: 5/5 red (story) vs 2/5 gray (faits)",
+          "position": { "top": 1250, "left": 140 },
+          "zone": "Z2",
+          "delay": 10
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Raconte une HISTOIRE — crimson break",
+      "frames": [95, 144],
+      "layout": "crimson-break",
+      "background": "#8b1a1a",
+      "elements": [
+        {
+          "id": "crimson-bg",
+          "type": "background",
+          "gradient": "radial #8b1a1a → #4a0808"
+        },
+        {
+          "id": "oversized-letter-H",
+          "type": "bg-typography",
+          "letter": "H",
+          "size": 400,
+          "opacity": 0.06,
+          "color": "#ffffff",
+          "zone": "Z0"
+        },
+        {
+          "id": "book-visual",
+          "type": "svg-visual",
+          "description": "Open book with pages fanning out, golden light emanating, on crimson",
+          "position": { "top": 220, "left": 120, "right": 120, "height": 460 },
+          "opacity": 0.88,
+          "zone": "Z1",
+          "delay": 0
+        },
+        {
+          "id": "connector-raconte",
+          "type": "text",
+          "content": "raconte une histoire",
+          "font": "Inter 300 italic",
+          "size": 26,
+          "color": "#f4f0ea",
+          "opacity": 0.75,
+          "position": { "top": 770, "left": 120, "right": 120, "textAlign": "center" },
+          "animation": "fade-in",
+          "delay": 4,
+          "zone": "Z3"
+        },
+        {
+          "id": "accent-histoire",
+          "type": "text",
+          "content": "HISTOIRE",
+          "font": "Inter 900",
+          "size": 112,
+          "color": "#f4f0ea",
+          "animation": "SplitReveal",
+          "position": { "top": 810, "left": 120, "right": 120, "textAlign": "center" },
+          "delay": 8,
+          "zone": "Z3"
+        },
+        {
+          "id": "connector-retienne",
+          "type": "text",
+          "content": "si tu veux qu'on retienne.",
+          "font": "Playfair Display italic",
+          "size": 28,
+          "color": "#f4f0ea",
+          "opacity": 0.6,
+          "position": { "top": 965, "left": 120, "right": 120, "textAlign": "center" },
+          "animation": "fade-in",
+          "delay": 12,
+          "zone": "Z3"
+        },
+        {
+          "id": "status-bars",
+          "type": "status-bars",
+          "items": ["émotions", "mémoire", "sens"],
+          "position": { "top": 1260, "left": 140 },
+          "zone": "Z2",
+          "delay": 10
+        }
+      ]
+    }
+  ]
+}

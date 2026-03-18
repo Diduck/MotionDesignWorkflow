@@ -1,0 +1,102 @@
+{
+  "id": "olive-network-iter1",
+  "title": "Les meilleurs vendeurs écoutent",
+  "designTemplate": "olive-network",
+  "fps": 24,
+  "totalFrames": 144,
+  "transcript": "Les meilleurs vendeurs ne vendent pas. Ils posent des questions. Et ils écoutent la réponse. Vraiment.",
+  "imageAssets": [],
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — Questions",
+      "start": 0,
+      "end": 49,
+      "layout": "hero-center + text-bottom",
+      "camera": {
+        "enter": { "from": { "scale": 1.12, "x": -60, "y": 30, "rotation": 1.5, "blur": 4 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "right-up", "x": 350, "y": -180, "scale": 1.12, "blur": 18 },
+        "shake": { "triggerFrame": 10, "intensity": 7 }
+      },
+      "elements": [
+        { "type": "earSVG", "position": { "x": 290, "y": 280 }, "size": { "w": 500, "h": 600 }, "motion": { "enter": "scale 0→1 elastic from center, stroke-dashoffset draw", "during": "breathe sin + subtle rotation" } },
+        { "type": "concentricCircles", "position": { "x": 540, "y": 540 }, "size": { "r": 320 }, "motion": { "enter": "scale 0→1 elastic, outer first then inner +4f" } },
+        { "type": "horizontalRule", "position": { "x": 180, "y": 1080 }, "size": { "w": 720 }, "motion": { "enter": "scaleX 0→1 from left, 8 frames" } },
+        { "type": "textAccent", "text": "QUESTIONS", "position": { "x": 540, "y": 1150 }, "motion": { "enter": "scale 2.2→1 + blur 12→0 + ChromaticAberration at f10" } },
+        { "type": "textSupport", "text": "ne vendent pas", "position": { "x": 540, "y": 1260 }, "motion": { "enter": "SplitReveal from right at f14" } }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Olive gradient visible. Camera open spring begins." },
+        { "frame": 1, "description": "Ear SVG begins stroke-dashoffset draw animation, scale 0.6→1" },
+        { "frame": 4, "description": "Concentric circles outer ring scales from 0 elastic" },
+        { "frame": 8, "description": "Inner circle scales, ear at 80% drawn" },
+        { "frame": 10, "description": "ACCENT 'QUESTIONS' scale-explodes in. Screen shake trigger." },
+        { "frame": 12, "description": "Horizontal rule wipes left→right below text zone" },
+        { "frame": 14, "description": "'ne vendent pas' SplitReveal from right" },
+        { "frame": 30, "description": "Hold. Ear breathes. Circles pulse." },
+        { "frame": 45, "description": "Exit begins — blur + translate right-up" }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Development — Écoute",
+      "start": 47,
+      "end": 97,
+      "layout": "split-horizontal (bubbles left + text right)",
+      "camera": {
+        "enter": { "from": { "scale": 1.1, "x": 70, "y": 0, "rotation": -1.2, "blur": 4 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "left-down", "x": -320, "y": 220, "scale": 0.95, "blur": 16 },
+        "shake": { "triggerFrame": 12, "intensity": 6 }
+      },
+      "elements": [
+        { "type": "speechBubbleSVG", "position": { "x": 120, "y": 350 }, "size": { "w": 450, "h": 500 }, "motion": { "enter": "ArcEntrance from x=-200 y=100, wobble spring", "during": "float sin Y ±8px" } },
+        { "type": "questionMarkSVG", "position": { "x": 280, "y": 520 }, "size": { "w": 120, "h": 150 }, "motion": { "enter": "scale pop at f6, rotation -15→0" } },
+        { "type": "verticalAccentLine", "position": { "x": 600, "y": 400 }, "size": { "h": 500 }, "motion": { "enter": "scaleY 0→1 from top, 12 frames gentle" } },
+        { "type": "textAccent", "text": "ÉCOUTE", "position": { "x": 760, "y": 580 }, "motion": { "enter": "scale 2.2→1 + ChromaticAberration at f12" } },
+        { "type": "textSupport", "text": "la réponse", "position": { "x": 760, "y": 700 }, "motion": { "enter": "CharStagger from bottom at f16" } },
+        { "type": "pillLabels", "labels": ["empathie", "curiosité"], "position": { "x": 620, "y": 850 }, "motion": { "enter": "stagger pop-in 6f gap at f20" } }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Scene enters from right. Vertical accent line begins drawing." },
+        { "frame": 2, "description": "Speech bubble ArcEntrance from left." },
+        { "frame": 6, "description": "Question mark pops inside bubble." },
+        { "frame": 10, "description": "Vertical line fully drawn." },
+        { "frame": 12, "description": "'ÉCOUTE' scale-explode. Screen shake." },
+        { "frame": 16, "description": "'la réponse' CharStagger from bottom." },
+        { "frame": 20, "description": "Pill labels pop in staggered." },
+        { "frame": 38, "description": "Hold. Bubble floats." },
+        { "frame": 46, "description": "Exit begins — left-down blur." }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "CTA — Vraiment",
+      "start": 95,
+      "end": 144,
+      "layout": "network full-canvas + text overlay",
+      "camera": {
+        "enter": { "from": { "scale": 1.08, "x": 0, "y": -50, "rotation": 0.8, "blur": 4 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "fade", "scale": 0.96, "blur": 6 },
+        "shake": { "triggerFrame": 14, "intensity": 8 }
+      },
+      "elements": [
+        { "type": "networkHub", "position": { "x": 540, "y": 700 }, "size": { "r": 80 }, "motion": { "enter": "MaskExpand elastic from center" } },
+        { "type": "networkIcons", "count": 8, "radius": 300, "motion": { "enter": "burst from hub, 2f stagger per icon, wobbly spring" } },
+        { "type": "connectorLines", "count": 8, "motion": { "enter": "strokeDashoffset draw, 3f stagger, gentle spring" } },
+        { "type": "horizontalRule", "position": { "x": 200, "y": 1180 }, "size": { "w": 680 }, "motion": { "enter": "scaleX wipe at f10" } },
+        { "type": "textAccent", "text": "VRAIMENT", "position": { "x": 540, "y": 1250 }, "motion": { "enter": "scale 2.2→1 + ChromaticAberration at f14" } },
+        { "type": "textSupport", "text": "écouter", "position": { "x": 540, "y": 1370 }, "motion": { "enter": "TextScramble 20f at f18" } }
+      ],
+      "storyboard": [
+        { "frame": 0, "description": "Scene enters from top. Hub circle scales from 0." },
+        { "frame": 4, "description": "Hub logo fades in." },
+        { "frame": 6, "description": "Icons burst outward from hub." },
+        { "frame": 10, "description": "Connector lines begin drawing. Horizontal rule wipes." },
+        { "frame": 14, "description": "'VRAIMENT' scale-explode. Screen shake." },
+        { "frame": 18, "description": "'écouter' TextScramble resolves." },
+        { "frame": 30, "description": "Network complete. Hold with gentle zoom." },
+        { "frame": 44, "description": "Gentle fade exit." }
+      ]
+    }
+  ]
+}

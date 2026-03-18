@@ -1,0 +1,139 @@
+{
+  "name": "golden-hustle-iter2",
+  "designTemplate": "golden-hustle",
+  "compositionId": "GoldenHustleIter2",
+  "duration": 240,
+  "fps": 24,
+  "transcript": "Un développeur senior écrit moins de code qu'un junior. Il supprime plus. La qualité, c'est ce que tu enlèves.",
+  "textCondensed": {
+    "hook": "SENIOR · MOINS DE CODE",
+    "content": "SUPPRIME · PLUS",
+    "punch": "QUALITÉ · ENLÈVES"
+  },
+  "imageAssets": [
+    {
+      "id": "dev-standing",
+      "prompt": "flat vector silhouette of tall confident developer standing with arms crossed, wearing hoodie and jeans, black silhouette body, neon gold edge highlight outline only on clothing contours, dark gradient background, fashion illustration style, high detail, full body standing, transparent background",
+      "usage": "scene1-hero",
+      "size": "1024x1024"
+    },
+    {
+      "id": "eraser-tool",
+      "prompt": "flat vector illustration of a large eraser tool deleting lines of code, black and gold monochrome palette, golden neon edge highlight on outlines, dark olive background, minimalist geometric style, bold silhouette, transparent background, luxury tech feel",
+      "usage": "scene2-metaphor",
+      "size": "1024x1024"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — Developer silhouette (LARGE)",
+      "startFrame": 0,
+      "endFrame": 82,
+      "layout": "hero-right-asymmetric + text-left-overlay",
+      "camera": {
+        "enter": { "from": { "scale": 1.12, "x": 70, "y": -20, "rotation": -1.5 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "left-up", "x": -350, "y": -180, "rotation": -2, "scale": 1.12 },
+        "shake": { "triggerFrame": 10, "intensity": 8, "decay": 10 }
+      },
+      "elements": [
+        {
+          "type": "silhouette-character",
+          "description": "Developer in hoodie — arms crossed, confident pose. MUST fill 65-80% of frame height (1250-1500px).",
+          "position": { "x": 380, "y": 150 },
+          "size": { "width": 700, "height": 1400 },
+          "zLayer": 2
+        },
+        {
+          "type": "subtitle-text",
+          "text": "MOINS DE CODE",
+          "position": { "x": 200, "y": 1000 },
+          "fontSize": 90,
+          "zLayer": 3,
+          "motion": { "enter": "CharStagger from left, delay 3" }
+        },
+        {
+          "type": "accent-text",
+          "text": "SENIOR",
+          "position": { "x": 200, "y": 1150 },
+          "fontSize": 150,
+          "zLayer": 3,
+          "motion": { "enter": "SplitReveal spring snappy, delay 10" }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Content — Code deletion visual",
+      "startFrame": 78,
+      "endFrame": 168,
+      "layout": "hero-top-full + text-bottom-center",
+      "camera": {
+        "enter": { "from": { "scale": 1.1, "x": 0, "y": 90, "rotation": 1 }, "spring": { "stiffness": 50, "damping": 20, "mass": 1.3 } },
+        "exit": { "direction": "right-down", "x": 350, "y": 200, "rotation": 2, "scale": 1.1 },
+        "shake": { "triggerFrame": 20, "intensity": 7, "decay": 10 }
+      },
+      "elements": [
+        {
+          "type": "code-lines-svg",
+          "description": "Animated code lines being crossed out/deleted — gold lines on dark bg, strikethrough animation",
+          "position": { "x": 100, "y": 250 },
+          "size": { "width": 880, "height": 600 },
+          "zLayer": 2
+        },
+        {
+          "type": "eraser-illustration",
+          "description": "Eraser tool wiping code — AI image behind code lines",
+          "position": { "x": 340, "y": 200 },
+          "size": { "width": 600, "height": 600 },
+          "zLayer": 1
+        },
+        {
+          "type": "accent-text",
+          "text": "SUPPRIME",
+          "position": { "x": 540, "y": 1200 },
+          "fontSize": 140,
+          "zLayer": 3,
+          "motion": { "enter": "scale-explode 2.2→1, delay 20" }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Punch — Quality through subtraction",
+      "startFrame": 164,
+      "endFrame": 240,
+      "layout": "hero-center-large + text-overlay-waist",
+      "camera": {
+        "enter": { "from": { "scale": 1.15, "x": -50, "y": 0, "rotation": 1.5 }, "spring": { "stiffness": 45, "damping": 18, "mass": 1.5 } },
+        "exit": { "direction": "fade-zoom", "x": 0, "y": 0, "rotation": 0, "scale": 0.94 },
+        "shake": { "triggerFrame": 12, "intensity": 10, "decay": 12 }
+      },
+      "elements": [
+        {
+          "type": "diamond-shape",
+          "description": "Large golden diamond/gem shape — represents refined quality. 750px, neon gold edges, dark fill.",
+          "position": { "x": 540, "y": 600 },
+          "size": { "width": 750, "height": 750 },
+          "zLayer": 2
+        },
+        {
+          "type": "subtitle-text",
+          "text": "CE QUE TU",
+          "position": { "x": 540, "y": 1050 },
+          "fontSize": 80,
+          "zLayer": 3,
+          "motion": { "enter": "fade-up, delay 5" }
+        },
+        {
+          "type": "accent-text",
+          "text": "ENLÈVES",
+          "position": { "x": 540, "y": 1200 },
+          "fontSize": 162,
+          "zLayer": 3,
+          "motion": { "enter": "scale-explode 2.2→1 + ChromaticAberration, delay 12" }
+        }
+      ]
+    }
+  ]
+}

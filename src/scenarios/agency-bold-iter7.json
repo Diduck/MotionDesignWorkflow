@@ -1,0 +1,59 @@
+{
+  "id": "agency-bold-iter7",
+  "designTemplate": "agency-bold",
+  "compositionName": "AgencyBoldIter7",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Un développeur senior écrit moins de code qu'un junior. Il supprime plus. La qualité, c'est ce que tu enlèves.",
+  "safeZone": { "left": 120, "right": 120, "top": 200, "bottom": 200 },
+  "textCondensed": {
+    "hook": "MOINS DE CODE",
+    "development": "SUPPRIME PLUS",
+    "conclusion": "QUALITÉ = ENLEVER"
+  },
+  "imageAssets": [
+    {
+      "id": "keyboard-3d",
+      "prompt": "3D rendered mechanical keyboard with glowing blue backlit keys, floating above dark surface, dramatic studio lighting, transparent background, clean product shot, 512x512, PNG",
+      "filename": "agency-bold-iter7-keyboard.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "delete-key",
+      "prompt": "3D rendered single oversized DELETE key from keyboard, glossy red material with white text, floating with dramatic shadow, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter7-delete.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "clean-code-icon",
+      "prompt": "3D rendered minimalist code bracket symbol curly braces in golden metallic material, clean geometric design, floating with soft glow, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter7-code.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-bottom-text-above",
+      "description": "Keyboard 3D at bottom (450px). MOINS DE CODE text above. Dark bg. Camera: scale-pop. Zoom-to-icon exit.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "dual-stack-center",
+      "description": "Delete key center-top (350px), text stacked below. SUPPRIME accent. Navy gradient bg. Camera: swing-left. Zoom-to-icon exit.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S3-cta",
+      "frames": [96, 144],
+      "layout": "hero-left-offset-text-right",
+      "description": "Code brackets LEFT offset (380px). QUALITÉ text RIGHT. Outline service labels. Dark bg. Camera: drop-top."
+    }
+  ]
+}

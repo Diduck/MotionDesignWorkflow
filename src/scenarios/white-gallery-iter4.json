@@ -1,0 +1,25 @@
+{
+  "id": "white-gallery-iter4",
+  "title": "Apesanteur — White Gallery Iter4",
+  "designTemplate": "white-gallery",
+  "fps": 24,
+  "totalFrames": 144,
+  "transcription": "Les astronautes grandissent de 5 centimètres dans l'espace. Sans gravité, les disques vertébraux se dilatent. Sur Terre, tu te comprimes.",
+  "imageAssets": [
+    {
+      "id": "astronaut-helmet",
+      "prompt": "Astronaut helmet visor, photorealistic 3D render, white glossy surface, dark reflective visor, centered close-up filling 85% of frame, floating on pure white void background, soft contact shadow, dramatic studio lighting",
+      "usage": "S1 hero — astronaut/space"
+    },
+    {
+      "id": "spine-vertebrae",
+      "prompt": "Human spine vertebrae section, photorealistic 3D medical render, ivory white bone, 3 vertebrae stacked, centered close-up filling 75% of frame, floating on pure white void background, soft shadow, clean medical illustration style",
+      "usage": "S2 hero — vertebrae/compression"
+    },
+    {
+      "id": "earth-small",
+      "prompt": "Planet Earth from space, photorealistic 3D render, vivid blue oceans green continents, centered filling 70% of frame, floating on pure white background, subtle glow halo, no stars",
+      "usage": "Secondary element — Earth reference"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "name": "pitch-reel-iter2",
+  "designTemplate": "pitch-reel",
+  "transcription": "Le noir absolu n'existe pas dans la nature. Même l'espace a un fond de rayonnement cosmique. Tout émet de la lumière.",
+  "subject": "lumière / obscurité / cosmos / rayonnement cosmique",
+  "duration": 240,
+  "fps": 24,
+  "scenes": [
+    {
+      "id": 1,
+      "name": "hook-noir-absolu",
+      "timeRange": "0-59",
+      "background": "#f2ede6",
+      "layout": "center-stack",
+      "text": [
+        { "content": "le noir", "style": "hero", "size": 120, "animation": "CharStagger from bottom" },
+        { "content": "ABSOLU", "style": "accent", "size": 150, "animation": "slam-scale 2.5→1" },
+        { "content": "n'existe pas", "style": "support", "size": 50, "animation": "fade-up" }
+      ],
+      "visualElements": [
+        "blob top-left 500px (partially off-screen)",
+        "blob bottom-left 400px",
+        "cosmic-void SVG (dark sphere with star specks, 450px, center-right)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "problem-cosmic-radiation",
+      "timeRange": "57-119",
+      "background": "#0a0a0a",
+      "layout": "reveal-cascade",
+      "text": [
+        { "content": "l'espace", "style": "connector", "size": 55, "animation": "TextScramble" },
+        { "content": "RAYONNE", "style": "accent", "size": 170, "animation": "slam-scale 3→1" },
+        { "content": "toujours", "style": "support", "size": 50, "animation": "fade-right" }
+      ],
+      "visualElements": [
+        "blob bottom-right 500px (#3a3a3a)",
+        "expanding-rings cosmic (3 rings, center)",
+        "radial gradient glow (warm orange-red, pulsating)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "fact-everything-emits",
+      "timeRange": "117-179",
+      "background": "#f2ede6",
+      "layout": "single-word-massive",
+      "text": [
+        { "content": "TOUT", "style": "accent-hero", "size": 250, "animation": "slam-scale 4→1" },
+        { "content": "émet", "style": "support", "size": 65, "animation": "fade-in delayed" }
+      ],
+      "visualElements": [
+        "blob top-right 550px",
+        "blob bottom-left 350px",
+        "light-ray SVG emanating from TOUT (diagonal beams)"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "cta-lumiere",
+      "timeRange": "177-239",
+      "background": "#0a0a0a",
+      "layout": "center-stack-dark",
+      "text": [
+        { "content": "de la", "style": "connector", "size": 50, "animation": "fade-in" },
+        { "content": "LUMIÈRE", "style": "accent-hero", "size": 160, "animation": "slam-scale 3→1 + ChromaticAberration" }
+      ],
+      "visualElements": [
+        "blob top-left 450px (#3a3a3a)",
+        "starburst SVG (radial lines from center, 600px)",
+        "warm backglow expanding (amber/gold)"
+      ]
+    }
+  ]
+}

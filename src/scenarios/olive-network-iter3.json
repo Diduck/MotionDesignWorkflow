@@ -1,0 +1,32 @@
+{
+  "id": "olive-network-iter3",
+  "designTemplate": "olive-network",
+  "title": "La statistique est un outil politique",
+  "transcript": "Les données ne mentent pas. Mais elles peuvent être présentées pour dire n'importe quoi. La statistique est un outil politique.",
+  "duration": 144,
+  "fps": 24,
+  "imageSubject": "données/graphiques/manipulation — PAS réseau olive",
+  "scenes": [
+    {
+      "id": "S1",
+      "name": "Hook — Data doesn't lie",
+      "start": 0,
+      "end": 49,
+      "layout": "text-over-visual (ascending line graph fullscreen + text overlay)"
+    },
+    {
+      "id": "S2",
+      "name": "Develop — Same data, different story",
+      "start": 47,
+      "end": 97,
+      "layout": "split-vertical (two bar charts side-by-side, same data, different framing)"
+    },
+    {
+      "id": "S3",
+      "name": "CTA — Political tool",
+      "start": 95,
+      "end": 144,
+      "layout": "network full-canvas (data manipulation network — 12 SVG pictogram icons)"
+    }
+  ]
+}

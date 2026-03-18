@@ -1,0 +1,7 @@
+{"id":"white-gallery-iter15","designTemplate":"white-gallery","fps":24,"totalFrames":144,
+"transcription":"Le whitespace n'est pas du vide. C'est de la respiration visuelle. Les meilleurs designs ont plus de blanc que de contenu.",
+"imageAssets":[
+{"id":"empty-frame","prompt":"Empty picture frame with thick white mat border, photorealistic 3D render, ornate silver frame showing white space inside, centered filling 85% of frame, pure white void background, soft contact shadow, gallery lighting","usage":"S1 hero"},
+{"id":"single-dot","prompt":"Single small black dot on vast white space, minimalist photorealistic 3D render, perfect sphere, centered filling 15% of frame intentionally small, pure white void background, soft shadow, zen studio lighting","usage":"S2 hero"},
+{"id":"breath-cloud","prompt":"Soft breath cloud vapor, photorealistic 3D render, translucent white mist, centered filling 60% of frame, white background, ethereal glow","usage":"secondary"}
+]}

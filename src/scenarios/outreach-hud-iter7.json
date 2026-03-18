@@ -1,0 +1,69 @@
+{
+  "id": "outreach-hud-iter7",
+  "template": "outreach-hud",
+  "component": "OutreachHudIter7",
+  "duration": 144,
+  "fps": 24,
+  "transcription": "Le copywriting tue le bruit. Une phrase claire bat dix slides. Si tu ne peux pas le dire en huit mots, tu ne le comprends pas.",
+  "subject": "copywriting / clarity / words",
+  "palette": {
+    "BG_DARK": "#0a0a0f",
+    "BG_LIGHT": "#f4f0ea",
+    "TX_LIGHT": "#f4f0ea",
+    "TX_DARK": "#1a1a1a",
+    "RED": "#e04428",
+    "CYAN": "#00c8ff",
+    "AMBER": "#cc8833",
+    "PINK": "#cc4488",
+    "HUD_GRAY": "#555555"
+  },
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "HOOK — pencil + 'huit MOTS'",
+      "frames": [0, 50],
+      "layout": "RIGHT-ALIGNED, BASSE (y=1300-1500)",
+      "hero": "Giant pencil SVG (simple, thick strokes, 500px tall) at center-left",
+      "text": "huit MOTS",
+      "textReveal": "CharStagger",
+      "accentColor": "CYAN",
+      "signature": ["swoosh", "HUD"],
+      "notes": "S1 enterOp=1. Pencil visible f0 at 0.6 opacity. Right-aligned text at x right=120."
+    },
+    {
+      "id": "S2",
+      "label": "BUILD — crossed-out bubbles + 'une phrase CLAIRE'",
+      "frames": [48, 98],
+      "layout": "CENTER-ALIGNED, HAUTE (y=300-500)",
+      "hero": "3 speech bubbles with X marks (killed noise) + 1 clean bubble",
+      "text": "une phrase CLAIRE",
+      "textReveal": "SplitReveal",
+      "accentColor": "RED",
+      "signature": ["cursors", "bokeh"],
+      "notes": "Crossed-out bubbles enter staggered. Clean bubble pops last."
+    },
+    {
+      "id": "S3",
+      "label": "PAYOFF — eraser + palette inversion + 'bat TOUT.'",
+      "frames": [95, 144],
+      "layout": "LEFT-ALIGNED, MÉDIANE (y=900-1100)",
+      "hero": "Eraser icon inside circle mask",
+      "text": "bat TOUT.",
+      "textReveal": "KineticLine",
+      "accentColor": "PINK",
+      "signature": ["inversion", "circleMask", "HUD"],
+      "notes": "Circle mask fl=2. Palette inversion dark→light. Last frame residual 0.15."
+    }
+  ],
+  "fixes": [
+    "Frame 0 BRIGHT: text ≥80px opacity 0.8+ accent color + SVG visible at f0",
+    "10% margins: left≥120, right≥120, top≥200, bottom≤1720",
+    "No TextScramble",
+    "Scene exit before enter, max 1-2f overlap",
+    "SVG strokes ≥4px, solid cores ≥10px",
+    "Ghost text opacity 0.08, cursor opacity ≥0.25",
+    "Headline overflow: fontSize*0.6*charCount ≤ 840px",
+    "Exit blur ≤ 15px",
+    "Camera wander compensation for left-aligned text"
+  ]
+}

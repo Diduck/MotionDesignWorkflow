@@ -1,0 +1,419 @@
+{
+  "id": "desk-grid-iter10",
+  "designTemplate": "desk-grid",
+  "component": "DeskGridIter10",
+  "file": "desk-grid-iter10",
+  "subject": "adéquation/marché/signal",
+  "transcription": "Le product-market fit se ressent avant de se mesurer. Quand les utilisateurs se plaignent que le produit est down, tu l'as trouvé.",
+  "totalFrames": 144,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+
+  "fixes_applied": [
+    "contentOp starts at 0.4 (frame 1 visible) — from iter6",
+    "White text (#f4f0ea) on crimson — from iter6",
+    "Content reaches y=1200+ in EVERY scene — from iter7",
+    "Connector text within 30px of accent, min 26px — from iter7",
+    "Grid paper opacity 0.30 — from iter7",
+    "ALL text VISIBLE — delays not too late — from iter8",
+    "SVG icons min 120px on dark bg — from iter8",
+    "Accent word delay ≤ START+16 (hard cap) — from iter9",
+    "Mid-zone (y=600-1200) must have content — from iter9",
+    "Vary text entrances across scenes — from iter6-9"
+  ],
+
+  "imageAssets": [
+    {
+      "id": "pmf-puzzle",
+      "filename": "pmf-puzzle-pieces.png",
+      "prompt": "Top-down flat-lay photo of two puzzle pieces clicking together on white grid paper, one piece slightly elevated with dramatic studio shadow, clean product photography, warm studio lighting from top-left, ultra sharp, transparent background PNG",
+      "width": 600,
+      "height": 600
+    },
+    {
+      "id": "server-down",
+      "filename": "server-error-screen.png",
+      "prompt": "Close-up top-down photo of a laptop screen showing a red error 503 page, dark screen with red UI elements, dramatic studio lighting, ultra sharp, product photography style, PNG with transparent background",
+      "width": 600,
+      "height": 600
+    }
+  ],
+
+  "scenes": [
+    {
+      "id": "S1",
+      "title": "PRODUCT-MARKET FIT",
+      "concept": "adéquation — puzzle pièces qui s'emboîtent",
+      "frames": [0, 49],
+      "layout": "split-horizontal: AI image left (600px) + text stacked right",
+      "background": "grid paper cream #f0ede8",
+      "camera": {
+        "open": { "from": "LEFT", "x": -60, "y": 20, "scale": 1.06, "blur": 3 },
+        "exit": { "direction": "RIGHT-UP", "x": 300, "y": -180, "scale": 1.12 },
+        "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 }
+      },
+      "elements": [
+        {
+          "id": "grid-bg",
+          "layer": "Z0",
+          "type": "svg-grid",
+          "opacity": 0.30,
+          "parallax": 0.15
+        },
+        {
+          "id": "leaf-shadows",
+          "layer": "Z0",
+          "type": "leaf-overlay",
+          "opacity": 0.07,
+          "blur": "10px",
+          "parallax": 0.15
+        },
+        {
+          "id": "oversized-P",
+          "layer": "Z0",
+          "type": "oversized-letter",
+          "char": "P",
+          "size": 420,
+          "color": "#d0ccc4",
+          "opacity": 0.04,
+          "x": -40, "y": 80
+        },
+        {
+          "id": "red-strings-s1",
+          "layer": "Z1",
+          "type": "red-strings",
+          "paths": [
+            "M-50 220 C280 180, 680 340, 1130 200",
+            "M-30 560 C320 520, 740 640, 1110 560"
+          ],
+          "delay": 8
+        },
+        {
+          "id": "fountain-pen-tl",
+          "layer": "Z1",
+          "type": "fountain-pen",
+          "x": 55, "y": 130,
+          "rotation": 40
+        },
+        {
+          "id": "torn-note-s1",
+          "layer": "Z1",
+          "type": "torn-note",
+          "x": 160, "y": 560, "w": 400, "h": 480,
+          "rotation": -3,
+          "delay": 1
+        },
+        {
+          "id": "pmf-puzzle-image",
+          "layer": "Z2",
+          "type": "AnimatedImage",
+          "src": "generated/pmf-puzzle-pieces.png",
+          "x": 60, "y": 250,
+          "width": 580, "height": 580,
+          "entrance": "arc-entrance",
+          "delay": 2,
+          "float": true,
+          "shadow": true,
+          "notes": "Hero left — puzzle fitting together"
+        },
+        {
+          "id": "label-product",
+          "layer": "Z3",
+          "type": "text",
+          "content": "PRODUCT-MARKET",
+          "technique": "TextScramble",
+          "delay": 4,
+          "duration": 22,
+          "x": 620, "y": 360,
+          "fontSize": 52,
+          "fontWeight": 900,
+          "color": "#1a1a1a",
+          "notes": "Right half, stacked text layout — scramble tech/startup feel"
+        },
+        {
+          "id": "accent-FIT",
+          "layer": "Z3",
+          "type": "text-accent",
+          "content": "FIT",
+          "technique": "TextScramble",
+          "delay": 14,
+          "duration": 16,
+          "x": 620, "y": 448,
+          "fontSize": 110,
+          "fontWeight": 900,
+          "color": "#d4382c",
+          "notes": "delay ≤ START+16 = 16. ChromaticAberration. Glow."
+        },
+        {
+          "id": "connector-ressent",
+          "layer": "Z3",
+          "type": "text",
+          "content": "se ressent avant de se mesurer",
+          "technique": "fade-slide-up",
+          "delay": 10,
+          "x": 620, "y": 608,
+          "fontSize": 26,
+          "fontWeight": 300,
+          "color": "#666666",
+          "fontStyle": "italic",
+          "notes": "connector within 30px of FIT accent bottom. min 26px."
+        },
+        {
+          "id": "lower-filler-s1",
+          "layer": "Z3",
+          "type": "progress-line + label",
+          "y": 1380,
+          "notes": "Lower filler y=1380 — adéquation / signal bar"
+        }
+      ],
+      "storyboard": [
+        { "frame": 0, "event": "contentOp ramp starts at 0.4, camera open blur=3" },
+        { "frame": 2, "event": "puzzle pieces image arc-entrance from top-right" },
+        { "frame": 4, "event": "PRODUCT-MARKET TextScramble begins (tech scramble)" },
+        { "frame": 6, "event": "red strings snap in from edges" },
+        { "frame": 8, "event": "torn note wobbles into place behind hero" },
+        { "frame": 10, "event": "connector 'se ressent' slides up" },
+        { "frame": 14, "event": "FIT accent TextScramble explodes — ChromaticAberration" },
+        { "frame": 20, "event": "lower filler bar draws in" },
+        { "frame": 43, "event": "camera exit RIGHT-UP begins" }
+      ]
+    },
+
+    {
+      "id": "S2",
+      "title": "se RESSENT",
+      "concept": "ressenti — texte-as-hero centered, RESSENT oversized",
+      "frames": [47, 97],
+      "layout": "text-as-hero: oversized centered RESSENT (130px+) with torn note behind",
+      "background": "grid paper cream #f0ede8",
+      "camera": {
+        "open": { "from": "RIGHT", "x": 80, "y": 0, "scale": 1.06, "blur": 3 },
+        "exit": { "direction": "LEFT-DOWN", "x": -300, "y": 200, "scale": 1.1 },
+        "spring": { "stiffness": 100, "damping": 16, "mass": 1.0 }
+      },
+      "elements": [
+        {
+          "id": "grid-bg-s2",
+          "layer": "Z0",
+          "opacity": 0.30
+        },
+        {
+          "id": "oversized-R",
+          "layer": "Z0",
+          "char": "R",
+          "size": 420,
+          "color": "#d0ccc4",
+          "opacity": 0.04,
+          "x": 500, "y": 80
+        },
+        {
+          "id": "red-strings-s2",
+          "layer": "Z1",
+          "type": "red-strings",
+          "paths": [
+            "M-50 840 C380 800, 720 920, 1130 840",
+            "M-30 1300 C320 1260, 760 1380, 1110 1300"
+          ],
+          "delay": 8
+        },
+        {
+          "id": "torn-note-s2",
+          "layer": "Z1",
+          "type": "torn-note",
+          "x": 540, "y": 820, "w": 800, "h": 560,
+          "rotation": 2,
+          "delay": 1,
+          "notes": "Large note centered behind text, decorative support"
+        },
+        {
+          "id": "avant-connector",
+          "layer": "Z3",
+          "type": "text",
+          "content": "avant de se mesurer",
+          "technique": "Typewriter",
+          "delay": 0,
+          "x": 540, "y": 600,
+          "textAlign": "center",
+          "fontSize": 26,
+          "fontWeight": 300,
+          "color": "#666666",
+          "fontStyle": "italic",
+          "notes": "Connector above accent, within 30px of RESSENT. delay=0 (non-hook scene)"
+        },
+        {
+          "id": "accent-RESSENT",
+          "layer": "Z3",
+          "type": "text-accent",
+          "content": "RESSENT",
+          "technique": "MaskExpand horizontal",
+          "delay": 10,
+          "x": 540, "y": 648,
+          "textAlign": "center",
+          "fontSize": 130,
+          "fontWeight": 900,
+          "color": "#d4382c",
+          "notes": "Centered, 130px+. MaskExpand reveal — emotional. delay=START+10=57 (≤START+16=63). ChromaticAberration."
+        },
+        {
+          "id": "se-connector",
+          "layer": "Z3",
+          "type": "text",
+          "content": "se",
+          "technique": "fade-slide",
+          "delay": 6,
+          "x": 540, "y": 808,
+          "textAlign": "center",
+          "fontSize": 36,
+          "fontWeight": 300,
+          "color": "#666666",
+          "fontStyle": "italic",
+          "notes": "connector below RESSENT, within 30px"
+        },
+        {
+          "id": "status-indicators",
+          "layer": "Z3",
+          "type": "status-indicators",
+          "y": 1180,
+          "notes": "Mid-zone content: 3 small pill badges with signals"
+        },
+        {
+          "id": "lower-filler-s2",
+          "layer": "Z3",
+          "type": "annotation-line",
+          "y": 1380,
+          "notes": "Lower filler: Playfair italic annotation below"
+        }
+      ],
+      "storyboard": [
+        { "frame": 47, "event": "S2 enters. contentOp 0.4. Camera open from right." },
+        { "frame": 47, "event": "torn note wobbles in (behind)" },
+        { "frame": 47, "event": "'avant de se mesurer' Typewriter begins (delay=0 relative to START)" },
+        { "frame": 53, "event": "'se' connector fades in" },
+        { "frame": 57, "event": "RESSENT MaskExpand reveals — ChromaticAberration — screen shake" },
+        { "frame": 63, "event": "red strings snap in" },
+        { "frame": 68, "event": "status indicators appear in mid-zone y=1180" },
+        { "frame": 72, "event": "lower filler annotation appears" },
+        { "frame": 91, "event": "Camera exit LEFT-DOWN begins" }
+      ]
+    },
+
+    {
+      "id": "S3",
+      "title": "produit est DOWN",
+      "concept": "signal fort — crimson break, server error, DOWN crash",
+      "frames": [95, 144],
+      "layout": "crimson break: server image top-center + DOWN bottom-left white",
+      "background": "crimson gradient #8b1a1a → #4a0808",
+      "camera": {
+        "open": { "from": "BOTTOM", "x": 0, "y": 100, "scale": 1.06, "blur": 3 },
+        "exit": { "direction": "FADE", "scale": 0.96, "blur": 6 },
+        "spring": { "stiffness": 110, "damping": 18, "mass": 0.9 }
+      },
+      "elements": [
+        {
+          "id": "crimson-bg",
+          "layer": "Z0",
+          "type": "radial-gradient",
+          "from": "#8b1a1a", "to": "#4a0808"
+        },
+        {
+          "id": "oversized-D",
+          "layer": "Z0",
+          "char": "D",
+          "size": 420,
+          "color": "#3a0808",
+          "opacity": 0.08,
+          "x": -40, "y": 80
+        },
+        {
+          "id": "red-strings-s3",
+          "layer": "Z1",
+          "type": "red-strings",
+          "paths": [
+            "M-50 1060 C380 1020, 720 1140, 1130 1060"
+          ],
+          "delay": 10
+        },
+        {
+          "id": "server-error-image",
+          "layer": "Z2",
+          "type": "AnimatedImage",
+          "src": "generated/server-error-screen.png",
+          "x": 240, "y": 180,
+          "width": 600, "height": 600,
+          "entrance": "scale-rotate",
+          "delay": 2,
+          "float": true,
+          "shadow": true,
+          "notes": "Hero top-center — server error screen. 600px dominant."
+        },
+        {
+          "id": "connector-quand",
+          "layer": "Z3",
+          "type": "text",
+          "content": "quand le produit est",
+          "technique": "fade-slide-up",
+          "delay": 6,
+          "x": 100, "y": 892,
+          "fontSize": 26,
+          "fontWeight": 300,
+          "color": "#f4f0ea",
+          "fontStyle": "italic",
+          "notes": "White text on crimson. Within 30px of DOWN accent."
+        },
+        {
+          "id": "accent-DOWN",
+          "layer": "Z3",
+          "type": "text-accent",
+          "content": "DOWN",
+          "technique": "CharStagger from=top",
+          "delay": 14,
+          "x": 100, "y": 930,
+          "fontSize": 120,
+          "fontWeight": 900,
+          "color": "#f4f0ea",
+          "notes": "White #f4f0ea on crimson. CharStagger from=top (crash/fall). delay=START+14=109 ≤ START+16=111. ChromaticAberration CRIMSON shade."
+        },
+        {
+          "id": "tu-las-trouve",
+          "layer": "Z3",
+          "type": "text",
+          "content": "tu l'as trouvé.",
+          "technique": "SplitReveal",
+          "delay": 10,
+          "x": 100, "y": 1112,
+          "fontSize": 28,
+          "fontWeight": 300,
+          "color": "#f4f0ea",
+          "opacity": 0.75,
+          "fontStyle": "italic"
+        },
+        {
+          "id": "status-bars",
+          "layer": "Z3",
+          "type": "status-bars",
+          "y": 1280,
+          "notes": "Mid-zone: 3 status indicator rows (uptime metric, signal strength)"
+        },
+        {
+          "id": "lower-filler-s3",
+          "layer": "Z3",
+          "type": "metric-row",
+          "y": 1450,
+          "notes": "Lower filler: SIGNAL FOUND label + thin metric bar"
+        }
+      ],
+      "storyboard": [
+        { "frame": 95, "event": "S3 enters. Crimson bg. contentOp 0.4. Camera open from BOTTOM." },
+        { "frame": 97, "event": "server error image scale-rotate entrance" },
+        { "frame": 101, "event": "'quand le produit est' white text fades in" },
+        { "frame": 105, "event": "'tu l'as trouvé' SplitReveal" },
+        { "frame": 109, "event": "DOWN CharStagger from=top — crash feel — ChromaticAberration — shake" },
+        { "frame": 116, "event": "status bars appear y=1280" },
+        { "frame": 122, "event": "lower filler metric draws in y=1450" },
+        { "frame": 144, "event": "Scene end — hold" }
+      ]
+    }
+  ]
+}

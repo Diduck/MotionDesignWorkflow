@@ -1,0 +1,76 @@
+{
+  "id": "crypto-narrator-iter2",
+  "designTemplate": "crypto-narrator",
+  "transcription": "Le copywriting tue le bruit. Une phrase claire bat dix slides. Si tu ne peux pas le dire en huit mots, tu ne le comprends pas.",
+  "duration": 240,
+  "fps": 24,
+  "imageSubject": "mots/clarté/communication",
+  "condensedText": {
+    "hook": "TUE LE BRUIT | Visuels: silhouette massive + wordCloud chaotique → clarté",
+    "problem": "1 PHRASE > 10 SLIDES | Visuels: comparison layout (slide stack vs single phrase)",
+    "solution": "8 MOTS | Visuels: globe data-viz + counter 8 + mascot 'aha'"
+  },
+  "layoutPlan": {
+    "S1": "hero-center-bg (silhouette full-bleed ghost, text center-screen large)",
+    "S2": "split-horizontal (slide stack left vs phrase right)",
+    "S3": "hero-bottom (globe anchored bottom, counter+text top)"
+  },
+  "scenes": [
+    {
+      "id": "S1-kill-noise",
+      "label": "Kill The Noise",
+      "start": 0,
+      "end": 84,
+      "layout": "hero-center-bg-statement",
+      "description": "Silhouette massive en arrière-plan (opacity 0.2, ken-burns), texte 'TUE LE BRUIT' en SplitReveal center-screen. Word cloud chaotique (mots gris random) qui se dissolvent vers la clarté.",
+      "visualElements": [
+        { "type": "silhouette-bg", "size": 900, "opacity": 0.2, "layer": "Z1" },
+        { "type": "word-cloud-chaos", "count": 12, "layer": "Z2" },
+        { "type": "clarity-line", "position": "center", "layer": "Z2" }
+      ],
+      "textContent": {
+        "accent": "TUE LE BRUIT",
+        "reveal": "char-stagger-from-bottom"
+      },
+      "camera": "slow-push-in"
+    },
+    {
+      "id": "S2-phrase-vs-slides",
+      "label": "One Phrase vs Ten Slides",
+      "start": 80,
+      "end": 164,
+      "layout": "split-horizontal-comparison",
+      "description": "Left: pile de 10 rectangles empilés (slides) qui s'effondrent. Right: une seule ligne de texte dorée qui brille. CounterRoll 10→1.",
+      "visualElements": [
+        { "type": "slide-stack", "count": 10, "position": "left", "layer": "Z2" },
+        { "type": "golden-phrase", "position": "right", "layer": "Z2" },
+        { "type": "counter-roll", "from": 10, "to": 1, "layer": "Z3" }
+      ],
+      "textContent": {
+        "words": ["Une", "phrase", "claire"],
+        "accent": "CLAIRE",
+        "reveal": "word-by-word"
+      },
+      "camera": "subtle-zoom"
+    },
+    {
+      "id": "S3-eight-words",
+      "label": "Eight Words Rule",
+      "start": 160,
+      "end": 240,
+      "layout": "hero-bottom-dataviz",
+      "description": "Globe ancré en bas (thread visual). Counter géant '8' en gold center-screen. Mascot en coin avec bulle '!'. Word-by-word: 'huit mots' accent.",
+      "visualElements": [
+        { "type": "globe", "size": 600, "position": "bottom-center", "layer": "Z1" },
+        { "type": "counter-8", "position": "center", "layer": "Z3" },
+        { "type": "mascot", "size": 160, "position": "bottom-left", "layer": "Z2" }
+      ],
+      "textContent": {
+        "words": ["Si tu", "ne", "comprends", "pas"],
+        "accent": "8 MOTS",
+        "reveal": "text-scramble"
+      },
+      "camera": "drop-in-vertical"
+    }
+  ]
+}

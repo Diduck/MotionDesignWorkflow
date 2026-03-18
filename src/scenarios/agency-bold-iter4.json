@@ -1,0 +1,58 @@
+{
+  "id": "agency-bold-iter4",
+  "designTemplate": "agency-bold",
+  "compositionName": "AgencyBoldIter4",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Les marques qui durent n'ont pas de logo tendance. Elles ont un symbole intemporel. La pomme. Le swoosh. Les arches dorées.",
+  "textCondensed": {
+    "hook": "SYMBOLE > TENDANCE",
+    "development": "INTEMPOREL — traverser les décennies",
+    "conclusion": "ÉTERNEL — un symbole suffit"
+  },
+  "imageAssets": [
+    {
+      "id": "diamond-eternal",
+      "prompt": "3D rendered brilliant cut diamond icon, crystal clear with rainbow light refractions, glossy luxury material, dramatic studio lighting with caustic reflections, slightly stylized emoji-like proportions, isolated transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter4-diamond.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "hourglass",
+      "prompt": "3D rendered elegant hourglass icon with golden sand flowing, glossy glass and dark bronze frame, time concept, dramatic side lighting, emoji-style cartoon proportions, isolated transparent background, studio lighting, 512x512, PNG",
+      "filename": "agency-bold-iter4-hourglass.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "shield-emblem",
+      "prompt": "3D rendered heraldic shield emblem icon, polished golden metal with blue enamel center, crown detail on top, timeless authority symbol, glossy studio lighting, emoji-style clean proportions, isolated transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter4-shield.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-center-text-overlay",
+      "description": "Diamond center (450px), SYMBOLE text overlaid at mid-screen with scrim. Dark bg. Zoom-to-icon exit. Ghost 'BRAND' at y=150.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "hero-left-large-text-right",
+      "description": "Hourglass LEFT large (400px), text INTEMPOREL RIGHT. Blue gradient bg. Zoom-to-icon exit. Ghost 'TIME' at y=700.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S3-cta",
+      "frames": [96, 144],
+      "layout": "hero-peek-right-text-left",
+      "description": "Shield emblem peeks from RIGHT edge (450px), text ÉTERNEL LEFT. Service labels centered below. Dark bg. Ghost 'ICON' at y=500."
+    }
+  ]
+}

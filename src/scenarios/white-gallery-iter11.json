@@ -1,0 +1,7 @@
+{"id":"white-gallery-iter11","designTemplate":"white-gallery","fps":24,"totalFrames":144,
+"transcription":"Le stress chronique rétrécit ton hippocampe. Littéralement. Ton cerveau perd du volume quand tu ne gères pas ta charge mentale.",
+"imageAssets":[
+{"id":"brain-shrink","prompt":"Human brain anatomical model, photorealistic 3D render, pink-gray cerebral cortex with detailed folds, centered filling 85% of frame, pure white void background, soft contact shadow, dramatic studio lighting","usage":"S1 hero"},
+{"id":"pressure-gauge","prompt":"Vintage pressure gauge meter showing red danger zone, photorealistic 3D render, brass and glass, centered filling 80% of frame, pure white void background, soft contact shadow, studio lighting","usage":"S2 hero"},
+{"id":"pill-capsule","prompt":"Single white medical capsule pill, photorealistic 3D render, glossy surface, centered filling 50% of frame, white background, subtle shadow","usage":"secondary"}
+]}

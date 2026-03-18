@@ -1,0 +1,25 @@
+{
+  "id": "white-gallery-iter5",
+  "title": "Mycélium — White Gallery Iter5",
+  "designTemplate": "white-gallery",
+  "fps": 24,
+  "totalFrames": 144,
+  "transcription": "Les champignons communiquent par impulsions électriques souterraines. Un réseau mycélien sous la forêt, comme un internet biologique.",
+  "imageAssets": [
+    {
+      "id": "mushroom-cluster",
+      "prompt": "Cluster of 3 white oyster mushrooms, photorealistic 3D render, delicate gills visible, cream white tones, centered close-up filling 85% of frame, floating on pure white void background, soft contact shadow rgba(0,0,0,0.12), studio lighting",
+      "usage": "S1 hero — mushrooms communication"
+    },
+    {
+      "id": "mycelium-network",
+      "prompt": "Mycelium fungal network branching threads, photorealistic 3D render, golden-white thin filaments spreading like tree roots, bioluminescent subtle glow, centered filling 80% of frame, on pure white void background, soft shadow",
+      "usage": "S2 hero — underground network"
+    },
+    {
+      "id": "forest-floor-small",
+      "prompt": "Cross-section of forest floor soil with visible roots, photorealistic, earth tones brown, centered filling 70% of frame, white background, soft shadow",
+      "usage": "S1 secondary — forest floor"
+    }
+  ]
+}

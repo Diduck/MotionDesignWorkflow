@@ -1,0 +1,98 @@
+{
+  "name": "leather-iris-iter2",
+  "designTemplate": "leather-iris",
+  "durationFrames": 240,
+  "fps": 24,
+  "totalDuration": "10s",
+  "transcription": "Le syndrome de l'imposteur touche 70% des gens performants. Plus tu es compétent, plus tu doutes. Paradoxe cruel.",
+  "imageSubject": "doute/masque/performance — faceless figure with fractured mask, impostor syndrome visualization",
+  "iterationLearnings": [
+    "iter1: grain was 0.06, should be 0.15 per template",
+    "iter1: FacelessFigure was missing entirely — must include",
+    "iter1: only 3 scenes, need 4+ for faster D/L alternation",
+    "iter1: no accent_soft usage — use in contemplative scenes",
+    "iter1: question marks were repetitive — vary with single giant ? in one scene"
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "label": "dark-hook-imposter",
+      "frames": [0, 55],
+      "polarity": "DARK",
+      "layout": "center-text-giant-question",
+      "textContent": {
+        "connector": "le syndrome",
+        "accent": "IMPOSTEUR",
+        "support": ""
+      },
+      "visualElements": [
+        "LeatherTexture (full, opacity 0.7)",
+        "ONE GIANT '?' — 500px, outlined, center-dominant composition element",
+        "EyeIcon as CLOSED-SLIT (800px, bg watermark opacity 0.08)",
+        "Ghost text 'FRAUD' opacity 0.04, 300px",
+        "Red ambient glow behind giant ?",
+        "Thin deco lines"
+      ]
+    },
+    {
+      "id": 2,
+      "label": "light-stat-70",
+      "frames": [53, 110],
+      "polarity": "LIGHT",
+      "layout": "stat-counter-fullscreen",
+      "textContent": {
+        "connector": "touche",
+        "accent": "70%",
+        "support": "des performants"
+      },
+      "visualElements": [
+        "Spotlight radial",
+        "ProgressRing 70% (350px, centered, red arc)",
+        "2 Asterisks rotating corners",
+        "FacelessFigure silhouette (SVG, 700px, behind ProgressRing, opacity 0.12)",
+        "DotGrid subtle",
+        "Ghost text 'MASK' opacity 0.04"
+      ]
+    },
+    {
+      "id": 3,
+      "label": "dark-doubt-beam",
+      "frames": [108, 175],
+      "polarity": "DARK",
+      "layout": "right-aligned-beam-apex",
+      "textContent": {
+        "connector": "plus compétent",
+        "accent": "DOUTES",
+        "support": ""
+      },
+      "visualElements": [
+        "LeatherTexture",
+        "EyeIcon FULL OPEN (350px) + LaserBeam DROPS = APEX",
+        "RedDotArray semicircle",
+        "3 scattered question marks (varied sizes)",
+        "Ghost text 'FEAR' opacity 0.04",
+        "Red glow intensified"
+      ]
+    },
+    {
+      "id": 4,
+      "label": "light-soft-paradox",
+      "frames": [173, 240],
+      "polarity": "LIGHT",
+      "layout": "center-contemplative",
+      "textContent": {
+        "connector": "",
+        "accent": "paradoxe",
+        "accentColor": "#d86070",
+        "support": "cruel"
+      },
+      "visualElements": [
+        "Spotlight wide (max openness)",
+        "Asterisks at max rotation speed",
+        "Ghost text 'TRUTH' faint",
+        "Thin horizontal rule at mid-height",
+        "EyeIcon small (100px) as closing motif"
+      ]
+    }
+  ]
+}

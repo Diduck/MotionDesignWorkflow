@@ -1,0 +1,41 @@
+{
+  "id": "white-gallery-iter3",
+  "title": "Fractales — White Gallery Iter3",
+  "designTemplate": "white-gallery",
+  "fps": 24,
+  "totalFrames": 144,
+  "transcription": "Les fractales sont partout : poumons, brocolis, côtes. La nature optimise avec un seul pattern répété à l'infini.",
+  "imageAssets": [
+    {
+      "id": "romanesco-broccoli",
+      "prompt": "Romanesco broccoli, photorealistic 3D render, vivid green fractal spirals, centered close-up filling 85% of frame, dramatic studio lighting, floating on pure white void background, soft contact shadow, no environment",
+      "usage": "S1 hero — fractal nature"
+    },
+    {
+      "id": "nautilus-shell",
+      "prompt": "Nautilus shell cross-section, photorealistic 3D render, golden ratio spiral visible, pearlescent cream and gold tones, centered close-up filling 80% of frame, floating on pure white void background, soft contact shadow, studio lighting",
+      "usage": "S2 hero — infinite pattern"
+    },
+    {
+      "id": "fern-leaf-small",
+      "prompt": "Single fern leaf unfurling, photorealistic, dark green, seen from above, centered filling 70% of frame, floating on pure white background, soft shadow",
+      "usage": "S1 secondary decorative — fractal plant"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Fractales partout",
+      "startFrame": 0,
+      "endFrame": 72,
+      "layout": "A — Object-Dominant Top"
+    },
+    {
+      "id": "S2",
+      "label": "Pattern infini",
+      "startFrame": 68,
+      "endFrame": 144,
+      "layout": "C — Diagonal Balance"
+    }
+  ]
+}

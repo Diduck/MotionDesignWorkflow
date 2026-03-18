@@ -1,0 +1,37 @@
+{
+  "id": "velvet-throne-iter1",
+  "designTemplate": "velvet-throne",
+  "compositionName": "VelvetThroneIter1",
+  "durationFrames": 144,
+  "transcript": "Le jeûne intermittent active l'autophagie. Tes cellules recyclent leurs déchets. C'est le nettoyage interne de ton corps.",
+  "imageSubject": "cellules/recyclage/purification",
+  "scenes": [
+    {
+      "id": "S1-hourglass",
+      "label": "Hook — Autophagie activée",
+      "startFrame": 0,
+      "endFrame": 47,
+      "composition": "figure-left + objet-centre-droit",
+      "text": "AUTOPHAGIE",
+      "visualElements": ["giant-hourglass-svg", "meditating-figure-silhouette", "sand-particles", "floor-shadow"]
+    },
+    {
+      "id": "S2-cell",
+      "label": "Process — Recyclage cellulaire",
+      "startFrame": 48,
+      "endFrame": 95,
+      "composition": "figure-gauche + objet-centre-droit",
+      "text": "RECYCLENT",
+      "visualElements": ["cell-membrane-svg", "standing-figure-silhouette", "waste-particles", "floor-shadow"]
+    },
+    {
+      "id": "S3-purify",
+      "label": "Resolution — Nettoyage interne",
+      "startFrame": 96,
+      "endFrame": 143,
+      "composition": "tiers-droit + cascade-gauche",
+      "text": "NETTOYAGE",
+      "visualElements": ["triumphant-figure-on-platform", "ascending-particles", "clean-platform", "floor-shadow"]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "grid-burst-iter6",
+  "designTemplate": "grid-burst",
+  "title": "Autophagie & Jeûne",
+  "duration": 242,
+  "fps": 24,
+  "imageAssets": [
+    {
+      "id": "cell-recycling",
+      "prompt": "Cinematic macro photograph of abstract cellular structures with glowing green organelles being broken down, bioluminescent aesthetic, dark background with warm amber accents, scientific editorial photography, shallow depth of field, vertical crop 9:16",
+      "outputPath": "generated/gb-iter6-cell.png"
+    },
+    {
+      "id": "fasting-body",
+      "prompt": "Dramatic moody photograph of an empty plate on a dark wooden table with a single glass of water, warm candlelight, shallow depth of field, minimalist food photography, film grain, editorial style, vertical crop 9:16",
+      "outputPath": "generated/gb-iter6-fast.png"
+    },
+    {
+      "id": "cleanup-abstract",
+      "prompt": "Translucent glowing cell membrane with internal cleanup process visible, abstract scientific visualization, warm red and cream tones on deep maroon background, elegant and minimal, editorial medical illustration, vertical crop 9:16",
+      "outputPath": "generated/gb-iter6-cleanup.png"
+    },
+    {
+      "id": "body-glow",
+      "prompt": "Flat vector illustration of a human torso silhouette with glowing internal organs highlighted in warm red yellow cream palette, cellular recycling arrows inside, modern scientific editorial style, clean off-white background, vertical crop 9:16",
+      "outputPath": "generated/gb-iter6-body.png"
+    }
+  ]
+}

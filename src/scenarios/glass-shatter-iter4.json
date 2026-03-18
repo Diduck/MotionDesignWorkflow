@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "title": "Heritage Ancien — Oxygene",
+    "design": "glass-shatter-iter4",
+    "designTemplate": "glass-shatter",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 144,
+    "transcript": "L'oxygene que tu respires a ete produit par des cyanobacteries il y a 2.4 milliards d'annees. Tu respires un heritage ancien.",
+    "imageSubject": "cyanobacteria microscope, oxygen bubbles, ancient fossil"
+  },
+  "imageAssets": [
+    {
+      "id": "cyanobacteria",
+      "prompt": "Halftone dot-print illustration of microscopic cyanobacteria cells with visible cell walls and internal structure, vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic, scientific diagram --ar 1:1",
+      "filename": "glass-shatter-iter4-cyano.png",
+      "removeBackground": true,
+      "usage": "S1 hero — cyanobacteria peek from top"
+    },
+    {
+      "id": "oxygen-bubbles",
+      "prompt": "Product photography of glass sphere with bubbles trapped inside, crystal clear, dramatic lighting, plain white background, ultra sharp, realistic material, monochrome, high contrast --ar 3:4",
+      "filename": "glass-shatter-iter4-bubbles.png",
+      "removeBackground": true,
+      "usage": "S2 hero — oxygen bubbles"
+    },
+    {
+      "id": "ancient-fossil",
+      "prompt": "Editorial fashion photography of an ancient spiral fossil shell on stone surface, dramatic side lighting, plain white studio background, high contrast, ultra sharp, monochrome --ar 1:1",
+      "filename": "glass-shatter-iter4-fossil.png",
+      "removeBackground": true,
+      "usage": "S3 hero — ancient fossil on circle"
+    }
+  ]
+}

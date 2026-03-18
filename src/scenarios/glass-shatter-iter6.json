@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Intention — Design Pixels",
+    "design": "glass-shatter-iter6",
+    "designTemplate": "glass-shatter",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 144,
+    "transcript": "Le design n'est pas de la decoration. C'est un systeme de decision visuelle. Chaque pixel a une intention.",
+    "imageSubject": "pixel grid, design compass, eye on screen",
+    "safeZone": { "left": 108, "right": 108, "top": 192, "bottom": 192 }
+  },
+  "imageAssets": [
+    {
+      "id": "pixel-grid",
+      "prompt": "Halftone dot-print illustration of a magnified pixel grid showing RGB sub-pixels in a geometric pattern, vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic --ar 1:1",
+      "filename": "glass-shatter-iter6-pixels.png",
+      "removeBackground": true
+    },
+    {
+      "id": "design-compass",
+      "prompt": "Product photography of a golden compass drawing tool on a blueprint, dramatic side lighting, plain white background, ultra sharp, realistic material, monochrome, high contrast --ar 3:4",
+      "filename": "glass-shatter-iter6-compass.png",
+      "removeBackground": true
+    },
+    {
+      "id": "eye-screen",
+      "prompt": "Editorial fashion photography of a human eye in extreme close-up with screen reflections visible in the iris, plain white studio background, high contrast, ultra sharp, monochrome --ar 1:1",
+      "filename": "glass-shatter-iter6-eye.png",
+      "removeBackground": true
+    }
+  ]
+}

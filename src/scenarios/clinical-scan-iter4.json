@@ -1,0 +1,67 @@
+{
+  "id": "clinical-scan-iter4",
+  "designTemplate": "clinical-scan",
+  "compositionName": "ClinicalScanIter4",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Le microbiome intestinal pèse deux kilos. C'est plus que ton cerveau. Et il influence tes décisions alimentaires.",
+  "textCondensed": {
+    "hook": "2KG — plus que ton cerveau",
+    "development": "MICROBIOME > flore intestinale > 2kg > décisions",
+    "conclusion": "INFLUENCE — tes choix alimentaires"
+  },
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-left-large-crop",
+      "description": "Large intestine/gut SVG 700px left-cropped (concrete organ object). Text '2KG' accent right with ChromaticAberration. Ghost 'POIDS'. Grid from frame 0.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "GutOrgan", "size": "700px", "position": "left-crop", "z": 2 },
+        { "type": "ghost-text", "text": "POIDS", "opacity": 0.10, "z": 0 },
+        { "type": "flowing-curves", "z": 1 },
+        { "type": "grid-bg", "z": 0 }
+      ],
+      "textElements": [
+        { "text": "2KG", "role": "accent", "reveal": "CharStagger-scale", "fontSize": 140 },
+        { "text": "plus que ton cerveau.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 28 }
+      ],
+      "camera": "drift-left"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "hero-center-text-overlay",
+      "description": "Microbiome cluster SVG 650px center with bacteria shapes. Dashed circle highlight. Concept label 'microbiome' (CharStagger) + 3 bullets. Ghost 'FLORE'.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "MicrobiomeCluster", "size": "650px", "position": "center", "z": 2 },
+        { "type": "dashed-circle", "position": "center", "z": 4 },
+        { "type": "mint-glow", "position": "center", "z": 2 },
+        { "type": "ghost-text", "text": "FLORE", "opacity": 0.10, "z": 0 }
+      ],
+      "textElements": [
+        { "text": "microbiome", "role": "concept-label", "reveal": "CharStagger-scale", "fontSize": 52 },
+        { "text": "> flore intestinale", "role": "bullet", "reveal": "Typewriter" },
+        { "text": "> 2 kilos actifs", "role": "bullet", "reveal": "Typewriter" },
+        { "text": "> décisions pilotées", "role": "bullet", "reveal": "Typewriter" }
+      ],
+      "camera": "slow-zoom"
+    },
+    {
+      "id": "S3-conclusion",
+      "frames": [96, 144],
+      "layout": "hero-right-text-left",
+      "description": "Brain-gut axis SVG 600px right. Text 'influence' accent left with TextScramble. Ghost 'AXE'. Dashed arc. Lower filler.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "BrainGutAxis", "size": "600px", "position": "right-side", "z": 2 },
+        { "type": "dashed-arc", "position": "over-hero", "z": 4 },
+        { "type": "ghost-text", "text": "AXE", "opacity": 0.10, "z": 0 }
+      ],
+      "textElements": [
+        { "text": "influence", "role": "accent", "reveal": "TextScramble", "fontSize": 100 },
+        { "text": "tes choix alimentaires.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 26 }
+      ],
+      "camera": "pan-right-slow"
+    }
+  ]
+}

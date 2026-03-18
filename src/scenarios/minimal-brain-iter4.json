@@ -1,0 +1,17 @@
+{
+  "name": "minimal-brain-iter4",
+  "designTemplate": "minimal-brain",
+  "transcript": "La fibre optique transporte des données à la vitesse de la lumière. Un câble sous-marin relie New York à Londres en 60 millisecondes.",
+  "imageAssets": [
+    {
+      "id": "fiber-optic-cable",
+      "prompt": "Photorealistic 3D render of a cross-section of a fiber optic cable glowing with blue and orange light, studio product photography style, soft diffused lighting, dramatic light rays emanating from the cable end, on pure white background, no outline strokes, hyper-detailed glass fibers visible inside. PNG with transparency. Scientific illustration meets product photography."
+    }
+  ],
+  "layoutPlan": {
+    "S1": "hero-center-dominant — fiber cable large center, text wraps around",
+    "S2": "data-viz focus — CounterRoll '60ms' + hero small corner + support text",
+    "S3": "hero-bottom with text-stack top — cable bottom-right, text stacked left"
+  },
+  "corrections_applied": "exit at END-2 (not END-4), left≥180px, contentOp ramp [0,2], maskImage radial, ghost #d5d5d5 x≥40, dotgrid 0.25/0.8"
+}

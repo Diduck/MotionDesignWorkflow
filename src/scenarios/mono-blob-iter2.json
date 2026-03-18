@@ -1,0 +1,93 @@
+{
+  "name": "mono-blob-iter2",
+  "designTemplate": "mono-blob",
+  "durationFrames": 144,
+  "fps": 24,
+  "resolution": { "w": 1080, "h": 1920 },
+  "transcription": "La musique à 432 hertz synchronise tes ondes cérébrales. Mozart le savait. La science le confirme maintenant.",
+  "imageSubject": "ondes sonores / fréquence musicale / synchronisation cérébrale",
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — 432 Hertz",
+      "start": 0,
+      "end": 36,
+      "layout": "hero-top-fullwidth",
+      "text": [
+        { "content": "la musique à", "type": "secondary", "size": 36 },
+        { "content": "432", "type": "keyword", "size": 120 },
+        { "content": "HERTZ", "type": "keyword", "size": 80 },
+        { "content": "synchronise", "type": "secondary", "size": 40 },
+        { "content": "tes ondes", "type": "secondary", "size": 38 }
+      ],
+      "visualElements": [
+        { "type": "svg-sound-wave", "description": "Animated sine wave full width, thick 8px stroke", "zLayer": 2 },
+        { "type": "dotGridCircle", "diameter": 450, "zLayer": 1 },
+        { "type": "bezierCurveStroke", "zLayer": 1 },
+        { "type": "organicBlob", "position": "bottom-right", "zLayer": 4, "size": 320 },
+        { "type": "organicBlob", "position": "top-left", "zLayer": 0, "size": 300 }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Problem — Ondes cérébrales",
+      "start": 34,
+      "end": 72,
+      "layout": "split-vertical-hero-top",
+      "text": [
+        { "content": "tes ondes", "type": "secondary", "size": 38 },
+        { "content": "CÉRÉBRALES", "type": "keyword", "size": 72 },
+        { "content": "se synchronisent", "type": "secondary", "size": 36 },
+        { "content": "naturellement", "type": "secondary", "size": 34 }
+      ],
+      "visualElements": [
+        { "type": "svg-brain-waves", "description": "Brain with EEG waves, 500px", "zLayer": 2 },
+        { "type": "dashedSelectionBox", "zLayer": 2 },
+        { "type": "fineLineGrid", "zLayer": 0 },
+        { "type": "organicBlob", "position": "mid-left", "zLayer": 4, "size": 340 },
+        { "type": "organicBlob", "position": "bottom-right", "zLayer": 0, "size": 280 }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Detail — Mozart",
+      "start": 70,
+      "end": 108,
+      "layout": "hero-left-text-right",
+      "text": [
+        { "content": "MOZART", "type": "keyword", "size": 88 },
+        { "content": "le savait", "type": "secondary", "size": 44 },
+        { "content": "la science", "type": "secondary", "size": 38 },
+        { "content": "CONFIRME", "type": "keyword", "size": 72 }
+      ],
+      "visualElements": [
+        { "type": "svg-mozart-silhouette", "description": "Composer profile silhouette with wig, 400px", "zLayer": 2 },
+        { "type": "bezierCurveStroke", "zLayer": 1 },
+        { "type": "dotGridCircle", "diameter": 350, "zLayer": 1 },
+        { "type": "organicBlob", "position": "top-right", "zLayer": 4, "size": 350 },
+        { "type": "organicBlob", "position": "bottom-left", "zLayer": 0, "size": 290 }
+      ]
+    },
+    {
+      "id": 4,
+      "label": "CTA — Science",
+      "start": 106,
+      "end": 144,
+      "layout": "full-bleed-text-framed",
+      "text": [
+        { "content": "la", "type": "secondary", "size": 36 },
+        { "content": "SCIENCE", "type": "keyword", "size": 100 },
+        { "content": "le confirme", "type": "secondary", "size": 42 },
+        { "content": "maintenant", "type": "secondary", "size": 40 }
+      ],
+      "visualElements": [
+        { "type": "svg-lab-beaker", "description": "Scientific beaker with bubbles, 380px", "zLayer": 2 },
+        { "type": "dashedSelectionBox", "zLayer": 2 },
+        { "type": "bezierCurveStroke", "zLayer": 1 },
+        { "type": "dotGridCircle", "diameter": 400, "zLayer": 1 },
+        { "type": "organicBlob", "position": "top-center", "zLayer": 4, "size": 330 },
+        { "type": "organicBlob", "position": "mid-right", "zLayer": 0, "size": 300 }
+      ]
+    }
+  ]
+}

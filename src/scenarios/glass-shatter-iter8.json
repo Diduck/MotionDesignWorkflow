@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "title": "Silence — Miles Davis",
+    "design": "glass-shatter-iter8",
+    "designTemplate": "glass-shatter",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 144,
+    "transcript": "Le silence entre les notes fait la musique. Miles Davis jouait moins de notes que les autres. C'était le plus expressif.",
+    "imageSubject": "trumpet jazz, music notes silence, Miles Davis portrait",
+    "safeZone": { "left": 108, "right": 108, "top": 192, "bottom": 192 }
+  },
+  "imageAssets": [
+    {
+      "id": "trumpet",
+      "prompt": "Product photography of a vintage brass trumpet on a dark velvet surface, dramatic side lighting, plain white background, ultra sharp, realistic material, monochrome, high contrast --ar 3:4",
+      "filename": "glass-shatter-iter8-trumpet.png",
+      "removeBackground": true
+    },
+    {
+      "id": "notes",
+      "prompt": "Halftone dot-print illustration of scattered music notes dissolving into silence with empty staff lines, vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic --ar 1:1",
+      "filename": "glass-shatter-iter8-notes.png",
+      "removeBackground": true
+    },
+    {
+      "id": "jazz",
+      "prompt": "Editorial fashion photography of a jazz musician silhouette playing trumpet in smoky club atmosphere, plain white studio background, high contrast, ultra sharp, monochrome --ar 1:1",
+      "filename": "glass-shatter-iter8-jazz.png",
+      "removeBackground": true
+    }
+  ]
+}

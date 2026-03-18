@@ -1,0 +1,59 @@
+{
+  "id": "agency-bold-iter6",
+  "designTemplate": "agency-bold",
+  "compositionName": "AgencyBoldIter6",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "L'eau représente soixante pourcent de ton corps. Mais tu n'en bois jamais assez. C'est le nutriment le plus négligé.",
+  "safeZone": { "left": 120, "right": 120, "top": 200, "bottom": 200 },
+  "textCondensed": {
+    "hook": "60% EAU",
+    "development": "NÉGLIGÉ — jamais assez",
+    "conclusion": "NUTRIMENT #1"
+  },
+  "imageAssets": [
+    {
+      "id": "water-splash",
+      "prompt": "3D rendered glossy water splash forming a human body silhouette shape, crystal clear blue water with light refractions, dramatic studio lighting, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter6-water.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "glass-water",
+      "prompt": "3D rendered tall glass of crystal clear water, half full, condensation droplets on surface, glossy realistic material, blue tint lighting, isolated transparent background, studio lighting, 512x512, PNG",
+      "filename": "agency-bold-iter6-glass.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "hydrated-cell",
+      "prompt": "3D rendered biological cell filled with blue water, translucent membrane showing healthy hydrated interior, golden organelles floating inside, microscope aesthetic, emoji-style clean, transparent background, 512x512, PNG",
+      "filename": "agency-bold-iter6-cell.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-center-float-text-overlay",
+      "description": "Water splash center (450px). 60% giant counter. Dark bg. Camera: zoom-out reveal. Zoom-to-icon exit.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "hero-left-text-right",
+      "description": "Glass of water LEFT (400px). NÉGLIGÉ text RIGHT. Blue gradient bg. Camera: swing from right. Zoom-to-icon exit.",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S3-cta",
+      "frames": [96, 144],
+      "layout": "hero-top-center-text-below",
+      "description": "Hydrated cell TOP (400px). NUTRIMENT accent below. Gradient service labels. Dark bg. Camera: drop from top."
+    }
+  ]
+}

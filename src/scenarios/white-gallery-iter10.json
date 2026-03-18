@@ -1,0 +1,7 @@
+{"id":"white-gallery-iter10","designTemplate":"white-gallery","fps":24,"totalFrames":144,
+"transcription":"La soie d'araignée est cinq fois plus résistante que l'acier à poids égal. Et elle est biodégradable. L'ingénierie naturelle bat tout.",
+"imageAssets":[
+{"id":"spider-silk","prompt":"Spider web silk threads close-up with morning dew drops, photorealistic 3D render, iridescent silver threads, centered filling 85% of frame, pure white void background, soft shadow, studio macro lighting","usage":"S1 hero"},
+{"id":"steel-beam","prompt":"Single steel I-beam cross section, photorealistic 3D render, brushed metallic surface, centered filling 75% of frame, pure white void background, soft contact shadow, industrial studio lighting","usage":"S2 hero"},
+{"id":"spider-small","prompt":"Small garden spider, photorealistic 3D render, detailed legs, centered filling 60% of frame, white background, subtle shadow","usage":"secondary"}
+]}

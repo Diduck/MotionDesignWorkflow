@@ -1,0 +1,103 @@
+{
+  "name": "outreach-hud-iter1",
+  "designTemplate": "outreach-hud",
+  "compositionId": "OutreachHudIter1",
+  "durationFrames": 144,
+  "fps": 24,
+  "dimensions": { "width": 1080, "height": 1920 },
+  "transcript": "Le bitcoin n'est pas une monnaie. C'est un protocole de consensus distribué. La monnaie, c'est juste l'application la plus visible.",
+  "condensedText": {
+    "hook": "pas une monnaie",
+    "development": "PROTOCOLE distribué",
+    "conclusion": "l'application visible"
+  },
+  "scenes": [
+    {
+      "id": 1,
+      "label": "Hook — pas une monnaie",
+      "startFrame": 0,
+      "endFrame": 50,
+      "layout": "hero-center-bg + text HAUTE",
+      "textZone": "HAUTE",
+      "camera": {
+        "enter": { "from": { "scale": 1.12, "x": 60, "y": -40, "rot": 1.5, "blur": 3 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "right-down", "x": 300, "y": 180, "scale": 1.12, "rot": -2, "blur": 18 },
+        "shake": { "triggerFrame": 8, "intensity": 7 }
+      },
+      "elements": [
+        { "type": "svgVisual", "name": "NetworkGrid", "description": "Animated decentralized network — 12 nodes connected by pulsing lines, spread across full frame. Nodes are circles with glow, lines are thin with traveling pulse animation", "position": { "x": 0, "y": 200 }, "size": { "w": 1080, "h": 1200 }, "zLayer": 2 },
+        { "type": "text", "role": "setup", "content": "pas une", "position": { "x": 100, "y": 480 }, "fontSize": 56, "fontWeight": 400 },
+        { "type": "text", "role": "accent", "content": "MONNAIE", "position": { "x": 100, "y": 540 }, "fontSize": 160, "fontWeight": 900 },
+        { "type": "hudOverlay", "description": "Corner brackets + vertical code string", "persistent": true }
+      ],
+      "signatureElements": ["hudOverlay", "bokehDots"],
+      "textReveal": "SplitReveal for accent, fade-down for setup",
+      "storyboard": [
+        { "frame": 0, "description": "Camera open from slight zoom + blur. HUD layer fades in at 0.15 opacity. Network nodes begin appearing as scale-up dots." },
+        { "frame": 3, "description": "Network lines start drawing between nodes (stroke-dashoffset animation). 'pas une' fades in from top." },
+        { "frame": 8, "description": "ACCENT 'MONNAIE' slams in with SplitReveal. Screen shake triggers. ChromaticAberration burst. Network pulses bright on impact." },
+        { "frame": 20, "description": "Network nodes gently pulse. Text holds. Bokeh dots drift in foreground." },
+        { "frame": 44, "description": "Exit begins — camera accelerates right-down, blur ramps up." }
+      ]
+    },
+    {
+      "id": 2,
+      "label": "Build — protocole distribué",
+      "startFrame": 47,
+      "endFrame": 97,
+      "layout": "swoosh-path + text BASSE diagonal",
+      "textZone": "BASSE",
+      "camera": {
+        "enter": { "from": { "scale": 1.15, "x": -70, "y": 50, "rot": -2, "blur": 3 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "left-up", "x": -350, "y": -200, "scale": 1.1, "rot": 2.5, "blur": 20 },
+        "shake": { "triggerFrame": 10, "intensity": 8 }
+      },
+      "elements": [
+        { "type": "svgVisual", "name": "SwooshCurve", "description": "Thick red organic S-curve sweeping from bottom-left to top-right, drawn on with PathFollower", "position": { "x": 0, "y": 0 }, "size": { "w": 1080, "h": 1920 }, "zLayer": 2, "color": "#e04428" },
+        { "type": "svgVisual", "name": "ConsensusNodes", "description": "5 larger nodes arranged in pentagon, connected. Each node has a check-mark that appears sequentially = consensus visualization", "position": { "x": 240, "y": 350 }, "size": { "w": 600, "h": 600 }, "zLayer": 2 },
+        { "type": "text", "role": "setup", "content": "consensus", "position": { "x": 100, "y": 1300 }, "fontSize": 48, "fontWeight": 400 },
+        { "type": "text", "role": "accent", "content": "PROTOCOLE", "position": { "x": 100, "y": 1370 }, "fontSize": 140, "fontWeight": 900 },
+        { "type": "text", "role": "support", "content": "distribué", "position": { "x": 100, "y": 1520 }, "fontSize": 52, "fontWeight": 400 }
+      ],
+      "signatureElements": ["swooshCurve", "cursorIcons"],
+      "textReveal": "TextScramble for accent, Typewriter for setup",
+      "storyboard": [
+        { "frame": 0, "description": "Camera enters from left. Red swoosh begins PathFollower draw-on from bottom-left." },
+        { "frame": 6, "description": "Consensus pentagon nodes appear with stagger. First node gets checkmark." },
+        { "frame": 10, "description": "'PROTOCOLE' explodes in with TextScramble. Screen shake. Cursor icons start drifting down from top." },
+        { "frame": 18, "description": "All 5 nodes have checkmarks. 'distribué' types in. Cursor rain continues." },
+        { "frame": 42, "description": "Scene exit — camera accelerates left-up." }
+      ]
+    },
+    {
+      "id": 3,
+      "label": "Payoff — l'application visible",
+      "startFrame": 94,
+      "endFrame": 144,
+      "layout": "palette-inversion + circle mask MÉDIANE",
+      "textZone": "MÉDIANE",
+      "camera": {
+        "enter": { "from": { "scale": 1.1, "x": 0, "y": 80, "rot": 0, "blur": 3 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "fade", "scale": 0.96, "blur": 5 },
+        "shake": null
+      },
+      "elements": [
+        { "type": "paletteInversion", "description": "Background transitions from #0a0a0f to #f4f0ea starting at fl=10, over 12 frames", "triggerFrame": 10 },
+        { "type": "circleMask", "description": "Circle expands from center with elastic spring, revealing inner content", "position": { "x": 540, "y": 900 }, "diameter": 594 },
+        { "type": "svgVisual", "name": "AppIcons", "description": "Inside circle mask: 3 floating app-like rounded squares representing 'applications' built on protocol. Different colors (cyan, amber, red), staggered entry", "position": { "x": 340, "y": 700 }, "size": { "w": 400, "h": 400 }, "zLayer": 2 },
+        { "type": "text", "role": "setup", "content": "l'application", "position": { "x": 100, "y": 920 }, "fontSize": 48, "fontWeight": 400 },
+        { "type": "text", "role": "accent", "content": "VISIBLE", "position": { "x": 100, "y": 980 }, "fontSize": 130, "fontWeight": 900 }
+      ],
+      "signatureElements": ["paletteInversion", "circleMask", "hudOverlay"],
+      "textReveal": "KineticLine for accent, fade-in for setup",
+      "storyboard": [
+        { "frame": 0, "description": "Scene enters from bottom with camera open. Dark background still." },
+        { "frame": 6, "description": "'l'application' fades in. Text is light on dark." },
+        { "frame": 10, "description": "Palette inversion starts — bg morphs to cream. Circle mask begins expanding. Text color transitions with interpolateColors." },
+        { "frame": 16, "description": "'VISIBLE' appears with KineticLine. App icons pop in inside circle mask, staggered." },
+        { "frame": 22, "description": "Circle at full 55%. All 3 app icons visible inside. HUD overlay now in dark-on-light mode." },
+        { "frame": 40, "description": "Last scene — exitOp clamps at 0.15 minimum per ITER-OH3 rule. No sudden disappear." }
+      ]
+    }
+  ]
+}

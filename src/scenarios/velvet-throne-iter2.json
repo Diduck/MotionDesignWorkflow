@@ -1,0 +1,37 @@
+{
+  "id": "velvet-throne-iter2",
+  "designTemplate": "velvet-throne",
+  "compositionName": "VelvetThroneIter2",
+  "durationFrames": 144,
+  "transcript": "L'acier est plus résistant que le diamant en flexion. La dureté et la résistance sont deux choses différentes.",
+  "imageSubject": "matériaux/force/flexibilité",
+  "scenes": [
+    {
+      "id": "S1-diamond",
+      "label": "Hook — Le diamant dur mais cassant",
+      "startFrame": 0,
+      "endFrame": 53,
+      "composition": "centré-monumental — giant diamond cracking",
+      "text": "DIAMANT",
+      "visualElements": ["giant-diamond-svg-cracking", "figure-observing-right-third", "crack-particles"]
+    },
+    {
+      "id": "S2-steel",
+      "label": "Contrast — L'acier flexible",
+      "startFrame": 46,
+      "endFrame": 101,
+      "composition": "figure+objet — figure bending steel beam",
+      "text": "FLEXION",
+      "visualElements": ["steel-beam-bending-svg", "figure-pushing-beam", "stress-lines"]
+    },
+    {
+      "id": "S3-balance",
+      "label": "Resolution — Dureté vs résistance",
+      "startFrame": 94,
+      "endFrame": 143,
+      "composition": "split — scale/balance with diamond vs steel",
+      "text": "RÉSISTANCE",
+      "visualElements": ["balance-scale-svg", "diamond-shard-left", "steel-bar-right", "figure-behind-scale"]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "pitch-reel-iter3",
+  "designTemplate": "pitch-reel",
+  "transcription": "Ton empreinte digitale est unique parmi 8 milliards d'humains. Mais ton iris l'est encore plus. 266 points d'identification.",
+  "subject": "identité / biométrie / unicité",
+  "duration": 240,
+  "fps": 24,
+  "scenes": [
+    {
+      "id": 1, "name": "hook-fingerprint", "timeRange": "0-59", "background": "#f2ede6",
+      "layout": "split-horizontal",
+      "note": "NEW layout not used in iter1 or iter2 — text right, visual left"
+    },
+    {
+      "id": 2, "name": "fact-8-billion", "timeRange": "57-119", "background": "#0a0a0a",
+      "layout": "reveal-cascade-dark",
+      "note": "Words scattered at different positions, 266 as CounterRoll"
+    },
+    {
+      "id": 3, "name": "iris-unique", "timeRange": "117-179", "background": "#f2ede6",
+      "layout": "center-hero-with-badge",
+      "note": "Center text with badge bar + dashed accent line"
+    },
+    {
+      "id": 4, "name": "cta-identification", "timeRange": "177-239", "background": "#0a0a0a",
+      "layout": "diagonal-text",
+      "note": "Text on slight diagonal, starburst effect"
+    }
+  ]
+}

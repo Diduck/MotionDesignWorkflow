@@ -1,0 +1,260 @@
+{
+  "id": "desk-grid-iter12",
+  "component": "DeskGridIter12",
+  "template": "desk-grid",
+  "fps": 24,
+  "durationInFrames": 144,
+  "width": 1080,
+  "height": 1920,
+  "subject": "clarté/concision/mots",
+  "transcription": "Le copywriting tue le bruit. Une phrase claire bat dix slides. Si tu ne peux pas le dire en huit mots, tu ne le comprends pas.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "UNE PHRASE CLAIRE — text-as-hero",
+      "frames": [0, 49],
+      "layout": "text-as-hero-centered",
+      "elements": [
+        {
+          "id": "grid-bg",
+          "type": "background",
+          "description": "Grid paper cream #f0ede8, grid lines 0.30 opacity"
+        },
+        {
+          "id": "oversized-letter",
+          "type": "bg-typography",
+          "letter": "C",
+          "size": 380,
+          "opacity": 0.05,
+          "zone": "Z0",
+          "position": { "center": true }
+        },
+        {
+          "id": "torn-note-bg",
+          "type": "card",
+          "description": "Torn note 600×400px behind center text, rotation -2deg",
+          "zone": "Z1"
+        },
+        {
+          "id": "red-strings",
+          "type": "decoration",
+          "count": 2,
+          "zone": "Z1",
+          "delay": 8
+        },
+        {
+          "id": "connector-une-phrase",
+          "type": "text",
+          "content": "une phrase",
+          "font": "Inter 300 italic",
+          "size": 26,
+          "color": "#666666",
+          "position": { "top": 780, "left": 120, "right": 120, "textAlign": "center" },
+          "animation": "fade-in",
+          "delay": 4,
+          "zone": "Z3"
+        },
+        {
+          "id": "hero-claire",
+          "type": "text",
+          "content": "CLAIRE",
+          "font": "Inter 900",
+          "size": 128,
+          "color": "#d4382c",
+          "position": { "top": 820, "left": 120, "right": 120, "textAlign": "center" },
+          "animation": "MaskExpand",
+          "delay": 6,
+          "zone": "Z3"
+        },
+        {
+          "id": "label-8mots",
+          "type": "pill",
+          "content": "8 MOTS MAX",
+          "position": { "top": 1260, "left": 300 },
+          "zone": "Z2",
+          "delay": 10
+        },
+        {
+          "id": "progress-bar",
+          "type": "bar",
+          "width": 480,
+          "position": { "top": 1320, "left": 300 },
+          "zone": "Z2",
+          "delay": 12
+        },
+        {
+          "id": "ai-image-pen",
+          "type": "ai-image",
+          "prompt": "Minimalist fountain pen on clean white paper, top-right corner composition, studio flat-lay photography, transparent background PNG, ultra sharp",
+          "position": { "top": 200, "right": 0, "width": 340, "height": 380 },
+          "zone": "Z2",
+          "delay": 2
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "bat DIX SLIDES — split comparison",
+      "frames": [47, 97],
+      "layout": "split-vertical",
+      "elements": [
+        {
+          "id": "grid-bg",
+          "type": "background",
+          "description": "Grid paper cream"
+        },
+        {
+          "id": "oversized-letter",
+          "type": "bg-typography",
+          "letter": "X",
+          "size": 360,
+          "opacity": 0.05,
+          "zone": "Z0"
+        },
+        {
+          "id": "slides-stack-crossed",
+          "type": "svg-visual",
+          "description": "10 small rectangles stacked (slides) on left side, crossed out with red diagonal line",
+          "position": { "top": 300, "left": 120 },
+          "zone": "Z2",
+          "delay": 4
+        },
+        {
+          "id": "clean-rect",
+          "type": "svg-visual",
+          "description": "Single clean white rectangle on right side, border accent red",
+          "position": { "top": 300, "right": 140 },
+          "zone": "Z2",
+          "delay": 8
+        },
+        {
+          "id": "connector-dix-slides",
+          "type": "text",
+          "content": "dix slides",
+          "font": "Inter 400",
+          "size": 28,
+          "color": "#666666",
+          "decoration": "line-through",
+          "animation": "Typewriter",
+          "position": { "top": 820, "left": 140 },
+          "delay": 4,
+          "zone": "Z3"
+        },
+        {
+          "id": "accent-claire-s2",
+          "type": "text",
+          "content": "CLAIRE",
+          "font": "Inter 900",
+          "size": 96,
+          "color": "#d4382c",
+          "animation": "CharStagger",
+          "animFrom": "scale",
+          "position": { "top": 860, "left": 120, "right": 120, "textAlign": "center" },
+          "delay": 10,
+          "zone": "Z3"
+        },
+        {
+          "id": "red-string-mid",
+          "type": "decoration",
+          "description": "Red string connecting left and right sides mid-zone",
+          "zone": "Z1",
+          "delay": 6
+        },
+        {
+          "id": "barcode",
+          "type": "decoration",
+          "description": "Small EAN barcode bottom-right corner",
+          "position": { "bottom": 200, "right": 140 },
+          "zone": "Z2",
+          "delay": 8
+        },
+        {
+          "id": "dots-row",
+          "type": "decoration",
+          "description": "Row of 5 dots bottom-left zone",
+          "position": { "top": 1380, "left": 140 },
+          "zone": "Z2",
+          "delay": 10
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Tu ne le COMPRENDS pas — crimson break",
+      "frames": [95, 144],
+      "layout": "crimson-break",
+      "background": "#8b1a1a",
+      "elements": [
+        {
+          "id": "crimson-bg",
+          "type": "background",
+          "gradient": "radial #8b1a1a → #4a0808"
+        },
+        {
+          "id": "oversized-letter-O",
+          "type": "bg-typography",
+          "letter": "O",
+          "size": 400,
+          "opacity": 0.06,
+          "color": "#ffffff",
+          "zone": "Z0"
+        },
+        {
+          "id": "ai-image-noise",
+          "type": "ai-image",
+          "prompt": "Blurred abstract noise visual, static interference, analog TV noise pattern, dark background, atmospheric, no faces",
+          "position": { "top": 200, "left": 0, "width": 1080, "height": 500 },
+          "opacity": 0.18,
+          "zone": "Z1",
+          "delay": 0
+        },
+        {
+          "id": "connector-si-tu",
+          "type": "text",
+          "content": "si tu ne peux pas le dire",
+          "font": "Inter 300 italic",
+          "size": 24,
+          "color": "#f4f0ea",
+          "opacity": 0.75,
+          "position": { "top": 780, "left": 120, "right": 120, "textAlign": "center" },
+          "animation": "fade-in",
+          "delay": 4,
+          "zone": "Z3"
+        },
+        {
+          "id": "accent-comprends",
+          "type": "text",
+          "content": "COMPRENDS",
+          "font": "Inter 900",
+          "size": 104,
+          "color": "#f4f0ea",
+          "animation": "SplitReveal",
+          "position": { "top": 830, "left": 120, "right": 120, "textAlign": "center" },
+          "delay": 8,
+          "zone": "Z3"
+        },
+        {
+          "id": "connector-pas",
+          "type": "text",
+          "content": "tu ne le comprends pas.",
+          "font": "Playfair Display italic",
+          "size": 28,
+          "color": "#f4f0ea",
+          "opacity": 0.6,
+          "position": { "top": 960, "left": 120, "right": 120, "textAlign": "center" },
+          "animation": "fade-in",
+          "delay": 12,
+          "zone": "Z3"
+        },
+        {
+          "id": "status-bars",
+          "type": "status-bars",
+          "items": ["clarté", "concision", "impact"],
+          "position": { "top": 1250, "left": 140 },
+          "zone": "Z2",
+          "delay": 10
+        }
+      ]
+    }
+  ]
+}

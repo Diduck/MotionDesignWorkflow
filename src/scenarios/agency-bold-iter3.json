@@ -1,0 +1,61 @@
+{
+  "id": "agency-bold-iter3",
+  "designTemplate": "agency-bold",
+  "compositionName": "AgencyBoldIter3",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Tes muscles ont une mémoire. Même après dix ans d'arrêt, les noyaux cellulaires restent. La reprise sera toujours plus rapide.",
+  "textCondensed": {
+    "hook": "MÉMOIRE musculaire",
+    "development": "10 ANS — noyaux persistent",
+    "conclusion": "REPRISE — toujours plus rapide"
+  },
+  "imageAssets": [
+    {
+      "id": "muscle-fiber",
+      "prompt": "3D rendered glossy muscle fiber bundle cross-section, red and pink organic tissue with visible nuclei, scientific illustration style, dramatic rim lighting, emoji-like clean proportions, isolated transparent background, studio lighting, 512x512, PNG",
+      "filename": "agency-bold-iter3-muscle.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "cell-nucleus",
+      "prompt": "3D rendered biological cell with glowing nucleus visible inside, translucent blue membrane, golden DNA strands inside, scientific microscope aesthetic, glossy cartoon proportions, isolated transparent background, clean studio lighting, 512x512, PNG",
+      "filename": "agency-bold-iter3-cell.png",
+      "width": 512,
+      "height": 512
+    },
+    {
+      "id": "timer-speed",
+      "prompt": "3D rendered glossy stopwatch timer icon showing fast motion, blue and yellow gradient, speed lines emanating from sides, emoji-style proportions, dynamic angle, isolated transparent background, studio lighting, 512x512, PNG",
+      "filename": "agency-bold-iter3-timer.png",
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-left-text-right",
+      "description": "Muscle fiber icon LEFT (420px), bold MÉMOIRE text RIGHT. Dark bg. Ghost 'MUSCLE' at y=600. Zoom-to-icon exit.",
+      "camera": "swing-in-lateral",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [44, 100],
+      "layout": "text-over-visual",
+      "description": "Cell nucleus as subtle bg (opacity 0.38). Giant '10 ANS' counter center. 'NOYAUX' accent below. Blue gradient bg. Zoom-to-icon exit.",
+      "camera": "zoom-out-reveal",
+      "exit": "zoom-to-icon"
+    },
+    {
+      "id": "S3-cta",
+      "frames": [96, 144],
+      "layout": "hero-top-text-below",
+      "description": "Timer hero TOP (450px). REPRISE accent below. Service labels centered under text. Dark bg.",
+      "camera": "drop-in-vertical"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "crypto-narrator-iter1",
+  "designTemplate": "crypto-narrator",
+  "transcription": "En trois ans, cette boîte est passée de zéro à quarante millions. Le secret ? Ils ont ignoré le marché et écouté leurs utilisateurs.",
+  "duration": 240,
+  "fps": 24,
+  "imageSubject": "croissance/startup/ascension",
+  "condensedText": {
+    "hook": "0 → 40M | Visuels: globe lumineux, CounterRoll, coin stacks ascendants",
+    "problem": "LE SECRET ? | Visuels: silhouette mystère, question glow, globe bg thread",
+    "solution": "UTILISATEURS | Visuels: comparison bars (marché vs users), mascot, light rain"
+  },
+  "scenes": [
+    {
+      "id": "S1-growth-counter",
+      "label": "Growth Data Viz",
+      "start": 0,
+      "end": 84,
+      "layout": "hero-center-dataviz",
+      "description": "Globe lumineux centré en Z1 avec CounterRoll 0→40M en Z3 au-dessus. Coin stacks ascendants en Z2 de chaque côté. Word-reveal: 'trois ans' puis '40 MILLIONS' accent gold.",
+      "visualElements": [
+        { "type": "globe", "size": 700, "position": "center-bottom", "layer": "Z1" },
+        { "type": "coin-stacks", "count": 3, "position": "flanking-globe", "layer": "Z2" },
+        { "type": "counter-roll", "from": 0, "to": 40, "suffix": "M", "layer": "Z3" }
+      ],
+      "textContent": {
+        "words": ["Trois", "ans.", "De zéro", "à"],
+        "accent": "40M",
+        "reveal": "word-by-word"
+      },
+      "camera": "slow-push-in"
+    },
+    {
+      "id": "S2-mystery-secret",
+      "label": "Mystery Statement",
+      "start": 80,
+      "end": 164,
+      "layout": "silhouette-statement",
+      "description": "Silhouette mystère centrée, yeux lumineux. Texte statement: 'LE SECRET ?' en gros avec SplitReveal. Globe glow thread en bg. Dashed circle accent overlay sur la silhouette.",
+      "visualElements": [
+        { "type": "silhouette", "size": 500, "position": "center", "layer": "Z2" },
+        { "type": "dashed-circle-accent", "size": 450, "position": "over-silhouette-head", "layer": "Z2.5" },
+        { "type": "globe-glow-thread", "position": "bottom-center", "layer": "Z0" }
+      ],
+      "textContent": {
+        "lines": ["Le", "SECRET ?"],
+        "accent": "SECRET",
+        "reveal": "split-reveal"
+      },
+      "camera": "subtle-zoom"
+    },
+    {
+      "id": "S3-users-comparison",
+      "label": "User vs Market Comparison",
+      "start": 160,
+      "end": 240,
+      "layout": "comparison-bars",
+      "description": "Deux barres verticales: MARCHÉ (courte, muted) vs UTILISATEURS (haute, gold accent). Mascot en bas-droite comme guide. Word-reveal: 'ignoré le marché' muted, 'ÉCOUTÉ' accent gold. Light rain streaks en bg.",
+      "visualElements": [
+        { "type": "comparison-bars", "labels": ["MARCHÉ", "USERS"], "layer": "Z2" },
+        { "type": "mascot", "size": 160, "position": "bottom-right", "layer": "Z2" },
+        { "type": "light-rain", "count": 10, "layer": "Z0" }
+      ],
+      "textContent": {
+        "words": ["Ignoré", "le marché.", "Écouté", "les", "utilisateurs."],
+        "accent": "ÉCOUTÉ",
+        "reveal": "word-by-word"
+      },
+      "camera": "upward-pan"
+    }
+  ]
+}

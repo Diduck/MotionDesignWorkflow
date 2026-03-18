@@ -1,0 +1,16 @@
+{
+  "name": "golden-hustle-iter7",
+  "designTemplate": "golden-hustle",
+  "compositionId": "GoldenHustleIter7",
+  "duration": 240,
+  "fps": 24,
+  "transcript": "L'acier est plus résistant que le diamant en flexion. La dureté et la résistance sont deux choses différentes.",
+  "heroType": "svg-complex",
+  "imageAssets": [],
+  "safeZone": { "left": 130, "right": 108, "top": 192, "bottom": 192 },
+  "scenes": [
+    { "id": 1, "label": "Hook — Steel bar bending + FLEXION", "startFrame": 0, "endFrame": 84, "layout": "hero-center+text-overlay" },
+    { "id": 2, "label": "Content — Diamond shattering + DURETÉ", "startFrame": 76, "endFrame": 170, "layout": "split-diagonal" },
+    { "id": 3, "label": "Punch — Shield/armor + RÉSISTANCE", "startFrame": 162, "endFrame": 240, "layout": "hero-bottom+text-top" }
+  ]
+}

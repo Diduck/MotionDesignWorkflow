@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "title": "Dopamine Loop — Coffee Trap",
+    "design": "glass-shatter-iter1",
+    "designTemplate": "glass-shatter",
+    "fps": 24,
+    "width": 1080,
+    "height": 1920,
+    "durationFrames": 144,
+    "transcript": "Le café stimule ta dopamine pendant 45 minutes. Ensuite, le crash arrive. Et tu en reprends un autre. Boucle infinie.",
+    "imageSubject": "coffee cycle, dopamine, energy crash — editorial grayscale style"
+  },
+  "imageAssets": [
+    {
+      "id": "coffee-cup-editorial",
+      "prompt": "Product photography of a single espresso cup on a saucer, steam rising, polished porcelain, plain white background, ultra sharp, realistic material, monochrome, high contrast --ar 1:1",
+      "filename": "glass-shatter-iter1-coffee.png",
+      "usage": "S1 hero — coffee cup on green band"
+    },
+    {
+      "id": "crash-brain",
+      "prompt": "Halftone dot-print illustration of a human head profile with visible brain, fatigue lines and downward arrows, vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white, bold graphic --ar 3:4",
+      "filename": "glass-shatter-iter1-crash.png",
+      "usage": "S2 hero — exhausted brain halftone"
+    },
+    {
+      "id": "loop-arrows",
+      "prompt": "Halftone dot-print illustration of circular arrows forming an infinite loop symbol, bold graphic, vintage newspaper print style with visible dot raster texture, black and white, high contrast, isolated on white --ar 1:1",
+      "filename": "glass-shatter-iter1-loop.png",
+      "usage": "S3 hero — infinite loop arrows"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Dopamine — 45 minutes",
+      "startFrame": 0,
+      "endFrame": 36,
+      "layout": "hero-center + text-overlay",
+      "camera": {
+        "enter": { "from": { "scale": 1.1, "x": -40, "y": 25 }, "spring": { "stiffness": 120, "damping": 18, "mass": 0.8 } },
+        "exit": { "direction": "right-up", "translate": [300, -180] }
+      },
+      "storyboard": [
+        { "frame": 0, "description": "Green horizontal band MaskExpand from left. Coffee cup image scales up in center-right area, 400px wide, grayscale filter." },
+        { "frame": 0, "description": "'DOPAMINE' CharStagger from bottom, Inter 900 weight, 110px, #1a1a1a, left-aligned at x=100." },
+        { "frame": 4, "description": "'45 min' SplitReveal, Inter 700, 72px, #F2A0B7, positioned on the green band." },
+        { "frame": 8, "description": "Pendulum lines drop in from top. Body filler text appears near bottom." },
+        { "frame": 10, "description": "Coffee cup reaches full scale, slight float drift via noise2D." },
+        { "frame": 34, "description": "ScanLineFlash 2f, exit blur to S2." }
+      ],
+      "elements": [
+        {
+          "id": "green-band",
+          "type": "shape",
+          "shape": "horizontal-band",
+          "position": { "x": 0, "y": 780 },
+          "size": { "width": 1080, "height": 200 },
+          "color": "#1B8C4E",
+          "motion": { "enter": "MaskExpand horizontal left-to-right, 6f" }
+        },
+        {
+          "id": "coffee-hero",
+          "type": "image",
+          "src": "glass-shatter-iter1-coffee.png",
+          "position": { "x": 540, "y": 350 },
+          "size": { "width": 420, "height": 420 },
+          "motion": {
+            "enter": "scale-rotate from 0.3 to 1, spring elastic, 10f",
+            "during": "noise2D float ±4px"
+          }
+        },
+        {
+          "id": "text-dopamine",
+          "type": "text-accent",
+          "content": "DOPAMINE",
+          "position": { "x": 100, "y": 620 },
+          "font": { "family": "Inter", "weight": 900, "size": 110, "color": "#1a1a1a", "letterSpacing": -2 },
+          "motion": { "enter": "CharStagger from bottom, 8f, snappy spring" }
+        },
+        {
+          "id": "text-45min",
+          "type": "text",
+          "content": "45 min",
+          "position": { "x": 120, "y": 840 },
+          "font": { "family": "Inter", "weight": 700, "size": 72, "color": "#F2A0B7" },
+          "motion": { "enter": "SplitReveal, delay 4f, 8f" }
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "label": "Le crash arrive",
+      "startFrame": 32,
+      "endFrame": 60,
+      "layout": "hero-left + text-right on triangle",
+      "camera": {
+        "enter": { "from": { "scale": 1.12, "x": 60, "y": -30 }, "spring": { "stiffness": 100, "damping": 16, "mass": 0.9 } },
+        "exit": { "direction": "left-down", "translate": [-300, 200] }
+      },
+      "storyboard": [
+        { "frame": 0, "description": "Crash brain halftone image slides in from left, 380px tall. Green speech triangle expands from center-right." },
+        { "frame": 4, "description": "'CRASH' SplitReveal inside the triangle, Inter 900, 100px, #F2A0B7." },
+        { "frame": 8, "description": "'arrive' CharStagger below CRASH, Inter 700, 52px, #ffffff." },
+        { "frame": 10, "description": "Registration marks fade in. Body filler near triangle." },
+        { "frame": 28, "description": "ScanLineFlash, exit." }
+      ],
+      "elements": [
+        {
+          "id": "crash-brain-hero",
+          "type": "image",
+          "src": "glass-shatter-iter1-crash.png",
+          "position": { "x": 60, "y": 280 },
+          "size": { "width": 380, "height": 500 },
+          "motion": { "enter": "slide from x=-200, spring snappy, 8f" }
+        },
+        {
+          "id": "green-triangle",
+          "type": "shape",
+          "shape": "triangle-speech",
+          "position": { "x": 350, "y": 350 },
+          "size": { "width": 650, "height": 400 },
+          "color": "#1B8C4E",
+          "motion": { "enter": "MaskExpand left-to-right, 10f" }
+        },
+        {
+          "id": "text-crash",
+          "type": "text-accent",
+          "content": "CRASH",
+          "position": { "x": 500, "y": 500 },
+          "font": { "family": "Inter", "weight": 900, "size": 100, "color": "#F2A0B7" },
+          "motion": { "enter": "SplitReveal, delay 4f, spring snappy" }
+        },
+        {
+          "id": "text-arrive",
+          "type": "text",
+          "content": "arrive",
+          "position": { "x": 560, "y": 620 },
+          "font": { "family": "Inter", "weight": 700, "size": 52, "color": "#ffffff" },
+          "motion": { "enter": "CharStagger from bottom, delay 8f, 6f" }
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "label": "Tu en reprends un autre",
+      "startFrame": 56,
+      "endFrame": 80,
+      "layout": "diagonal-beam + hero-right",
+      "camera": {
+        "enter": { "from": { "scale": 1.08, "x": 0, "y": 60 }, "spring": { "stiffness": 90, "damping": 17, "mass": 1.0 } },
+        "exit": { "direction": "up-right", "translate": [250, -250] }
+      },
+      "storyboard": [
+        { "frame": 0, "description": "Green diagonal beam sweeps from bottom-right. Loop arrows image ArcEntrance into position, 350px." },
+        { "frame": 0, "description": "'ENCORE' SplitReveal clip-path, Inter 900, 90px, #1a1a1a." },
+        { "frame": 4, "description": "'un autre' CharStagger, Inter 700, 48px, #F2A0B7." },
+        { "frame": 10, "description": "ScanLineFlash, exit." }
+      ],
+      "elements": [
+        {
+          "id": "diagonal-beam",
+          "type": "shape",
+          "shape": "diagonal-beam",
+          "position": { "x": 200, "y": 100 },
+          "size": { "width": 500, "height": 1200 },
+          "color": "#1B8C4E",
+          "rotation": "20deg",
+          "opacity": 0.8,
+          "motion": { "enter": "MaskExpand diagonal from bottom-right, 8f" }
+        },
+        {
+          "id": "loop-hero",
+          "type": "image",
+          "src": "glass-shatter-iter1-loop.png",
+          "position": { "x": 580, "y": 450 },
+          "size": { "width": 380, "height": 380 },
+          "motion": { "enter": "ArcEntrance from x=200 y=200, spring elastic, 10f" }
+        },
+        {
+          "id": "text-encore",
+          "type": "text-accent",
+          "content": "ENCORE",
+          "position": { "x": 100, "y": 550 },
+          "font": { "family": "Inter", "weight": 900, "size": 90, "color": "#1a1a1a", "letterSpacing": 3 },
+          "motion": { "enter": "SplitReveal clip-path, 8f" }
+        }
+      ]
+    },
+    {
+      "id": "S4",
+      "label": "Boucle — SHATTER",
+      "startFrame": 76,
+      "endFrame": 124,
+      "layout": "green-circle-center + word cascade + shatter",
+      "camera": {
+        "enter": { "from": { "scale": 1.06, "x": -30, "y": -20 }, "spring": { "stiffness": 80, "damping": 15, "mass": 1.1 } },
+        "exit": { "direction": "none — shatter IS the transition" }
+      },
+      "storyboard": [
+        { "frame": 0, "description": "Green circle springs to full scale from 0 at center. Magnifying glasses orbit in." },
+        { "frame": 4, "description": "'et' CharStagger, Inter 700, 42px, #F2A0B7 on circle." },
+        { "frame": 8, "description": "'tu' CharStagger." },
+        { "frame": 12, "description": "'reprends' SplitReveal, Inter 900, 56px, #ffffff." },
+        { "frame": 20, "description": "Word cascade: 'BOUCLE' large white text. Screen shake trigger." },
+        { "frame": 36, "description": "SHATTER: crack lines radiate from circle center (3f)." },
+        { "frame": 39, "description": "SHATTER: 55 polygon fragments explode outward (8f). ChromaticAberration on." },
+        { "frame": 47, "description": "SHATTER: fragments fade, clean bg emerges." }
+      ],
+      "elements": [
+        {
+          "id": "green-circle",
+          "type": "shape",
+          "shape": "circle",
+          "position": { "x": "center", "y": "center" },
+          "size": { "diameter": 550 },
+          "color": "#1B8C4E",
+          "shadow": "0 8px 30px rgba(0,0,0,0.3)",
+          "motion": { "enter": "scale spring elastic 0→1, 10f" }
+        },
+        {
+          "id": "magnifying-glasses",
+          "type": "prop-group",
+          "count": 3,
+          "motion": { "enter": "OrbitMotion gentle, 12f", "during": "slow orbit 0.5deg/f" }
+        },
+        {
+          "id": "text-cascade",
+          "type": "text-sequence",
+          "words": ["et", "tu", "reprends"],
+          "font": { "family": "Inter" },
+          "motion": { "enter": "stagger 4f per word, CharStagger + SplitReveal" }
+        },
+        {
+          "id": "text-boucle",
+          "type": "text-accent",
+          "content": "BOUCLE",
+          "position": { "x": "center", "y": "center+40" },
+          "font": { "family": "Inter", "weight": 900, "size": 70, "color": "#ffffff" },
+          "motion": { "enter": "delay 20f, cascade from bottom" }
+        },
+        {
+          "id": "shatter-effect",
+          "type": "effect",
+          "triggerFrame": 36,
+          "phases": ["crack 3f", "explode 8f", "clear 3f"]
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "label": "Infinie — Resolution",
+      "startFrame": 116,
+      "endFrame": 144,
+      "layout": "center-clean text only",
+      "camera": {
+        "enter": { "from": { "scale": 1.04, "x": 0, "y": -15 }, "spring": { "stiffness": 100, "damping": 20, "mass": 0.7 } },
+        "exit": { "direction": "hold-then-loop" }
+      },
+      "storyboard": [
+        { "frame": 0, "description": "'Boucle' Typewriter, Inter 400, 52px, #555555, centered." },
+        { "frame": 6, "description": "'infinie' SplitReveal, Inter 900, 52px, #1a1a1a, centered. Underline swoosh draws." },
+        { "frame": 12, "description": "Attribution '-café loop' PathFollower, Playfair italic, 28px, #555." },
+        { "frame": 26, "description": "Hold 6f, loop restart." }
+      ],
+      "elements": [
+        {
+          "id": "text-boucle-final",
+          "type": "text",
+          "content": "Boucle",
+          "font": { "family": "Inter", "weight": 400, "size": 52, "color": "#555555" },
+          "motion": { "enter": "Typewriter, 6f" }
+        },
+        {
+          "id": "text-infinie",
+          "type": "text-accent",
+          "content": "infinie",
+          "font": { "family": "Inter", "weight": 900, "size": 52, "color": "#1a1a1a" },
+          "decoration": { "underline-swoosh": true },
+          "motion": { "enter": "SplitReveal, delay 6f, spring snappy" }
+        },
+        {
+          "id": "attribution",
+          "type": "text",
+          "content": "-café loop",
+          "font": { "family": "Playfair Display", "weight": 400, "size": 28, "color": "#555555", "style": "italic" },
+          "motion": { "enter": "PathFollower, delay 12f, 10f" }
+        }
+      ]
+    }
+  ]
+}

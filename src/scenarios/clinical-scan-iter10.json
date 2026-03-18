@@ -1,0 +1,62 @@
+{
+  "compositionName": "ClinicalScanIter10",
+  "template": "clinical-scan",
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "durationInFrames": 144,
+  "transcription": "Le cerveau traite les images 60 000 fois plus vite que le texte. Montre, ne dis pas. C'est neurologique, pas stylistique.",
+  "scenes": [
+    {
+      "id": "S1",
+      "label": "Hook — 60000x speed",
+      "startFrame": 0,
+      "endFrame": 48,
+      "hero": {
+        "type": "svg",
+        "subject": "Speed gauge / tachometer pointing to max (geometric, no human figures)",
+        "size": 700,
+        "position": { "x": 580, "y": 620 }
+      },
+      "text": {
+        "accent": "60 000×",
+        "subtitle": "plus vite.",
+        "position": { "left": 240, "top": 1100 }
+      }
+    },
+    {
+      "id": "S2",
+      "label": "Detail — image vs text",
+      "startFrame": 46,
+      "endFrame": 98,
+      "hero": {
+        "type": "svg",
+        "subject": "Split comparison: left side = eye icon (image/visual), right side = text-lines icon (text). Data bars showing 60000 vs 1.",
+        "size": 650,
+        "position": { "x": 640, "y": 650 }
+      },
+      "text": {
+        "label": "neurologique",
+        "bullets": ["> traitement visuel", "> 60ms par image", "> réflexe cortical"],
+        "position": { "left": 240, "top": 450 }
+      }
+    },
+    {
+      "id": "S3",
+      "label": "Conclusion — show don't tell",
+      "startFrame": 96,
+      "endFrame": 144,
+      "hero": {
+        "type": "svg",
+        "subject": "Large lens/aperture icon opening (abstract, geometric)",
+        "size": 600,
+        "position": { "x": 580, "y": 1050 }
+      },
+      "text": {
+        "accent": "MONTRE",
+        "subtitle": "ne dis pas.",
+        "position": { "left": 240, "top": 420 }
+      }
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "grid-burst-iter8",
+  "designTemplate": "grid-burst",
+  "title": "Storytelling — Activer le cerveau",
+  "duration": 242,
+  "fps": 24,
+  "subject": "narration/cerveau/connexion",
+  "transcript": "Le storytelling active cinq zones du cerveau. Les faits en activent deux. Raconte une histoire si tu veux qu'on retienne.",
+  "scenes": [
+    {
+      "id": "scene1",
+      "startFrame": 0,
+      "endFrame": 60,
+      "hook": "Le storytelling active cinq zones du cerveau.",
+      "visual": "Open book radiating golden light from pages — letters lifting off as glowing particles"
+    },
+    {
+      "id": "scene2",
+      "startFrame": 60,
+      "endFrame": 120,
+      "hook": "Les faits en activent deux.",
+      "visual": "Brain neural connections firing in electric blue — synapses lighting up across a network"
+    },
+    {
+      "id": "scene3",
+      "startFrame": 120,
+      "endFrame": 180,
+      "hook": "Raconte une histoire…",
+      "visual": "People gathered around a campfire at night, faces lit warm amber, leaning in — intimate storytelling moment"
+    },
+    {
+      "id": "scene4",
+      "startFrame": 180,
+      "endFrame": 242,
+      "hook": "…si tu veux qu'on retienne.",
+      "visual": "Audience in dark room, faces illuminated by screen light, wide eyes and open mouths — raw emotional reaction"
+    }
+  ],
+  "imageAssets": [
+    {
+      "id": "gb-iter8-book-light",
+      "prompt": "Open book with golden light emanating from the pages, letters and words lifting as luminous particles, dark moody background, editorial photography style, long exposure, magical realism, vertical 9:16 format",
+      "outputPath": "generated/gb-iter8-book-light.png"
+    },
+    {
+      "id": "gb-iter8-brain-neural",
+      "prompt": "Abstract brain neural network connections, electric blue synapses firing, glowing nodes interconnected, dark black background, editorial photography style, macro photography aesthetic, high contrast, vertical 9:16 format",
+      "outputPath": "generated/gb-iter8-brain-neural.png"
+    },
+    {
+      "id": "gb-iter8-campfire-storytelling",
+      "prompt": "Silhouetted people gathered around a campfire at night, faces lit with warm amber and orange firelight, leaning in attentively, intimate atmosphere, editorial photography style, cinematic color grade, bokeh background, vertical 9:16 format",
+      "outputPath": "generated/gb-iter8-campfire-storytelling.png"
+    },
+    {
+      "id": "gb-iter8-audience-reaction",
+      "prompt": "Audience faces in dark theater, illuminated only by screen light, wide eyes and open mouths showing genuine emotional reaction, editorial photography style, cinematic low light, candid moment, vertical 9:16 format",
+      "outputPath": "generated/gb-iter8-audience-reaction.png"
+    }
+  ]
+}

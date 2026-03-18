@@ -1,0 +1,75 @@
+{
+  "id": "clinical-scan-iter6",
+  "designTemplate": "clinical-scan",
+  "compositionName": "ClinicalScanIter6",
+  "durationFrames": 144,
+  "fps": 24,
+  "transcript": "Le café stimule ta dopamine pendant 45 minutes. Ensuite, le crash arrive. Et tu en reprends un autre. Boucle infinie.",
+  "textCondensed": {
+    "hook": "45MIN de dopamine.",
+    "development": "dopamine > stimulation > crash rapide > boucle répétée",
+    "conclusion": "BOUCLE infinie."
+  },
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "frames": [0, 48],
+      "layout": "hero-center-text-below",
+      "description": "Coffee cup SVG centered, text below. Ghost 'CAFÉ'. Flowing curves visible. Accent '45MIN' prominent.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "CoffeeCupHero", "size": "700px", "position": "center", "z": 2 },
+        { "type": "ghost-text", "text": "CAFÉ", "z": 0 },
+        { "type": "flowing-curves", "z": 1 },
+        { "type": "grid-bg", "z": 0 }
+      ],
+      "textElements": [
+        { "text": "45MIN", "role": "accent", "reveal": "ChromaticAberration-scale", "fontSize": 140 },
+        { "text": "de dopamine.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 28 }
+      ],
+      "heroPosition": { "x": 540, "y": 600 },
+      "textPosition": { "left": 120, "top": 1000 },
+      "camera": "zoom-out-reveal"
+    },
+    {
+      "id": "S2-detail",
+      "frames": [46, 98],
+      "layout": "hero-right-text-left",
+      "description": "Dopamine curve/graph SVG right side with dashed circle, label 'dopamine' (CharStagger) + 3 bullets left.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "DopamineCurveHero", "size": "650px", "position": "right-center", "z": 2 },
+        { "type": "dashed-circle", "position": "over-hero", "z": 4 },
+        { "type": "mint-glow", "position": "over-hero", "z": 2 },
+        { "type": "ghost-text", "text": "CRASH", "z": 0 },
+        { "type": "flowing-curves", "z": 1 }
+      ],
+      "textElements": [
+        { "text": "dopamine", "role": "concept-label", "reveal": "CharStagger", "fontSize": 52 },
+        { "text": "> stimulation", "role": "bullet", "reveal": "Typewriter", "stagger": 0 },
+        { "text": "> crash rapide", "role": "bullet", "reveal": "Typewriter", "stagger": 1 },
+        { "text": "> boucle répétée", "role": "bullet", "reveal": "Typewriter", "stagger": 2 }
+      ],
+      "heroPosition": { "x": 720, "y": 600 },
+      "textPosition": { "left": 120, "top": 400 },
+      "camera": "static-drift-right"
+    },
+    {
+      "id": "S3-conclusion",
+      "frames": [96, 144],
+      "layout": "hero-bottom-center-text-top",
+      "description": "Infinity loop SVG bottom center, text top. Ghost 'LOOP'. TextScramble accent 'BOUCLE'. Dashed arc overlay.",
+      "visualElements": [
+        { "type": "svg-hero", "name": "InfinityLoopHero", "size": "600px", "position": "bottom-center", "z": 2 },
+        { "type": "dashed-arc", "position": "over-hero", "z": 4 },
+        { "type": "ghost-text", "text": "LOOP", "z": 0 },
+        { "type": "flowing-curves", "z": 1 }
+      ],
+      "textElements": [
+        { "text": "BOUCLE", "role": "accent", "reveal": "TextScramble", "fontSize": 120 },
+        { "text": "infinie.", "role": "subtitle", "reveal": "Typewriter", "fontSize": 28 }
+      ],
+      "heroPosition": { "x": 540, "y": 1200 },
+      "textPosition": { "left": 120, "top": 300 },
+      "camera": "slow-zoom-in"
+    }
+  ]
+}

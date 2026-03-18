@@ -1,0 +1,88 @@
+{
+  "id": "desk-grid-iter9",
+  "designTemplate": "desk-grid",
+  "title": "Ton cerveau consomme 20% de ton énergie",
+  "transcript": "Ton cerveau consomme 20% de ton énergie totale. Pour 2% de ta masse corporelle. C'est l'organe le plus gourmand.",
+  "duration": 144,
+  "fps": 24,
+  "resolution": { "width": 1080, "height": 1920 },
+  "imageAssets": [
+    {
+      "id": "brain-energy-glow",
+      "prompt": "Top-down flat-lay photo of a glowing human brain illustration on cream grid paper, electric blue and amber energy lightning bolts emanating from brain surface, bioluminescent style, warm studio lighting from top-left, transparent background PNG, ultra sharp, product photography, no text",
+      "usage": "S1 hero — brain with energy aura (20% énergie)",
+      "size": "650x650"
+    },
+    {
+      "id": "metabolism-cells",
+      "prompt": "Top-down macro photography of microscopic cells with glowing mitochondria, energy ATP molecules visualized as small glowing spheres, cream and amber tones, flat-lay studio lighting, dark vignette edges, no background, transparent PNG, ultra sharp scientific illustration style",
+      "usage": "S3 hero — cellular metabolism/energy consumption visual",
+      "size": "620x620"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-energie",
+      "label": "20% de ton ÉNERGIE",
+      "frames": [0, 49],
+      "layout": "progress-ring-center + text-bottom-stacked — ProgressRing data-viz as hero",
+      "description": "ProgressRing (20%) centered as dominant hero at y=300 (size 600px). AI brain-energy image as bg texture at 15% opacity. Text STACKED BOTTOM: petit 'ton cerveau consomme' en italic muted + énorme 'ÉNERGIE' en rouge CounterRoll '20%' above. Fountain pen top-left. Red strings. Grid paper. Lower y=1250: 'totale' label + horizontal progress bar.",
+      "text": [
+        { "content": "ton cerveau", "style": "Inter 300 italic", "size": 22, "color": "#666666" },
+        { "content": "consomme", "style": "Inter 300 italic", "size": 22, "color": "#666666" },
+        { "content": "20%", "style": "Inter 900 CounterRoll", "size": 110, "color": "#d4382c" },
+        { "content": "ÉNERGIE", "style": "Inter 900 CharStagger", "size": 90, "color": "#d4382c" }
+      ],
+      "visualElements": [
+        { "type": "progress-ring", "percent": 20, "size": 600, "position": "center x=240 y=280", "color": "#d4382c" },
+        { "type": "ai-image", "id": "brain-energy-glow", "size": 650, "position": "bg texture opacity 0.15", "entrance": "ken-burns" },
+        { "type": "torn-note", "size": 350, "position": "behind text left", "rotation": -2 },
+        { "type": "red-strings", "count": 2 },
+        { "type": "oversized-letter", "letter": "É", "opacity": 0.04 },
+        { "type": "fountain-pen", "position": "top-left" },
+        { "type": "progress-bar", "label": "totale", "position": "y=1280" }
+      ]
+    },
+    {
+      "id": "S2-masse",
+      "label": "2% de ta MASSE",
+      "frames": [47, 97],
+      "layout": "comparison-split — big 20% left vs small 2% right, crimson break bg",
+      "description": "Crimson break background. COMPARISON layout: left column big '20%' (130px) labeled 'énergie' below; right column small '2%' (60px, grayed) labeled 'masse'. Central vertical divider line in white. Connector text 'pour seulement' above comparison. Typewriter 'de ta masse corporelle' below. Red string diagonal. Oversized 'M' ghost.",
+      "text": [
+        { "content": "pour seulement", "style": "Playfair Display 400 italic", "size": 26, "color": "#f4f0ea" },
+        { "content": "20%", "style": "Inter 900", "size": 130, "color": "#f4f0ea" },
+        { "content": "énergie", "style": "Inter 300 italic", "size": 20, "color": "rgba(244,240,234,0.65)" },
+        { "content": "2%", "style": "Inter 900", "size": 60, "color": "rgba(244,240,234,0.55)" },
+        { "content": "masse", "style": "Inter 300 italic", "size": 20, "color": "rgba(244,240,234,0.4)" },
+        { "content": "de ta masse corporelle", "style": "Inter 400 Typewriter", "size": 24, "color": "rgba(244,240,234,0.8)" }
+      ],
+      "visualElements": [
+        { "type": "divider-line", "position": "x=540 y=350-900 vertical white" },
+        { "type": "red-strings", "count": 1, "paths": ["M-40 1000 C380 940, 720 1060, 1130 980"] },
+        { "type": "oversized-letter", "letter": "M", "opacity": 0.06, "color": "#3a0808" },
+        { "type": "progress-line", "position": "y=1450" }
+      ],
+      "background": "crimson-gradient"
+    },
+    {
+      "id": "S3-gourmand",
+      "label": "L'organe le plus GOURMAND",
+      "frames": [95, 144],
+      "layout": "hero-top-center + text-bottom — AI image top, stacked text bottom-left",
+      "description": "Grid paper back. AI metabolism/cells image top-center (620px hero). TornNote behind text. Connector 'l'organe le plus' small italic above, 'GOURMAND' massive SplitReveal entrance below. Fountain pen top-right corner. Red strings. Lower y=1350: 'cerveau humain' small label + animated SVG brain icon.",
+      "text": [
+        { "content": "l'organe le plus", "style": "Inter 300 italic", "size": 24, "color": "#666666" },
+        { "content": "GOURMAND", "style": "Inter 900 SplitReveal", "size": 96, "color": "#d4382c" }
+      ],
+      "visualElements": [
+        { "type": "ai-image", "id": "metabolism-cells", "size": 620, "position": "center x=230 y=160", "entrance": "arc-entrance from top" },
+        { "type": "torn-note", "size": 380, "position": "behind text y=980", "rotation": 2 },
+        { "type": "red-strings", "count": 2, "paths": ["M-50 700 C300 640, 720 760, 1130 680", "M-30 1180 C280 1210, 780 1150, 1110 1200"] },
+        { "type": "oversized-letter", "letter": "G", "opacity": 0.04 },
+        { "type": "svg-brain-icon", "size": 140, "position": "y=1330 right of label" },
+        { "type": "fountain-pen", "position": "top-right" }
+      ]
+    }
+  ]
+}

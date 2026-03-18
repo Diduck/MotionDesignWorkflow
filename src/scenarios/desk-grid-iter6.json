@@ -1,0 +1,82 @@
+{
+  "id": "desk-grid-iter6",
+  "designTemplate": "desk-grid",
+  "title": "Design = Système de Décision Visuelle",
+  "transcript": "Le design n'est pas de la décoration. C'est un système de décision visuelle. Chaque pixel a une intention.",
+  "duration": 144,
+  "fps": 24,
+  "resolution": { "width": 1080, "height": 1920 },
+  "imageAssets": [
+    {
+      "id": "pixel-grid-macro",
+      "prompt": "Extreme macro photograph of an LED display showing individual RGB sub-pixels in a grid pattern, each pixel glowing a different warm color — red, amber, soft white — on cream background, shallow depth of field, studio lighting, transparent PNG style, top-down flat-lay perspective",
+      "usage": "S1 hero — macro pixel grid representing intentional design",
+      "size": "600x650"
+    },
+    {
+      "id": "single-pixel-glow",
+      "prompt": "Single luminous pixel point emitting concentric rings of soft light on a minimal cream paper surface, top-down view, ethereal glow effect, macro photography, shallow DOF, warm tones, transparent PNG",
+      "usage": "S3 hero — the single intentional pixel",
+      "size": "600x600"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S1-hook",
+      "label": "Pas de la décoration",
+      "frames": [0, 49],
+      "layout": "hero-center-large + text-bottom-left",
+      "description": "Grid desk establishes. Torn note with pixel-grid macro image as hero (600px+). Red strings arc in. Text: petit 'pas de la' 20px + énorme 'DÉCORATION' 100px accent rouge barré. Props: fountain pen top-left, paperclip bottom-left.",
+      "text": [
+        { "content": "pas de la", "style": "Inter 300 italic", "size": 22, "color": "#666666" },
+        { "content": "DÉCORATION", "style": "Inter 900", "size": 100, "color": "#d4382c", "effect": "CharStagger + strikethrough" }
+      ],
+      "visualElements": [
+        { "type": "ai-image", "id": "pixel-grid-macro", "size": 620, "position": "center y=350", "entrance": "ArcEntrance from top-right" },
+        { "type": "torn-note", "size": 420, "position": "behind hero", "rotation": 3 },
+        { "type": "red-strings", "count": 2, "entrance": "PathFollower elastic from edges" },
+        { "type": "oversized-letter", "letter": "D", "opacity": 0.05, "color": "#d0ccc4" },
+        { "type": "fountain-pen", "position": "top-left corner" },
+        { "type": "barcode", "position": "note bottom-right corner" }
+      ],
+      "camera": { "movement": "slow drift right 4px", "zoom": "none" }
+    },
+    {
+      "id": "S2-system",
+      "label": "Système de décision",
+      "frames": [47, 97],
+      "layout": "hero-bottom-large + text-top-right",
+      "description": "Layout inversé: texte en haut, hero SVG réseau de noeuds en bas. Crimson break ambiance (gradient background subtil). Oversized 'S' letter. Text: petit 'un système de' + énorme 'DÉCISION' accent. SVG decision-network: noeuds connectés par des lignes, comme un flowchart de décision.",
+      "text": [
+        { "content": "un système de", "style": "Playfair Display 400 italic", "size": 24, "color": "#f4f0ea" },
+        { "content": "DÉCISION", "style": "Inter 900", "size": 90, "color": "#d4382c", "effect": "CharStagger elastic" }
+      ],
+      "visualElements": [
+        { "type": "svg-complex", "id": "decision-network", "description": "Network of 7 connected nodes with flowing lines between them, like a visual decision tree — circles with inner gradients connected by curved paths", "size": 650, "position": "center-bottom y=900", "entrance": "StaggerGrid gentle" },
+        { "type": "oversized-letter", "letter": "S", "opacity": 0.06, "color": "#4a2020" },
+        { "type": "red-strings", "count": 1, "entrance": "PathFollower from left" }
+      ],
+      "camera": { "movement": "subtle zoom 1.0→1.03", "zoom": "toward center" },
+      "background": "crimson-gradient #8b1a1a → #4a0808"
+    },
+    {
+      "id": "S3-intention",
+      "label": "Chaque pixel a une intention",
+      "frames": [95, 144],
+      "layout": "split-diagonal — hero left-center + text right",
+      "description": "Back to grid desk. Single glowing pixel image as hero, large 600px, positioned left-center. Text right-aligned: petit 'chaque pixel' + énorme 'INTENTION' accent. Tape strip bottom-right. Aged paper top-right. Leaf shadows overlay.",
+      "text": [
+        { "content": "chaque pixel", "style": "Inter 400", "size": 24, "color": "#1a1a1a" },
+        { "content": "INTENTION", "style": "Inter 900", "size": 95, "color": "#d4382c", "effect": "CharStagger slam" }
+      ],
+      "visualElements": [
+        { "type": "ai-image", "id": "single-pixel-glow", "size": 600, "position": "left-center x=200 y=450", "entrance": "scale-up from 0 with blur" },
+        { "type": "leaf-shadows", "opacity": 0.06, "blur": 10 },
+        { "type": "oversized-letter", "letter": "I", "opacity": 0.04, "color": "#d0ccc4" },
+        { "type": "tape-strip", "position": "bottom-right" },
+        { "type": "aged-paper", "position": "top-right" }
+      ],
+      "camera": { "movement": "drift left -5px + micro scale 1.02", "zoom": "subtle" }
+    }
+  ]
+}

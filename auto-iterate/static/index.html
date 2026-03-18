@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto-Iterate - Motion Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&family=Google+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f9fa; --surface: #ffffff; --surface-dim: #f1f3f4;
+  --border: #dadce0; --text: #202124; --text2: #5f6368; --text3: #80868b;
+  --blue: #1a73e8; --blue-light: #e8f0fe; --blue-bg: #d2e3fc;
+  --green: #1e8e3e; --green-light: #e6f4ea; --green-bg: #ceead6;
+  --red: #d93025; --red-light: #fce8e6; --red-bg: #f5c7c3;
+  --yellow: #f9ab00; --yellow-light: #fef7e0;
+  --purple: #9334e6; --purple-light: #f3e8fd;
+  --sans: 'Google Sans', 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Google Sans Mono', 'Roboto Mono', monospace;
+  --shadow-1: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+  --shadow-2: 0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
+  --radius: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--sans); background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; font-size: 14px; }
+
+.app {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  grid-template-rows: 64px 1fr 200px;
+  height: 100vh;
+}
+
+/* ── Header ──────────────────────────────── */
+.header {
+  grid-column: 1 / -1; background: var(--surface);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; border-bottom: 1px solid var(--border);
+}
+.header-left { display: flex; align-items: center; gap: 16px; }
+.header h1 { font-size: 18px; font-weight: 500; color: var(--text); }
+.header h1 span { color: var(--blue); }
+.status-pill {
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 500;
+}
+.status-pill.idle { background: var(--surface-dim); color: var(--text2); }
+.status-pill.running { background: var(--blue-light); color: var(--blue); }
+.status-pill.done { background: var(--green-light); color: var(--green); }
+.status-pill.error { background: var(--red-light); color: var(--red); }
+.status-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.status-pill.running .dot { animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:.3} }
+.header-right { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text2); }
+
+/* ── Sidebar ─────────────────────────────── */
+.sidebar {
+  background: var(--surface); padding: 20px; overflow-y: auto;
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 20px;
+}
+.section-title {
+  font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .8px;
+  color: var(--text3); margin-bottom: 8px;
+}
+select, input, textarea {
+  font-family: var(--sans); font-size: 14px;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 10px 12px; width: 100%; outline: none; resize: vertical;
+  transition: border-color .2s, box-shadow .2s;
+}
+select:focus, input:focus, textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 2px var(--blue-light); }
+button {
+  font-family: var(--sans); font-size: 14px; font-weight: 500;
+  border: none; border-radius: 100px; padding: 10px 24px;
+  cursor: pointer; transition: all .2s; width: 100;
+}
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover { background: #1557b0; box-shadow: var(--shadow-1); }
+.btn-danger { background: var(--red-light); color: var(--red); }
+.btn-danger:hover { background: var(--red-bg); }
+.btn-outlined { background: transparent; border: 1px solid var(--border); color: var(--text2); }
+.btn-outlined:hover { background: var(--surface-dim); }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 12px; font-weight: 500; color: var(--text2); }
+.row { display: flex; gap: 12px; }
+.row > * { flex: 1; }
+
+/* Timer block */
+.timer-block { text-align: center; padding: 12px 0; }
+.timer-value { font-family: var(--mono); font-size: 32px; font-weight: 400; color: var(--text); letter-spacing: 2px; }
+.timer-sub { font-size: 12px; color: var(--text2); margin-top: 4px; }
+.step-label { font-size: 12px; font-weight: 500; color: var(--blue); margin-top: 6px; }
+.eta-label { font-size: 11px; color: var(--text3); margin-top: 4px; }
+.progress-bar { height: 4px; background: var(--surface-dim); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--blue); border-radius: 2px; transition: width 1s ease; }
+
+/* System checks */
+.checks { display: flex; flex-direction: column; gap: 2px; margin-top: 8px; }
+.check-item {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 12px; padding: 6px 8px; border-radius: 6px;
+}
+.check-item:nth-child(odd) { background: var(--surface-dim); }
+.check-ok { color: var(--green); font-weight: 500; }
+.check-fail { color: var(--red); font-weight: 500; }
+
+/* ── Main panel ──────────────────────────── */
+.main { background: var(--bg); padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow-1);
+}
+.card-title {
+  font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-title .material-icons-outlined { font-size: 20px; color: var(--text2); }
+
+/* Score bars */
+.score-grid { display: flex; flex-direction: column; gap: 8px; }
+.score-row { display: flex; align-items: center; gap: 10px; }
+.score-label { width: 130px; font-size: 13px; color: var(--text2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.score-bar-bg { flex: 1; height: 8px; background: var(--surface-dim); border-radius: 4px; overflow: hidden; }
+.score-bar-fill { height: 100%; border-radius: 4px; transition: width .5s ease; }
+.score-val { width: 44px; text-align: right; font-size: 12px; font-weight: 500; font-family: var(--mono); }
+
+/* Aesthetic */
+.aesthetic-block {
+  display: flex; align-items: center; gap: 16px;
+  margin-top: 16px; padding: 12px 16px; border-radius: 8px; background: var(--surface-dim);
+}
+.aesthetic-block .big { font-size: 28px; font-weight: 500; font-family: var(--mono); }
+.aesthetic-block .label { font-size: 12px; color: var(--text2); }
+
+/* Preview */
+.preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.preview-grid img {
+  width: 100%; aspect-ratio: 9/16; object-fit: cover;
+  border-radius: 8px; border: 1px solid var(--border); background: var(--surface-dim);
+}
+.filmstrip-wrap { margin-top: 12px; }
+.filmstrip-wrap img { width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+.filmstrip-wrap .caption { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+/* Chart */
+.history-chart { width: 100%; height: 100px; }
+
+/* Experiments */
+.exp-card {
+  padding: 12px 16px; border-radius: 8px; background: var(--surface-dim);
+  margin-bottom: 8px; border-left: 3px solid var(--border);
+}
+.exp-card.accepted { border-left-color: var(--green); background: var(--green-light); }
+.exp-card.rejected { border-left-color: var(--red); background: var(--red-light); }
+.exp-card.testing { border-left-color: var(--yellow); background: var(--yellow-light); }
+.exp-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.exp-desc { font-size: 12px; color: var(--text2); margin-bottom: 8px; }
+.exp-stats { font-size: 12px; display: flex; gap: 16px; font-family: var(--mono); }
+.tag {
+  display: inline-block; padding: 2px 8px; border-radius: 100px;
+  font-size: 11px; font-weight: 500;
+}
+.tag.accepted { background: var(--green-bg); color: var(--green); }
+.tag.rejected { background: var(--red-bg); color: var(--red); }
+.tag.testing { background: #fde293; color: #b06000; }
+
+/* History table */
+.htable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.htable th { text-align: left; font-weight: 500; color: var(--text2); padding: 8px 12px; border-bottom: 2px solid var(--border); font-size: 12px; }
+.htable td { padding: 8px 12px; border-bottom: 1px solid var(--surface-dim); }
+.htable tr:hover td { background: var(--surface-dim); }
+
+/* ── Logs ─────────────────────────────────── */
+.logs {
+  grid-column: 1 / -1; background: var(--surface); padding: 12px 20px;
+  overflow-y: auto; font-family: var(--mono); font-size: 12px; line-height: 1.7;
+  border-top: 1px solid var(--border);
+}
+.logs-title {
+  font-family: var(--sans); font-size: 12px; font-weight: 500; color: var(--text2);
+  margin-bottom: 8px; position: sticky; top: 0; background: var(--surface); padding: 4px 0;
+  display: flex; align-items: center; gap: 6px;
+}
+.log-line { white-space: pre-wrap; word-break: break-all; padding: 1px 0; }
+.log-line .ts { color: var(--text3); margin-right: 8px; }
+.log-line.info { color: var(--text); }
+.log-line.warn { color: #e37400; }
+.log-line.error { color: var(--red); }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-left">
+      <h1>Auto-<span>Iterate</span></h1>
+      <div class="status-pill idle" id="statusPill">
+        <div class="dot"></div>
+        <span id="statusText">Idle</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="transcriptsCount"></span>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div>
+      <div class="section-title">Design template</div>
+      <select id="designSelect"><option>Loading...</option></select>
+    </div>
+
+    <div class="timer-block">
+      <div class="timer-value" id="timer">00:00:00</div>
+      <div class="timer-sub">
+        Iteration <strong id="iterCurrent">0</strong> / <span id="iterTotal">0</span>
+        &middot; <span id="remaining">--</span> transcripts
+      </div>
+      <div class="step-label" id="currentStep"></div>
+      <div class="eta-label" id="etaLabel"></div>
+      <div class="progress-bar"><div class="progress-fill" id="iterProgress" style="width:0%"></div></div>
+    </div>
+
+    <div>
+      <div class="section-title">Configuration</div>
+      <div class="field">
+        <label>Model</label>
+        <select id="modelSelect">
+          <option value="opus" selected>Opus 4 (best quality)</option>
+          <option value="sonnet">Sonnet 4 (faster)</option>
+        </select>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <div class="field"><label>Max iterations</label><input type="number" id="maxIters" value="30" min="1" max="200"></div>
+        <div class="field"><label>Target %</label><input type="number" id="targetScore" value="85" min="50" max="100"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Transcripts</div>
+      <textarea id="transcriptInput" rows="3" placeholder="Paste transcript (one per line)&#10;0s: La lumiere bleue...&#10;3s: Ton horloge..."></textarea>
+      <button class="btn-outlined" onclick="addTranscripts()" style="margin-top:6px;width:100%">Add to pool</button>
+    </div>
+
+    <button class="btn-primary" id="btnStart" onclick="startIteration()" style="width:100%">Start from scratch</button>
+    <button class="btn-danger" id="btnStop" onclick="stopIteration()" style="display:none;width:100%">Stop iteration</button>
+
+    <div>
+      <div class="section-title">System</div>
+      <button class="btn-outlined" onclick="systemCheck()" style="width:100%">Run diagnostics</button>
+      <div class="checks" id="checksContainer"></div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="card">
+      <div class="card-title"><span class="material-icons-outlined">analytics</span> BIBLE Rubric Scores</div>
+      <div class="score-grid" id="scoreGrid">
+        <div style="color:var(--text3);font-size:13px">Select a design and start iterating</div>
+      </div>
+      <div class="aesthetic-block" id="aestheticBox" style="display:none">
+        <div class="big" id="aestheticValue">--</div>
+        <div><div style="font-weight:500">Aesthetic Score</div><div class="label">Claude Vision critique</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="material-icons-outlined">image</span> Latest Preview</div>
+      <div class="preview-grid" id="previewGrid">
+        <img src="" id="pf1" style="display:none">
+        <img src="" id="pf2" style="display:none">
+        <img src="" id="pf3" style="display:none">
+        <div style="color:var(--text3);font-size:13px" id="previewEmpty">No preview yet</div>
+      </div>
+      <div class="filmstrip-wrap">
+        <img src="" id="filmstrip" style="display:none">
+        <div class="caption" id="filmstripLabel"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="material-icons-outlined">show_chart</span> Score Evolution</div>
+      <svg class="history-chart" id="chartSvg" viewBox="0 0 600 100"></svg>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="material-icons-outlined">science</span> Meta Experiments</div>
+      <div id="experimentsContainer"><div style="color:var(--text3);font-size:13px">Experiments appear after 3 iterations</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="material-icons-outlined">history</span> Iteration History</div>
+      <table class="htable">
+        <thead><tr><th>#</th><th>Score</th><th>Diversity</th><th>Aesthetic</th><th>Time</th></tr></thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Logs -->
+  <div class="logs">
+    <div class="logs-title"><span class="material-icons-outlined" style="font-size:16px">terminal</span> Live Logs</div>
+    <div id="logContainer"></div>
+  </div>
+</div>
+
+<script>
+let ws=null, timerInterval=null, startTime=null, scoreHistory=[];
+
+function connectWs(){
+  const proto=location.protocol==='https:'?'wss':'ws';
+  ws=new WebSocket(`${proto}://${location.host}/ws`);
+  ws.onmessage=e=>{const m=JSON.parse(e.data);handleMsg(m.type,m.data)};
+  ws.onclose=()=>setTimeout(connectWs,2000);
+}
+
+function handleMsg(type,data){
+  switch(type){
+    case'log':addLog(data);break;case'scores':updateScores(data);break;
+    case'status':updateStatus(data);break;case'render':updatePreview(data);break;
+    case'iteration_done':addHistory(data);break;case'experiment':updateExperiment(data);break;
+    case'aesthetic':updateAesthetic(data);break;
+  }
+}
+
+function addLog(d){
+  const c=document.getElementById('logContainer');
+  const el=document.createElement('div');
+  el.className=`log-line ${d.level}`;
+  const ts=d.ts?d.ts.split('T')[1]?.split('.')[0]||'':'';
+  el.innerHTML=`<span class="ts">${ts}</span>${esc(d.message)}`;
+  c.appendChild(el);c.scrollTop=c.scrollHeight;
+  while(c.children.length>300)c.removeChild(c.firstChild);
+}
+
+function updateScores(data){
+  const grid=document.getElementById('scoreGrid');const s=data.scores;
+  const rubric={
+    z_layers:[10,'Z-Layers'],camera_wander:[10,'Camera Wander'],camera_open:[8,'Camera Open'],
+    springs_no_linear:[10,'Springs/Easing'],effects_stack:[10,'Effects Stack'],
+    scene_overlap:[8,'Scene Overlap'],layout_variety:[10,'Layout Variety'],
+    safe_zones:[7,'Safe Zones'],blob_edges:[7,'Blob Edges'],text_hierarchy:[5,'Text Hierarchy'],
+    hero_size:[5,'Hero Size'],follow_through:[5,'Follow-Through'],
+    no_sudden_disappear:[5,'No Disappear'],scene_transitions:[8,'Transitions'],
+  };
+  let html='';
+  for(const[key,[max,label]]of Object.entries(rubric)){
+    const v=s[key]||0,pct=Math.round(v/max*100);
+    const col=pct>=80?'var(--green)':pct>=50?'#e37400':'var(--red)';
+    html+=`<div class="score-row"><span class="score-label">${label}</span>
+      <div class="score-bar-bg"><div class="score-bar-fill" style="width:${pct}%;background:${col}"></div></div>
+      <span class="score-val" style="color:${col}">${v}/${max}</span></div>`;
+  }
+  html+=`<div class="score-row" style="margin-top:8px"><span class="score-label" style="font-weight:500;color:var(--text)">Total</span>
+    <div class="score-bar-bg"><div class="score-bar-fill" style="width:${data.pct}%;background:var(--blue)"></div></div>
+    <span class="score-val" style="color:var(--blue);font-weight:600">${data.total}/${data.max}</span></div>`;
+  grid.innerHTML=html;
+  scoreHistory.push({iter:data.iteration,score:data.pct});
+  drawChart();
+}
+
+const STEP_LABELS={
+  scenario:'Generating scenario...',images:'Generating images...',tsx:'Writing TSX...',
+  verify:'TypeScript check...',score:'Scoring...',render:'Rendering frames...',
+  aesthetic:'Aesthetic review...',idle:'',done:''
+};
+
+function updateStatus(d){
+  const pill=document.getElementById('statusPill');
+  pill.className=`status-pill ${d.state}`;
+  document.getElementById('statusText').textContent=d.state==='running'?(d.design||'Running'):d.state.charAt(0).toUpperCase()+d.state.slice(1);
+  document.getElementById('iterCurrent').textContent=d.iteration_current||d.iteration||0;
+  document.getElementById('iterTotal').textContent=d.iteration_total||'?';
+  if(d.transcripts_remaining!==undefined)document.getElementById('remaining').textContent=d.transcripts_remaining;
+  const step=d.current_step||'';
+  document.getElementById('currentStep').textContent=STEP_LABELS[step]||step;
+  const etaEl=document.getElementById('etaLabel');
+  if(d.avg_iter_s>0&&d.eta_s>0){
+    const avgMin=Math.round(d.avg_iter_s/60);const etaMin=Math.round(d.eta_s/60);
+    const etaH=Math.floor(etaMin/60);const etaM=etaMin%60;
+    etaEl.textContent=`~${avgMin}min/iter | Finish at ${d.eta_time} (~${etaH}h${String(etaM).padStart(2,'0')} left)`;
+  }else if(d.state==='running'){etaEl.textContent='Estimating...';}else{etaEl.textContent='';}
+  const total=d.iteration_total||1;const current=d.history_count||0;
+  document.getElementById('iterProgress').style.width=`${Math.round(current/total*100)}%`;
+  if(d.state==='running'){document.getElementById('btnStart').style.display='none';document.getElementById('btnStop').style.display='block';}
+  else{document.getElementById('btnStart').style.display='block';document.getElementById('btnStop').style.display='none';if(timerInterval){clearInterval(timerInterval);timerInterval=null;}}
+}
+
+function updatePreview(d){
+  document.getElementById('previewEmpty').style.display='none';
+  ['pf1','pf2','pf3'].forEach((id,i)=>{const img=document.getElementById(id);if(d.frames&&d.frames[i]){img.src=d.frames[i]+'?t='+Date.now();img.style.display='block';}});
+  if(d.filmstrip){const fs=document.getElementById('filmstrip');fs.src=d.filmstrip+'?t='+Date.now();fs.style.display='block';
+    document.getElementById('filmstripLabel').textContent=`Filmstrip: ${d.total_frames||12} frames temporal progression`;}
+}
+
+function updateAesthetic(d){
+  const box=document.getElementById('aestheticBox');const val=document.getElementById('aestheticValue');
+  box.style.display='flex';val.textContent=d.score+'/10';
+  val.style.color=d.score>=7?'var(--green)':d.score>=5?'#e37400':'var(--red)';
+}
+
+function addHistory(d){
+  const tb=document.getElementById('historyBody');const tr=document.createElement('tr');
+  const t=d.ts?d.ts.split('T')[1]?.split('.')[0]||'':'';
+  const sCol=d.score>=75?'var(--green)':d.score>=50?'#e37400':'var(--red)';
+  tr.innerHTML=`<td style="font-weight:500">${d.iteration}</td><td style="color:${sCol};font-weight:500;font-family:var(--mono)">${d.score}%</td>
+    <td style="font-family:var(--mono)">${Math.round((d.diversity||0)*100)}%</td><td style="font-family:var(--mono)">${d.aesthetic||'-'}</td><td style="color:var(--text3)">${t}</td>`;
+  tb.insertBefore(tr,tb.firstChild);
+}
+
+function updateExperiment(d){
+  const c=document.getElementById('experimentsContainer');
+  let card=document.getElementById(`exp-${d.id}`);
+  const cls=d.status==='accepted'?'accepted':d.status==='rejected'?'rejected':'testing';
+  if(!card){card=document.createElement('div');card.id=`exp-${d.id}`;c.insertBefore(card,c.firstChild);}
+  card.className=`exp-card ${cls}`;
+  card.innerHTML=`<div class="exp-title">${d.id} <span class="tag ${cls}">${d.status}</span></div>
+    <div class="exp-desc">${esc(d.description||'')}</div>
+    <div class="exp-stats"><span>Before: ${d.before_avg?.toFixed(0)||'?'}%</span><span>After: ${d.after_avg?.toFixed(0)||'?'}%</span>
+    ${d.delta_pct!==undefined?`<span style="color:${d.delta_pct>=0?'var(--green)':'var(--red)';font-weight:500}">${d.delta_pct>=0?'+':''}${d.delta_pct}%</span>`:''}</div>`;
+}
+
+function drawChart(){
+  const svg=document.getElementById('chartSvg');
+  if(scoreHistory.length<2){svg.innerHTML='<text x="300" y="50" text-anchor="middle" fill="#80868b" font-family="Google Sans" font-size="13">Waiting for data...</text>';return;}
+  const w=600,h=100,p=30;
+  const minS=Math.min(...scoreHistory.map(d=>d.score))-5,maxS=Math.max(...scoreHistory.map(d=>d.score))+5;
+  const xS=(w-p*2)/(scoreHistory.length-1);
+  // Grid lines
+  let grid='';for(let i=0;i<5;i++){const y=p+(h-p*2)*i/4;grid+=`<line x1="${p}" y1="${y}" x2="${w-p}" y2="${y}" stroke="#dadce0" stroke-width=".5"/>`;}
+  // Area fill + line
+  let path='',area='';
+  scoreHistory.forEach((d,i)=>{const x=p+i*xS,y=h-p-((d.score-minS)/(maxS-minS))*(h-p*2);path+=`${i===0?'M':'L'}${x},${y}`;area+=`${i===0?'M':'L'}${x},${y}`;});
+  area+=`L${p+(scoreHistory.length-1)*xS},${h-p}L${p},${h-p}Z`;
+  let dots='';scoreHistory.forEach((d,i)=>{const x=p+i*xS,y=h-p-((d.score-minS)/(maxS-minS))*(h-p*2);
+    dots+=`<circle cx="${x}" cy="${y}" r="4" fill="#fff" stroke="#1a73e8" stroke-width="2"/><text x="${x}" y="${y-10}" text-anchor="middle" fill="#5f6368" font-family="Google Sans" font-size="10">${d.score}%</text>`;});
+  svg.innerHTML=`${grid}<path d="${area}" fill="#e8f0fe" opacity=".6"/><path d="${path}" fill="none" stroke="#1a73e8" stroke-width="2.5" stroke-linejoin="round"/>${dots}`;
+}
+
+async function loadDesigns(){
+  const r=await fetch('/api/designs');const designs=await r.json();
+  document.getElementById('designSelect').innerHTML=designs.map(d=>`<option value="${d.name}">${d.name} (${d.iterations} iters)</option>`).join('');
+  const tr=await fetch('/api/transcripts');const td=await tr.json();
+  document.getElementById('transcriptsCount').textContent=`${td.available} transcripts available`;
+}
+
+async function startIteration(){
+  const design=document.getElementById('designSelect').value;
+  const model=document.getElementById('modelSelect').value;
+  const maxIters=parseInt(document.getElementById('maxIters').value);
+  const target=parseInt(document.getElementById('targetScore').value);
+  const transcriptText=document.getElementById('transcriptInput').value.trim();
+  const transcripts=transcriptText?transcriptText.split('\n').filter(t=>t.trim()):[];
+  scoreHistory=[];startTime=Date.now();timerInterval=setInterval(updateTimer,1000);
+  document.getElementById('logContainer').innerHTML='';
+  await fetch('/api/start',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({design,model,max_iterations:maxIters,target_score:target,transcripts})});
+}
+
+async function stopIteration(){await fetch('/api/stop',{method:'POST'});}
+
+async function addTranscripts(){
+  const text=document.getElementById('transcriptInput').value.trim();if(!text)return;
+  for(const line of text.split('\n')){if(line.trim())await fetch('/api/transcripts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:line.trim()})});}
+  document.getElementById('transcriptInput').value='';
+  const r=await fetch('/api/transcripts');const d=await r.json();
+  document.getElementById('transcriptsCount').textContent=`${d.available} transcripts available`;
+}
+
+async function systemCheck(){
+  const c=document.getElementById('checksContainer');c.innerHTML='<div style="color:var(--text3);padding:8px">Checking...</div>';
+  const r=await fetch('/api/system-check');const d=await r.json();let html='';
+  for(const[k,info]of Object.entries(d.checks)){
+    const detail=(info.version||info.info||info.note||info.error||info.count||'').toString().substring(0,28);
+    html+=`<div class="check-item"><span>${k}</span><span class="${info.ok?'check-ok':'check-fail'}">${info.ok?'OK':'FAIL'} ${esc(detail)}</span></div>`;}
+  c.innerHTML=html;
+}
+
+function updateTimer(){if(!startTime)return;const e=Math.floor((Date.now()-startTime)/1000);
+  document.getElementById('timer').textContent=`${String(Math.floor(e/3600)).padStart(2,'0')}:${String(Math.floor((e%3600)/60)).padStart(2,'0')}:${String(e%60).padStart(2,'0')}`;}
+
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+document.getElementById('designSelect').addEventListener('change',async e=>{
+  scoreHistory=[];
+  const r=await fetch(`/api/iterations/${e.target.value}`);const iters=await r.json();
+  iters.forEach(it=>{scoreHistory.push({iter:it.iteration,score:it.pct});updateScores(it)});drawChart();
+  const er=await fetch(`/api/experiments/${e.target.value}`);const exps=await er.json();
+  exps.forEach(exp=>updateExperiment({...exp,status:exp.verdict||'unknown'}));
+});
+
+connectWs();loadDesigns();
+</script>
+</body>
+</html>

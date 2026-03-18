@@ -1,0 +1,13 @@
+{
+  "id": "crypto-narrator-iter5",
+  "designTemplate": "crypto-narrator",
+  "transcription": "La règle des 10 000 heures est un mythe mal interprété. C'est 10 000 heures de pratique DÉLIBÉRÉE. Pas de répétition passive.",
+  "duration": 240,
+  "fps": 24,
+  "imageSubject": "discipline/maîtrise/artisanat",
+  "layoutPlan": {
+    "S1": "full-bleed-counter (giant 10,000 counting up, globe BRIGHT frame 0, silhouette bg ghost + red X over 'mythe')",
+    "S2": "hero-center-dataviz (progress ring 10000 + mascot hammering, 'DÉLIBÉRÉE' accent center)",
+    "S3": "split-vertical (LEFT: active/deliberate gold bars growing, RIGHT: passive gray bars flat) + text overlay bottom"
+  }
+}

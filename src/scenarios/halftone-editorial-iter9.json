@@ -1,0 +1,12 @@
+{
+  "name": "halftone-editorial-iter9",
+  "designTemplate": "halftone-editorial",
+  "duration": 192, "fps": 24,
+  "transcript": "La dette technique est comme le cholestérol. Un peu, c'est normal. Trop, ça tue le projet. Le refactoring est ton cardiologue.",
+  "imageAssets": [
+    { "id": "code-screen", "prompt": "Close-up of clean code on bright monitor screen showing refactored functions. Well-lit modern desk, editorial photography. Clear readable code, high contrast.", "usage": "hero S1", "size": "512x512" },
+    { "id": "tangled-cables", "prompt": "Tangled colorful cables and wires on white background. Overhead studio shot, bright lighting. High contrast mess against clean white.", "usage": "B&W S2", "size": "512x512" },
+    { "id": "stethoscope", "prompt": "Medical stethoscope laid on white surface. Clean product photography, bright studio lighting. High contrast silver on white.", "usage": "B&W S2", "size": "512x512" },
+    { "id": "dark-server", "prompt": "Server rack with blinking lights in dark data center. Single row of blue LED lights. Dramatic moody lighting, high contrast.", "usage": "dark S3", "size": "512x512" }
+  ]
+}

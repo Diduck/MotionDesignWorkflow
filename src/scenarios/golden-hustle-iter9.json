@@ -1,0 +1,29 @@
+{
+  "name": "golden-hustle-iter9",
+  "compositionId": "GoldenHustleIter9",
+  "designTemplate": "golden-hustle",
+  "transcript": "La fibre optique transporte des données à la vitesse de la lumière. Un câble sous-marin relie New York à Londres en 60 millisecondes.",
+  "scenes": [
+    {
+      "id": "s1",
+      "frames": [0, 84],
+      "hero": "Fiber optic cable",
+      "accent": "CounterRoll 60",
+      "layout": "hero-top+text-bottom"
+    },
+    {
+      "id": "s2",
+      "frames": [76, 170],
+      "hero": "Globe with undersea cable",
+      "accent": "Typewriter",
+      "layout": "hero-diagonal"
+    },
+    {
+      "id": "s3",
+      "frames": [162, 240],
+      "hero": "Photon stream",
+      "accent": "CharStagger",
+      "layout": "hero-right+text-left"
+    }
+  ]
+}

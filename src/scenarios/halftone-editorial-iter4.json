@@ -1,0 +1,61 @@
+{
+  "name": "halftone-editorial-iter4",
+  "designTemplate": "halftone-editorial",
+  "duration": 192,
+  "fps": 24,
+  "transcript": "Le ratio 60-30-10 en design : couleur dominante 60%, secondaire 30%, accent 10%. Ça marche pour les intérieurs, les sites, les vidéos.",
+  "condensed": {
+    "hook": "60-30-10 | ratio",
+    "problem": "DOMINANTE | secondaire | accent",
+    "cta": "DESIGN | ça marche"
+  },
+  "imageAssets": [
+    {
+      "id": "interior-ratio",
+      "prompt": "Beautiful minimalist interior design living room showing clear color ratio - 60% neutral walls and floors, 30% blue-grey furniture, 10% bright accent cushions and art. Well-lit, bright natural light, editorial magazine photography. Clean modern Scandinavian style.",
+      "usage": "halftone hero — scene 1",
+      "size": "512x512"
+    },
+    {
+      "id": "web-design",
+      "prompt": "Modern website landing page on laptop screen showing clean design with dominant white space, secondary dark navy sections, and small orange accent buttons. Well-lit bright office desk, slightly desaturated film photography. Editorial style.",
+      "usage": "B&W photo insert — scene 2",
+      "size": "512x512"
+    },
+    {
+      "id": "fashion-palette",
+      "prompt": "Overhead flat lay of fashion outfit pieces arranged on white background showing color coordination. Neutral dominant pieces, secondary dark items, bright accent accessories. Bright studio photography, editorial magazine style.",
+      "usage": "B&W photo insert — scene 2",
+      "size": "512x512"
+    },
+    {
+      "id": "dark-gradient",
+      "prompt": "Abstract gradient artwork showing smooth transition from warm gold to cool teal on dark background. Minimal, moody, atmospheric. Clean graphic design element with smooth color blending.",
+      "usage": "dark scene atmospheric — scene 3",
+      "size": "512x512"
+    }
+  ],
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Hook — 60-30-10 Ratio",
+      "frames": [0, 68],
+      "background": "#f0ece4",
+      "layout": "NEW: split-screen vertical — hero photo LEFT half, data-viz RIGHT (ProgressRings for 60/30/10)"
+    },
+    {
+      "id": 2,
+      "name": "Statement — Dominante Secondaire Accent",
+      "frames": [64, 132],
+      "background": "#f0ece4",
+      "layout": "NEW: stacked horizontal bands — 3 color bands (60%/30%/10% height) with photos and type overlapping bands"
+    },
+    {
+      "id": 3,
+      "name": "Dark CTA — Design Marche",
+      "frames": [128, 192],
+      "background": "#0a0a0a",
+      "layout": "Centered stack with bracket frame + filled bottom"
+    }
+  ]
+}
